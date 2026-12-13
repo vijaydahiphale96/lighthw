@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -60,6 +60,7 @@ help:
 	@echo "make check-reproducible  PRD-01 AC-2: rebuild with --no-cache, diff toolchain.json"
 	@echo "make lock                regenerate docker/*.lock (needs network)"
 	@echo "make venue               PRD-01 FR-9/FR-10: snapshot the venue pages into ../paper/venue (net mode, no key)"
+	@echo "make venue-check         PRD-01 AC-5: check paper/venue.yaml against the snapshots (tool mode)"
 
 dirs:
 	@mkdir -p build runs
@@ -104,3 +105,8 @@ venue: dirs ensure-image
 	@mkdir -p $(PAPER)/venue
 	docker run --rm $(NET_FLAGS) -v "$(abspath $(PAPER))/venue":/paper/venue $(IMAGE) \
 	  python -m paperc.venue fetch --out /paper/venue
+
+# AC-5: every venue.yaml field is sourced from a saved snapshot (quote checked) or `unclear`.
+venue-check: dirs ensure-image
+	@docker run --rm $(TOOL_FLAGS) -v "$(abspath $(PAPER))":/paper:ro $(IMAGE) \
+	  python -m paperc.venue check /paper/venue.yaml
