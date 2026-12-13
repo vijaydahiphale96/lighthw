@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from paperc.analyze import REPO, AnalyzeError, Ctx, Unit
+from paperc.analyze import CONFIG, REPO, AnalyzeError, Ctx, Unit  # CONFIG: PRD-01 edit E2
 from paperc.stats import wilson
 
 FIG_VALUES = {"F1": ("k", "n"), "F2": ("k", "n"), "F3": ("k", "n"),
@@ -240,7 +240,7 @@ def design_keys(ctx: Ctx) -> tuple[dict[str, tuple[str, str]], list[str]]:
             if col in e:
                 merged[f"design.model.{m.key}.{field}"] = (str(e[col]) if e[col] is not None else "none",
                                                            f"{models_src} {m.key}.{col}")
-    merged["design.targets"] = (str(len(yaml.safe_load((REPO / "config" / "divcount.yaml").read_text())["targets"])),
+    merged["design.targets"] = (str(len(yaml.safe_load((CONFIG / "divcount.yaml").read_text())["targets"])),
                                 "config/divcount.yaml targets")
     if ctx.oracles and ctx.oracles[0] != "unknown" and len(ctx.oracles) == 1:
         merged["design.oracle-manifest"] = (short(ctx.oracles[0]), "labels.jsonl oracle_manifest_sha256")

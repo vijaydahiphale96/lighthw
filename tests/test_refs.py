@@ -156,11 +156,10 @@ def test_pdf_texts_extractors(tmp_path):
     pdf = tmp_path / "t.pdf"
     tex = tmp_path / "t.tex"
     tex.write_text("\\documentclass{article}\\begin{document}Secret-dependent division leaks timing.\\end{document}\n")
-    if shutil.which("tectonic") is None:
-        pytest.skip("needs tectonic")
-    p = subprocess.run(["tectonic", str(tex)], cwd=tmp_path, capture_output=True)
-    if p.returncode:
-        pytest.skip("tectonic offline cache lacks article")
+    # Paper C (PRD-01 edit E7): TeX Live in place of tectonic; a failed build fails the test.
+    p = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", tex.name],
+                       cwd=tmp_path, capture_output=True, text=True)
+    assert p.returncode == 0, p.stdout[-2000:]
     names = [n for n, t in refs.pdf_texts(pdf) if "division" in t]
     assert "pypdf" in names
 

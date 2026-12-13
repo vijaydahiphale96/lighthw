@@ -11,7 +11,7 @@ PAPER    ?= ../paper
 include docker/pins.env
 PIN_ARGS := BASE_IMAGE OSSCAD_DATE OSSCAD_SHA256 \
   NODE_VERSION NODE_SHA256_ARM64 NANGATE_COMMIT NANGATE_LIB_SHA256 NANGATE_LICENSE_SHA256 \
-  IACRJ_SHA256 IACRCC_SHA256
+  IACRJ_SHA256 IACRCC_SHA256 GHDL_VERSION GHDL_SHA256 GHDL_PLUGIN_COMMIT GHDL_PLUGIN_SHA256
 export $(PIN_ARGS)
 
 # Placeholder mounted over /work/.env so the key file is unreadable outside model targets.
@@ -87,7 +87,7 @@ check-env: dirs ensure-image
 	@$(TOOL_RUN) python -m paperc.checkenv
 
 test: dirs ensure-image
-	@$(TOOL_RUN) python -m pytest -q -p no:cacheprovider tests
+	@$(TOOL_RUN) python -m pytest -q -rs -p no:cacheprovider $(PYTEST_ARGS) tests
 
 shell: dirs ensure-image
 	docker run --rm -it $(TOOL_FLAGS) $(IMAGE) bash

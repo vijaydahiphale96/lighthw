@@ -79,6 +79,8 @@ def main() -> None:
             "nangate45_lib_sha256": env["NANGATE_LIB_SHA256"],
             "iacrj_zip_sha256": env["IACRJ_SHA256"],
             "iacrcc_zip_sha256": env["IACRCC_SHA256"],
+            "ghdl_release": env["GHDL_VERSION"],
+            "ghdl_yosys_plugin_commit": env["GHDL_PLUGIN_COMMIT"],
         },
         "tools": tools,
         "python_packages": dict(sorted(

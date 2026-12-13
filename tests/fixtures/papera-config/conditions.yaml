@@ -1,0 +1,13 @@
+# PRD-03 FR-2 – FR-5: the three prompt conditions. The wording lives in
+# prompts/<algo>/<condition>.md; prompts/manifest.json freezes it (FR-7).
+algorithms:
+  ascon:
+    standard: "NIST SP 800-232"
+    spec_excerpt: prompts/spec-excerpts/sp800-232.md
+  mlkem:
+    standard: "FIPS 203"
+    spec_excerpt: prompts/spec-excerpts/fips203.md
+conditions:
+  - zero_shot
+  - security_aware
+  - spec_in_prompt

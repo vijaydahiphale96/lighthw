@@ -31,6 +31,15 @@ def ident(tmp_path):
     return p
 
 
+def latex_pdf(tex):
+    """Paper C (PRD-01 edit E7): the image has TeX Live, not tectonic, and IEEEtran isn't needed,
+    so fixtures use article[twocolumn]. A failed build fails the test (Paper A skipped it)."""
+    p = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", tex.name],
+                       cwd=tex.parent, capture_output=True, text=True)
+    assert p.returncode == 0, p.stdout[-2000:]
+    return tex.with_suffix(".pdf")
+
+
 def run(*args):
     return anoncheck.main([str(a) for a in args])
 
@@ -132,21 +141,15 @@ def test_references_beside_body_in_two_columns(tmp_path, ident, capsys):
     the right column beside body text, `pdftotext -layout` interleaves the columns, so the REFERENCES
     heading never stands alone and right-column entries precede it. The scan reads the PDF in reading
     order instead. A cited repository URL inside References passes; the same URL in the body fails."""
-    import shutil
-    if shutil.which("tectonic") is None:
-        pytest.skip("needs tectonic")
     body = " ".join(["Plain body text about the study."] * 160)
     items = "\n".join(f"\\bibitem{{k{i}}} Some Author, ``Tool {i},'' 2026. https://github.com/example/tool{i}"
                       for i in range(24))
     def build(name, extra):
         tex = tmp_path / f"{name}.tex"
-        tex.write_text("\\documentclass[conference]{IEEEtran}\n\\usepackage{url}\n\\begin{document}\n"
+        tex.write_text("\\documentclass[twocolumn]{article}\n\\usepackage{url}\n\\begin{document}\n"
                        f"{body}\n{extra}\n\\begin{{thebibliography}}{{99}}\n{items}\n\\end{{thebibliography}}\n"
                        "\\end{document}\n")
-        p = subprocess.run(["tectonic", str(tex)], cwd=tmp_path, capture_output=True)
-        if p.returncode != 0:
-            pytest.skip("tectonic offline cache lacks IEEEtran")
-        return tmp_path / f"{name}.pdf"
+        return latex_pdf(tex)
     clean = build("clean", "")
     layout = subprocess.run(["pdftotext", "-layout", str(clean), "-"], capture_output=True, text=True).stdout
     assert not anoncheck.references_ranges(layout), "fixture must reproduce the two-column interleave"
@@ -160,21 +163,15 @@ def test_reference_link_annotations_allowed_body_links_flagged(tmp_path, ident, 
     """PRD-19 (draft 2): hyperref makes each reference URL a /Link annotation object, scanned apart from
     the page text. E14 allows such an object on a References page when its URL is printed there; a body
     \\href to the same repository with other link text, on a page without References, is still flagged."""
-    import shutil
-    if shutil.which("tectonic") is None:
-        pytest.skip("needs tectonic")
     body = " ".join(["Plain body text about the study."] * 700)
     items = "\n".join(f"\\bibitem{{k{i}}} Some Author, ``Tool {i},'' 2026. \\url{{https://github.com/example/tool{i}}}"
                       for i in range(12))
     def build(name, extra):
         tex = tmp_path / f"{name}.tex"
-        tex.write_text("\\documentclass[conference]{IEEEtran}\n\\usepackage{hyperref}\n\\begin{document}\n"
+        tex.write_text("\\documentclass[twocolumn]{article}\n\\usepackage{hyperref}\n\\begin{document}\n"
                        f"{extra}\n{body}\n\\begin{{thebibliography}}{{99}}\n{items}\n\\end{{thebibliography}}\n"
                        "\\end{document}\n")
-        p = subprocess.run(["tectonic", str(tex)], cwd=tmp_path, capture_output=True)
-        if p.returncode != 0:
-            pytest.skip("tectonic offline cache lacks IEEEtran or hyperref")
-        return tmp_path / f"{name}.pdf"
+        return latex_pdf(tex)
     clean = build("clean", "")
     assert run("--identity", ident, "--pdf", clean) == 0, capsys.readouterr().out
     dirty = build("dirty", "See \\href{https://github.com/example/tool3}{our tool}.")

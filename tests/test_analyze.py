@@ -285,5 +285,6 @@ def test_t9_pending_without_scores(tmp_path):
 
 
 def test_short_names_fit():
-    for m in analyze.load_models(analyze.REPO / "config" / "models.yaml"):
+    # Paper C: Paper A config moved to tests/fixtures/papera-config (PRD-01 edit E2).
+    for m in analyze.load_models(analyze.CONFIG / "models.yaml"):
         assert len(m.short) <= analyze.MAX_SHORT

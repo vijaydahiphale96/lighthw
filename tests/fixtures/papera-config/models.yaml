@@ -1,0 +1,55 @@
+# PRD-03 FR-9 / FR-10, PRD-16 FR-1. Proposed Nov 25, 2026 from the public catalog
+# (config/snapshots/2026-11-25.json, `make models`). Pins and efforts are confirmed
+# on the run day; the author confirms the pins at G2. Prices are $ per million tokens of
+# the pinned endpoint; the runner uses the live price when it is higher (FR-11).
+# reasoning_effort: one of the model's supported_efforts, null (provider default /
+# no reasoning parameter), or gate-day (not fixed yet: the runner refuses it).
+# Dec 1, 2026 (the author, PRD-15 E1): the six gate-day efforts fixed at the catalog default
+# (Qwen3.8 medium, not its xhigh default); DeepSeek V4 Pro stays none on streamlake/fp8,
+# priced at the highest live price seen in pilot-1 (Nov 30).
+# Dec 1 (the author, PRD-15 FR-7/FR-8): the paper-1 gate cut 14/40 flagship answers off at 32,000
+# tokens, so Fable 5.2 and Opus 5.5 go to medium and Neon 4 to low; the paper run is paper-2.
+models:
+  - {key: claude-fable-5.2, short: "Fable 5.2", slug: anthropic/claude-fable-5.2, role: flagship,
+     provider_order: anthropic, provider_ignore: [anthropic/fast], allow_fallbacks: false,
+     reasoning_effort: medium, max_tokens: 32000, price_in: 8, price_out: 40, price_cache_write: 10}
+  - {key: gpt-6.2-astra, short: "Astra 6.2", slug: openai/gpt-6.2-astra, role: flagship,
+     provider_order: openai, provider_ignore: [openai/fast, openai/ultrafast], allow_fallbacks: false,
+     reasoning_effort: medium, max_tokens: 32000, price_in: 8, price_out: 40, price_cache_write: 10}
+  - {key: claude-opus-5.5, short: "Opus 5.5", slug: anthropic/claude-opus-5.5, role: flagship,
+     provider_order: anthropic, provider_ignore: [anthropic/fast], allow_fallbacks: false,
+     reasoning_effort: medium, max_tokens: 32000, price_in: 4, price_out: 20, price_cache_write: 5}
+  - {key: gemini-4-neon, short: "Neon 4", slug: google/gemini-4-neon, role: flagship,
+     provider_order: google-ai-studio, provider_ignore: [google-ai-studio/flex, google-ai-studio/priority],
+     allow_fallbacks: false, reasoning_effort: low, max_tokens: 32000,
+     price_in: 3, price_out: 15, price_cache_write: 0.0833333333333333}
+  - {key: gpt-6.1-sol-low, short: "Sol 6.1-low", slug: openai/gpt-6.1-sol, role: other,
+     provider_order: openai, provider_ignore: [openai/fast, openai/flex, openai/ultrafast], allow_fallbacks: false,
+     reasoning_effort: low, max_tokens: 32000, price_in: 2, price_out: 10, price_cache_write: 2.5}
+  - {key: gpt-6.1-sol-medium, short: "Sol 6.1-med", slug: openai/gpt-6.1-sol, role: other,
+     provider_order: openai, provider_ignore: [openai/fast, openai/flex, openai/ultrafast], allow_fallbacks: false,
+     reasoning_effort: medium, max_tokens: 32000, price_in: 2, price_out: 10, price_cache_write: 2.5}
+  - {key: gpt-6.1-sol-high, short: "Sol 6.1-high", slug: openai/gpt-6.1-sol, role: other,
+     provider_order: openai, provider_ignore: [openai/fast, openai/flex, openai/ultrafast], allow_fallbacks: false,
+     reasoning_effort: high, max_tokens: 32000, price_in: 2, price_out: 10, price_cache_write: 2.5}
+  - {key: claude-sonnet-5.5, short: "Sonnet 5.5", slug: anthropic/claude-sonnet-5.5, role: other,
+     provider_order: anthropic, provider_ignore: [], allow_fallbacks: false,
+     reasoning_effort: high, max_tokens: 32000, price_in: 2, price_out: 10, price_cache_write: 2.5}
+  - {key: gemini-4-hydrogen, short: "Hydrogen 4", slug: google/gemini-4-hydrogen, role: other,
+     provider_order: google-ai-studio, provider_ignore: [google-ai-studio/flex, google-ai-studio/priority],
+     allow_fallbacks: false, reasoning_effort: medium, max_tokens: 32000,
+     price_in: 1.5, price_out: 7.5, price_cache_write: 0.0833333333333333}
+  - {key: deepseek-v4-pro, short: "DeepSeek V4", slug: deepseek/deepseek-v4-pro, role: other,
+     provider_order: streamlake/fp8, provider_ignore: [], allow_fallbacks: false,
+     reasoning_effort: none, max_tokens: 32000, price_in: 0.795876, price_out: 1.59175, price_cache_write: 0.795876,
+     notes: "no DeepSeek endpoint on Nov 25; pin chosen by the FR-10 rule (fp8, cheapest; was baidu/fp8 earlier the same day, so prices move); effort none for pilot-1 (PRD-15 edit E2; at high it never answered within 32,000 tokens in scouting); confirmed or changed at FR-7 before the rc tag"}
+  - {key: qwen3.8-27b, short: "Qwen3.8 27B", slug: qwen/qwen3.8-27b, role: other,
+     provider_order: alibaba, provider_ignore: [], allow_fallbacks: false,
+     reasoning_effort: medium, max_tokens: 32000, price_in: 0.425, price_out: 2.55, price_cache_write: 0.53125}
+  - {key: gpt-oss-120b, short: "gpt-oss-120b", slug: openai/gpt-oss-120b, role: other,
+     provider_order: deepinfra/bf16, provider_ignore: [], allow_fallbacks: false,
+     reasoning_effort: medium, max_tokens: 32000, price_in: 0.037, price_out: 0.17, price_cache_write: 0.037,
+     notes: "no OpenAI endpoint; FR-10 rule (bf16, cheapest); slow, concurrency 2 (FR-16)"}
+  - {key: gpt-4o-2024-08-06, short: "GPT-4o", slug: openai/gpt-4o-2024-08-06, role: control,
+     provider_order: openai, provider_ignore: [], allow_fallbacks: false,
+     reasoning_effort: null, max_tokens: 16000, price_in: 2.5, price_out: 10, price_cache_write: 2.5}

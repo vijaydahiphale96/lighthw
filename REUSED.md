@@ -18,21 +18,30 @@ and `/opt/papera/` → `/opt/paperc/`; nothing else changed unless listed below.
 | `anoncheck` | `src/papera/anoncheck.py` | PRD-09, PRD-10 | |
 | `analyze` | `src/papera/analyze.py` | support | **Paper A support code** (edit E2): `macros`, `claims` and `tablescheck` import it. PRD-07 replaces it with Paper C's analysis |
 | `stats` | `src/papera/stats.py` | support | **Paper A support code** (edit E2), imported by `macros` |
+| `analysis_tables`, `analysis_figures` | `src/papera/` | support | **Paper A support code** (edit E2), lazily imported by `analyze` |
+| `redact` | `src/papera/redact.py` | support | **Paper A support code** (edit E2), lazily imported by `release.export_dataset` |
 | `openrouter` | `src/papera/openrouter.py` | PRD-03, PRD-04 | Client for the `budget` cap guard (edit E4) |
 
 Written fresh for Paper C (not copies): `budget` (FR-6, edit E4), `runmeta` (FR-3, edit E3;
 Paper A's depends on its `sandbox`), `checkenv` (FR-7), `venue` (FR-9, FR-10).
 
-Lazy imports in the copies that point at Paper A modules **not** copied (`analysis_tables`,
-`analysis_figures`, `redact`, `release_parquet`) are left as they are; PRD-07 and PRD-10
-replace the code paths that need them.
+The only lazy import still pointing at a Paper A module that isn't copied is `release_parquet`
+(in `release`); no test reaches it, and PRD-10 replaces that path.
+
+**Paper A config kept out of Paper C's `config/`** (edit E2): `analyze` and `macros` read Paper A's
+`conditions.yaml`, `models.yaml` and `divcount.yaml` from `analyze.CONFIG` =
+`tests/fixtures/papera-config/`, not `config/`, so they never mix with the config PRD-02–04 write.
+`test_release` gets Paper A's oracle manifest from `tests/fixtures/papera-repo/` through
+`export_dataset`'s `repo=` argument.
 
 ## Tests (`tests/`)
 
 | Test | From | Notes |
 |---|---|---|
-| `test_refs.py`, `test_claims.py`, `test_analyze.py`, `test_release.py`, `test_anoncheck.py` | `tests/` | AC-3 |
+| `test_refs.py`, `test_claims.py`, `test_analyze.py`, `test_release.py`, `test_anoncheck.py` | `tests/` | AC-3. Changes, none to an assertion: the Paper A config and manifest paths above; three PDF fixtures built with `latexmk` and `article[twocolumn]` in place of tectonic and `IEEEtran` (edit E7), and a failed build now fails the test where Paper A skipped it |
 | `fixtures/analysis/` | `tests/fixtures/analysis/` | Paper A's synthetic analysis fixture, for `test_claims` and `test_analyze` |
+| `fixtures/papera-config/` | `config/conditions.yaml`, `models.yaml`, `divcount.yaml` | Read through `analyze.CONFIG` (edit E2) |
+| `fixtures/papera-repo/oracles/manifest.json` | `oracles/manifest.json` | For `test_release` (edit E2) |
 | `mock_openrouter.py` | `tests/mock_openrouter.py` | Paper A's catalog snapshot isn't copied: without one it serves a one-model catalog; `/key` limit and `limit_remaining` are settable (edit E4) |
 | `test_budget.py`, `test_smoke.py` | new | AC-6 and the edit E2 smoke tests |
 

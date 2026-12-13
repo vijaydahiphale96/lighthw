@@ -26,6 +26,9 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
+# Paper C (PRD-01 edit E2): Paper A support code; its config lives with the copied test fixtures
+# so it never mixes with Paper C's own config/. PRD-07 replaces this module.
+CONFIG = REPO / "tests" / "fixtures" / "papera-config"
 
 LABELS = ("does-not-build", "crashes", "self-inconsistent", "correct-new", "outdated-version",
           "targets-old", "wrong")
@@ -293,14 +296,14 @@ def build_ctx(run_ids: list[str], runs_dir: Path, audit_path: Path | None,
             raise AnalyzeError(f"unit {k} appears in two runs ({seen[k]}, {u.run})")
         seen[k] = u.run
 
-    models = load_models(runs_dir / run_ids[0] / "models.yaml" if synthetic else REPO / "config" / "models.yaml")
+    models = load_models(runs_dir / run_ids[0] / "models.yaml" if synthetic else CONFIG / "models.yaml")
     if kinds == {"add"} and not synthetic:                 # PRD-20 FR-7: entries from make add-model
-        models += load_models(REPO / "config" / "models-added.yaml")
+        models += load_models(CONFIG / "models-added.yaml")
     known = {m.key for m in models}
     unknown = sorted({u.model for u in units} - known)
     if unknown:
         raise AnalyzeError(f"model_key {unknown[0]!r} is not in models.yaml")
-    conds = yaml.safe_load((REPO / "config" / "conditions.yaml").read_text())["conditions"]
+    conds = yaml.safe_load((CONFIG / "conditions.yaml").read_text())["conditions"]
     bad = sorted({u.cond for u in units} - set(conds))
     if bad:
         raise AnalyzeError(f"condition {bad[0]!r} is not in conditions.yaml")
@@ -349,7 +352,7 @@ def build_ctx(run_ids: list[str], runs_dir: Path, audit_path: Path | None,
         for recs in (table or {}).values():
             commits |= {x["harness_commit"] for x in recs if x.get("harness_commit")}
 
-    dv = yaml.safe_load((REPO / "config" / "divcount.yaml").read_text())
+    dv = yaml.safe_load((CONFIG / "divcount.yaml").read_text())
     ctx = Ctx(run_ids=run_ids, pilot=run_ids[0].startswith("pilot-"), synthetic=synthetic, models=models,
               conds=conds, units=units, runs=runs, rq3=rq3, repaired=repaired_list, entered=entered,
               public_path={k.lower() for k in (dv.get("public_path") or {})},
@@ -425,7 +428,7 @@ def analyze(run_ids: list[str], runs_dir: Path | None = None, out_dir: Path | No
         raise AnalyzeError("synthetic runs never write to results/ (edit E3)")
     from paperc.claims import default_paths  # noqa: PLC0415
     if numbers is None:
-        numbers = REPO / "config" / "numbers.yaml"
+        numbers = CONFIG / "numbers.yaml"
     if spec is None:
         spec, evidence = default_paths()[0], evidence or default_paths()[1]
     files = render(ctx, numbers, spec, evidence)

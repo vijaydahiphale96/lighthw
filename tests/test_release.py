@@ -128,7 +128,9 @@ def _mini_run(tmp: Path) -> Path:
 def test_dataset_hashes_unless_published(tmp_path):
     run = _mini_run(tmp_path)
     pol = {"default": "hash", "models": {"a": "publish"}, "run_id": "paper-9", "version": "v1.0"}
-    counts = R.export_dataset(run, tmp_path / "ds", None, pol)
+    # Paper C: Paper A's oracle manifest lives in tests/fixtures/papera-repo (PRD-01 edit E2).
+    counts = R.export_dataset(run, tmp_path / "ds", None, pol,
+                              repo=Path(__file__).parent / "fixtures" / "papera-repo")
     assert counts["generations"] == 2 and counts["samples"] == 2 and counts["prompts"] == 1
     gens = {r["model_key"]: r for r in map(json.loads, (tmp_path / "ds/data/generations.jsonl").open())}
     assert gens["a"]["response_text"].startswith("```c") and gens["a"]["response_released"]

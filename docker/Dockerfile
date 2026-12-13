@@ -14,6 +14,10 @@ ARG NANGATE_LIB_SHA256
 ARG NANGATE_LICENSE_SHA256
 ARG IACRJ_SHA256
 ARG IACRCC_SHA256
+ARG GHDL_VERSION
+ARG GHDL_SHA256
+ARG GHDL_PLUGIN_COMMIT
+ARG GHDL_PLUGIN_SHA256
 
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -37,7 +41,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
  && apt-get update -qq \
  && apt-get -y -qq --allow-downgrades dist-upgrade \
  && apt-get install -y -qq --no-install-recommends \
-      make git curl jq xz-utils unzip \
+      make git curl jq xz-utils unzip libatomic1 \
       python3.12 python3.12-venv \
       poppler-utils \
  && rm -rf /var/lib/apt/lists/*
@@ -68,6 +72,28 @@ RUN curl -fsSL --retry 5 -o /tmp/osscad.tgz \
  && echo "${OSSCAD_SHA256}  /tmp/osscad.tgz" | sha256sum -c - \
  && tar -xzf /tmp/osscad.tgz -C /opt && rm /tmp/osscad.tgz \
  && echo "${OSSCAD_DATE}" > /opt/oss-cad-suite/PAPERC_RELEASE
+
+# FR-2: GHDL and the GHDL Yosys plugin from pinned source (the arm64 OSS CAD Suite has neither).
+# GHDL 6.1.0 with the LLVM 18 backend (GNAT, LLVM and clang from the APT snapshot); the plugin
+# is built against OSS CAD Suite's Yosys and installed where `yosys -m ghdl` finds it.
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends gnat g++ zlib1g-dev llvm-18-dev clang-18 \
+ && rm -rf /var/lib/apt/lists/* \
+ && cd /tmp && curl -fsSL --retry 5 -o ghdl.tgz \
+      "https://github.com/ghdl/ghdl/archive/refs/tags/${GHDL_VERSION}.tar.gz" \
+ && echo "${GHDL_SHA256}  ghdl.tgz" | sha256sum -c - \
+ && tar -xzf ghdl.tgz && mkdir ghdl-build && cd ghdl-build \
+ && ../ghdl-${GHDL_VERSION#v}/configure --prefix=/opt/ghdl --with-llvm-config=llvm-config-18 CXX=clang++-18 >/dev/null \
+ && make -j"$(nproc)" >/dev/null && make install >/dev/null \
+ && cd /tmp && curl -fsSL --retry 5 -o plugin.tgz \
+      "https://github.com/ghdl/ghdl-yosys-plugin/archive/${GHDL_PLUGIN_COMMIT}.tar.gz" \
+ && echo "${GHDL_PLUGIN_SHA256}  plugin.tgz" | sha256sum -c - \
+ && tar -xzf plugin.tgz && cd ghdl-yosys-plugin-${GHDL_PLUGIN_COMMIT} \
+ && make YOSYS_CONFIG=/opt/oss-cad-suite/bin/yosys-config GHDL=/opt/ghdl/bin/ghdl >/dev/null \
+ && cp ghdl.so /opt/oss-cad-suite/share/yosys/plugins/ghdl.so \
+ && echo "${GHDL_PLUGIN_COMMIT}" > /opt/ghdl/PLUGIN_COMMIT \
+ && cd / && rm -rf /tmp/ghdl.tgz /tmp/ghdl-* /tmp/plugin.tgz /tmp/ghdl-yosys-plugin-*
 
 # Node.js (pinned LTS), only for PRD-10's web page test.
 RUN curl -fsSL --retry 5 -o /tmp/node.tar.xz \
@@ -109,7 +135,8 @@ RUN (userdel -r ubuntu 2>/dev/null || true) \
  && useradd -u 1000 -m -s /bin/bash paperc \
  && git config --system safe.directory '*'
 
-ENV PATH=/opt/paperc/venv/bin:/opt/oss-cad-suite/bin:/opt/node/bin:$PATH \
+ENV PATH=/opt/paperc/venv/bin:/opt/oss-cad-suite/bin:/opt/ghdl/bin:/opt/node/bin:$PATH \
+    LD_LIBRARY_PATH=/opt/ghdl/lib \
     PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/work/src \
     PAPERC_LIB_NANGATE45=/opt/paperc/lib/nangate45/NangateOpenCellLibrary_typical.lib \
     PAPERC_TEX=/opt/paperc/tex \
@@ -117,7 +144,8 @@ ENV PATH=/opt/paperc/venv/bin:/opt/oss-cad-suite/bin:/opt/node/bin:$PATH \
 
 # FR-3, edit E3: toolchain manifest with no date and no digest, so a rebuild diffs clean.
 COPY docker/write_toolchain.py /opt/paperc/write_toolchain.py
-RUN BASE_IMAGE="$BASE_IMAGE" TARGETARCH="$TARGETARCH" \
+RUN TMPDIR=/tmp HOME=/tmp BASE_IMAGE="$BASE_IMAGE" TARGETARCH="$TARGETARCH" \
+    GHDL_VERSION="$GHDL_VERSION" GHDL_PLUGIN_COMMIT="$GHDL_PLUGIN_COMMIT" \
     OSSCAD_DATE="$OSSCAD_DATE" OSSCAD_SHA256="$OSSCAD_SHA256" NODE_VERSION="$NODE_VERSION" \
     NANGATE_COMMIT="$NANGATE_COMMIT" NANGATE_LIB_SHA256="$NANGATE_LIB_SHA256" \
     IACRJ_SHA256="$IACRJ_SHA256" IACRCC_SHA256="$IACRCC_SHA256" \

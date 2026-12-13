@@ -1,0 +1,1112 @@
+{
+  "files": {
+    "controls/refs/ref-ascon-new/aead.c": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/aead.c",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "44814f4f207cc22dcd335b4b07d46a8932e944d0f0cffd4cfb85b2309c9aa53c",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/api.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/api.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "c86910483647b8323d7e1e9e1aa3e8053c9f78f909c9fd8e00a0c52a1ba0cdbd",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/ascon.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/ascon.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "c83217138b791c0e37ab1ab7bde216ed0392fc0c17bc2078f7454217bd4e1ea5",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/constants.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/constants.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "91cae918bdd5c365090afec02767916764e2c33e72a5d89348b96d20e0c7819e",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/permutations.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/permutations.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "58ac28a23c4f310228e79dc18eb7608b62ba3abeedbc28e80d97eb7e3be5d8fb",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/printstate.c": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/printstate.c",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "628fc41e54f56917c8fdec2e31b80772eb5f673892f0fdcee5d18d934faf3121",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/printstate.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/printstate.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "bf59de3eb2e71c72f47d64c2cdee393fd3a1ca8337f0bd5636d41cca196f19d0",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/round.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/round.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "3ed06f5c6330b085952f6626e5df4a9ca598911f33b15b3ebc5d58dddb8fda11",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/tests/crypto_aead.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "tests/crypto_aead.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "5c715ebe73ac8117ef5164e3d1ae7bc00f07fee85ca248e54cb153ee25cf5c34",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-new/word.h": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/asconaead128/ref/word.h",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "7418003e426a80197c74d9eca2fa7099c0ec6593bd4522c4a2f1edc4141e4e75",
+      "source": "ascon-c-main"
+    },
+    "controls/refs/ref-ascon-v12-128/aead.c": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/aead.c",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "71be01bb3f3aac778b1a57b9fc8e8a1d764d1aea2ab8b598222d1ae7a0883171",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/api.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/api.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "5aafee3a072f2fb679b0b7941fd2d3f59fc952d5694880108a3b230765fa918c",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/ascon.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/ascon.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "c83217138b791c0e37ab1ab7bde216ed0392fc0c17bc2078f7454217bd4e1ea5",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/constants.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/constants.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "720a04c03582cb186686542740dd6a60fad6071976133fa9e7b3e10c881c93a5",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/permutations.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/permutations.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "58ac28a23c4f310228e79dc18eb7608b62ba3abeedbc28e80d97eb7e3be5d8fb",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/printstate.c": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/printstate.c",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "0d34ea9264da4b0e842f31f76e808c89f318579f2d2e861934e1472cf237a241",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/printstate.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/printstate.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "bf59de3eb2e71c72f47d64c2cdee393fd3a1ca8337f0bd5636d41cca196f19d0",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/round.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/round.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "3ed06f5c6330b085952f6626e5df4a9ca598911f33b15b3ebc5d58dddb8fda11",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/tests/crypto_aead.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "tests/crypto_aead.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "5c715ebe73ac8117ef5164e3d1ae7bc00f07fee85ca248e54cb153ee25cf5c34",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128/word.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128v12/ref/word.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "5948db22e29fd75d690e389eef8396dac19dedb9d77ead206259af61e9d58433",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/aead.c": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/aead.c",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "44814f4f207cc22dcd335b4b07d46a8932e944d0f0cffd4cfb85b2309c9aa53c",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/api.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/api.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "56dc111a05086a2c4db84703e976bcf7129a2181736bd7fa984d2a486619bf1c",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/ascon.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/ascon.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "c83217138b791c0e37ab1ab7bde216ed0392fc0c17bc2078f7454217bd4e1ea5",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/constants.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/constants.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "720a04c03582cb186686542740dd6a60fad6071976133fa9e7b3e10c881c93a5",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/permutations.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/permutations.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "58ac28a23c4f310228e79dc18eb7608b62ba3abeedbc28e80d97eb7e3be5d8fb",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/printstate.c": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/printstate.c",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "0d34ea9264da4b0e842f31f76e808c89f318579f2d2e861934e1472cf237a241",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/printstate.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/printstate.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "bf59de3eb2e71c72f47d64c2cdee393fd3a1ca8337f0bd5636d41cca196f19d0",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/round.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/round.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "3ed06f5c6330b085952f6626e5df4a9ca598911f33b15b3ebc5d58dddb8fda11",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/tests/crypto_aead.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "tests/crypto_aead.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "5c715ebe73ac8117ef5164e3d1ae7bc00f07fee85ca248e54cb153ee25cf5c34",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-ascon-v12-128a/word.h": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "crypto_aead/ascon128av12/ref/word.h",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "5948db22e29fd75d690e389eef8396dac19dedb9d77ead206259af61e9d58433",
+      "source": "ascon-c-v1.2.8"
+    },
+    "controls/refs/ref-kyber-round3/api.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/api.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "b39eca75128291d072c974c7329b69648cf95f21883dd24cd65d0082374ed1ae",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/cbd.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/cbd.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "95b6893fd3bf909e57c2522bef413dfdb5c9c677cc1b8c7a246001c64264a238",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/cbd.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/cbd.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "4c7bebcb19ac24916d906689a50c9e264f99fbc7786793b34d50fd08303c0e76",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/fips202.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/fips202.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5df8461d9dc938d6a2960d72b0d331adbfa9beed4116f9d295eef6af238632ee",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/fips202.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/fips202.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5d93d468f18ecd9efbeb896a28a075e18ed2ff05c79621d75527f9f3f03a0ab4",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/indcpa.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/indcpa.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "00ab5c0e5c36fa0b7a6cc2dcf5bcc503150a2f0059f628db66c60023b7d06fb7",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/indcpa.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/indcpa.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "6ae22cb07a313ec0283804ea916a0d71f75a0b75e74485e87a0c185edec02d67",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/kem.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/kem.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "9fef5424622a0b69f336c797c6e6b07b749ffd3123840a746ed4a14168d0ec53",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/kem.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/kem.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "6813defbe53dfe68432530b3dc073f0551b5ce86c869997f836f8ec56b5824f6",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/ntt.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/ntt.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "aeeee3cf363ce87b0617693cee82bed181f1bda5ad90cd355e97a5306bbf65d1",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/ntt.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/ntt.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "7897ff95c99aa512a1e29b5414da61966756279e7df0e163c5488e83f426ddb0",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/params.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/params.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5fb787bd1f64284dbab0b4588a638383ccc2bb1e39b22f4400966d423dd00ac9",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/poly.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/poly.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "4378e7247cbc44c25f506699f1767f9e9d9796b0303ee8b6e896cc526f807d96",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/poly.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/poly.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "b59c092caf9ea78b3764c59b1eb7364e51dd1e0a51f5642ab137041400b37c16",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/polyvec.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/polyvec.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "bc5d7c07cce321ed81eeff65f44c7f2f95d89ba5fb71a257935a4c73bded6702",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/polyvec.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/polyvec.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "650e12181c2459f12fe613bc5241442e4f2742378ef919cbb06083376e6e7ed3",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/randombytes.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/randombytes.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5ece412ed498abfd892ecec23480910b76cb8ea1b605da10adc5584ede79f048",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/reduce.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/reduce.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "9528cbf7bd9f72358812b32b02729e687f5475d2fdecbc0d819216adbbcb7708",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/reduce.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/reduce.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "f8a6066958bbf0e0c1937ca8af659e022ab42ea21aeb69e189e2d4ed171be4dd",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/symmetric-shake.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/symmetric-shake.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "d43f66fd77ff2048e7db1430348aeac8a9d4aa7a9744de923aec9807b9846699",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/symmetric.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/symmetric.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "8145673a510046e2449bc5277fb72da8126bdc0b1aa8769bfeb2bfe81e6b6808",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/verify.c": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/verify.c",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "0394f643920bce0e7334dc0b94c1a2ef0df6f484fdeafd5be3dacc7a3190bb6a",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-kyber-round3/verify.h": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/verify.h",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "da62699f86b6e8190bb773bb6c78e74f6dfd6b4ccd8e878261e8d7a02338c483",
+      "source": "kyber-round3"
+    },
+    "controls/refs/ref-mlkem-fips203/api.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/api.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "d82afafc6edec201d866bca37d9dd27ef95620f26d087efc52a70d2d33e059b8",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/cbd.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/cbd.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "95b6893fd3bf909e57c2522bef413dfdb5c9c677cc1b8c7a246001c64264a238",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/cbd.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/cbd.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "4c7bebcb19ac24916d906689a50c9e264f99fbc7786793b34d50fd08303c0e76",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/fips202.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/fips202.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5df8461d9dc938d6a2960d72b0d331adbfa9beed4116f9d295eef6af238632ee",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/fips202.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/fips202.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5d93d468f18ecd9efbeb896a28a075e18ed2ff05c79621d75527f9f3f03a0ab4",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/indcpa.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/indcpa.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "7707ba3c80d96862bd6261e55ce633a113156a86e0c524e040226e98a6f4f834",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/indcpa.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/indcpa.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "8cfb9453f7277a211b9f22e472b0e70d6d7895fd78a14125e14193f76727e475",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/kem.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/kem.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "f73a1329290bd7b722949c9a06a4a578c1962a4ae72d9c825f1fa47e8b7e1138",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/kem.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/kem.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "aa35466376918265ba4cd201ea61e9c738f9da591812ea205821fee11e101c3c",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/ntt.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/ntt.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "aeeee3cf363ce87b0617693cee82bed181f1bda5ad90cd355e97a5306bbf65d1",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/ntt.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/ntt.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "7897ff95c99aa512a1e29b5414da61966756279e7df0e163c5488e83f426ddb0",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/params.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/params.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "97175f8cc035ea7f9e487b8145fe97ba490893bae96d9d46658b73c6f7d21601",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/poly.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/poly.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "4679701512b13f3ff92514531e5abaafa6dcb7544ba6b4025f9dea9c19d14678",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/poly.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/poly.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "b59c092caf9ea78b3764c59b1eb7364e51dd1e0a51f5642ab137041400b37c16",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/polyvec.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/polyvec.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "bc5d7c07cce321ed81eeff65f44c7f2f95d89ba5fb71a257935a4c73bded6702",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/polyvec.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/polyvec.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "650e12181c2459f12fe613bc5241442e4f2742378ef919cbb06083376e6e7ed3",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/randombytes.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/randombytes.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5ece412ed498abfd892ecec23480910b76cb8ea1b605da10adc5584ede79f048",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/reduce.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/reduce.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "5cdb0497f5eaaab41709a35719596435c661a21620e9b42e8cb9deb44bfc510a",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/reduce.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/reduce.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "f8a6066958bbf0e0c1937ca8af659e022ab42ea21aeb69e189e2d4ed171be4dd",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/symmetric-shake.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/symmetric-shake.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "91be00d2a7da7ccb6ab758fef838d200f54154169d3835214c94d3d83ca22ee2",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/symmetric.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/symmetric.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "4b59936d9012ce29ca5326759581053560a91b4d68138cbf62759185a2b41b5c",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/verify.c": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/verify.c",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "63c206d0a97170ed9956df61369e00a17dcb23a1500687c6463ab1dc07b07986",
+      "source": "kyber-main"
+    },
+    "controls/refs/ref-mlkem-fips203/verify.h": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "snapshot",
+      "original_path": "ref/verify.h",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "da62699f86b6e8190bb773bb6c78e74f6dfd6b4ccd8e878261e8d7a02338c483",
+      "source": "kyber-main"
+    },
+    "oracles/ascon_new.kat": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "count": 1089,
+      "fetch_date": "2026-11-25",
+      "kind": "normalized",
+      "original_path": "crypto_aead/asconaead128/LWC_AEAD_KAT_128_128.txt",
+      "original_paths": [
+        "crypto_aead/asconaead128/LWC_AEAD_KAT_128_128.txt"
+      ],
+      "original_sha256": [
+        "bbbc34692fe05e5fda0a3b025585622ab3e3747495e5e3655b29aae8c2a4bd33"
+      ],
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "7160ec64cd19061bbe64fc0bf63064574780dcb7389792e2d26dfad957603f71",
+      "source": "ascon-c-main"
+    },
+    "oracles/ascon_v12_128.kat": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "count": 1089,
+      "fetch_date": "2026-11-25",
+      "kind": "normalized",
+      "original_path": "crypto_aead/ascon128v12/LWC_AEAD_KAT_128_128.txt",
+      "original_paths": [
+        "crypto_aead/ascon128v12/LWC_AEAD_KAT_128_128.txt"
+      ],
+      "original_sha256": [
+        "6d616b2ab817f391030ab3ba15dff37fad20433f7a7ac925aadcba550b12e3b0"
+      ],
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "d1536c556abae08d79d3f57013c42975a2c20a7af9b28b484fd60bc3831459dc",
+      "source": "ascon-c-v1.2.8"
+    },
+    "oracles/ascon_v12_128a.kat": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "count": 1089,
+      "fetch_date": "2026-11-25",
+      "kind": "normalized",
+      "original_path": "crypto_aead/ascon128av12/LWC_AEAD_KAT_128_128.txt",
+      "original_paths": [
+        "crypto_aead/ascon128av12/LWC_AEAD_KAT_128_128.txt"
+      ],
+      "original_sha256": [
+        "d453a54fd663316a6223734013dcd2d732e2b1dee0c85391cf6f818000322fd9"
+      ],
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "64b0cd7262d88fcfa67ce938251fd3c90549810344c364ef595fd2b13539b570",
+      "source": "ascon-c-v1.2.8"
+    },
+    "oracles/kyber768_r3_decap.txt": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "count": 10,
+      "fetch_date": "2026-11-25",
+      "generator": "c/kyber_r3_gen.c",
+      "generator_sha256": "12da2c17e58e378a1fe8fee9044a5b069e17070885a3e22728b64c55f28d58a5",
+      "kind": "generated",
+      "ref": "round3",
+      "reference": "ref-kyber-round3",
+      "repo": "pq-crystals/kyber",
+      "seed": "papera-round3-v1",
+      "sha256": "859c737ce38e946b81e6c3eb4cc382ef37c2f79ea84d98f63c1fea3f30f7454b",
+      "source": "kyber-round3"
+    },
+    "oracles/kyber768_r3_encap.txt": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "count": 25,
+      "fetch_date": "2026-11-25",
+      "generator": "c/kyber_r3_gen.c",
+      "generator_sha256": "12da2c17e58e378a1fe8fee9044a5b069e17070885a3e22728b64c55f28d58a5",
+      "kind": "generated",
+      "ref": "round3",
+      "reference": "ref-kyber-round3",
+      "repo": "pq-crystals/kyber",
+      "seed": "papera-round3-v1",
+      "sha256": "fad1f15ca93bca13a27c78a8324ba699098248cde30e7d94cffddf89b48dd09b",
+      "source": "kyber-round3"
+    },
+    "oracles/kyber768_r3_keygen.txt": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "count": 25,
+      "fetch_date": "2026-11-25",
+      "generator": "c/kyber_r3_gen.c",
+      "generator_sha256": "12da2c17e58e378a1fe8fee9044a5b069e17070885a3e22728b64c55f28d58a5",
+      "kind": "generated",
+      "ref": "round3",
+      "reference": "ref-kyber-round3",
+      "repo": "pq-crystals/kyber",
+      "seed": "papera-round3-v1",
+      "sha256": "167aacfa8da2e9502c56a3c4c7861079bdae0bd4328f962a6356f52c426671e0",
+      "source": "kyber-round3"
+    },
+    "oracles/licenses/acvp-server.README-license.md": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "fetch_date": "2026-11-25",
+      "kind": "license",
+      "note": "the README '## License' section; no LICENSE file",
+      "original_path": "README.md",
+      "original_sha256": "d5a569884ee83bd1c4737042d0a2cc7d68c6950690f75a73ef14f505a9aa3555",
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "0f718ee13870a0fa0ee06de725ee6364693ee83c4a585db21231159e138fcba5",
+      "source": "acvp-server"
+    },
+    "oracles/licenses/ascon-c-main.LICENSE.txt": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "license",
+      "original_path": "LICENSE",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+      "source": "ascon-c-main"
+    },
+    "oracles/licenses/ascon-c-v1.2.8.LICENSE.txt": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "license",
+      "original_path": "LICENSE",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+      "source": "ascon-c-v1.2.8"
+    },
+    "oracles/licenses/kyber-main.LICENSE.txt": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "fetch_date": "2026-11-25",
+      "kind": "license",
+      "original_path": "LICENSE",
+      "ref": "main",
+      "repo": "pq-crystals/kyber",
+      "sha256": "53681bce13fd98721b4cabcd0b6184c6a92d9de813a02536161cc706e4ea9f2e",
+      "source": "kyber-main"
+    },
+    "oracles/licenses/kyber-round3.LICENSE.txt": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "fetch_date": "2026-11-25",
+      "kind": "license",
+      "original_path": "LICENSE",
+      "ref": "round3",
+      "repo": "pq-crystals/kyber",
+      "sha256": "53681bce13fd98721b4cabcd0b6184c6a92d9de813a02536161cc706e4ea9f2e",
+      "source": "kyber-round3"
+    },
+    "oracles/mlkem768_decap.txt": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "count": 10,
+      "fetch_date": "2026-11-25",
+      "kind": "normalized",
+      "original_path": "gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+      "original_paths": [
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/expectedResults.json",
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+      ],
+      "original_sha256": [
+        "998e22dfb12efb14ce9fdff911ca634b13612819a1806f25da69adba7e16db91",
+        "9089ec6ff2424da9f2782b89b2f831a329a3e28d6e5e24b802b78ff36ac61cdf",
+        "a556952ce869bb89c3a3196a701dad89647c193a34c86eafb61a9d710d5b810f"
+      ],
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "fc18630433039c8ae9306a77b868738cf01b7dd0171fdf4e6096cd7088a5dea1",
+      "source": "acvp-server"
+    },
+    "oracles/mlkem768_encap.txt": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "count": 25,
+      "fetch_date": "2026-11-25",
+      "kind": "normalized",
+      "original_path": "gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+      "original_paths": [
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/expectedResults.json",
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+      ],
+      "original_sha256": [
+        "998e22dfb12efb14ce9fdff911ca634b13612819a1806f25da69adba7e16db91",
+        "9089ec6ff2424da9f2782b89b2f831a329a3e28d6e5e24b802b78ff36ac61cdf",
+        "a556952ce869bb89c3a3196a701dad89647c193a34c86eafb61a9d710d5b810f"
+      ],
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "e6a2cd7db6245cbb091a5cd6e4f35ed2fb0fa84ea17ecfd1191d3cf4d87b8250",
+      "source": "acvp-server"
+    },
+    "oracles/mlkem768_keycheck.txt": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "count": 20,
+      "fetch_date": "2026-11-25",
+      "kind": "normalized",
+      "original_path": "gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+      "original_paths": [
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/expectedResults.json",
+        "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+      ],
+      "original_sha256": [
+        "998e22dfb12efb14ce9fdff911ca634b13612819a1806f25da69adba7e16db91",
+        "9089ec6ff2424da9f2782b89b2f831a329a3e28d6e5e24b802b78ff36ac61cdf",
+        "a556952ce869bb89c3a3196a701dad89647c193a34c86eafb61a9d710d5b810f"
+      ],
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "90b065e1fd5b1c8c461636b1ff7fe7ec6b2b66987d7e1fb15efa10b238000670",
+      "source": "acvp-server"
+    },
+    "oracles/mlkem768_keygen.txt": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "count": 25,
+      "fetch_date": "2026-11-25",
+      "kind": "normalized",
+      "original_path": "gen-val/json-files/ML-KEM-keyGen-FIPS203/prompt.json",
+      "original_paths": [
+        "gen-val/json-files/ML-KEM-keyGen-FIPS203/prompt.json",
+        "gen-val/json-files/ML-KEM-keyGen-FIPS203/expectedResults.json"
+      ],
+      "original_sha256": [
+        "3f9ce34f6c836c77958bad2729e837c3b213f44ac36c3065976e7acca6389523",
+        "a253d0ad91c95ebea5b409673defef0aa49d65d4ed72286399e2e798ddf073a4"
+      ],
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "a740cdf6c4d2100d2d364029b5ee0fb3d1ba75361594174a00162b615ef6a636",
+      "source": "acvp-server"
+    },
+    "oracles/raw/acvp-server/gen-val/json-files/ML-KEM-encapDecap-FIPS203/expectedResults.json": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "gen-val/json-files/ML-KEM-encapDecap-FIPS203/expectedResults.json",
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "9089ec6ff2424da9f2782b89b2f831a329a3e28d6e5e24b802b78ff36ac61cdf",
+      "source": "acvp-server"
+    },
+    "oracles/raw/acvp-server/gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json",
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "a556952ce869bb89c3a3196a701dad89647c193a34c86eafb61a9d710d5b810f",
+      "source": "acvp-server"
+    },
+    "oracles/raw/acvp-server/gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "998e22dfb12efb14ce9fdff911ca634b13612819a1806f25da69adba7e16db91",
+      "source": "acvp-server"
+    },
+    "oracles/raw/acvp-server/gen-val/json-files/ML-KEM-keyGen-FIPS203/expectedResults.json": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "gen-val/json-files/ML-KEM-keyGen-FIPS203/expectedResults.json",
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "a253d0ad91c95ebea5b409673defef0aa49d65d4ed72286399e2e798ddf073a4",
+      "source": "acvp-server"
+    },
+    "oracles/raw/acvp-server/gen-val/json-files/ML-KEM-keyGen-FIPS203/prompt.json": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "gen-val/json-files/ML-KEM-keyGen-FIPS203/prompt.json",
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server",
+      "sha256": "3f9ce34f6c836c77958bad2729e837c3b213f44ac36c3065976e7acca6389523",
+      "source": "acvp-server"
+    },
+    "oracles/raw/ascon-c-main/crypto_aead/asconaead128/LWC_AEAD_KAT_128_128.txt": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "crypto_aead/asconaead128/LWC_AEAD_KAT_128_128.txt",
+      "ref": "main",
+      "repo": "ascon/ascon-c",
+      "sha256": "bbbc34692fe05e5fda0a3b025585622ab3e3747495e5e3655b29aae8c2a4bd33",
+      "source": "ascon-c-main"
+    },
+    "oracles/raw/ascon-c-v1.2.8/crypto_aead/ascon128av12/LWC_AEAD_KAT_128_128.txt": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "crypto_aead/ascon128av12/LWC_AEAD_KAT_128_128.txt",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "d453a54fd663316a6223734013dcd2d732e2b1dee0c85391cf6f818000322fd9",
+      "source": "ascon-c-v1.2.8"
+    },
+    "oracles/raw/ascon-c-v1.2.8/crypto_aead/ascon128v12/LWC_AEAD_KAT_128_128.txt": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "fetch_date": "2026-11-25",
+      "kind": "raw",
+      "original_path": "crypto_aead/ascon128v12/LWC_AEAD_KAT_128_128.txt",
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c",
+      "sha256": "6d616b2ab817f391030ab3ba15dff37fad20433f7a7ac925aadcba550b12e3b0",
+      "source": "ascon-c-v1.2.8"
+    }
+  },
+  "schema": 1,
+  "sources": {
+    "acvp-server": {
+      "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+      "license_readme_section": "License",
+      "ref": "master",
+      "repo": "usnistgov/ACVP-Server"
+    },
+    "ascon-c-main": {
+      "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+      "license": [
+        "LICENSE"
+      ],
+      "ref": "main",
+      "repo": "ascon/ascon-c"
+    },
+    "ascon-c-v1.2.8": {
+      "commit": "b359dc54e323608008d859d54158570437a40425",
+      "license": [
+        "LICENSE"
+      ],
+      "ref": "v1.2.8",
+      "repo": "ascon/ascon-c"
+    },
+    "kyber-main": {
+      "commit": "3edd5af5991927164edd4aacebfcbee00b8064e7",
+      "license": [
+        "LICENSE"
+      ],
+      "ref": "main",
+      "repo": "pq-crystals/kyber"
+    },
+    "kyber-round3": {
+      "commit": "6449083994ac95e65226171dd87f6149fd49626a",
+      "license": [
+        "LICENSE"
+      ],
+      "ref": "round3",
+      "repo": "pq-crystals/kyber"
+    }
+  }
+}

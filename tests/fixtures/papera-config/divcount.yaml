@@ -1,0 +1,76 @@
+# PRD-07: divide count per target (RQ3). Edits E1 – E11 approved Nov 25, 2026.
+#
+# FR-2: object files only (-c, no linking). The gcc binary per target comes from
+# papera.toolchain.TARGETS, so the arm64 image uses the cross x86-64 gcc and the amd64
+# CI fallback the cross aarch64 gcc (edit E2). clang builds only the two host targets.
+common_flags: ["-std=c11", "-ffunction-sections"]
+opts: [O2, Os]
+targets:
+  x86_64:
+    toolchain: x86-64
+    gcc_flags: []
+    clang_target: x86_64-linux-gnu
+  arm64:
+    toolchain: arm64
+    gcc_flags: []
+    clang_target: aarch64-linux-gnu
+  m4:
+    toolchain: cortex-m4
+    gcc_flags: ["-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft"]
+  m0:
+    toolchain: cortex-m0
+    gcc_flags: ["-mcpu=cortex-m0", "-mthumb"]
+
+# FR-3 (edit E3): what counts. Instructions are matched on the mnemonic (a Thumb `.w`
+# suffix is dropped); helpers on any relocation naming them, one per relocation.
+integer:
+  instructions:
+    x86_64: ["div", "divb", "divw", "divl", "divq", "idiv", "idivb", "idivw", "idivl", "idivq"]
+    arm64: ["udiv", "sdiv"]
+    m4: ["udiv", "sdiv"]
+    m0: []                      # the M0 has no divide instruction
+  helpers:
+    x86_64: &ti ["__divti3", "__udivti3", "__modti3", "__umodti3", "__divmodti4", "__udivmodti4"]
+    arm64: *ti
+    m4: &aeabi
+      - __aeabi_uidiv
+      - __aeabi_idiv
+      - __aeabi_uidivmod
+      - __aeabi_idivmod
+      - __aeabi_uldivmod
+      - __aeabi_ldivmod
+      - __udivsi3
+      - __divsi3
+      - __umodsi3
+      - __modsi3
+      - __udivdi3
+      - __divdi3
+      - __umoddi3
+      - __moddi3
+      - __udivmoddi4
+      - __divmoddi4
+    m0: *aeabi
+fp:
+  instructions:
+    x86_64: ["divss", "divsd", "divps", "divpd", "vdivss", "vdivsd", "vdivps", "vdivpd",
+             "fdiv", "fdivp", "fdivr", "fdivrp", "fidiv", "fidivr", "fdivs", "fdivl", "fdivrs", "fdivrl"]
+    arm64: ["fdiv"]
+    m4: ["vdiv.f32", "vdiv.f64", "vdiv"]
+    m0: []
+  helpers:
+    all: ["__aeabi_fdiv", "__aeabi_ddiv", "__divsf3", "__divdf3", "__divtf3"]
+
+# FR-4 (edit E4): normalized function names.
+normalize:
+  suffix: '(\.(constprop|isra|part|cold|lto_priv|clone)(\.\d+)?)+$'
+  prefix: '^(pqcrystals_kyber(512|768|1024)_ref_|pqcrystals_kyber_fips202_ref_)'
+
+# FR-5, FR-7 (edits E5, E6): public-path divides of the reference baseline, by
+# normalized function name (matched exactly, case-insensitive). Measured Nov 25 on
+# ref-mlkem-fips203; approved by the author with edits E1 – E11.
+public_path:
+  shake128: "fips202.c: divides the public output length (outlen) by the SHAKE128 rate"
+  shake256: "fips202.c: divides the public output length (outlen) by the SHAKE256 rate"
+
+# AC-2 (edit E7): the KyberSlash functions that must keep a Cortex-M0 divide at both opts.
+kyberslash_functions: [poly_tomsg, poly_compress, polyvec_compress]
