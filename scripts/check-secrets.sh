@@ -3,7 +3,9 @@
 # whole history matches an OpenRouter key or a filled-in OPENROUTER_API_KEY= line.
 # Prints only where a hit is, never the hit itself. Runs in tool mode (make check-secrets).
 set -u
-KEY_RE='sk-or-v1-[0-9a-f]{32,}|OPENROUTER_API_KEY=[^[:space:]]'
+# A filled-in line is OPENROUTER_API_KEY= followed by a value; a value starting with `[` is
+# excluded so that a regex like this one (a bracket expression, never a key) isn't a hit.
+KEY_RE='sk-or-v1-[0-9a-f]{32,}|OPENROUTER_API_KEY=[^[:space:][]'
 rc=0
 for r in "$@"; do
   if ! git -C "$r" check-ignore -q .env; then
