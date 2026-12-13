@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -61,6 +61,7 @@ help:
 	@echo "make lock                regenerate docker/*.lock (needs network)"
 	@echo "make venue               PRD-01 FR-9/FR-10: snapshot the venue pages into ../paper/venue (net mode, no key)"
 	@echo "make venue-check         PRD-01 AC-5: check paper/venue.yaml against the snapshots (tool mode)"
+	@echo "make check-secrets       PRD-01 AC-4: .env ignored and untracked, no key in either repo's history"
 
 dirs:
 	@mkdir -p build runs
@@ -110,3 +111,7 @@ venue: dirs ensure-image
 venue-check: dirs ensure-image
 	@docker run --rm $(TOOL_FLAGS) -v "$(abspath $(PAPER))":/paper:ro $(IMAGE) \
 	  python -m paperc.venue check /paper/venue.yaml
+
+# AC-4: .env ignored and untracked, no key pattern in either repo's history (tool mode).
+check-secrets: dirs ensure-image
+	@docker run --rm $(TOOL_FLAGS) -v "$(abspath $(PAPER))":/paper:ro $(IMAGE) bash scripts/check-secrets.sh /work /paper
