@@ -8,6 +8,8 @@ agent-log/
 pdfs/
 pages/
 extract/requests/
+# AGENTS.md section 4: never opened before C3 (PRD-05)
+audit/key.json
 # build output and local tooling
 build/
 runs/*/

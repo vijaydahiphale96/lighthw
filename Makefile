@@ -9,7 +9,7 @@ RUN_USER ?= 1000:1000
 PAPER    ?= ../paper
 
 include docker/pins.env
-PIN_ARGS := BASE_IMAGE TECTONIC_VERSION TECTONIC_SHA256_ARM64 OSSCAD_DATE OSSCAD_SHA256 \
+PIN_ARGS := BASE_IMAGE OSSCAD_DATE OSSCAD_SHA256 \
   NODE_VERSION NODE_SHA256_ARM64 NANGATE_COMMIT NANGATE_LIB_SHA256 NANGATE_LICENSE_SHA256 \
   IACRJ_SHA256 IACRCC_SHA256
 export $(PIN_ARGS)
@@ -40,11 +40,12 @@ NET_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-# FR-4/FR-6 model mode: net mode plus the key from .env, for model-calling targets only
-# (PRD-03 screening, PRD-04 extraction). The key reaches the container as environment,
-# never as a file in the mount, and is never printed. Used as `docker run --rm $(MODEL_FLAGS) ...`.
+# FR-4/FR-6 net mode with the key: only for model-calling targets (PRD-03 screening,
+# PRD-04 extraction), as AGENTS.md section 1 says. The key reaches the container as
+# environment, never as a file in the mount, and is never printed. Every such target runs
+# `python -m paperc.budget check` first. Used as `docker run --rm $(MODEL_FLAGS) ...`.
 MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
-  --label paperc.mode=model -e PAPERC_MODE=model --env-file .env \
+  --label paperc.mode=net --label paperc.key=yes -e PAPERC_MODE=net -e PAPERC_KEYED=1 --env-file .env \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 

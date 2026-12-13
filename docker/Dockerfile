@@ -5,8 +5,6 @@ ARG BASE_IMAGE
 FROM ${BASE_IMAGE}
 ARG BASE_IMAGE
 ARG TARGETARCH
-ARG TECTONIC_VERSION
-ARG TECTONIC_SHA256_ARM64
 ARG OSSCAD_DATE
 ARG OSSCAD_SHA256
 ARG NODE_VERSION
@@ -44,6 +42,16 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
       poppler-utils \
  && rm -rf /var/lib/apt/lists/*
 
+# FR-2, edit E7: TeX Live 2023 from the same snapshot (tectonic's bundle is too old for the
+# IACR classes and can't run biber). fonts-extra is for ccicons (doclicense, \license{}).
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends \
+      texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures \
+      texlive-bibtex-extra biber texlive-fonts-recommended texlive-fonts-extra \
+      texlive-plain-generic latexmk lmodern cm-super \
+ && rm -rf /var/lib/apt/lists/*
+
 # Python venvs from hashed locks. cffconvert has its own (it pins jsonschema 3.2).
 COPY docker/requirements.lock docker/cff-requirements.lock /opt/paperc/
 RUN python3.12 -m venv /opt/paperc/venv \
@@ -76,24 +84,25 @@ RUN B="https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scri
  && echo "${NANGATE_COMMIT}" > COMMIT
 
 # FR-2b, edit E5: IACR classes (iacrj for TCHES 2027/3 and later, iacrcc for CiC), pinned zips.
+# The unzipped folders (with the official templates) stay in /opt/paperc/tex; the class and
+# style files also go into TEXMFLOCAL so any document finds them.
 RUN mkdir -p /opt/paperc/tex && cd /opt/paperc/tex \
  && curl -fsSL --retry 5 -o iacrj.zip https://publish.iacr.org/iacrj.zip \
  && curl -fsSL --retry 5 -o iacrcc.zip https://publish.iacr.org/iacrcc.zip \
  && printf '%s  iacrj.zip\n%s  iacrcc.zip\n' "$IACRJ_SHA256" "$IACRCC_SHA256" | sha256sum -c - \
- && unzip -q iacrj.zip && unzip -q iacrcc.zip && rm iacrj.zip iacrcc.zip
+ && unzip -q iacrj.zip && unzip -q iacrcc.zip && rm iacrj.zip iacrcc.zip \
+ && mkdir -p /usr/local/share/texmf/tex/latex/iacrj /usr/local/share/texmf/tex/latex/iacrcc \
+ && cp iacrj/iacrj.cls iacrj/metacapture.sty /usr/local/share/texmf/tex/latex/iacrj/ \
+ && cp iacrcc/iacrcc.cls /usr/local/share/texmf/tex/latex/iacrcc/ \
+ && mktexlsr /usr/local/share/texmf >/dev/null
 
-# tectonic (pinned binary); the cache is warmed with both classes plus booktabs so tool mode
-# builds offline (Paper A PRD-01 edit E2 lesson). Classes are found with -Z search-path.
-ENV TECTONIC_CACHE_DIR=/opt/paperc/tectonic-cache
-COPY docker/tectonic-warm-*.tex /opt/paperc/warm/
-RUN curl -fsSL --retry 5 -o /tmp/t.tgz \
-      "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-aarch64-unknown-linux-musl.tar.gz" \
- && echo "${TECTONIC_SHA256_ARM64}  /tmp/t.tgz" | sha256sum -c - \
- && tar -xzf /tmp/t.tgz -C /usr/local/bin tectonic && rm /tmp/t.tgz \
- && mkdir -p /tmp/warm && cd /tmp/warm && cp /opt/paperc/warm/*.tex . \
- && for f in tectonic-warm-*.tex; do \
-      tectonic -X compile -Z search-path=/opt/paperc/tex/iacrj -Z search-path=/opt/paperc/tex/iacrcc "$f" || exit 1; done \
- && cd / && rm -rf /tmp/warm && chmod -R a+rX /opt/paperc/tectonic-cache
+# FR-2b/FR-7, edit E7: build each warm-up file once at build time, so a class that doesn't
+# load fails the build early. check-env builds them again offline in tool mode.
+COPY docker/latex-warm-*.tex /opt/paperc/warm/
+RUN mkdir -p /tmp/warm && cd /tmp/warm && cp /opt/paperc/warm/*.tex . \
+ && for f in latex-warm-*.tex; do latexmk -pdf -interaction=nonstopmode -halt-on-error "$f" >/dev/null \
+      || { grep -E '^!' "${f%.tex}.log"; exit 1; }; done \
+ && cd / && rm -rf /tmp/warm
 
 # Non-root user for every run; the repo is mounted at /work.
 RUN (userdel -r ubuntu 2>/dev/null || true) \
@@ -108,7 +117,7 @@ ENV PATH=/opt/paperc/venv/bin:/opt/oss-cad-suite/bin:/opt/node/bin:$PATH \
 
 # FR-3, edit E3: toolchain manifest with no date and no digest, so a rebuild diffs clean.
 COPY docker/write_toolchain.py /opt/paperc/write_toolchain.py
-RUN BASE_IMAGE="$BASE_IMAGE" TARGETARCH="$TARGETARCH" TECTONIC_VERSION="$TECTONIC_VERSION" \
+RUN BASE_IMAGE="$BASE_IMAGE" TARGETARCH="$TARGETARCH" \
     OSSCAD_DATE="$OSSCAD_DATE" OSSCAD_SHA256="$OSSCAD_SHA256" NODE_VERSION="$NODE_VERSION" \
     NANGATE_COMMIT="$NANGATE_COMMIT" NANGATE_LIB_SHA256="$NANGATE_LIB_SHA256" \
     IACRJ_SHA256="$IACRJ_SHA256" IACRCC_SHA256="$IACRCC_SHA256" \

@@ -16,7 +16,9 @@ from importlib import metadata
 TOOLS = {
     "python": [sys.executable, "--version"],
     "pdftotext": ["pdftotext", "-v"],
-    "tectonic": ["tectonic", "--version"],
+    "pdflatex": ["pdflatex", "--version"],
+    "latexmk": ["latexmk", "--version"],
+    "biber": ["biber", "--version"],
     "node": ["node", "--version"],
     "iverilog": ["iverilog", "-V"],
     "vvp": ["vvp", "-V"],
@@ -70,7 +72,6 @@ def main() -> None:
         "base_image": env["BASE_IMAGE"],
         "apt_snapshot": open("/opt/paperc/apt-snapshot.txt").read().strip(),
         "pins": {
-            "tectonic_release": env["TECTONIC_VERSION"],
             "oss_cad_suite_release": env["OSSCAD_DATE"],
             "oss_cad_suite_sha256": env["OSSCAD_SHA256"],
             "node_release": env["NODE_VERSION"],

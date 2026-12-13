@@ -3,9 +3,9 @@
 Checks: tool mode has no network; every tool in toolchain.json answers; a tiny Verilog module
 simulates in Icarus and synthesizes in Yosys, nextpnr-ice40 and nextpnr-ecp5; a tiny VHDL
 module converts to Verilog through the GHDL Yosys plugin and simulates in Icarus; the
-Nangate45 liberty loads in Yosys and maps a design; tectonic builds both warm-up files
-(iacrj, iacrcc) offline from its cache; node and cffconvert run; pdftotext reads the PDF
-tectonic made; the Python packages import; the copied module tests pass; .env is git-ignored.
+Nangate45 liberty loads in Yosys and maps a design; latexmk builds both warm-up files
+(iacrj, iacrcc) and both official templates through biber, offline (edit E7); node and
+cffconvert run; pdftotext reads the PDF latexmk made; the Python packages import; the copied module tests pass; .env is git-ignored.
 """
 
 from __future__ import annotations
@@ -142,21 +142,44 @@ def check_liberty(w: Path) -> None:
            f"{m[-1]} um^2" if m else tail(p))
 
 
+def latexmk(d: Path, name: str) -> tuple[subprocess.CompletedProcess, Path]:
+    p = run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", name], d)
+    return p, d / name.replace(".tex", ".pdf")
+
+
+def tex_errors(d: Path, name: str, p: subprocess.CompletedProcess) -> str:
+    log = d / name.replace(".tex", ".log")
+    errs = [l for l in log.read_text(errors="replace").splitlines() if l.startswith("!")] if log.exists() else []
+    return " | ".join(errs[:2]) or tail(p, 2)
+
+
 def check_tex(w: Path) -> Path | None:
+    """Edit E7: TeX Live, offline. Warm-up files, then each official template through biber."""
     pdf = None
-    for name in ("tectonic-warm-iacrj.tex", "tectonic-warm-iacrcc.tex"):
+    for name in ("latex-warm-iacrj.tex", "latex-warm-iacrcc.tex"):
         shutil.copy(WARM / name, w / name)
-        p = run(["tectonic", "-X", "compile", "--only-cached",
-                 "-Z", f"search-path={TEX}/iacrj", "-Z", f"search-path={TEX}/iacrcc", name], w)
-        out = w / name.replace(".tex", ".pdf")
-        record(f"tectonic builds {name} offline", p.returncode == 0 and out.exists(), tail(p, 2) if p.returncode else "")
-        pdf = pdf or (out if out.exists() else None)
+        p, out = latexmk(w, name)
+        ok = p.returncode == 0 and out.exists()
+        record(f"latexmk builds {name} offline", ok, "" if ok else tex_errors(w, name, p))
+        pdf = pdf or (out if ok else None)
+    for cls, name, opts in (("iacrj", "iacrj-template.tex", ("journal=tosc,version=preprint", "journal=tches,version=submission")),
+                            ("iacrcc", "template.tex", None)):
+        d = w / f"tpl-{cls}"
+        shutil.copytree(TEX / cls, d)
+        if opts:
+            t = (d / name).read_text()
+            (d / name).write_text(t.replace(*opts))
+        p, out = latexmk(d, name)
+        bbl = d / name.replace(".tex", ".bbl")
+        ok = p.returncode == 0 and out.exists() and bbl.exists() and "biber" in (p.stdout + p.stderr).lower()
+        record(f"{cls} official template builds with biber" + (" (journal=tches, submission)" if opts else ""),
+               ok, "" if ok else tex_errors(d, name, p))
     return pdf
 
 
 def check_pdftotext(w: Path, pdf: Path | None) -> None:
     if pdf is None:
-        record("pdftotext reads a sample PDF", False, "no PDF from tectonic")
+        record("pdftotext reads a sample PDF", False, "no PDF from latexmk")
         return
     p = run(["pdftotext", "-layout", str(pdf), "-"], w)
     record("pdftotext reads a sample PDF", p.returncode == 0 and "Warm-up" in p.stdout, tail(p, 1) if p.returncode else "")
