@@ -1,0 +1,19 @@
+# PRD-01 FR-6: secrets, never committed or printed
+.env
+# AGENTS.md section 4: never released
+.reviewed-titles.txt
+.identity.yaml
+agent-log/
+# AGENTS.md section 4: PDFs, page texts and model request bodies (PRD-04)
+pdfs/
+pages/
+extract/requests/
+# build output and local tooling
+build/
+runs/*/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+.venv/
+.DS_Store
