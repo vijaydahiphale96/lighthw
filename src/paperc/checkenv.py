@@ -4,7 +4,7 @@ Checks: tool mode has no network; every tool in toolchain.json answers; a tiny V
 simulates in Icarus and synthesizes in Yosys, nextpnr-ice40 and nextpnr-ecp5; a tiny VHDL
 module converts to Verilog through the GHDL Yosys plugin and simulates in Icarus; the
 Nangate45 liberty loads in Yosys and maps a design; latexmk builds both warm-up files
-(iacrj, iacrcc) and both official templates through biber, offline (edit E7); node and
+(iacrj, iacrcc) and both official templates, through BibTeX and through biber, offline (edit E7); node and
 cffconvert run; pdftotext reads the PDF latexmk made; the Python packages import; the copied module tests pass; .env is git-ignored.
 """
 
@@ -162,18 +162,31 @@ def check_tex(w: Path) -> Path | None:
         ok = p.returncode == 0 and out.exists()
         record(f"latexmk builds {name} offline", ok, "" if ok else tex_errors(w, name, p))
         pdf = pdf or (out if ok else None)
-    for cls, name, opts in (("iacrj", "iacrj-template.tex", ("journal=tosc,version=preprint", "journal=tches,version=submission")),
-                            ("iacrcc", "template.tex", None)):
-        d = w / f"tpl-{cls}"
-        shutil.copytree(TEX / cls, d)
-        if opts:
+    # Each official template, both bibliography paths: as shipped (BibTeX, the classes'
+    # default) and with the `biblatex` class option (biber), using standard biblatex usage:
+    # \addbibresource in the preamble and \printbibliography in place of \bibliography.
+    templates = (("iacrj", "iacrj-template.tex", "iacrj-doc",
+                  "journal=tosc,version=preprint", "journal=tches,version=submission"),
+                 ("iacrcc", "template.tex", "template", "\\documentclass{iacrcc}", None))
+    for cls, name, bib, old, new in templates:
+        for engine in ("bibtex", "biber"):
+            d = w / f"tpl-{cls}-{engine}"
+            shutil.copytree(TEX / cls, d)
             t = (d / name).read_text()
-            (d / name).write_text(t.replace(*opts))
-        p, out = latexmk(d, name)
-        bbl = d / name.replace(".tex", ".bbl")
-        ok = p.returncode == 0 and out.exists() and bbl.exists() and "biber" in (p.stdout + p.stderr).lower()
-        record(f"{cls} official template builds with biber" + (" (journal=tches, submission)" if opts else ""),
-               ok, "" if ok else tex_errors(d, name, p))
+            if new:
+                t = t.replace(old, new + (",biblatex" if engine == "biber" else ""))
+            elif engine == "biber":
+                t = t.replace(old, "\\documentclass[biblatex]{iacrcc}")
+            if engine == "biber":
+                t = t.replace("\\begin{document}", f"\\addbibresource{{{bib}.bib}}\n\\begin{{document}}", 1)
+                t = t.replace(f"\\bibliography{{{bib}}}", "\\printbibliography")
+            (d / name).write_text(t)
+            p, out = latexmk(d, name)
+            log = p.stdout + p.stderr
+            ran = f"applying rule '{engine}" in log
+            ok = p.returncode == 0 and out.exists() and (d / name.replace(".tex", ".bbl")).exists() and ran
+            label = f"{cls} official template builds with {engine}" + (" (journal=tches, submission)" if new else "")
+            record(label, ok, "" if ok else (tex_errors(d, name, p) if not ran or p.returncode else f"{engine} did not run"))
     return pdf
 
 
