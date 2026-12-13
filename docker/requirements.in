@@ -1,0 +1,12 @@
+# PRD-01 FR-2. Locked with hashes into requirements.lock by `make lock`.
+httpx
+pyyaml
+pandas
+pyarrow
+scipy
+matplotlib
+pypdf
+jsonschema
+pytest
+# PRD-10: Hugging Face load test (cffconvert has its own venv: it pins jsonschema 3.2)
+datasets

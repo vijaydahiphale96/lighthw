@@ -1,0 +1,105 @@
+# Paper C harness. Every target runs inside the pinned image (PRD-01 FR-2);
+# the host only needs make, git and Docker. Adapted from paper-a/harness/Makefile.
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+PLATFORM ?= linux/arm64
+IMAGE    ?= paperc:dev
+RUN_USER ?= 1000:1000
+PAPER    ?= ../paper
+
+include docker/pins.env
+PIN_ARGS := BASE_IMAGE TECTONIC_VERSION TECTONIC_SHA256_ARM64 OSSCAD_DATE OSSCAD_SHA256 \
+  NODE_VERSION NODE_SHA256_ARM64 NANGATE_COMMIT NANGATE_LIB_SHA256 NANGATE_LICENSE_SHA256 \
+  IACRJ_SHA256 IACRCC_SHA256
+export $(PIN_ARGS)
+
+# Placeholder mounted over /work/.env so the key file is unreadable outside model targets.
+EMPTY_ENV := build/.empty-env
+
+# Flags shared by every mode: read-only root, non-root user, no capabilities, scratch tmpfs.
+HARDEN = --init --read-only --user $(RUN_USER) --cap-drop ALL \
+  --security-opt no-new-privileges --pids-limit 512 \
+  --tmpfs /scratch:rw,exec,nosuid,size=4g,mode=1777 \
+  -e HOME=/scratch/home -e MPLCONFIGDIR=/scratch/mpl -e TMPDIR=/scratch/tmp \
+  -e PAPERC_IMAGE_ID=$$(docker image inspect -f '{{.Id}}' $(IMAGE))
+
+MASK_ENV = $(if $(wildcard .env),-v "$(CURDIR)/$(EMPTY_ENV)":/work/.env:ro)
+
+# FR-4 tool mode: no network, repo read-only, writes only to build/ and runs/.
+TOOL_FLAGS = --platform $(PLATFORM) --network none $(HARDEN) \
+  --label paperc.mode=tool -e PAPERC_MODE=tool \
+  -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
+  $(MASK_ENV)
+TOOL_RUN = docker run --rm $(TOOL_FLAGS) $(IMAGE)
+
+# FR-4 net mode: network on, never the key (.env masked). Searches, downloads, code-link
+# checks, venue pages, designs and test vectors. Each target adds its own writable folders.
+NET_FLAGS = --platform $(PLATFORM) $(HARDEN) \
+  --label paperc.mode=net -e PAPERC_MODE=net \
+  -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
+  $(MASK_ENV)
+
+# FR-4/FR-6 model mode: net mode plus the key from .env, for model-calling targets only
+# (PRD-03 screening, PRD-04 extraction). The key reaches the container as environment,
+# never as a file in the mount, and is never printed. Used as `docker run --rm $(MODEL_FLAGS) ...`.
+MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
+  --label paperc.mode=model -e PAPERC_MODE=model --env-file .env \
+  -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
+  $(MASK_ENV)
+
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue
+
+help:
+	@echo "make image               build the pinned image ($(PLATFORM))"
+	@echo "make check-env           PRD-01 FR-7 environment checks (PASS/FAIL), tool mode"
+	@echo "make test                pytest in tool mode"
+	@echo "make shell               interactive tool-mode shell"
+	@echo "make toolchain           copy the image's toolchain.json to ./toolchain.json"
+	@echo "make check-reproducible  PRD-01 AC-2: rebuild with --no-cache, diff toolchain.json"
+	@echo "make lock                regenerate docker/*.lock (needs network)"
+	@echo "make venue               PRD-01 FR-9/FR-10: snapshot the venue pages into ../paper/venue (net mode, no key)"
+
+dirs:
+	@mkdir -p build runs
+	@: > $(EMPTY_ENV)
+
+image: dirs
+	docker buildx build --platform $(PLATFORM) --load -t $(IMAGE) -f docker/Dockerfile \
+	  $(foreach a,$(PIN_ARGS),--build-arg $(a)) $(BUILD_FLAGS) .
+
+# --upgrade: resolve fresh instead of preferring the versions in the old lock.
+lock:
+	docker run --rm -v "$(CURDIR)/docker":/d -w /d python:3.12-slim bash -c \
+	  'pip install -q uv && for f in requirements cff-requirements; do \
+	   uv pip compile -q --upgrade --universal --generate-hashes --python-version 3.12 \
+	   --no-header --emit-index-url $$f.in -o $$f.lock; done'
+
+ensure-image:
+	@docker image inspect $(IMAGE) >/dev/null 2>&1 || $(MAKE) image
+
+toolchain: dirs ensure-image
+	@docker run --rm --platform $(PLATFORM) --network none $(IMAGE) cat /opt/paperc/toolchain.json > toolchain.json
+	@echo "toolchain.json written"
+
+check-env: dirs ensure-image
+	@$(TOOL_RUN) python -m paperc.checkenv
+
+test: dirs ensure-image
+	@$(TOOL_RUN) python -m pytest -q -p no:cacheprovider tests
+
+shell: dirs ensure-image
+	docker run --rm -it $(TOOL_FLAGS) $(IMAGE) bash
+
+# AC-2: build a second image with no cache and compare its toolchain.json byte for byte.
+check-reproducible: dirs ensure-image
+	docker run --rm --platform $(PLATFORM) --network none $(IMAGE) cat /opt/paperc/toolchain.json > build/toolchain-a.json
+	$(MAKE) image IMAGE=paperc:repro BUILD_FLAGS=--no-cache
+	docker run --rm --platform $(PLATFORM) --network none paperc:repro cat /opt/paperc/toolchain.json > build/toolchain-b.json
+	cmp build/toolchain-a.json build/toolchain-b.json && echo "AC-2 PASS: toolchain.json is byte-identical"
+
+# FR-9/FR-10: venue pages (net mode, no key). Writes only to ../paper/venue/.
+venue: dirs ensure-image
+	@mkdir -p $(PAPER)/venue
+	docker run --rm $(NET_FLAGS) -v "$(abspath $(PAPER))/venue":/paper/venue $(IMAGE) \
+	  python -m paperc.venue fetch --out /paper/venue

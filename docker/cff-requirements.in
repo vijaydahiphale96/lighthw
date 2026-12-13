@@ -1,0 +1,3 @@
+# PRD-01 FR-2: PRD-10 CITATION.cff check, in its own venv (/opt/paperc/cff-venv)
+# because cffconvert 2.0.0 pins jsonschema 3.2, which would hold the main venv back.
+cffconvert
