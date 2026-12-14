@@ -1,0 +1,25 @@
+cipher,status,cand_id,doi,title,year,note
+PRESENT,re-looked-up,ce57f02d0,10.1007/978-3-540-74735-2_31,PRESENT: An Ultra-Lightweight Block Cipher,2007,title lookup matched 10.1007/978-3-540-74735-2_31 (>= 0.9 similar)
+CLEFIA,re-looked-up,c280b4bdf,10.1007/978-3-540-74619-5_12,The 128-Bit Blockcipher CLEFIA (Extended Abstract),2007,title lookup matched 10.1007/978-3-540-74619-5_12 (>= 0.9 similar)
+LEA,found,c0dc56119,10.1007/978-3-319-05149-9_1,LEA: A 128-Bit Block Cipher for Fast Encryption on Common Processors,2014,
+HIGHT,found,c56eb5e35,10.1007/11894063_4,HIGHT: A New Block Cipher Suitable for Low-Resource Device,2006,
+SIMON,found,c82823ed7,,The SIMON and SPECK Families of Lightweight Block Ciphers.,2013,
+SPECK,found,c82823ed7,,The SIMON and SPECK Families of Lightweight Block Ciphers.,2013,
+GIFT,found,cee1c587f,10.1007/978-3-319-66787-4_16,GIFT: A Small Present,2017,
+SKINNY,found,cc3b7d3c5,10.1007/978-3-662-53008-5_5,The SKINNY Family of Block Ciphers and Its Low-Latency Variant MANTIS,2016,
+RECTANGLE,found,cf740b4ec,10.1007/s11432-015-5459-7,RECTANGLE: a bit-slice lightweight block cipher suitable for multiple platforms,2015,
+PRIDE,found,c32b67a98,10.1007/978-3-662-44371-2_4,Block Ciphers – Focus on the Linear Layer (feat. PRIDE),2014,
+PRINCE,found,c77547d06,10.1007/978-3-642-34961-4_14,PRINCE – A Low-Latency Block Cipher for Pervasive Computing Applications,2012,
+LED,found,c1106edce,10.1007/978-3-642-23951-9_22,The LED Block Cipher,2011,
+Midori,found,ccb807d89,10.1007/978-3-662-48800-3_17,Midori: A Block Cipher for Low Energy,2015,
+Piccolo,found,cfbfe0300,10.1007/978-3-642-23951-9_23,Piccolo: An Ultra-Lightweight Blockcipher,2011,
+TWINE,found,c6b1ae3dd,10.1007/978-3-642-35999-6_22,$\textnormal{\textsc{TWINE}}$: A Lightweight Block Cipher for Multiple Platforms,2013,
+KATAN/KTANTAN,found,c0bcb8a52,10.1007/978-3-642-04138-9_20,KATAN and KTANTAN — A Family of Small and Efficient Hardware-Oriented Block Ciphers,2009,
+KLEIN,found,c0f9cb8bd,10.1007/978-3-642-25286-0_1,KLEIN: A New Family of Lightweight Block Ciphers,2012,
+ANU,found,cf287ad02,10.1002/sec.1692,ANU: an ultra lightweight cipher design for security in IoT,2016,
+ANU-II,found,c5251caca,10.1109/bid.2017.8336586,ANU-II: A fast and efficient lightweight encryption design for security in IoT,2017,
+LiCi,found,c9669582b,10.1109/etiict.2017.7977007,LiCi: A new ultra-lightweight block cipher,2017,
+LiCi-2,kept-earlier,c5e52c7df,10.1007/978-3-030-01177-2_71,A Light Weight Cryptographic Solution for 6LoWPAN Protocol Stack,2018,"lookup found no better match; earlier match kept, for Vijay to check"
+LBlock,found,c71ad1cdb,10.1007/978-3-642-21554-4_19,LBlock: A Lightweight Block Cipher,2011,
+mCrypton,found,cb7525b5b,10.1007/11604938_19,mCrypton – A Lightweight Block Cipher for Security of Low-Cost RFID Tags and Sensors,2006,
+CRAFT,found,c01f09ad4,10.46586/tosc.v2019.i1.5-45,CRAFT: Lightweight Tweakable Block Cipher with Efficient Protection Against DFA Attacks,2019,

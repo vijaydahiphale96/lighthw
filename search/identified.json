@@ -1,0 +1,9 @@
+{
+ "records_by_source": {
+  "arxiv": 45,
+  "design-paper": 23,
+  "eprint": 166,
+  "openalex": 2117
+ },
+ "candidates": 2142
+}
