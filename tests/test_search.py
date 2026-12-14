@@ -21,13 +21,21 @@ def test_rendered_file_matches_renderer():
     assert committed == {x.id: search.rendered(x) for x in qs}, "run `make queries`"
 
 
+PHRASED = {"bc-present", "bc-led"}   # edit E8: phrases, which carry the cryptography context
+
+
 def test_every_cipher_query_needs_a_crypto_and_a_hardware_term():
     doc, qs = search.load()
     for x in qs:
-        if x.id.startswith("bc-"):
+        if x.id in PHRASED:
+            assert len(x.groups) == 2 and x.groups[1] == tuple(doc["term_groups"]["hardware"])
+            assert all(" " in t or "-" in t for t in x.groups[0])
+        elif x.id.startswith("bc-"):
             assert x.groups[1] == tuple(doc["term_groups"]["crypto"])
             assert x.groups[2] == tuple(doc["term_groups"]["hardware"])
-    assert len([x for x in qs if x.id.startswith("bc-")]) == 25
+    assert len([x for x in qs if x.id.startswith("bc-")]) == 24
+    assert "bc-qarma" not in {x.id for x in qs}
+    assert search.SOURCES == ("openalex", "arxiv", "eprint")
     assert {x.id for x in qs} >= {"generic-lwbc", "generic-lwc", "ascon"}
     assert all(x.years == (2012, 2026) for x in qs)
 
@@ -43,9 +51,12 @@ def test_render_openalex_and_arxiv():
 def test_local_match():
     present = q("bc-present")
     assert search.local_match(present, "An FPGA implementation of the PRESENT block cipher")
-    assert not search.local_match(present, "We present an FPGA accelerator for image filtering")   # no crypto term
+    assert search.local_match(present, "PRESENT-80 on an Artix-7 FPGA")
+    assert not search.local_match(present, "We present an FPGA accelerator for image encryption")  # not the phrase
     assert not search.local_match(present, "PRESENT cipher in software on a microcontroller")       # no hardware term
     assert search.local_match(present, "present cipher with low gate-equivalents")                  # hyphen, plural
+    simon = q("bc-simon")
+    assert not search.local_match(simon, "We present an FPGA accelerator for Simon's algorithm")    # no crypto term
     anu = q("bc-anu")
     assert not search.local_match(anu, "ANU-II cipher on FPGA")       # ANU-II is its own query
     assert search.local_match(q("bc-anu-ii"), "the ANU II cipher on FPGA")

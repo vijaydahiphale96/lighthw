@@ -10,8 +10,9 @@ record and the inclusion check come only from what is fetched:
   if anywhere: the design-paper half of the rule;
 - `iso`: whether the fetched ISO/IEC 29192-2 catalogue page names the cipher: the other half.
 
-A cipher with neither is reported as "rule not confirmed from fetched metadata", for Vijay to
-confirm from the paper or drop; nothing is filled in from memory.
+A cipher with neither is reported as "rule not confirmed from fetched metadata"; nothing is filled
+in from memory. `design_paper` is the fetched record of each cipher's design paper (Crossref, else
+OpenAlex, else ePrint): PRD-03 adds these papers as candidates whatever their year (decision D3).
 """
 
 from __future__ import annotations
@@ -54,13 +55,46 @@ def crossref_lookup(title: str) -> dict | None:
     return best if best and best["sim"] >= MATCH else ({"rejected_best": best} if best else None)
 
 
+SUFFIX = re.compile(r"\s*(\((extended|full)( version| abstract)?\)|:\s*full version)\s*$", re.I)
+
+
+def tsim(a: str, b: str) -> float:
+    """Title similarity, ignoring a trailing "(Extended Version)" / "(Full Version)"."""
+    return refs.sim(SUFFIX.sub("", a), SUFFIX.sub("", b))
+
+
 def eprint_lookup(title: str, records: list[dict]) -> dict | None:
-    best = max(records, key=lambda r: refs.sim(title, r["title"]), default=None)
+    best = max(records, key=lambda r: tsim(title, r["title"]), default=None)
     if best is None:
         return None
-    s = refs.sim(title, best["title"])
+    s = tsim(title, best["title"])
     return {"eprint": best["id"], "title": _strip(best["title"]), "sim": round(s, 3),
             "abstract": _strip(best["abstract"])} if s >= MATCH else None
+
+
+def openalex_lookup(title: str) -> dict | None:
+    """Fallback when Crossref has no match: OpenAlex title search (punctuation removed)."""
+    q = re.sub(r"[^\w\s-]", " ", title)
+    r = net.get("https://api.openalex.org/works", params={"filter": f"title.search:{q}", "per-page": 5}, tries=8).json()
+    best = None
+    for w in r.get("results", []):
+        s = tsim(title, w.get("display_name") or "")
+        if best is None or s > best["sim"]:
+            best = {"openalex": w["id"].rsplit("/", 1)[-1], "doi": (w.get("doi") or "").replace("https://doi.org/", "").lower() or None,
+                    "title": _strip(w.get("display_name") or ""), "sim": round(s, 3), "year": w.get("publication_year"),
+                    "venue": ((w.get("primary_location") or {}).get("source") or {}).get("display_name"),
+                    "abstract": _strip(refs.openalex_abstract(w))}
+    return best if best and best["sim"] >= MATCH else ({"rejected_best": best} if best else None)
+
+
+def design_record(e: dict) -> dict | None:
+    """The design paper as fetched: Crossref, else OpenAlex, else ePrint (D3, Vijay, Dec 13)."""
+    for via in ("crossref", "openalex", "eprint"):
+        rec = e.get(via) or {}
+        if rec.get("doi") or rec.get("eprint") or rec.get("openalex"):
+            return {"via": via, "doi": rec.get("doi"), "eprint": rec.get("eprint") or (e.get("eprint") or {}).get("eprint"),
+                    "openalex": rec.get("openalex"), "title": rec.get("title"), "year": rec.get("year"), "venue": rec.get("venue")}
+    return None
 
 
 def iso_page(url: str) -> dict:
@@ -80,7 +114,22 @@ def main(argv=None) -> int:
     f = sub.add_parser("fetch")
     f.add_argument("--out", type=Path, required=True)
     f.add_argument("--eprint", type=Path)
+    d = sub.add_parser("design-papers", help="write the D3 design-paper list (CSV) from a fetch file")
+    d.add_argument("sources", type=Path)
+    d.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "design-papers":
+        import csv
+        src = json.loads(a.sources.read_text())
+        with a.out.open("w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["cipher", "via", "doi", "eprint", "openalex", "year", "venue", "title"])
+            for e in src["block_ciphers"]:
+                r = e.get("design_paper") or {}
+                w.writerow([e["name"], r.get("via", "not-found"), r.get("doi") or "", r.get("eprint") or "",
+                            r.get("openalex") or "", r.get("year") or "", r.get("venue") or "", r.get("title") or ""])
+        print(f"wrote {a.out}")
+        return 0
     doc = yaml.safe_load(CIPHERS.read_text())
     records = json.loads(a.eprint.read_text()) if a.eprint and a.eprint.exists() else []
     iso = iso_page(doc["iso_29192_2_page"])
@@ -92,8 +141,14 @@ def main(argv=None) -> int:
         except Exception as ex:
             e["crossref"] = {"error": f"{type(ex).__name__}: {str(ex)[:200]}"}
         e["eprint"] = eprint_lookup(c["design_paper"], records) if records else None
+        e["openalex"] = None
+        if not (e["crossref"] or {}).get("doi"):
+            try:
+                e["openalex"] = openalex_lookup(c["design_paper"])
+            except Exception as ex:
+                e["openalex"] = {"error": f"{type(ex).__name__}: {str(ex)[:200]}"}
         where = []
-        for src in ("crossref", "eprint"):
+        for src in ("crossref", "openalex", "eprint"):
             rec = e.get(src) or {}
             if rec.get("title") and LIGHT.search(rec["title"]):
                 where.append(f"{src} title")
@@ -103,6 +158,11 @@ def main(argv=None) -> int:
         e["iso_29192_2_listed"] = bool(c["iso_29192_2"] and iso.get("ok") and iso["names"].get(c["name"]))
         e["iso_29192_2_claimed"] = c["iso_29192_2"]
         e["rule_confirmed"] = bool(where) or e["iso_29192_2_listed"]
+        e["inclusion_basis"] = (f"fetched: 'lightweight' in {', '.join(where)}" if where else
+                                "ISO/IEC 29192-2 (catalogue page fetched)" if e["iso_29192_2_listed"] else
+                                "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata "
+                                "(ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13")
+        e["design_paper"] = design_record(e)
         out.append(e)
         print(f"{c['name']:14s} found={'crossref' if (e['crossref'] or {}).get('doi') else '-':8s} "
               f"eprint={(e['eprint'] or {}).get('eprint', '-'):10s} lightweight={where or '-'} iso={e['iso_29192_2_listed']}")

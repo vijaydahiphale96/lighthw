@@ -23,7 +23,7 @@ meet the inclusion rules, using only the title and abstract. Don't guess beyond 
 - **Lightweight block ciphers:** a block cipher whose design paper calls it lightweight, or that
   ISO/IEC 29192-2 lists. For example: PRESENT, CLEFIA, LEA, HIGHT, SIMON, SPECK, GIFT, SKINNY,
   RECTANGLE, PRIDE, PRINCE, LED, Midori, Piccolo, TWINE, KATAN/KTANTAN, KLEIN, ANU, ANU-II, LiCi,
-  LiCi-2, LBlock, mCrypton, CRAFT, QARMA. A new lightweight block cipher whose paper gives
+  LiCi-2, LBlock, mCrypton, CRAFT. A new lightweight block cipher whose paper gives
   hardware results is in scope too.
 - **Ascon:** any member of the Ascon family. This covers Ascon-128, Ascon-128a, Ascon-80pq,
   Ascon-Hash and Ascon-Xof; the NIST SP 800-232 versions Ascon-AEAD128, Ascon-Hash256,

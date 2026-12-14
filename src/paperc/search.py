@@ -9,8 +9,8 @@ A query is an AND of OR-groups of terms (`groups` in queries.yaml). Each source 
 - arXiv: `(ti:t OR abs:t ...) AND (...)` with a `submittedDate` range;
 - IACR ePrint: no boolean search, so every ePrint record is harvested once through OAI-PMH
   and the query is applied locally to title and abstract (`local_match`);
-- Crossref: no boolean search, so its relevance-ranked results for the query's terms are
-  paged (100 a page) and filtered locally; paging stops after 5 pages in a row with no match.
+- Crossref is not a search source (edit E9, Dec 13): without boolean search its relevance ranking
+  returned noise. `count_crossref` stays only to reproduce the Dec 13 measurement.
 A count of 0 is reported as 0; nothing is tuned to make a query return hits (edit E7).
 """
 
@@ -32,7 +32,7 @@ from paperc import net
 
 ROOT = Path(__file__).resolve().parents[2]
 QUERIES = ROOT / "protocol" / "queries.yaml"
-SOURCES = ("openalex", "arxiv", "eprint", "crossref")
+SOURCES = ("openalex", "arxiv", "eprint")   # Crossref: metadata only (edit E9)
 
 CROSSREF_ROWS = 100
 CROSSREF_STOP_PAGES = 5          # stop after this many consecutive pages with no local match
@@ -90,8 +90,7 @@ def render_crossref(q: Query) -> str:
 
 
 def rendered(q: Query) -> dict:
-    return {"openalex": render_openalex(q), "arxiv": render_arxiv(q),
-            "crossref": render_crossref(q), "eprint": "local: " + render_openalex(q)}
+    return {"openalex": render_openalex(q), "arxiv": render_arxiv(q), "eprint": "local: " + render_openalex(q)}
 
 
 # ----------------------------------------------------------------------------- local matching
@@ -229,7 +228,7 @@ def main(argv=None) -> int:
     c = sub.add_parser("count")
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--raw", type=Path)
-    c.add_argument("--sources", nargs="+", default=list(SOURCES), choices=SOURCES)
+    c.add_argument("--sources", nargs="+", default=list(SOURCES), choices=[*SOURCES, "crossref"])
     c.add_argument("--retry-failed", type=Path, help="earlier counts file: rerun only its failed entries; "
                    "the earlier errors are kept in each entry's `earlier_errors`")
     a = ap.parse_args(argv)
@@ -253,7 +252,8 @@ def main(argv=None) -> int:
             if old is not None and old.get("hits") is not None:
                 results.append(old)
                 continue
-            entry = {"query_id": q.id, "source": src, "date": when, "query": rendered(q)[src]}
+            entry = {"query_id": q.id, "source": src, "date": when,
+                     "query": render_crossref(q) if src == "crossref" else rendered(q)[src]}
             if old is not None:
                 entry["earlier_errors"] = [*old.get("earlier_errors", []), {"date": old["date"], "error": old.get("error")}]
             try:

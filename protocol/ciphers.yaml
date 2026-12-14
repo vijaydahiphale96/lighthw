@@ -35,7 +35,6 @@ block_ciphers:
   - {name: LBlock,    query: [LBlock],         iso_29192_2: false, named_in_prd: false, design_paper: "LBlock: A Lightweight Block Cipher"}
   - {name: mCrypton,  query: [mCrypton],       iso_29192_2: false, named_in_prd: false, design_paper: "mCrypton - A Lightweight Block Cipher for Security of Low-Cost RFID Tags and Sensors"}
   - {name: CRAFT,     query: [CRAFT],          iso_29192_2: false, named_in_prd: false, design_paper: "CRAFT: Lightweight Tweakable Block Cipher with Efficient Protection Against DFA Attacks"}
-  - {name: QARMA,     query: [QARMA],          iso_29192_2: false, named_in_prd: false, design_paper: "The QARMA Block Cipher Family"}
 
 ascon:
   name: Ascon

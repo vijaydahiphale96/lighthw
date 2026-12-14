@@ -150,6 +150,8 @@ cipher-sources: dirs ensure-image
 	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.ciphers fetch --out build/cipher-sources.json \
 	  --eprint build/search-count/eprint-oai/records.json
 	@cp build/cipher-sources.json protocol/cipher-sources.json && echo "protocol/cipher-sources.json updated"
+	@$(TOOL_RUN) python -m paperc.ciphers design-papers protocol/cipher-sources.json --out build/design-papers.csv
+	@cp build/design-papers.csv protocol/design-papers.csv && echo "protocol/design-papers.csv updated"
 
 # PRD-02 FR-13 (edit E6): seed list of open designs for PRD-06, from GitHub's keyless API (net mode).
 design-seed: dirs ensure-image

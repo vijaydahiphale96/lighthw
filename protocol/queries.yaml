@@ -2,15 +2,16 @@
 #
 # Each query is an AND of OR-groups of terms, searched in title and abstract only, for the years
 # below. Cipher names are often ordinary words, so every cipher query also needs a cryptography
-# term. `queries-rendered.yaml` has every query written out in full for each source (OpenAlex,
-# arXiv, Crossref, IACR ePrint); `paperc.search` renders it and a test keeps the two in step.
+# term; PRESENT and LED, whose names flood the results even then, are searched as phrases instead
+# (edit E8, Vijay, Dec 13). `queries-rendered.yaml` has every query written out in full for each
+# source (OpenAlex, arXiv, IACR ePrint); `paperc.search` renders it and a test keeps the two in step.
 # Source handling (edit E1):
 # - OpenAlex: title_and_abstract.search boolean filter, publication_year 2012-2026.
 # - arXiv: ti:/abs: boolean query, submittedDate 2012-2026.
 # - IACR ePrint: all metadata harvested through OAI-PMH; the boolean query is applied locally to
 #   title and abstract (ePrint ID year 2012-2026).
-# - Crossref: no boolean search; relevance-ranked results for the query's terms, filtered locally
-#   on title and abstract; paging (100 a page) stops after 5 pages in a row with no match.
+# - Crossref is not a search source (edit E9, Vijay, Dec 13): it has no boolean search, and its
+#   relevance ranking gave 13 matches over all 28 queries on Dec 13. It is used for metadata only.
 
 years: [2012, 2026]
 
@@ -20,7 +21,7 @@ term_groups:
   ascon_hardware: [FPGA, ASIC, hardware, VLSI, gate equivalent, hardware API]
 
 queries:
-  - {id: bc-present, groups: [[PRESENT], crypto, hardware]}
+  - {id: bc-present, groups: [[PRESENT cipher, PRESENT block cipher, PRESENT-80, PRESENT-128, lightweight PRESENT], hardware]}
   - {id: bc-clefia, groups: [[CLEFIA], crypto, hardware]}
   - {id: bc-lea, groups: [[LEA], crypto, hardware]}
   - {id: bc-hight, groups: [[HIGHT], crypto, hardware]}
@@ -31,7 +32,7 @@ queries:
   - {id: bc-rectangle, groups: [[RECTANGLE], crypto, hardware]}
   - {id: bc-pride, groups: [[PRIDE], crypto, hardware]}
   - {id: bc-prince, groups: [[PRINCE], crypto, hardware]}
-  - {id: bc-led, groups: [[LED], crypto, hardware]}
+  - {id: bc-led, groups: [[LED cipher, LED block cipher, LED-64, LED-128], hardware]}
   - {id: bc-midori, groups: [[Midori], crypto, hardware]}
   - {id: bc-piccolo, groups: [[Piccolo], crypto, hardware]}
   - {id: bc-twine, groups: [[TWINE], crypto, hardware]}
@@ -44,7 +45,6 @@ queries:
   - {id: bc-lblock, groups: [[LBlock], crypto, hardware]}
   - {id: bc-mcrypton, groups: [[mCrypton], crypto, hardware]}
   - {id: bc-craft, groups: [[CRAFT], crypto, hardware]}
-  - {id: bc-qarma, groups: [[QARMA], crypto, hardware]}
   - {id: generic-lwbc, groups: [[lightweight block cipher], hardware]}
   - {id: generic-lwc, groups: [[lightweight cryptography], hardware]}
   - {id: ascon, groups: [[Ascon], ascon_hardware]}

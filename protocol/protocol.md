@@ -9,6 +9,7 @@ of this file and the following:
 |---|---|
 | [`ciphers.yaml`](ciphers.yaml) | The in-scope primitives |
 | [`cipher-sources.json`](cipher-sources.json) | The fetched source for each primitive |
+| [`design-papers.csv`](design-papers.csv) | The design papers added whatever their year (FR-3c) |
 | [`queries.yaml`](queries.yaml) | The search queries |
 | [`queries-rendered.yaml`](queries-rendered.yaml) | The queries written out in full per source |
 | [`query-counts.json`](query-counts.json) | The AC-3 hit counts |
@@ -84,23 +85,29 @@ included. They form a separate, flagged category and are never compared with unp
 - software-only and microcontroller results;
 - fault-attack and side-channel-attack papers with no new implementation result;
 - duplicate versions of the same work: the most complete is kept, and the others are recorded;
-- manuscripts a member of the review team reviewed for a journal, matched against the git-ignored
-  `.reviewed-titles.txt` before any model sees a candidate (FR-6c). *Pending decisions D1 and D2:
-  which manuscripts the list covers, and whether published versions are excluded too.*
+- the confidential copy of a manuscript that a member of the review team reviewed for a journal:
+  the reviewer's files, emails and review-system pages. A public version (published, or posted as a
+  preprint) is a paper like any other, found only through the logged searches.
 
-*Pending decision D3:* whether each in-scope cipher's design paper is included whatever its year,
-as the pre-2012 baseline (for example PRESENT, 2007).
+**Design papers (FR-3c):** the design paper of each in-scope block cipher is a candidate whatever its
+year, as the baseline result, if it otherwise meets the inclusion rule. The list,
+[`design-papers.csv`](design-papers.csv), comes from fetched metadata. These papers are added as
+candidates with `source: design-paper` and counted in PRISMA as "other sources".
 
 ## 4. Search (FR-5)
 
-Sources: OpenAlex, Crossref, arXiv and IACR ePrint.
+Sources: OpenAlex, arXiv and IACR ePrint. Crossref is used for metadata only.
 - Semantic Scholar and DBLP are not used; they refused keyless requests during Paper A.
 - The searches cover titles and abstracts, for publication years 2012–2026.
 
 Each query is an AND of OR-groups of terms ([`queries.yaml`](queries.yaml)). There are three kinds:
 - **Cipher queries.** One per cipher: (name) AND (cipher OR encryption OR cryptography OR
   cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR "gate equivalent"). The middle group is
-  needed because cipher names are often ordinary words (PRESENT, LED, PRIDE, GIFT, SIMON).
+  needed because cipher names are often ordinary words (PRIDE, GIFT, SIMON).
+- **PRESENT and LED as phrases.** These names flood the results even with the middle group
+  (PRESENT gave 6,188 OpenAlex hits), so they are searched as phrases: ("PRESENT cipher" OR "PRESENT
+  block cipher" OR PRESENT-80 OR PRESENT-128 OR "lightweight PRESENT"), and ("LED cipher" OR "LED
+  block cipher" OR LED-64 OR LED-128), each AND the hardware terms.
 - **Two generic queries:** "lightweight block cipher", and "lightweight cryptography", each AND the
   hardware terms.
 - **The Ascon query:** Ascon AND (FPGA OR ASIC OR hardware OR VLSI OR "gate equivalent" OR
@@ -111,9 +118,9 @@ How each source runs the queries:
 - **arXiv:** `ti:` and `abs:` terms with a `submittedDate` range.
 - **IACR ePrint:** it has no boolean search. All ePrint metadata is harvested through its OAI-PMH
   endpoint, and the query is applied locally to title and abstract.
-- **Crossref:** it has no boolean search either. Its results for the query's terms, ranked by
-  relevance, are filtered locally on title and abstract. Paging (100 a page) stops after 5 pages in
-  a row with no match, and the stop rule is logged.
+- **Crossref** is not searched. It has no boolean search either, and when its relevance-ranked
+  results were filtered locally on title and abstract (Dec 13), they gave 13 matches over all 28
+  queries. Its ranking returned noise such as "block copolymer".
 
 The local match ignores case and allows a final plural "s"; it treats spaces and hyphens as the
 same. Every query and its count are logged; a query that returns 0 is reported as 0.
@@ -126,7 +133,7 @@ There are two stages: titles and abstracts (PRD-03), then full texts (PRD-04). E
 | Decision | Reason codes |
 |---|---|
 | include | `in-scope` |
-| exclude | `out-of-scope-primitive`, `software-only`, `no-numbers`, `no-implementation`, `not-a-paper`, `out-of-years`, `not-english`, `duplicate`, `reviewed-manuscript`, `other: <text>` |
+| exclude | `out-of-scope-primitive`, `software-only`, `no-numbers`, `no-implementation`, `not-a-paper`, `out-of-years`, `not-english`, `duplicate`, `other: <text>` |
 | maybe | `no-abstract`, `unclear` |
 
 The title-and-abstract prompt is [`../prompts/screen.md`](../prompts/screen.md), and it is part of
