@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14T01:10:28Z",
+ "date": "2026-12-14T02:15:04Z",
  "years": [
   2012,
   2026
@@ -79,10 +79,16 @@
   {
    "query_id": "bc-lea",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:11:25Z",
    "query": "(LEA) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": null,
-   "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
+   "earlier_errors": [
+    {
+     "date": "2026-12-14T01:10:28Z",
+     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
+    }
+   ],
+   "hits": 44,
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28LEA%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-lea",
@@ -114,10 +120,16 @@
   {
    "query_id": "bc-hight",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:11:25Z",
    "query": "(HIGHT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": null,
-   "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
+   "earlier_errors": [
+    {
+     "date": "2026-12-14T01:10:28Z",
+     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
+    }
+   ],
+   "hits": 35,
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28HIGHT%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-hight",
@@ -149,10 +161,16 @@
   {
    "query_id": "bc-simon",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:11:25Z",
    "query": "(SIMON) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": null,
-   "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
+   "earlier_errors": [
+    {
+     "date": "2026-12-14T01:10:28Z",
+     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
+    }
+   ],
+   "hits": 202,
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28SIMON%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-simon",
@@ -394,10 +412,20 @@
   {
    "query_id": "bc-led",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:15:04Z",
    "query": "(LED) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": null,
-   "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 35s, or use a free API key for uninterrupted acc"
+   "earlier_errors": [
+    {
+     "date": "2026-12-14T01:10:28Z",
+     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 35s, or use a free API key for uninterrupted acc"
+    },
+    {
+     "date": "2026-12-14T02:11:25Z",
+     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 30s, or use a free API key for uninterrupted acc"
+    }
+   ],
+   "hits": 536,
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28LED%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-led",
