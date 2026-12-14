@@ -84,13 +84,12 @@ included. They form a separate, flagged category and are never compared with unp
 - software-only and microcontroller results;
 - fault-attack and side-channel-attack papers with no new implementation result;
 - duplicate versions of the same work: the most complete is kept, and the others are recorded;
-- the confidential copy of a manuscript that a member of the review team reviewed for a journal:
-  the reviewer's files, emails and review-system pages. A public version (published, or posted as a
-  preprint) is a paper like any other, found only through the logged searches.
+- manuscripts a member of the review team reviewed for a journal, matched against the git-ignored
+  `.reviewed-titles.txt` before any model sees a candidate (FR-6c). *Pending decisions D1 and D2:
+  which manuscripts the list covers, and whether published versions are excluded too.*
 
-**Years (FR-3c):** there is no exception to 2012–2026. A cipher's design paper from before 2012
-(for example PRESENT 2007, KATAN/KTANTAN 2009, LED and Piccolo 2011) is out, and the paper states
-this as a limitation.
+*Pending decision D3:* whether each in-scope cipher's design paper is included whatever its year,
+as the pre-2012 baseline (for example PRESENT, 2007).
 
 ## 4. Search (FR-5)
 
@@ -131,7 +130,7 @@ There are two stages: titles and abstracts (PRD-03), then full texts (PRD-04). E
 | Decision | Reason codes |
 |---|---|
 | include | `in-scope` |
-| exclude | `out-of-scope-primitive`, `software-only`, `no-numbers`, `no-implementation`, `not-a-paper`, `out-of-years`, `not-english`, `duplicate`, `other: <text>` |
+| exclude | `out-of-scope-primitive`, `software-only`, `no-numbers`, `no-implementation`, `not-a-paper`, `out-of-years`, `not-english`, `duplicate`, `reviewed-manuscript`, `other: <text>` |
 | maybe | `no-abstract`, `unclear` |
 
 The title-and-abstract prompt is [`../prompts/screen.md`](../prompts/screen.md), and it is part of
