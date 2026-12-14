@@ -26,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from paperc import refs
+from paperc import net, refs
 
 ROOT = Path(__file__).resolve().parents[2]
 CIPHERS = ROOT / "protocol" / "ciphers.yaml"
@@ -39,9 +39,9 @@ def _strip(s: str) -> str:
 
 
 def crossref_lookup(title: str) -> dict | None:
-    r = refs.http("https://api.crossref.org/works",
-                  params={"query.bibliographic": title, "rows": 5,
-                          "select": "DOI,title,container-title,issued,abstract,type"})
+    r = net.get("https://api.crossref.org/works",
+                params={"query.bibliographic": title, "rows": 5,
+                        "select": "DOI,title,container-title,issued,abstract,type"}).json()
     best = None
     for it in r["message"]["items"]:
         t = _strip(" ".join(it.get("title") or []))
@@ -65,7 +65,7 @@ def eprint_lookup(title: str, records: list[dict]) -> dict | None:
 
 def iso_page(url: str) -> dict:
     try:
-        r = refs.http(url, raw=True, tries=3)
+        r = net.get(url, tries=3)
         text = refs.html_text(r.text)
         return {"url": url, "status": r.status_code, "ok": True, "text_sha256": hashlib.sha256(text.encode()).hexdigest(),
                 "names": {n: bool(re.search(rf"\b{n}\b", text)) for n in ("PRESENT", "CLEFIA", "LEA")},
@@ -110,7 +110,7 @@ def main(argv=None) -> int:
     for t in doc["ascon"]["sources"]:
         try:
             asc[t] = crossref_lookup(t) if not t.startswith("NIST SP") else \
-                refs.http("https://api.crossref.org/works/10.6028/NIST.SP.800-232", accept_404=True)
+                (lambda r: r.json() if r else None)(net.get("https://api.crossref.org/works/10.6028/NIST.SP.800-232", accept_404=True))
             if t.startswith("NIST SP") and asc[t]:
                 m = asc[t]["message"]
                 asc[t] = {"doi": m["DOI"].lower(), "title": _strip(" ".join(m.get("title") or [])),

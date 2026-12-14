@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count cipher-sources
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count cipher-sources design-seed
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -65,6 +65,7 @@ help:
 	@echo "make schema              PRD-02 FR-7: regenerate schema/row.json from paperc.schema (tool mode)"
 	@echo "make queries             PRD-02 FR-5: write protocol/queries-rendered.yaml (tool mode)"
 	@echo "make search-count        PRD-02 AC-3: hit count per query and source (net mode, no key)"
+	@echo "make design-seed         PRD-02 FR-13: GitHub search for open Verilog/VHDL designs (net mode, no key)"
 	@echo "make cipher-sources      PRD-02 FR-2: fetch each cipher's design-paper metadata (net mode, no key)"
 
 dirs:
@@ -142,3 +143,8 @@ cipher-sources: dirs ensure-image
 	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.ciphers fetch --out build/cipher-sources.json \
 	  --eprint build/search-count/eprint-oai/records.json
 	@cp build/cipher-sources.json protocol/cipher-sources.json && echo "protocol/cipher-sources.json updated"
+
+# PRD-02 FR-13 (edit E6): seed list of open designs for PRD-06, from GitHub's keyless API (net mode).
+design-seed: dirs ensure-image
+	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.designs seed --out build/resynth-seed.json
+	@cp build/resynth-seed.json protocol/resynth-seed.json && echo "protocol/resynth-seed.json updated"

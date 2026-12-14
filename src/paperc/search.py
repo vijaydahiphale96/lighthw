@@ -28,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-from paperc import refs
+from paperc import net
 
 ROOT = Path(__file__).resolve().parents[2]
 QUERIES = ROOT / "protocol" / "queries.yaml"
@@ -118,15 +118,15 @@ def count_openalex(q: Query, raw: Path | None) -> dict:
     y0, y1 = q.years
     params = {"filter": f"title_and_abstract.search:{render_openalex(q)},publication_year:{y0}-{y1}",
               "per-page": 1}
-    r = refs.http("https://api.openalex.org/works", params=params, raw=True)
+    r = net.get("https://api.openalex.org/works", params=params)
     _cache(raw, f"openalex-{q.id}.json", r.text)
     return {"hits": r.json()["meta"]["count"], "url": r.url}
 
 
 def count_arxiv(q: Query, raw: Path | None) -> dict:
     time.sleep(ARXIV_PAUSE)
-    r = refs.http("https://export.arxiv.org/api/query",
-                  params={"search_query": render_arxiv(q), "max_results": 1}, raw=True)
+    r = net.get("https://export.arxiv.org/api/query",
+                params={"search_query": render_arxiv(q), "max_results": 1})
     _cache(raw, f"arxiv-{q.id}.xml", r.text)
     m = re.search(r"<opensearch:totalResults[^>]*>(\d+)<", r.text)
     if not m:
@@ -149,7 +149,7 @@ def count_crossref(q: Query, raw: Path | None) -> dict:
         params = {"query.bibliographic": render_crossref(q), "rows": CROSSREF_ROWS, "cursor": cursor,
                   "filter": f"from-pub-date:{y0}-01-01,until-pub-date:{y1}-12-31",
                   "select": "DOI,title,abstract"}
-        r = refs.http("https://api.crossref.org/works", params=params, raw=True)
+        r = net.get("https://api.crossref.org/works", params=params)
         msg = r.json()["message"]
         total = msg.get("total-results", total)
         items = msg.get("items", [])
@@ -188,7 +188,7 @@ def harvest_eprint(raw: Path) -> list[dict]:
             body = f.read_text()
         else:
             params = {"verb": "ListRecords", **({"resumptionToken": token} if token else {"metadataPrefix": "oai_dc"})}
-            body = refs.http(EPRINT_OAI, params=params, raw=True).text
+            body = net.get(EPRINT_OAI, params=params).text
             f.write_text(body)
             time.sleep(1.0)
         root = ET.fromstring(body)
