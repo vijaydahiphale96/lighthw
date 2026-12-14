@@ -178,14 +178,16 @@ resynth-candidates: dirs ensure-image
 # ---------------------------------------------------------------------------- PRD-03
 # The search and screening folders are mounted writable only for the targets that write them.
 SEARCH_RW = -v "$(CURDIR)/search":/work/search
+# OpenAlex key (Vijay, in chat, Dec 13): only this one variable from .env, only for search targets.
+OPENALEX_ENV = --env-file <(grep -E '^OPENALEX_API_KEY=' .env 2>/dev/null || true)
 SCREEN_RW = -v "$(CURDIR)/screen":/work/screen -v "$(CURDIR)/budget":/work/budget
 
 # FR-1: every query, every hit, raw responses cached in search/raw/ (git-ignored), log appended
-# (net mode, no key); then the design papers (edit P3) and Crossref abstracts (P4); then FR-2/FR-3.
+# (net mode with only OPENALEX_API_KEY, never the OpenRouter key); then the design papers (edit P3) and Crossref abstracts (P4); then FR-2/FR-3.
 search: dirs ensure-image
 	@mkdir -p search/raw
-	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.search fetch --raw search/raw --log search/search-log.jsonl
-	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates fetch-extra --raw search/raw
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(SEARCH_RW) $(IMAGE) python -m paperc.search fetch --raw search/raw --log search/search-log.jsonl
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates fetch-extra --raw search/raw
 	@$(MAKE) --no-print-directory candidates
 
 # FR-2, FR-3, FR-9 (P10): parse the cache, deduplicate, abstracts, primitive type (tool mode).
@@ -195,8 +197,8 @@ candidates: dirs ensure-image
 # AC-1: rerun the whole search into build/search-rerun the same day and compare the candidates.
 search-rerun: dirs ensure-image
 	@rm -rf build/search-rerun && mkdir -p build/search-rerun/raw && cp -R search/raw/crossref build/search-rerun/raw/ 2>/dev/null || true
-	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.search fetch --raw build/search-rerun/raw --log build/search-rerun/search-log.jsonl
-	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.candidates fetch-extra --raw build/search-rerun/raw
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(IMAGE) python -m paperc.search fetch --raw build/search-rerun/raw --log build/search-rerun/search-log.jsonl
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(IMAGE) python -m paperc.candidates fetch-extra --raw build/search-rerun/raw
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.candidates build --raw build/search-rerun/raw --out build/search-rerun
 	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates compare search/candidates.csv build/search-rerun/candidates.csv --out search/rerun-check.json
 
@@ -238,9 +240,9 @@ included: dirs ensure-image
 # tool for the rest), then the candidates are rebuilt with the snowball records that pass.
 snowball: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(SCREEN_RW) $(IMAGE) python -m paperc.snowball seeds --out screen/snowball-seeds.txt
-	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.snowball fetch --seeds screen/snowball-seeds.txt --raw search/raw
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(SEARCH_RW) $(IMAGE) python -m paperc.snowball fetch --seeds screen/snowball-seeds.txt --raw search/raw
 	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.snowball select --raw search/raw --out search
-	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates fetch-crossref --raw search/raw
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates fetch-crossref --raw search/raw
 	@$(MAKE) --no-print-directory candidates
 
 # FR-8, AC-4, edit P9: PRISMA counts (and their check) and the flow diagram.
@@ -251,3 +253,7 @@ prisma: dirs ensure-image
 # Edit P12 (Vijay, in chat, Dec 13): record /key's usage figures once as the spend baseline (no model call).
 budget-baseline: dirs ensure-image
 	@docker run --rm $(MODEL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.budget baseline
+
+# Checks that .env holds OPENALEX_API_KEY, without printing it (search targets need it).
+openalex-key-check: dirs ensure-image
+	@docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(IMAGE) python -c 'import os,sys; ok=bool(os.environ.get("OPENALEX_API_KEY","").strip()); print("OPENALEX_API_KEY is set" if ok else "OPENALEX_API_KEY is MISSING"); sys.exit(0 if ok else 1)'
