@@ -1,0 +1,18 @@
+{
+ "label": "pilot",
+ "requested": 50,
+ "already_done": 0,
+ "rule_no_abstract": 0,
+ "model_calls_planned": 50,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 50,
+   "worst_anthropic": 0.4701,
+   "worst_openrouter": 0.0678,
+   "anthropic_remaining": 150.0,
+   "openrouter_remaining": 30.0
+  }
+ ],
+ "stopped": null
+}
