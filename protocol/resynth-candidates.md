@@ -77,7 +77,6 @@ matches (another project whose description mentions the name); PRD-06 checks eac
 | SKINNY | [uclcrypto/aead_modes_leveled_hw](https://github.com/uclcrypto/aead_modes_leveled_hw) | Verilog | NOASSERTION | unclear | 2 | 2022-07-09 |
 | SKINNY | [mustafa-khairallah/skinny_128_384_plus_sca](https://github.com/mustafa-khairallah/skinny_128_384_plus_sca) | Verilog | MIT | permissive | 0 | 2021-11-03 |
 | SKINNY | [AlexGuseinov/beyond-individual-components](https://github.com/AlexGuseinov/beyond-individual-components) | Verilog | MIT | permissive | 0 | 2026-09-13 |
-| SKINNY | [Jeff-jpg-gif/skinny-aead-fpga](https://github.com/Jeff-jpg-gif/skinny-aead-fpga) | VHDL | none | unclear | 0 | 2026-04-01 |
 | RECTANGLE | [ybhphoenix/RECTANGLE_HW](https://github.com/ybhphoenix/RECTANGLE_HW) | Verilog | none | unclear | 3 | 2015-11-19 |
 | RECTANGLE | [icy-chidam/Rectangle_Cipher](https://github.com/icy-chidam/Rectangle_Cipher) | Verilog | MIT | permissive | 0 | 2025-04-16 |
 | RECTANGLE | [Sourish01/Rectangle_Cipher_Encryption](https://github.com/Sourish01/Rectangle_Cipher_Encryption) | Verilog | none | unclear | 0 | 2025-05-12 |
@@ -115,6 +114,10 @@ matches (another project whose description mentions the name); PRD-06 checks eac
 | CRAFT | [miniCoder6/RV5](https://github.com/miniCoder6/RV5) | Verilog | none | unclear | 0 | 2026-04-24 |
 | CRAFT | [shreyxvsh/rv5](https://github.com/shreyxvsh/rv5) | Verilog | none | unclear | 0 | 2026-04-24 |
 | CRAFT | [AHMADALIPARR/NovaDag](https://github.com/AHMADALIPARR/NovaDag) | VHDL | NOASSERTION | unclear | 0 | 2026-11-20 |
-| QARMA | [secworks/qarma](https://github.com/secworks/qarma) | Verilog | BSD-2-Clause | permissive | 1 | 2022-05-26 |
 
-Searched 2026-12-14T01:18:13Z. Distinct repositories: 86. Ascon repositories with an open licence: 8.
+Searched 2026-12-14T02:49:05Z. Distinct repositories: 84. Ascon repositories with an open licence: 8.
+
+Searches that failed (reported, not retried silently):
+
+- SKINNY (VHDL): HTTPStatusError: Client error '403 rate limit exceeded' for url 'https://api.github.com/search/repositories?q=%22SKINNY%22+cipher+in%3Aname%2Cdescription%2Creadme+language%3AVHDL&per_page=5'
+For more information check

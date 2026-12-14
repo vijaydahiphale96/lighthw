@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14T01:18:13Z",
+ "date": "2026-12-14T02:49:05Z",
  "per_query": 5,
  "searches": [
   {
@@ -805,43 +805,7 @@
    "primitive_type": "block-cipher",
    "term": "SKINNY",
    "language": "VHDL",
-   "query": "\"SKINNY\" cipher in:name,description,readme language:VHDL",
-   "total": 3,
-   "items": [
-    {
-     "repo": "hadipourh/CryptoHDL",
-     "url": "https://github.com/hadipourh/CryptoHDL",
-     "description": "A list of VHDL codes implementing cryptographic algorithms",
-     "language": "VHDL",
-     "licence": "GPL-3.0",
-     "licence_class": "copyleft",
-     "stars": 30,
-     "pushed_at": "2021-11-29T10:40:55Z",
-     "default_branch": "master"
-    },
-    {
-     "repo": "Jeff-jpg-gif/skinny-aead-fpga",
-     "url": "https://github.com/Jeff-jpg-gif/skinny-aead-fpga",
-     "description": "Area-efficient FPGA implementation of SKINNY-AEAD block cipher using VHDL",
-     "language": "VHDL",
-     "licence": null,
-     "licence_class": "unclear",
-     "stars": 0,
-     "pushed_at": "2026-04-01T10:39:44Z",
-     "default_branch": "main"
-    },
-    {
-     "repo": "qantik/The-Area-Latency-Symbiosis",
-     "url": "https://github.com/qantik/The-Area-Latency-Symbiosis",
-     "description": null,
-     "language": "VHDL",
-     "licence": "GPL-3.0",
-     "licence_class": "copyleft",
-     "stars": 1,
-     "pushed_at": "2021-01-29T17:35:50Z",
-     "default_branch": "master"
-    }
-   ]
+   "error": "HTTPStatusError: Client error '403 rate limit exceeded' for url 'https://api.github.com/search/repositories?q=%22SKINNY%22+cipher+in%3Aname%2Cdescription%2Creadme+language%3AVHDL&per_page=5'\nFor more information check"
   },
   {
    "primitive_type": "block-cipher",
@@ -1796,57 +1760,6 @@
      "licence_class": "unclear",
      "stars": 0,
      "pushed_at": "2026-11-20T20:24:09Z",
-     "default_branch": "main"
-    }
-   ]
-  },
-  {
-   "primitive_type": "block-cipher",
-   "term": "QARMA",
-   "language": "Verilog",
-   "query": "\"QARMA\" cipher in:name,description,readme language:Verilog",
-   "total": 1,
-   "items": [
-    {
-     "repo": "secworks/qarma",
-     "url": "https://github.com/secworks/qarma",
-     "description": "Verilog implementation of the lightweight block cipher QARMA",
-     "language": "Verilog",
-     "licence": "BSD-2-Clause",
-     "licence_class": "permissive",
-     "stars": 1,
-     "pushed_at": "2022-05-26T06:55:01Z",
-     "default_branch": "main"
-    }
-   ]
-  },
-  {
-   "primitive_type": "block-cipher",
-   "term": "QARMA",
-   "language": "VHDL",
-   "query": "\"QARMA\" cipher in:name,description,readme language:VHDL",
-   "total": 2,
-   "items": [
-    {
-     "repo": "isec-tugraz/memsec",
-     "url": "https://github.com/isec-tugraz/memsec",
-     "description": "Framework for building transparent memory encryption and authentication solutions",
-     "language": "VHDL",
-     "licence": "GPL-3.0",
-     "licence_class": "copyleft",
-     "stars": 26,
-     "pushed_at": "2018-06-19T07:09:36Z",
-     "default_branch": "develop"
-    },
-    {
-     "repo": "Chair-for-Security-Engineering/SPEEDY",
-     "url": "https://github.com/Chair-for-Security-Engineering/SPEEDY",
-     "description": "Code repository for the SPEEDY family of ultra low-latency block ciphers",
-     "language": "VHDL",
-     "licence": "GPL-3.0",
-     "licence_class": "copyleft",
-     "stars": 3,
-     "pushed_at": "2021-07-16T10:03:29Z",
      "default_branch": "main"
     }
    ]
