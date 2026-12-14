@@ -115,6 +115,20 @@ ANTHROPIC_CAP_USD = 150.0
 BYOK_FEE_RATE = 0.05
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "budget" / "ledger.jsonl"
+# PRD-03 edit P12 (Vijay, in chat, Dec 13): the key was used before Paper C (lifetime usage $100.54,
+# byok_usage $67.15 on Dec 13), so both budgets count only spend above the figures `/key` reported
+# when the baseline was recorded (`python -m paperc.budget baseline`, once).
+BASELINE = ROOT / "budget" / "baseline.json"
+
+
+def load_baseline(path: Path = BASELINE) -> dict:
+    if not path.exists():
+        raise CapError(f"{path} missing: record the spend baseline first (`make budget-baseline`)")
+    b = json.loads(path.read_text())
+    for k in ("usage", "byok_usage"):
+        if not isinstance(b.get(k), (int, float)):
+            raise CapError(f"{path}: no numeric {k}")
+    return b
 
 
 @dataclass(frozen=True)
@@ -153,7 +167,8 @@ def ledger_append(entry: dict, ledger: Path = LEDGER) -> None:
 
 def check_two(worst_anthropic_usd: float, worst_openrouter_usd: float, *, label: str = "batch",
               client: OpenRouter | None = None, ledger: Path = LEDGER, log: Path | None = None,
-              anthropic_cap: float = ANTHROPIC_CAP_USD, cap: float = CAP_USD) -> Decision2:
+              anthropic_cap: float = ANTHROPIC_CAP_USD, cap: float = CAP_USD,
+              baseline: Path | None = None) -> Decision2:
     for v in (worst_anthropic_usd, worst_openrouter_usd):
         if not (v >= 0):
             raise CapError(f"worst-case cost must be a number >= 0, got {v!r}")
@@ -163,9 +178,19 @@ def check_two(worst_anthropic_usd: float, worst_openrouter_usd: float, *, label:
         info = client.key_info()["data"]
     except (ApiError, KeyError, TypeError) as e:
         raise CapError(redact(f"can't read /key, refusing the batch: {e}", key)) from None
-    or_remaining, _limit, usage, _lr = remaining_from(info, cap)
+    base = load_baseline(baseline or BASELINE)
+    usage_raw = info.get("usage")
+    if not isinstance(usage_raw, (int, float)):
+        raise CapError("/key gave no usage figure; refusing (the cap can't be checked)")
+    # Edit P12: spend above the baseline, under the $30 cap and the key's own limit.
+    info_b = {**info, "usage": float(usage_raw) - float(base["usage"])}
+    or_remaining, limit, usage, lr = remaining_from({**info_b, "limit": None, "limit_remaining": None}, cap)
+    if isinstance(info.get("limit"), (int, float)):
+        or_remaining = min(or_remaining, float(info["limit"]) - float(usage_raw))
+    if isinstance(info.get("limit_remaining"), (int, float)):
+        or_remaining = min(or_remaining, float(info["limit_remaining"]))
     byok = info.get("byok_usage")
-    byok = float(byok) if isinstance(byok, (int, float)) else None
+    byok = float(byok) - float(base["byok_usage"]) if isinstance(byok, (int, float)) else None
     spent_ledger = ledger_spent(ledger)
     anth_remaining = anthropic_cap - max(spent_ledger, byok or 0.0)
     allowed = worst_anthropic_usd <= anth_remaining and worst_openrouter_usd <= or_remaining
@@ -194,10 +219,30 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--worst-case", type=float, required=True, help="worst-case batch cost in USD")
     c.add_argument("--label", default="batch")
     c.add_argument("--log", type=Path, default=None)
+    bl = sub.add_parser("baseline", help="record /key's usage figures as the spend baseline (once)")
+    bl.add_argument("--out", type=Path, default=BASELINE)
     st = sub.add_parser("status", help="both budgets now (no call is made)")
     st.add_argument("--ledger", type=Path, default=LEDGER)
     a = ap.parse_args(argv)
     key = os.environ.get("OPENROUTER_API_KEY")
+    if a.cmd == "baseline":
+        if a.out.exists():
+            print(f"{a.out} exists; not overwritten", file=sys.stderr)
+            return 2
+        try:
+            info = OpenRouter(api_key=key).key_info()["data"]
+        except (ApiError, KeyError, TypeError) as e:
+            print(redact(f"can't read /key: {e}", key), file=sys.stderr)
+            return 3
+        rec = {"recorded_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "decision": "PRD-03 edit P12 (Vijay, in chat, Dec 13): keep the key, count spend above this baseline",
+               **{k: info.get(k) for k in ("usage", "byok_usage", "limit", "limit_remaining", "usage_monthly",
+                                           "byok_usage_monthly", "usage_weekly", "byok_usage_weekly",
+                                           "include_byok_in_limit")}}
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(rec, indent=1) + "\n")
+        print(json.dumps(rec, indent=1))
+        return 0
     if a.cmd == "status":
         try:
             d = check_two(0.0, 0.0, label="status", ledger=a.ledger)

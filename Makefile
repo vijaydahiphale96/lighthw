@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -247,3 +247,7 @@ snowball: dirs ensure-image
 prisma: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(SCREEN_RW) $(IMAGE) python -m paperc.prisma build
 	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(SCREEN_RW) $(IMAGE) python -m paperc.prisma figure
+
+# Edit P12 (Vijay, in chat, Dec 13): record /key's usage figures once as the spend baseline (no model call).
+budget-baseline: dirs ensure-image
+	@docker run --rm $(MODEL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.budget baseline

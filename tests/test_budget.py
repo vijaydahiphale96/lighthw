@@ -107,3 +107,21 @@ def test_two_budgets_use_larger_of_ledger_and_key_byok(mock, tmp_path):
 def test_two_budgets_refuse_when_openrouter_cap_would_pass(mock, tmp_path):
     with pytest.raises(budget.CapError):                     # $18 left under the $30 cap (usage $12)
         budget.check_two(1.0, 18.01, client=client(mock), ledger=tmp_path / "none.jsonl")
+
+
+def test_baseline_counts_only_spend_above_it(mock, tmp_path):
+    b = tmp_path / "base2.json"
+    mock.key_limit, mock.key_usage, mock.byok_usage = 250.0, 100.5, 67.0
+    b.write_text(json.dumps({"usage": 100.0, "byok_usage": 60.0}))
+    d = budget.check_two(0.0, 0.0, client=client(mock), ledger=tmp_path / "none.jsonl", baseline=b)
+    assert d.openrouter_remaining_usd == 29.5 and d.anthropic_remaining_usd == 143.0
+    with pytest.raises(budget.CapError):
+        budget.check_two(0.0, 29.51, client=client(mock), ledger=tmp_path / "none.jsonl", baseline=b)
+    mock.key_limit = 110.0                      # the key's own limit still binds
+    d = budget.check_two(0.0, 0.0, client=client(mock), ledger=tmp_path / "none.jsonl", baseline=b)
+    assert d.openrouter_remaining_usd == 9.5
+
+
+def test_missing_baseline_refuses(mock, tmp_path):
+    with pytest.raises(budget.CapError, match="baseline"):
+        budget.check_two(0.0, 0.0, client=client(mock), baseline=tmp_path / "nope.json")
