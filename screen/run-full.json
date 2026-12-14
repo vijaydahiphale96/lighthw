@@ -1,0 +1,138 @@
+{
+ "label": "full",
+ "requested": 2142,
+ "already_done": 568,
+ "rule_no_abstract": 0,
+ "model_calls_planned": 1574,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 100,
+   "worst_anthropic": 1.1941,
+   "worst_openrouter": 0.135,
+   "anthropic_remaining": 148.473906,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 2,
+   "n": 100,
+   "worst_anthropic": 1.1721,
+   "worst_openrouter": 0.115,
+   "anthropic_remaining": 147.892402,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 3,
+   "n": 100,
+   "worst_anthropic": 1.2055,
+   "worst_openrouter": 0.1372,
+   "anthropic_remaining": 147.320688,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 4,
+   "n": 100,
+   "worst_anthropic": 1.1985,
+   "worst_openrouter": 0.1306,
+   "anthropic_remaining": 146.747858,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 5,
+   "n": 100,
+   "worst_anthropic": 1.195,
+   "worst_openrouter": 0.1376,
+   "anthropic_remaining": 146.18049,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 6,
+   "n": 100,
+   "worst_anthropic": 1.1853,
+   "worst_openrouter": 0.1325,
+   "anthropic_remaining": 145.613932,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 7,
+   "n": 100,
+   "worst_anthropic": 1.1826,
+   "worst_openrouter": 0.123,
+   "anthropic_remaining": 145.054374,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 8,
+   "n": 100,
+   "worst_anthropic": 1.1633,
+   "worst_openrouter": 0.1111,
+   "anthropic_remaining": 144.485742,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 9,
+   "n": 100,
+   "worst_anthropic": 1.1677,
+   "worst_openrouter": 0.1129,
+   "anthropic_remaining": 143.939918,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 10,
+   "n": 100,
+   "worst_anthropic": 1.1629,
+   "worst_openrouter": 0.1131,
+   "anthropic_remaining": 143.38679,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 11,
+   "n": 100,
+   "worst_anthropic": 1.1889,
+   "worst_openrouter": 0.1305,
+   "anthropic_remaining": 142.831426,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 12,
+   "n": 100,
+   "worst_anthropic": 1.1743,
+   "worst_openrouter": 0.1171,
+   "anthropic_remaining": 142.25279,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 13,
+   "n": 100,
+   "worst_anthropic": 1.1641,
+   "worst_openrouter": 0.1131,
+   "anthropic_remaining": 141.695724,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 14,
+   "n": 100,
+   "worst_anthropic": 1.2192,
+   "worst_openrouter": 0.1485,
+   "anthropic_remaining": 141.136172,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 15,
+   "n": 100,
+   "worst_anthropic": 1.1624,
+   "worst_openrouter": 0.1118,
+   "anthropic_remaining": 140.555122,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 16,
+   "n": 74,
+   "worst_anthropic": 0.8647,
+   "worst_openrouter": 0.0998,
+   "anthropic_remaining": 140.01472,
+   "openrouter_remaining": 30.0
+  }
+ ],
+ "stopped": null
+}
