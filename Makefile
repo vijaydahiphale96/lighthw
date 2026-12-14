@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -190,3 +190,37 @@ search-rerun: dirs ensure-image
 	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.candidates fetch-extra --raw build/search-rerun/raw
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.candidates build --raw build/search-rerun/raw --out build/search-rerun
 	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates compare search/candidates.csv build/search-rerun/candidates.csv --out search/rerun-check.json
+
+# FR-4, edit P11: the pinned slug and its Anthropic list price, from OpenRouter's public catalog (no key).
+screen-model-check: dirs ensure-image
+	docker run --rm $(NET_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen model-check
+
+# Checks that .env holds the key without printing it, and shows both budgets (/key; no model call).
+screen-key-check: dirs ensure-image
+	@docker run --rm $(MODEL_FLAGS) $(IMAGE) python -c 'import os,sys; ok=bool(os.environ.get("OPENROUTER_API_KEY","").strip()); print("OPENROUTER_API_KEY is set" if ok else "OPENROUTER_API_KEY is MISSING"); sys.exit(0 if ok else 1)'
+	@docker run --rm $(MODEL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.budget status
+
+# Edit P2: the 50 pilot candidates (fixed seed; about 5 design papers).
+screen-pilot-sample: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen pilot-sample
+
+# Paid: model calls through Vijay's own key. IDS is a file of cand_ids (or `all`), LABEL names the run.
+# Never run without Vijay's OK in chat for this batch (PRD-03 FR-4, edit P11).
+screen-run: dirs ensure-image
+	@test -n "$(IDS)" -a -n "$(LABEL)" || { echo "usage: make screen-run IDS=screen/pilot-ids.txt LABEL=pilot"; exit 2; }
+	docker run --rm $(MODEL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen run --ids $(IDS) --label $(LABEL) --summary screen/run-$(LABEL).json
+	@$(MAKE) --no-print-directory screen-decisions
+
+screen-decisions: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen decisions
+
+# FR-6, edit P7: the check sheet for Vijay (git-ignored), and the import of his filled-in sheet.
+screen-sheet: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen sheet
+
+screen-import: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen import
+
+# FR-9: screen/included.csv, stage1.csv and agreement.json (after screen-import).
+included: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen included

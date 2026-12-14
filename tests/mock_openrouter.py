@@ -214,7 +214,11 @@ class MockOpenRouter:
                          "choices": [{"index": 0, "delta": {}, "finish_reason": finish,
                                       "native_finish_reason": finish}], "usage": usage}
                 with mock.lock:
-                    mock.generations[gid] = {"id": gid, "total_cost": cost, "provider_name": provider}
+                    mock.generations[gid] = {"id": gid, "total_cost": b.get("fee", 0.0) if kind == "byok" else cost,
+                                             "provider_name": provider, "is_byok": kind == "byok",
+                                             "upstream_inference_cost": cost if kind == "byok" else None,
+                                             "native_tokens_prompt": prompt_tokens,
+                                             "native_tokens_completion": completion_tokens}
                     if kind == "byok":
                         mock.key_usage += b.get("fee", 0.0)
                         mock.byok_usage += cost
