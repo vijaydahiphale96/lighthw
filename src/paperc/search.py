@@ -1,6 +1,8 @@
 """PRD-02 FR-5 and AC-3 (edits E1, E7): the protocol's queries, rendered per source, and a
 count-only runner. PRD-03 extends this module into the full logged search (`make search`).
 
+    python -m paperc.search fetch   --raw DIR --log FILE                      PRD-03 FR-1 (net mode)
+
     python -m paperc.search render  [--queries protocol/queries.yaml]        print rendered queries
     python -m paperc.search count   --out FILE [--raw DIR] [--sources ...]    AC-3 hit counts (net mode)
 
@@ -218,6 +220,102 @@ def count_eprint(q: Query, records: list[dict]) -> dict:
     return {"hits": hits, "scanned": len(inside)}
 
 
+# ----------------------------------------------------------------------------- PRD-03 FR-1: full logged search
+#
+# `python -m paperc.search fetch --raw search/raw --log search/search-log.jsonl` (net mode, no key)
+# keeps every hit (cursor paging), caches every raw response under `raw/`, and appends one
+# `{query_id, source, date, hits, fetched, pages, query}` line per query and source to the log.
+# Parsing and deduplication run afterwards in tool mode (`paperc.candidates`).
+
+OPENALEX_SELECT = ("id,doi,title,display_name,publication_year,type,language,primary_location,locations,"
+                   "ids,abstract_inverted_index,referenced_works,cited_by_count,is_paratext")
+OPENALEX_PER_PAGE = 200
+ARXIV_PAGE = 200
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def fetch_openalex(q: Query, raw: Path) -> dict:
+    """Every OpenAlex hit for the query, cursor-paged, one cached file per page."""
+    y0, y1 = q.years
+    out = raw / "openalex"
+    out.mkdir(parents=True, exist_ok=True)
+    cursor, page, fetched, count = "*", 0, 0, None
+    while cursor:
+        page += 1
+        params = {"filter": f"title_and_abstract.search:{render_openalex(q)},publication_year:{y0}-{y1}",
+                  "per-page": OPENALEX_PER_PAGE, "cursor": cursor, "select": OPENALEX_SELECT}
+        r = net.get("https://api.openalex.org/works", params=params)
+        (out / f"{q.id}-p{page:03d}.json").write_text(r.text)
+        d = r.json()
+        count = d["meta"]["count"]
+        res = d.get("results") or []
+        fetched += len(res)
+        cursor = d["meta"].get("next_cursor") if res else None
+    return {"hits": count, "fetched": fetched, "pages": page}
+
+
+def fetch_arxiv(q: Query, raw: Path) -> dict:
+    out = raw / "arxiv"
+    out.mkdir(parents=True, exist_ok=True)
+    start, page, total, fetched = 0, 0, None, 0
+    while True:
+        page += 1
+        time.sleep(ARXIV_PAUSE)
+        r = net.get("https://export.arxiv.org/api/query",
+                    params={"search_query": render_arxiv(q), "start": start, "max_results": ARXIV_PAGE})
+        (out / f"{q.id}-p{page:03d}.xml").write_text(r.text)
+        m = re.search(r"<opensearch:totalResults[^>]*>(\d+)<", r.text)
+        if not m:
+            raise RuntimeError(f"arXiv gave no totalResults for {q.id}")
+        total = int(m.group(1))
+        n = r.text.count("<entry>")
+        fetched += n
+        start += n
+        if n == 0 or start >= total:
+            break
+    return {"hits": total, "fetched": fetched, "pages": page}
+
+
+def eprint_matches(q: Query, records: list[dict]) -> list[str]:
+    y0, y1 = q.years
+    return [r["id"] for r in records
+            if r["year"] and y0 <= r["year"] <= y1 and local_match(q, r["title"] + " " + r["abstract"])]
+
+
+def fetch_all(qs: list[Query], raw: Path, log: Path, sources=SOURCES) -> int:
+    """Run every query against every source; returns the number of failed (query, source) pairs."""
+    raw.mkdir(parents=True, exist_ok=True)
+    log.parent.mkdir(parents=True, exist_ok=True)
+    records = harvest_eprint(raw / "eprint-oai") if "eprint" in sources else []
+    failed = 0
+    for q in qs:
+        for src in sources:
+            entry = {"query_id": q.id, "source": src, "date": _now(), "query": rendered(q)[src]}
+            try:
+                if src == "openalex":
+                    entry.update(fetch_openalex(q, raw))
+                elif src == "arxiv":
+                    entry.update(fetch_arxiv(q, raw))
+                else:
+                    ids = eprint_matches(q, records)
+                    (raw / "eprint").mkdir(parents=True, exist_ok=True)
+                    (raw / "eprint" / f"{q.id}.json").write_text(json.dumps(ids))
+                    entry.update(hits=len(ids), fetched=len(ids), pages=0, scanned=len(records))
+                if entry["fetched"] != entry["hits"]:
+                    entry["warning"] = f"fetched {entry['fetched']} of {entry['hits']} hits"
+            except Exception as e:      # logged, never skipped silently
+                failed += 1
+                entry.update(hits=None, error=f"{type(e).__name__}: {str(e)[:300]}")
+            with log.open("a") as f:
+                f.write(json.dumps(entry) + "\n")
+            print(f"{q.id:24s} {src:9s} {entry.get('hits')!s:>6} {entry.get('fetched', '')!s:>6} "
+                  f"{entry.get('warning', '')}{entry.get('error', '')}", flush=True)
+    return failed
+
+
 # ----------------------------------------------------------------------------- CLI
 
 def main(argv=None) -> int:
@@ -231,8 +329,16 @@ def main(argv=None) -> int:
     c.add_argument("--sources", nargs="+", default=list(SOURCES), choices=[*SOURCES, "crossref"])
     c.add_argument("--retry-failed", type=Path, help="earlier counts file: rerun only its failed entries; "
                    "the earlier errors are kept in each entry's `earlier_errors`")
+    f = sub.add_parser("fetch", help="PRD-03 FR-1: full logged search (net mode)")
+    f.add_argument("--raw", type=Path, required=True)
+    f.add_argument("--log", type=Path, required=True)
+    f.add_argument("--sources", nargs="+", default=list(SOURCES), choices=list(SOURCES))
     a = ap.parse_args(argv)
     doc, qs = load(a.queries)
+    if a.cmd == "fetch":
+        failed = fetch_all(qs, a.raw, a.log, a.sources)
+        print(f"{len(qs) * len(a.sources)} searches, {failed} failed -> {a.log}")
+        return 1 if failed else 0
     if a.cmd == "render":
         print(yaml.safe_dump({q.id: rendered(q) for q in qs}, sort_keys=False, allow_unicode=True, width=200))
         return 0

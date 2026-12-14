@@ -1,0 +1,19 @@
+# PRD-03 FR-1, edit P3 (Vijay, in chat, Dec 13): design papers looked up again by title.
+# `search` is only a search string sent to OpenAlex and Crossref; `accept_title` is what a fetched
+# record's title must match (similarity >= 0.9) to replace the earlier match. Bibliographic data
+# always comes from the fetched record, never from this file. With no `accept_title`, nothing is
+# accepted automatically: the earlier match is kept and the titles seen are listed for Vijay.
+lookups:
+  PRESENT:
+    search: "PRESENT: An Ultra-Lightweight Block Cipher"
+    accept_title: "PRESENT: An Ultra-Lightweight Block Cipher"
+    why: "not found by PRD-02's fetch"
+  CLEFIA:
+    search: "The 128-Bit Blockcipher CLEFIA"
+    accept_title: "The 128-Bit Blockcipher CLEFIA (Extended Abstract)"
+    exclude_dois: ["10.17487/rfc6114"]
+    why: "PRD-02 matched RFC 6114, not the FSE 2007 paper"
+  LiCi-2:
+    search: "LiCi-2 lightweight block cipher"
+    accept_title: null
+    why: "PRD-02's match doesn't name the cipher in its title"

@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -165,3 +165,28 @@ design-seed: dirs ensure-image
 resynth-candidates: dirs ensure-image
 	@$(TOOL_RUN) python -m paperc.designs report protocol/resynth-seed.json --out build/resynth-candidates.md
 	@cp build/resynth-candidates.md protocol/resynth-candidates.md && echo "protocol/resynth-candidates.md updated"
+
+# ---------------------------------------------------------------------------- PRD-03
+# The search and screening folders are mounted writable only for the targets that write them.
+SEARCH_RW = -v "$(CURDIR)/search":/work/search
+SCREEN_RW = -v "$(CURDIR)/screen":/work/screen -v "$(CURDIR)/budget":/work/budget
+
+# FR-1: every query, every hit, raw responses cached in search/raw/ (git-ignored), log appended
+# (net mode, no key); then the design papers (edit P3) and Crossref abstracts (P4); then FR-2/FR-3.
+search: dirs ensure-image
+	@mkdir -p search/raw
+	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.search fetch --raw search/raw --log search/search-log.jsonl
+	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates fetch-extra --raw search/raw
+	@$(MAKE) --no-print-directory candidates
+
+# FR-2, FR-3, FR-9 (P10): parse the cache, deduplicate, abstracts, primitive type (tool mode).
+candidates: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates build --raw search/raw --out search
+
+# AC-1: rerun the whole search into build/search-rerun the same day and compare the candidates.
+search-rerun: dirs ensure-image
+	@rm -rf build/search-rerun && mkdir -p build/search-rerun/raw && cp -R search/raw/crossref build/search-rerun/raw/ 2>/dev/null || true
+	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.search fetch --raw build/search-rerun/raw --log build/search-rerun/search-log.jsonl
+	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.candidates fetch-extra --raw build/search-rerun/raw
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.candidates build --raw build/search-rerun/raw --out build/search-rerun
+	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates compare search/candidates.csv build/search-rerun/candidates.csv --out search/rerun-check.json
