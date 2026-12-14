@@ -1,25 +1,22 @@
 cand_a,cand_b,similarity,title_a,year_a,title_b,year_b
-c00fdd9d7,ca0816dfa,0.938,An integrated hardware platform for four different lightweight block ciphers,2015,Design of an integrated hardware platform for four different lightweight block ciphers,2015
 c024f31b5,cab25f5f8,same-title,Cryptanalysis of Reduced round SKINNY Block Cipher,2016,Cryptanalysis of Reduced round SKINNY Block Cipher,2018
 c04d5cc6f,c1b753175,0.987,Lightweight and Side-channel Secure 4x4 S-Boxes from Cellular Automata Rules,2018,Lightweight and Side-channel Secure 4 × 4 S-Boxes from Cellular Automata Rules,2018
-c0b46f9b4,c4c637f2d,0.946,Root-Cause Analysis of Power Side-Channel Leaks in RISC-V Cryptographic Implementations,2026,Root-Cause Analysis of ISA-Level Power Side-Channel Leaks in RISC-V Cryptographic Implementations,2026
+c068fd096,cc950d9ed,0.965,SEIF: Augmented Symbolic Execution for Information Flow in Hardware Designs,2023,Augmented Symbolic Execution for Information Flow in Hardware Designs,2023
 c0f54aead,cc7a3de65,0.909,Lightweight MDS Serial-Type Matrices with Minimal Fixed XOR Count,2018,Lightweight MDS Serial-type Matrices with Minimal Fixed XOR Count (Full version),2017
-c16d85680,c70e0a33d,0.901,Performance Optimised Architectures of TinyJambu Cipher for Low Resource IoT Applications,2025,Performance optimised architectures of Piccolo block cipher for low resource IoT applications,2020
 c171eb9e4,c27b429b6,0.938,Enhancing Noc Security Through Encryption: Mitigating Threats from Compromised Networks,2024,NoC Security through Encryption: Mitigating Threats from Compromised Networks,2025
 c1a6f82d6,cf8fb04c4,0.920,An Energy-Efficient Neural Network Accelerator with Improved Protections Against Fault-Attacks,2023,An Energy-Efficient Neural Network Accelerator With Improved Resilience Against Fault Attacks,2024
 c1b09df61,ced749c09,same-title,Truncator: Time-Space Tradeoff of Cryptographic Primitives,2025,Truncator: Time-space Tradeoff of Cryptographic Primitives,2022
-c1b40d1f8,c526c244e,0.908,Side-Channel and Fault Resistant ASCON Implementation: A Detailed Hardware Evaluation,2024,Side-Channel and Fault Resistant ASCON Implementation: A Detailed Hardware Evaluation (Extended Version),2024
 c1c91c500,cf1e9ccc8,same-title,Efficient Low-Latency Masking of Ascon without Fresh Randomness,2023,Efficient Low-Latency Masking of Ascon Without Fresh Randomness,2026
 c20fcf7c0,cca8c4e84,0.951,Hardware Benchmarking of Round 2 Candidates in the NIST Lightweight Cryptography Standardization Process,2021,ASIC Benchmarking of Round 2 Candidates in the NIST Lightweight Cryptography Standardization Process,2021
 c2c72b6b6,cfe92ca24,same-title,BAKSHEESH: Similar Yet Different From GIFT (and ZORRO),2023,BAKSHEESH: Similar Yet Different From GIFT (and ZORRO),2026
 c2d86ff78,c7dbe8a1e,0.989,A Proof of the Beierle-Kranz-Leander’s Conjecture related to Lightweight Multiplication in $F_{2^n}$,2019,A proof of the Beierle–Kranz–Leander conjecture related to lightweight multiplication in $$\mathbb {F}_{2^n}$$,2019
 c30d63286,ce1592554,0.904,Generalized Feistel Ciphers for Efficient Prime Field Masking,2024,Generalized Feistel Ciphers for Efficient Prime Field Masking - Full Version,2024
+c31649bb1,cd16443ee,0.941,ASIST: architectural support for instruction set randomization,2013,On Architectural Support for Instruction Set Randomization,2020
 c3365fa8d,c5fc4ae23,same-title,FOBOS 3: An Open-Source Platform for Side-Channel Analysis and Benchmarking,2023,FOBOS 3: an open-source platform for side-channel analysis and benchmarking,2025
-c5466655a,cbd5469ea,same-title,Analysis and Design of Symmetric Cryptographic Algorithms,2015,Analysis and Design of Symmetric Cryptographic Algorithms,2013
+c34e583b0,ceda4578e,0.952,Enabling 3-share Threshold Implementations for any 4-bit S-box.,2012,Enabling 3-Share Threshold Implementations for all 4-Bit S-Boxes,2014
 c57b815e4,ca92587e6,0.986,A Cube Attack on a Trojan-Compromised Hardware Implementation of Ascon,2021,Cube Attack on a Trojan-Compromised Hardware Implementation of Ascon,2020
 c6b39ecec,cca8c4e84,0.909,ASIC Benchmarking of Round 2 Candidates in the NIST Lightweight Cryptography Standardization Process: (Preliminary Results).,2021,ASIC Benchmarking of Round 2 Candidates in the NIST Lightweight Cryptography Standardization Process,2021
-c847e72f8,cadda093f,0.906,RISC V Based Fault Diagnosis Architecture for Skinny Family of Block Ciphers,2023,Fault diagnosis architecture for SKINNY family of block ciphers,2020
+c6c593525,cab352870,0.927,Impeccable Circuits II,2020,Impeccable Circuits,2019
 c8942afd4,cfc48f103,0.995,ParTI: Towards Combined Hardware Countermeasures against Side-Channeland Fault-Injection Attacks,2016,ParTI – Towards Combined Hardware Countermeasures Against Side-Channel and Fault-Injection Attacks,2016
 c952e1814,cd97971bc,same-title,A Brief Comparison of Simon and Simeck,2017,A Brief Comparison of Simon and Simeck.,2015
 cad9fbc4b,cd6301bea,same-title,A Lightweight Authentication and Encryption Protocol for Secure Communications Between Resource-Limited Devices Without Hardware Modification,2018,A Lightweight Authentication and Encryption Protocol for Secure Communications Between Resource-Limited Devices Without Hardware Modification,2020
-cb3a20e8e,cecffdefc,0.975,A Unified Architecture for AES/PRESENT Ciphers and its Usage in an SoC Environment,2020,A United Architecture For AES/Present Ciphers and Its Usage in a Soc Environment,2024

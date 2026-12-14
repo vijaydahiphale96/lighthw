@@ -1,0 +1,60 @@
+{
+ "links": 41965,
+ "identified": 18272,
+ "duplicates_of_existing": 1371,
+ "duplicates_within": 104,
+ "automation_excluded": {
+  "out-of-years": 2647,
+  "no-keyword-match": 12073
+ },
+ "passed": 2077,
+ "filter": {
+  "years": [
+   2012,
+   2026
+  ],
+  "groups": [
+   [
+    "cipher",
+    "encryption",
+    "cryptography",
+    "cryptographic",
+    "PRESENT",
+    "CLEFIA",
+    "LEA",
+    "HIGHT",
+    "SIMON",
+    "SPECK",
+    "GIFT",
+    "SKINNY",
+    "RECTANGLE",
+    "PRIDE",
+    "PRINCE",
+    "LED",
+    "Midori",
+    "Piccolo",
+    "TWINE",
+    "KATAN",
+    "KTANTAN",
+    "KLEIN",
+    "ANU",
+    "ANU-II",
+    "LiCi",
+    "LiCi-2",
+    "LBlock",
+    "mCrypton",
+    "CRAFT",
+    "Ascon",
+    "block cipher"
+   ],
+   [
+    "FPGA",
+    "ASIC",
+    "hardware",
+    "VLSI",
+    "gate equivalent",
+    "hardware API"
+   ]
+  ]
+ }
+}
