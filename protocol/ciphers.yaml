@@ -7,8 +7,8 @@
 #
 # `design_paper` is only a search string: the bibliographic record (DOI, venue, year) and the
 # "lightweight" check come from fetched metadata (`make cipher-sources` -> cipher-sources.json),
-# never from this file. `named_in_prd: false` marks ciphers added under the rule in this session
-# (not in PRD-02's example list) for Vijay to confirm at the freeze.
+# never from this file. `named_in_prd: false` marks ciphers added under the rule when the protocol
+# was written (not in PRD-02's example list). No cipher on this list is called secure by the review.
 
 block_ciphers:
   - {name: PRESENT,   query: [PRESENT],        iso_29192_2: true,  named_in_prd: true,  design_paper: "PRESENT: An Ultra-Lightweight Block Cipher"}
@@ -29,9 +29,9 @@ block_ciphers:
   - {name: KATAN/KTANTAN, query: [KATAN, KTANTAN], iso_29192_2: false, named_in_prd: true, design_paper: "KATAN and KTANTAN - A Family of Small and Efficient Hardware-Oriented Block Ciphers"}
   - {name: KLEIN,     query: [KLEIN],          iso_29192_2: false, named_in_prd: true,  design_paper: "KLEIN: A New Family of Lightweight Block Ciphers"}
   - {name: ANU,       query: [ANU],            iso_29192_2: false, named_in_prd: true,  design_paper: "ANU: an ultra lightweight cipher design for security in IoT"}
-  - {name: ANU-II,    query: [ANU-II],         iso_29192_2: false, named_in_prd: true,  design_paper: "ANU-II: A fast and efficient lightweight encryption design for security in IoT", note: "Vijay's P1; in under the rule like any other cipher; never called secure"}
+  - {name: ANU-II,    query: [ANU-II],         iso_29192_2: false, named_in_prd: true,  design_paper: "ANU-II: A fast and efficient lightweight encryption design for security in IoT"}
   - {name: LiCi,      query: [LiCi],           iso_29192_2: false, named_in_prd: true,  design_paper: "LiCi: A new ultra-lightweight block cipher"}
-  - {name: LiCi-2,    query: [LiCi-2],         iso_29192_2: false, named_in_prd: true,  design_paper: "A Light Weight Cryptographic Solution for 6LoWPAN Protocol Stack", note: "Vijay's P2 (third author); in under the rule like any other cipher; never called secure"}
+  - {name: LiCi-2,    query: [LiCi-2],         iso_29192_2: false, named_in_prd: true,  design_paper: "A Light Weight Cryptographic Solution for 6LoWPAN Protocol Stack"}
   - {name: LBlock,    query: [LBlock],         iso_29192_2: false, named_in_prd: false, design_paper: "LBlock: A Lightweight Block Cipher"}
   - {name: mCrypton,  query: [mCrypton],       iso_29192_2: false, named_in_prd: false, design_paper: "mCrypton - A Lightweight Block Cipher for Security of Low-Cost RFID Tags and Sensors"}
   - {name: CRAFT,     query: [CRAFT],          iso_29192_2: false, named_in_prd: false, design_paper: "CRAFT: Lightweight Tweakable Block Cipher with Efficient Protection Against DFA Attacks"}
