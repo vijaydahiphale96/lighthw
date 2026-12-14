@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count cipher-sources design-seed resynth-candidates
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-seed resynth-candidates
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -136,6 +136,13 @@ queries: dirs ensure-image
 search-count: dirs ensure-image
 	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.search count \
 	  --out build/query-counts.json --raw build/search-count
+	@cp build/query-counts.json protocol/query-counts.json && echo "protocol/query-counts.json updated"
+
+# Rerun only the counts that failed (e.g. OpenAlex 503), keeping the earlier errors on record.
+search-count-retry: dirs ensure-image
+	@cp protocol/query-counts.json build/query-counts-prev.json
+	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.search count \
+	  --retry-failed build/query-counts-prev.json --out build/query-counts.json --raw build/search-count
 	@cp build/query-counts.json protocol/query-counts.json && echo "protocol/query-counts.json updated"
 
 # PRD-02 FR-2: design-paper metadata and the "lightweight" check per cipher (net mode, no key).

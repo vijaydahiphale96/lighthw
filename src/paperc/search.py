@@ -230,6 +230,8 @@ def main(argv=None) -> int:
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--raw", type=Path)
     c.add_argument("--sources", nargs="+", default=list(SOURCES), choices=SOURCES)
+    c.add_argument("--retry-failed", type=Path, help="earlier counts file: rerun only its failed entries; "
+                   "the earlier errors are kept in each entry's `earlier_errors`")
     a = ap.parse_args(argv)
     doc, qs = load(a.queries)
     if a.cmd == "render":
@@ -237,11 +239,23 @@ def main(argv=None) -> int:
         return 0
 
     when = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    records = harvest_eprint(a.raw / "eprint-oai") if "eprint" in a.sources else []
+    earlier = {}
+    if a.retry_failed:
+        prev = json.loads(a.retry_failed.read_text())
+        earlier = {(e["query_id"], e["source"]): e for e in prev["results"]}
+    need_eprint = "eprint" in a.sources and (not earlier or any(
+        e["source"] == "eprint" and e.get("hits") is None for e in earlier.values()))
+    records = harvest_eprint(a.raw / "eprint-oai") if need_eprint else []
     results, failed = [], 0
     for q in qs:
         for src in a.sources:
+            old = earlier.get((q.id, src))
+            if old is not None and old.get("hits") is not None:
+                results.append(old)
+                continue
             entry = {"query_id": q.id, "source": src, "date": when, "query": rendered(q)[src]}
+            if old is not None:
+                entry["earlier_errors"] = [*old.get("earlier_errors", []), {"date": old["date"], "error": old.get("error")}]
             try:
                 if src == "openalex":
                     entry.update(count_openalex(q, a.raw))
@@ -257,8 +271,9 @@ def main(argv=None) -> int:
             results.append(entry)
             print(f"{q.id:24s} {src:9s} {entry.get('hits')!s:>8}  {entry.get('error', '')}", flush=True)
     a.out.parent.mkdir(parents=True, exist_ok=True)
+    n_eprint = len(records) or (prev.get("eprint_records") if a.retry_failed else 0)
     a.out.write_text(json.dumps({"date": when, "years": list(qs[0].years) if qs else None,
-                                 "eprint_records": len(records), "results": results}, indent=1) + "\n")
+                                 "eprint_records": n_eprint, "results": results}, indent=1) + "\n")
     print(f"{len(results)} counts, {failed} failed -> {a.out}")
     return 1 if failed else 0
 
