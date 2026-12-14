@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count cipher-sources design-seed
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count cipher-sources design-seed resynth-candidates
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -148,3 +148,7 @@ cipher-sources: dirs ensure-image
 design-seed: dirs ensure-image
 	docker run --rm $(NET_FLAGS) $(IMAGE) python -m paperc.designs seed --out build/resynth-seed.json
 	@cp build/resynth-seed.json protocol/resynth-seed.json && echo "protocol/resynth-seed.json updated"
+
+resynth-candidates: dirs ensure-image
+	@$(TOOL_RUN) python -m paperc.designs report protocol/resynth-seed.json --out build/resynth-candidates.md
+	@cp build/resynth-candidates.md protocol/resynth-candidates.md && echo "protocol/resynth-candidates.md updated"

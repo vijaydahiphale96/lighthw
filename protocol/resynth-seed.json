@@ -1,0 +1,1855 @@
+{
+ "date": "2026-12-14T01:18:13Z",
+ "per_query": 5,
+ "searches": [
+  {
+   "primitive_type": "ascon",
+   "term": "Ascon",
+   "language": "Verilog",
+   "query": "\"Ascon\" in:name,description,readme language:Verilog",
+   "total": 109,
+   "items": [
+    {
+     "repo": "IHP-GmbH/TO_Apr2025",
+     "url": "https://github.com/IHP-GmbH/TO_Apr2025",
+     "description": "IHP Open source SG13G2 Tape Out on April 2025 [Testfield T586]",
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 23,
+     "pushed_at": "2026-04-27T08:16:50Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "secworks/ascon",
+     "url": "https://github.com/secworks/ascon",
+     "description": "Verilog implementation of the ASCON lightweight  authenticated encryption and hashing algorithm",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 11,
+     "pushed_at": "2024-11-27T17:33:02Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "aneeshkandi14/ascon-hw-public",
+     "url": "https://github.com/aneeshkandi14/ascon-hw-public",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 26,
+     "pushed_at": "2024-07-03T06:27:54Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "GMUCERG/Ascon",
+     "url": "https://github.com/GMUCERG/Ascon",
+     "description": null,
+     "language": "Verilog",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 7,
+     "pushed_at": "2021-01-30T13:53:06Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "Qtruongk/ASCON_RESEARCH",
+     "url": "https://github.com/Qtruongk/ASCON_RESEARCH",
+     "description": "Ascon - 128 hardware accelerator",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-06-17T03:30:03Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "ascon",
+   "term": "Ascon",
+   "language": "VHDL",
+   "query": "\"Ascon\" in:name,description,readme language:VHDL",
+   "total": 55,
+   "items": [
+    {
+     "repo": "isec-tugraz/ascon_hardware",
+     "url": "https://github.com/isec-tugraz/ascon_hardware",
+     "description": "Hardware implementations of the authenticated encryption design ASCON",
+     "language": "VHDL",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 21,
+     "pushed_at": "2017-08-21T11:53:06Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "isec-tugraz/memsec",
+     "url": "https://github.com/isec-tugraz/memsec",
+     "description": "Framework for building transparent memory encryption and authentication solutions",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 26,
+     "pushed_at": "2018-06-19T07:09:36Z",
+     "default_branch": "develop"
+    },
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "ascon/ascon-hardware-sca",
+     "url": "https://github.com/ascon/ascon-hardware-sca",
+     "description": "NIST LWC Hardware Design of Ascon with Protection against Power Side-Channel Attacks",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 22,
+     "pushed_at": "2023-02-22T09:05:06Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "hgrosz/ascon_dom",
+     "url": "https://github.com/hgrosz/ascon_dom",
+     "description": "DOM Protected hardware Implementations of Ascon variants",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 11,
+     "pushed_at": "2017-06-13T14:21:10Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "PRESENT",
+   "language": "Verilog",
+   "query": "\"PRESENT\" cipher in:name,description,readme language:Verilog",
+   "total": 86,
+   "items": [
+    {
+     "repo": "saiedhk/PresentCryptoEngine",
+     "url": "https://github.com/saiedhk/PresentCryptoEngine",
+     "description": "Present Crypto Engine in Verilog",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 13,
+     "pushed_at": "2016-02-27T06:37:48Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "freecores/present_encryptor",
+     "url": "https://github.com/freecores/present_encryptor",
+     "description": "Present Cipher Encryption Core",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 2,
+     "pushed_at": "2014-07-17T13:42:13Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "BalaDhinesh/Accelerating_Standard_and_Modified_AES128",
+     "url": "https://github.com/BalaDhinesh/Accelerating_Standard_and_Modified_AES128",
+     "description": "Accelerating the AES algorithm on an FPGA and comparing the speedup with both AES and Modified AES algorithms",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 36,
+     "pushed_at": "2021-12-10T18:00:06Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "jinyier/CAD4EM",
+     "url": "https://github.com/jinyier/CAD4EM",
+     "description": "We present our automatic RTL EM side channel toolset.",
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 3,
+     "pushed_at": "2021-06-09T20:49:38Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "lnis-uofu/FPGA_Secured_Bitstream",
+     "url": "https://github.com/lnis-uofu/FPGA_Secured_Bitstream",
+     "description": "eFGPA IP to decode on-the-fly an encrypted bitstream for different configuration protocol",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 8,
+     "pushed_at": "2026-01-10T03:01:32Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "PRESENT",
+   "language": "VHDL",
+   "query": "\"PRESENT\" cipher in:name,description,readme language:VHDL",
+   "total": 46,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "CMemeletzoglou/PRESENT",
+     "url": "https://github.com/CMemeletzoglou/PRESENT",
+     "description": "Implementation of a Cryptographic Coprocessor of the PRESENT Lightweight Block Cipher (supporting encryption and decryption, and both 80-bit and 128-bit keys) and some Hardware Trojans, using VHDL",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 5,
+     "pushed_at": "2023-06-27T08:14:52Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "ThorbenMoos/Cloneless1",
+     "url": "https://github.com/ThorbenMoos/Cloneless1",
+     "description": "Cloneless1 is an open-source tamper-resistant cryptographic ASIC design",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 29,
+     "pushed_at": "2026-07-30T12:54:33Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "emse-sas-lab/SCAbox-ip",
+     "url": "https://github.com/emse-sas-lab/SCAbox-ip",
+     "description": "SCAbox's sensors, storage and target IP cores",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 7,
+     "pushed_at": "2021-03-15T15:32:59Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "KULeuven-COSIC/UnrolledBlockCiphers",
+     "url": "https://github.com/KULeuven-COSIC/UnrolledBlockCiphers",
+     "description": null,
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 10,
+     "pushed_at": "2017-04-18T15:58:28Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "CLEFIA",
+   "language": "Verilog",
+   "query": "\"CLEFIA\" cipher in:name,description,readme language:Verilog",
+   "total": 1,
+   "items": [
+    {
+     "repo": "jeckside/crypto-circuit-records",
+     "url": "https://github.com/jeckside/crypto-circuit-records",
+     "description": "World-record verified Boolean & XOR circuits for NIST MDS linear layers (-3,328 XOR gates, 8 new D_min) and ISO/IEC 18033-3 / 29192-2 S-boxes (CLEFIA, ARIA, SM4, Camellia, AES)",
+     "language": "Verilog",
+     "licence": "NOASSERTION",
+     "licence_class": "unclear",
+     "stars": 1,
+     "pushed_at": "2026-12-13T08:55:05Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "CLEFIA",
+   "language": "VHDL",
+   "query": "\"CLEFIA\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LEA",
+   "language": "Verilog",
+   "query": "\"LEA\" cipher in:name,description,readme language:Verilog",
+   "total": 1,
+   "items": [
+    {
+     "repo": "LadonAl/LEA-FPGA",
+     "url": "https://github.com/LadonAl/LEA-FPGA",
+     "description": "An attempt to make the LEA 128-bit cipher on an FPGA",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2019-06-24T18:53:43Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LEA",
+   "language": "VHDL",
+   "query": "\"LEA\" cipher in:name,description,readme language:VHDL",
+   "total": 2,
+   "items": [
+    {
+     "repo": "Fraunhofer-AISEC/leakres-updatable-SoC",
+     "url": "https://github.com/Fraunhofer-AISEC/leakres-updatable-SoC",
+     "description": "SCA Secure and Updatable Crypto Engines for FPGA SoC Bitstream Decryption",
+     "language": "VHDL",
+     "licence": "GPL-2.0",
+     "licence_class": "copyleft",
+     "stars": 5,
+     "pushed_at": "2020-10-26T10:29:39Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "quytui1612/neorv32_bitmanip",
+     "url": "https://github.com/quytui1612/neorv32_bitmanip",
+     "description": null,
+     "language": "VHDL",
+     "licence": "BSD-3-Clause",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-10-30T08:37:00Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "HIGHT",
+   "language": "Verilog",
+   "query": "\"HIGHT\" cipher in:name,description,readme language:Verilog",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "HIGHT",
+   "language": "VHDL",
+   "query": "\"HIGHT\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "SIMON",
+   "language": "Verilog",
+   "query": "\"SIMON\" cipher in:name,description,readme language:Verilog",
+   "total": 38,
+   "items": [
+    {
+     "repo": "vernamlab/Lightweight-Threshold-Implementations",
+     "url": "https://github.com/vernamlab/Lightweight-Threshold-Implementations",
+     "description": null,
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 7,
+     "pushed_at": "2017-05-11T19:02:45Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "HEADS-UNCC/SimonCipherVerilog",
+     "url": "https://github.com/HEADS-UNCC/SimonCipherVerilog",
+     "description": "Simon Cipher implementation in Verilog",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 6,
+     "pushed_at": "2020-05-18T21:14:59Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "TinyTapeout/tinytapeout-03",
+     "url": "https://github.com/TinyTapeout/tinytapeout-03",
+     "description": null,
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 17,
+     "pushed_at": "2024-03-18T20:40:40Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "Lasya-Hegde/Simon-Digital-Chip",
+     "url": "https://github.com/Lasya-Hegde/Simon-Digital-Chip",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 5,
+     "pushed_at": "2025-09-19T14:18:47Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "ieee-ceda-datc/First-Commercial-Benchmarking-SiemensEDA",
+     "url": "https://github.com/ieee-ceda-datc/First-Commercial-Benchmarking-SiemensEDA",
+     "description": null,
+     "language": "Verilog",
+     "licence": "BSD-3-Clause",
+     "licence_class": "permissive",
+     "stars": 22,
+     "pushed_at": "2025-10-26T20:25:59Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "SIMON",
+   "language": "VHDL",
+   "query": "\"SIMON\" cipher in:name,description,readme language:VHDL",
+   "total": 12,
+   "items": [
+    {
+     "repo": "inmcm/Simon_Speck_Ciphers",
+     "url": "https://github.com/inmcm/Simon_Speck_Ciphers",
+     "description": "Implementations of the Simon and Speck Block Ciphers",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 104,
+     "pushed_at": "2018-07-21T19:07:20Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "samvartaka/simon_vhdl",
+     "url": "https://github.com/samvartaka/simon_vhdl",
+     "description": "VHDL implementations of various architectural designs of the SIMON 64/128 block cipher",
+     "language": "VHDL",
+     "licence": "GPL-2.0",
+     "licence_class": "copyleft",
+     "stars": 10,
+     "pushed_at": "2015-07-24T13:19:01Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "KULeuven-COSIC/UnrolledBlockCiphers",
+     "url": "https://github.com/KULeuven-COSIC/UnrolledBlockCiphers",
+     "description": null,
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 10,
+     "pushed_at": "2017-04-18T15:58:28Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "robertguetzkow/speck-cipher-hardware",
+     "url": "https://github.com/robertguetzkow/speck-cipher-hardware",
+     "description": "Speck cipher implemented in VHDL and Python",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 1,
+     "pushed_at": "2019-04-18T13:00:39Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "SPECK",
+   "language": "Verilog",
+   "query": "\"SPECK\" cipher in:name,description,readme language:Verilog",
+   "total": 14,
+   "items": [
+    {
+     "repo": "OnyxRTL/CipherCore",
+     "url": "https://github.com/OnyxRTL/CipherCore",
+     "description": "cryptographic keystream generators in pure Verilog.",
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 53,
+     "pushed_at": "2026-11-14T05:56:53Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "vernamlab/Lightweight-Threshold-Implementations",
+     "url": "https://github.com/vernamlab/Lightweight-Threshold-Implementations",
+     "description": null,
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 7,
+     "pushed_at": "2017-05-11T19:02:45Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "Lasya-Hegde/Simon-Digital-Chip",
+     "url": "https://github.com/Lasya-Hegde/Simon-Digital-Chip",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 5,
+     "pushed_at": "2025-09-19T14:18:47Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "FlorianFrank/SPECK_Cipher_Verilog",
+     "url": "https://github.com/FlorianFrank/SPECK_Cipher_Verilog",
+     "description": "Variable SPECK cipher implementation in Verilog.",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 3,
+     "pushed_at": "2026-03-25T14:48:18Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AlexGuseinov/lwc-synth-bench",
+     "url": "https://github.com/AlexGuseinov/lwc-synth-bench",
+     "description": "Reproducible synthesis benchmark of GIFT, PRESENT, SIMON and SPECK across Nangate45, sky130, and ASAP7 using Yosys/ABC.",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-10-10T19:28:57Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "SPECK",
+   "language": "VHDL",
+   "query": "\"SPECK\" cipher in:name,description,readme language:VHDL",
+   "total": 8,
+   "items": [
+    {
+     "repo": "inmcm/Simon_Speck_Ciphers",
+     "url": "https://github.com/inmcm/Simon_Speck_Ciphers",
+     "description": "Implementations of the Simon and Speck Block Ciphers",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 104,
+     "pushed_at": "2018-07-21T19:07:20Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "KULeuven-COSIC/UnrolledBlockCiphers",
+     "url": "https://github.com/KULeuven-COSIC/UnrolledBlockCiphers",
+     "description": null,
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 10,
+     "pushed_at": "2017-04-18T15:58:28Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "robertguetzkow/speck-cipher-hardware",
+     "url": "https://github.com/robertguetzkow/speck-cipher-hardware",
+     "description": "Speck cipher implemented in VHDL and Python",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 1,
+     "pushed_at": "2019-04-18T13:00:39Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "markcusRichardson/Speck64-96",
+     "url": "https://github.com/markcusRichardson/Speck64-96",
+     "description": null,
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2025-05-28T19:10:38Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "GIFT",
+   "language": "Verilog",
+   "query": "\"GIFT\" cipher in:name,description,readme language:Verilog",
+   "total": 11,
+   "items": [
+    {
+     "repo": "secworks/gift",
+     "url": "https://github.com/secworks/gift",
+     "description": "Hardware implementation of the GIFT-128 lightweight block cipher",
+     "language": "Verilog",
+     "licence": "BSD-2-Clause",
+     "licence_class": "permissive",
+     "stars": 9,
+     "pushed_at": "2021-08-31T19:59:17Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "YashasManjunath7/cipher",
+     "url": "https://github.com/YashasManjunath7/cipher",
+     "description": "Performance comparision of GIFT and PRESENT ciphers",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2024-09-23T16:11:52Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AlexGuseinov/lwc-synth-bench",
+     "url": "https://github.com/AlexGuseinov/lwc-synth-bench",
+     "description": "Reproducible synthesis benchmark of GIFT, PRESENT, SIMON and SPECK across Nangate45, sky130, and ASAP7 using Yosys/ABC.",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-10-10T19:28:57Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "jakzar/GIFT_cipher",
+     "url": "https://github.com/jakzar/GIFT_cipher",
+     "description": "Verilog implementation of GIFT cipher",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 1,
+     "pushed_at": "2025-06-19T16:57:52Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AlexGuseinov/Dipper-lightweight-cipher",
+     "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-10-10T19:40:12Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "GIFT",
+   "language": "VHDL",
+   "query": "\"GIFT\" cipher in:name,description,readme language:VHDL",
+   "total": 8,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "apoorvajangir123/GIFT",
+     "url": "https://github.com/apoorvajangir123/GIFT",
+     "description": "GIFT-64 lightweight cipher is modeled in software platform using Python.",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 1,
+     "pushed_at": "2021-05-11T06:36:56Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "qantik/The-Area-Latency-Symbiosis",
+     "url": "https://github.com/qantik/The-Area-Latency-Symbiosis",
+     "description": null,
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 1,
+     "pushed_at": "2021-01-29T17:35:50Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "jugal-gandhi/JSC",
+     "url": "https://github.com/jugal-gandhi/JSC",
+     "description": " Reference Hardware Implementations for Lightweight Crypto Architectures",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-07-11T10:22:34Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "elll901/Tubes-Kelompok-17-GIFT-COFB",
+     "url": "https://github.com/elll901/Tubes-Kelompok-17-GIFT-COFB",
+     "description": "Tugas Besar EL2002 - Sistem Digital",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2022-12-22T16:17:06Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "SKINNY",
+   "language": "Verilog",
+   "query": "\"SKINNY\" cipher in:name,description,readme language:Verilog",
+   "total": 7,
+   "items": [
+    {
+     "repo": "TinyTapeout/tinytapeout-03",
+     "url": "https://github.com/TinyTapeout/tinytapeout-03",
+     "description": null,
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 17,
+     "pushed_at": "2024-03-18T20:40:40Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "skhanx86/skinnyCipher",
+     "url": "https://github.com/skhanx86/skinnyCipher",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2024-12-28T17:35:12Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "uclcrypto/aead_modes_leveled_hw",
+     "url": "https://github.com/uclcrypto/aead_modes_leveled_hw",
+     "description": null,
+     "language": "Verilog",
+     "licence": "NOASSERTION",
+     "licence_class": "unclear",
+     "stars": 2,
+     "pushed_at": "2022-07-09T15:51:40Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "mustafa-khairallah/skinny_128_384_plus_sca",
+     "url": "https://github.com/mustafa-khairallah/skinny_128_384_plus_sca",
+     "description": "A collection of my implementations of different countermeasures against the SKINNY-128-384+ tweakable block cipher, part of the the NIST lightweight cryptography standardazation finalist: Romulus.",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2021-11-03T02:21:28Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AlexGuseinov/beyond-individual-components",
+     "url": "https://github.com/AlexGuseinov/beyond-individual-components",
+     "description": "Reproducible CP-SAT and Yosys/ABC framework for studying security\u2013cost interactions between S-boxes and linear layers in lightweight SPN ciphers.",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-09-13T17:41:30Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "SKINNY",
+   "language": "VHDL",
+   "query": "\"SKINNY\" cipher in:name,description,readme language:VHDL",
+   "total": 3,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "Jeff-jpg-gif/skinny-aead-fpga",
+     "url": "https://github.com/Jeff-jpg-gif/skinny-aead-fpga",
+     "description": "Area-efficient FPGA implementation of SKINNY-AEAD block cipher using VHDL",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-04-01T10:39:44Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "qantik/The-Area-Latency-Symbiosis",
+     "url": "https://github.com/qantik/The-Area-Latency-Symbiosis",
+     "description": null,
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 1,
+     "pushed_at": "2021-01-29T17:35:50Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "RECTANGLE",
+   "language": "Verilog",
+   "query": "\"RECTANGLE\" cipher in:name,description,readme language:Verilog",
+   "total": 8,
+   "items": [
+    {
+     "repo": "ybhphoenix/RECTANGLE_HW",
+     "url": "https://github.com/ybhphoenix/RECTANGLE_HW",
+     "description": "Roundbased hardware implementaiton of the RECTANGLE block cipher. There are two versions 80 bit key and 128 bit key.",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 3,
+     "pushed_at": "2015-11-19T09:33:50Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "icy-chidam/Rectangle_Cipher",
+     "url": "https://github.com/icy-chidam/Rectangle_Cipher",
+     "description": null,
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2025-04-16T10:28:51Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "Sourish01/Rectangle_Cipher_Encryption",
+     "url": "https://github.com/Sourish01/Rectangle_Cipher_Encryption",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2025-05-12T05:50:45Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "rahulpbelani/Hybrid_BORON_Lightweight_Cipher",
+     "url": "https://github.com/rahulpbelani/Hybrid_BORON_Lightweight_Cipher",
+     "description": "\u2022 Proposed a hybrid BORON cipher by replacing its original key schedule with those from PRESENT and RECTANGLE  using Verilog HDL.  \u2022 Integrating the PRESENT key schedule reduces area by 20.7%, and power consumption by 8.3%, while integrating  the RECTANGLE key schedule reduces area by 10.5% and power consumption by 3.2%.",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2025-04-28T18:11:55Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AlexGuseinov/beyond-individual-components",
+     "url": "https://github.com/AlexGuseinov/beyond-individual-components",
+     "description": "Reproducible CP-SAT and Yosys/ABC framework for studying security\u2013cost interactions between S-boxes and linear layers in lightweight SPN ciphers.",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-09-13T17:41:30Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "RECTANGLE",
+   "language": "VHDL",
+   "query": "\"RECTANGLE\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "PRIDE",
+   "language": "Verilog",
+   "query": "\"PRIDE\" cipher in:name,description,readme language:Verilog",
+   "total": 1,
+   "items": [
+    {
+     "repo": "TinyTapeout/ttihp25a-magic-fill",
+     "url": "https://github.com/TinyTapeout/ttihp25a-magic-fill",
+     "description": "Experimental fill generation for Tiny Tapeout IHP 25a using Magic VLSI",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2025-03-21T19:42:18Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "PRIDE",
+   "language": "VHDL",
+   "query": "\"PRIDE\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "PRINCE",
+   "language": "Verilog",
+   "query": "\"PRINCE\" cipher in:name,description,readme language:Verilog",
+   "total": 7,
+   "items": [
+    {
+     "repo": "secworks/prince",
+     "url": "https://github.com/secworks/prince",
+     "description": "The Prince lightweight block cipher in Verilog.",
+     "language": "Verilog",
+     "licence": "BSD-2-Clause",
+     "licence_class": "permissive",
+     "stars": 12,
+     "pushed_at": "2026-12-01T19:07:28Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "secworks/gift",
+     "url": "https://github.com/secworks/gift",
+     "description": "Hardware implementation of the GIFT-128 lightweight block cipher",
+     "language": "Verilog",
+     "licence": "BSD-2-Clause",
+     "licence_class": "permissive",
+     "stars": 9,
+     "pushed_at": "2021-08-31T19:59:17Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "secworks/aes_mask",
+     "url": "https://github.com/secworks/aes_mask",
+     "description": "Experimental core for performing masking of AES by generating noise.",
+     "language": "Verilog",
+     "licence": "BSD-2-Clause",
+     "licence_class": "permissive",
+     "stars": 7,
+     "pushed_at": "2021-05-13T15:33:34Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "Saakshi1504/PRINCE-BlockCipher",
+     "url": "https://github.com/Saakshi1504/PRINCE-BlockCipher",
+     "description": "Verilog implementation of the PRINCE lightweight block cipher.",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2025-06-20T18:37:57Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "ChairImpSec/TSMp-OTSM",
+     "url": "https://github.com/ChairImpSec/TSMp-OTSM",
+     "description": "start",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 1,
+     "pushed_at": "2026-01-04T10:54:51Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "PRINCE",
+   "language": "VHDL",
+   "query": "\"PRINCE\" cipher in:name,description,readme language:VHDL",
+   "total": 6,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "huljar/prince-vhdl",
+     "url": "https://github.com/huljar/prince-vhdl",
+     "description": "Implementation of the PRINCE lightweight block cipher in VHDL.",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 8,
+     "pushed_at": "2021-03-05T14:23:53Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "isec-tugraz/memsec",
+     "url": "https://github.com/isec-tugraz/memsec",
+     "description": "Framework for building transparent memory encryption and authentication solutions",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 26,
+     "pushed_at": "2018-06-19T07:09:36Z",
+     "default_branch": "develop"
+    },
+    {
+     "repo": "KULeuven-COSIC/UnrolledBlockCiphers",
+     "url": "https://github.com/KULeuven-COSIC/UnrolledBlockCiphers",
+     "description": null,
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 10,
+     "pushed_at": "2017-04-18T15:58:28Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "Chair-for-Security-Engineering/SPEEDY",
+     "url": "https://github.com/Chair-for-Security-Engineering/SPEEDY",
+     "description": "Code repository for the SPEEDY family of ultra low-latency block ciphers",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 3,
+     "pushed_at": "2021-07-16T10:03:29Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LED",
+   "language": "Verilog",
+   "query": "\"LED\" cipher in:name,description,readme language:Verilog",
+   "total": 74,
+   "items": [
+    {
+     "repo": "michaelehab/AES-Verilog",
+     "url": "https://github.com/michaelehab/AES-Verilog",
+     "description": "Advanced encryption standard (AES128, AES192, AES256) Encryption and Decryption Implementation in Verilog HDL",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 152,
+     "pushed_at": "2022-07-31T19:58:08Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "TinyTapeout/tinytapeout-03",
+     "url": "https://github.com/TinyTapeout/tinytapeout-03",
+     "description": null,
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 17,
+     "pushed_at": "2024-03-18T20:40:40Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AhmedSobhy01/AES-Verilog",
+     "url": "https://github.com/AhmedSobhy01/AES-Verilog",
+     "description": "An implementation of the Advanced Encryption Standard (AES) encryption algorithm using Verilog supporting AES-128, AES-192, and AES-256 encryption/decryption",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 18,
+     "pushed_at": "2025-06-07T11:25:15Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "TinyTapeout/tinytapeout-02",
+     "url": "https://github.com/TinyTapeout/tinytapeout-02",
+     "description": "TinyTapeout-02 submission repository",
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 32,
+     "pushed_at": "2024-03-27T13:52:39Z",
+     "default_branch": "tt02"
+    },
+    {
+     "repo": "no-more-human/FPGA-AntiPeep-CipherLock",
+     "url": "https://github.com/no-more-human/FPGA-AntiPeep-CipherLock",
+     "description": "\u57fa\u4e8e\u56fd\u4ea7\u5b89\u8def EG4S20 FPGA \u4e0e Edge AI \u89c6\u89c9\u9632\u7aa5\u7684\u8f6f\u786c\u5f02\u6784\u667a\u80fd\u5bc6\u7801\u9501\u7cfb\u7edf (2026 FPGA \u7ade\u8d5b)",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 2,
+     "pushed_at": "2026-11-04T01:47:09Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LED",
+   "language": "VHDL",
+   "query": "\"LED\" cipher in:name,description,readme language:VHDL",
+   "total": 33,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "ThorbenMoos/Cloneless1",
+     "url": "https://github.com/ThorbenMoos/Cloneless1",
+     "description": "Cloneless1 is an open-source tamper-resistant cryptographic ASIC design",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 29,
+     "pushed_at": "2026-07-30T12:54:33Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "BitOpenFPGA/Arty-A7-FPGA-Projects",
+     "url": "https://github.com/BitOpenFPGA/Arty-A7-FPGA-Projects",
+     "description": "Various FPGA projects targeting a Digilent Arty FPGA board",
+     "language": null,
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 11,
+     "pushed_at": "2020-10-07T12:04:22Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "aletempiac/DES-cracker",
+     "url": "https://github.com/aletempiac/DES-cracker",
+     "description": "DES cracking machine on FPGA",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 19,
+     "pushed_at": "2019-07-07T09:52:33Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "Fraunhofer-AISEC/leakres-updatable-SoC",
+     "url": "https://github.com/Fraunhofer-AISEC/leakres-updatable-SoC",
+     "description": "SCA Secure and Updatable Crypto Engines for FPGA SoC Bitstream Decryption",
+     "language": "VHDL",
+     "licence": "GPL-2.0",
+     "licence_class": "copyleft",
+     "stars": 5,
+     "pushed_at": "2020-10-26T10:29:39Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "Midori",
+   "language": "Verilog",
+   "query": "\"Midori\" cipher in:name,description,readme language:Verilog",
+   "total": 3,
+   "items": [
+    {
+     "repo": "AlexGuseinov/beyond-individual-components",
+     "url": "https://github.com/AlexGuseinov/beyond-individual-components",
+     "description": "Reproducible CP-SAT and Yosys/ABC framework for studying security\u2013cost interactions between S-boxes and linear layers in lightweight SPN ciphers.",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-09-13T17:41:30Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "md-raz/inv-ced",
+     "url": "https://github.com/md-raz/inv-ced",
+     "description": "Experimental Artifact for \"What Involutional Concurrent Error Detection Cannot See\"",
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-11-11T18:04:28Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AlexGuseinov/Dipper-lightweight-cipher",
+     "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-10-10T19:40:12Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "Midori",
+   "language": "VHDL",
+   "query": "\"Midori\" cipher in:name,description,readme language:VHDL",
+   "total": 3,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "tomirio619/Midori",
+     "url": "https://github.com/tomirio619/Midori",
+     "description": "Python and hardware implementation of Midori 128",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 4,
+     "pushed_at": "2018-07-14T20:47:34Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "Chair-for-Security-Engineering/SPEEDY",
+     "url": "https://github.com/Chair-for-Security-Engineering/SPEEDY",
+     "description": "Code repository for the SPEEDY family of ultra low-latency block ciphers",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 3,
+     "pushed_at": "2021-07-16T10:03:29Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "Piccolo",
+   "language": "Verilog",
+   "query": "\"Piccolo\" cipher in:name,description,readme language:Verilog",
+   "total": 2,
+   "items": [
+    {
+     "repo": "AlexGuseinov/beyond-individual-components",
+     "url": "https://github.com/AlexGuseinov/beyond-individual-components",
+     "description": "Reproducible CP-SAT and Yosys/ABC framework for studying security\u2013cost interactions between S-boxes and linear layers in lightweight SPN ciphers.",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2026-09-13T17:41:30Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "AlexGuseinov/Dipper-lightweight-cipher",
+     "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-10-10T19:40:12Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "Piccolo",
+   "language": "VHDL",
+   "query": "\"Piccolo\" cipher in:name,description,readme language:VHDL",
+   "total": 4,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "nickmilkas/Piccolo_Cipher",
+     "url": "https://github.com/nickmilkas/Piccolo_Cipher",
+     "description": null,
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 1,
+     "pushed_at": "2025-02-25T18:31:23Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "aabotaleb/FPGA-Piccolo-Ultra-weight-block-cipher-Encryption-On-ZYNQ-XC7Z020",
+     "url": "https://github.com/aabotaleb/FPGA-Piccolo-Ultra-weight-block-cipher-Encryption-On-ZYNQ-XC7Z020",
+     "description": null,
+     "language": "VHDL",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 2,
+     "pushed_at": "2018-10-10T20:23:05Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "ApollonAlex/ApollonAlex-HW",
+     "url": "https://github.com/ApollonAlex/ApollonAlex-HW",
+     "description": null,
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-10-17T11:25:20Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "TWINE",
+   "language": "Verilog",
+   "query": "\"TWINE\" cipher in:name,description,readme language:Verilog",
+   "total": 2,
+   "items": [
+    {
+     "repo": "AlexGuseinov/Dipper-lightweight-cipher",
+     "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-10-10T19:40:12Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "nttlinh21/RTL-Design-of-TWINE-80-Block-Cipher-in-Verilog",
+     "url": "https://github.com/nttlinh21/RTL-Design-of-TWINE-80-Block-Cipher-in-Verilog",
+     "description": "This project implements the TWINE-80 lightweight block cipher in Verilog HDL, including both encryption and decryption modules. TWINE is a 64-bit block cipher with support for 80-bit and 128-bit keys, optimized for low-area and low-power applications such as embedded systems and IoT devices.",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2025-06-15T08:22:48Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "TWINE",
+   "language": "VHDL",
+   "query": "\"TWINE\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "KATAN",
+   "language": "Verilog",
+   "query": "\"KATAN\" cipher in:name,description,readme language:Verilog",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "KATAN",
+   "language": "VHDL",
+   "query": "\"KATAN\" cipher in:name,description,readme language:VHDL",
+   "total": 4,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "KULeuven-COSIC/UnrolledBlockCiphers",
+     "url": "https://github.com/KULeuven-COSIC/UnrolledBlockCiphers",
+     "description": null,
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 10,
+     "pushed_at": "2017-04-18T15:58:28Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "asgardee/KATAN16",
+     "url": "https://github.com/asgardee/KATAN16",
+     "description": "A novel KATAN16 cipher implemented through VHDL",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 1,
+     "pushed_at": "2020-04-20T04:43:10Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "ayoubSoussi/QuarkIP",
+     "url": "https://github.com/ayoubSoussi/QuarkIP",
+     "description": "Hardware implementation for the Quark hash functions family written in VHDL.",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 2,
+     "pushed_at": "2020-04-16T09:28:12Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "KLEIN",
+   "language": "Verilog",
+   "query": "\"KLEIN\" cipher in:name,description,readme language:Verilog",
+   "total": 4,
+   "items": [
+    {
+     "repo": "GongZheng/KLEIN",
+     "url": "https://github.com/GongZheng/KLEIN",
+     "description": "The source codes of the KLEIN block cipher",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 3,
+     "pushed_at": "2020-10-25T13:24:58Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "TinyTapeout/tinytapeout-03",
+     "url": "https://github.com/TinyTapeout/tinytapeout-03",
+     "description": null,
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 17,
+     "pushed_at": "2024-03-18T20:40:40Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "TinyTapeout/tinytapeout-02",
+     "url": "https://github.com/TinyTapeout/tinytapeout-02",
+     "description": "TinyTapeout-02 submission repository",
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 32,
+     "pushed_at": "2024-03-27T13:52:39Z",
+     "default_branch": "tt02"
+    },
+    {
+     "repo": "TinyTapeout/tt02-skullart",
+     "url": "https://github.com/TinyTapeout/tt02-skullart",
+     "description": "TinyTapeout 2 with a SkullART slot",
+     "language": "Verilog",
+     "licence": "Apache-2.0",
+     "licence_class": "permissive",
+     "stars": 0,
+     "pushed_at": "2022-12-07T16:47:23Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "KLEIN",
+   "language": "VHDL",
+   "query": "\"KLEIN\" cipher in:name,description,readme language:VHDL",
+   "total": 3,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "emse-sas-lab/SCAbox-ip",
+     "url": "https://github.com/emse-sas-lab/SCAbox-ip",
+     "description": "SCAbox's sensors, storage and target IP cores",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 7,
+     "pushed_at": "2021-03-15T15:32:59Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "huljar/klein-vhdl",
+     "url": "https://github.com/huljar/klein-vhdl",
+     "description": "Implementation of the lightweight block cipher KLEIN in VHDL.",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 2,
+     "pushed_at": "2018-09-07T10:39:07Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "ANU",
+   "language": "Verilog",
+   "query": "\"ANU\" cipher in:name,description,readme language:Verilog",
+   "total": 1,
+   "items": [
+    {
+     "repo": "saiedhk/AnubisCryptoEngine",
+     "url": "https://github.com/saiedhk/AnubisCryptoEngine",
+     "description": "Anubis Crypto Engine in Verilog",
+     "language": "Verilog",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 1,
+     "pushed_at": "2016-02-26T16:46:38Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "ANU",
+   "language": "VHDL",
+   "query": "\"ANU\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "ANU-II",
+   "language": "Verilog",
+   "query": "\"ANU-II\" cipher in:name,description,readme language:Verilog",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "ANU-II",
+   "language": "VHDL",
+   "query": "\"ANU-II\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LiCi",
+   "language": "Verilog",
+   "query": "\"LiCi\" cipher in:name,description,readme language:Verilog",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LiCi",
+   "language": "VHDL",
+   "query": "\"LiCi\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LiCi-2",
+   "language": "Verilog",
+   "query": "\"LiCi-2\" cipher in:name,description,readme language:Verilog",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LiCi-2",
+   "language": "VHDL",
+   "query": "\"LiCi-2\" cipher in:name,description,readme language:VHDL",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LBlock",
+   "language": "Verilog",
+   "query": "\"LBlock\" cipher in:name,description,readme language:Verilog",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "LBlock",
+   "language": "VHDL",
+   "query": "\"LBlock\" cipher in:name,description,readme language:VHDL",
+   "total": 2,
+   "items": [
+    {
+     "repo": "aris-gt/LBlock_HW_Accelerator",
+     "url": "https://github.com/aris-gt/LBlock_HW_Accelerator",
+     "description": "Hardware Implementation of LBlock cryptographic algorithm in VHDL",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2025-10-30T16:29:14Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "vasilis-andreikos/lblock-cipher-fpga",
+     "url": "https://github.com/vasilis-andreikos/lblock-cipher-fpga",
+     "description": "A VHDL implementation of the LBlock cipher using Xilinx Vivado",
+     "language": "VHDL",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-03-14T13:43:44Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "mCrypton",
+   "language": "Verilog",
+   "query": "\"mCrypton\" cipher in:name,description,readme language:Verilog",
+   "total": 0,
+   "items": []
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "mCrypton",
+   "language": "VHDL",
+   "query": "\"mCrypton\" cipher in:name,description,readme language:VHDL",
+   "total": 1,
+   "items": [
+    {
+     "repo": "huljar/mcrypton-vhdl",
+     "url": "https://github.com/huljar/mcrypton-vhdl",
+     "description": "Implementation of the mCrypton lightweight block cipher in VHDL",
+     "language": "VHDL",
+     "licence": "MIT",
+     "licence_class": "permissive",
+     "stars": 1,
+     "pushed_at": "2018-09-07T10:40:15Z",
+     "default_branch": "master"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "CRAFT",
+   "language": "Verilog",
+   "query": "\"CRAFT\" cipher in:name,description,readme language:Verilog",
+   "total": 6,
+   "items": [
+    {
+     "repo": "AlexGuseinov/Dipper-lightweight-cipher",
+     "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-10-10T19:40:12Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "printTanmai/PatchCraft",
+     "url": "https://github.com/printTanmai/PatchCraft",
+     "description": "Framework for reconstructing buggy AES RTL from netlists and applying localized ECO fixes.",
+     "language": "Verilog",
+     "licence": "NOASSERTION",
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-04-28T05:35:46Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "krahul1605/Power-Optimized-FPGA-Implementation-of-ASCON-128",
+     "url": "https://github.com/krahul1605/Power-Optimized-FPGA-Implementation-of-ASCON-128",
+     "description": "A hardware/software implementation of the ASCON-128 authenticated encryption algorithm (NIST Lightweight Cryptography standard) on a Xilinx ZCU104 (Zynq UltraScale+) FPGA, interfaced with an ESP32 for real-time microphone audio capture, encryption, transmission, decryption, and playback.",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-07-15T15:26:39Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "miniCoder6/RV5",
+     "url": "https://github.com/miniCoder6/RV5",
+     "description": null,
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-04-24T12:11:50Z",
+     "default_branch": "main"
+    },
+    {
+     "repo": "shreyxvsh/rv5",
+     "url": "https://github.com/shreyxvsh/rv5",
+     "description": "A complete System-on-Chip (SoC) implementation of a hardware-accelerated fuzzy string search engine built around a from-scratch RV32IMFB RISC-V processor core.",
+     "language": "Verilog",
+     "licence": null,
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-04-24T12:13:05Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "CRAFT",
+   "language": "VHDL",
+   "query": "\"CRAFT\" cipher in:name,description,readme language:VHDL",
+   "total": 2,
+   "items": [
+    {
+     "repo": "hadipourh/CryptoHDL",
+     "url": "https://github.com/hadipourh/CryptoHDL",
+     "description": "A list of VHDL codes implementing cryptographic algorithms",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 30,
+     "pushed_at": "2021-11-29T10:40:55Z",
+     "default_branch": "master"
+    },
+    {
+     "repo": "AHMADALIPARR/NovaDag",
+     "url": "https://github.com/AHMADALIPARR/NovaDag",
+     "description": "RIJNDAEL-uROM verified transformation DAG: custom cipher, nested outer ROM, Racket/Cryptol/SAW verification",
+     "language": "VHDL",
+     "licence": "NOASSERTION",
+     "licence_class": "unclear",
+     "stars": 0,
+     "pushed_at": "2026-11-20T20:24:09Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "QARMA",
+   "language": "Verilog",
+   "query": "\"QARMA\" cipher in:name,description,readme language:Verilog",
+   "total": 1,
+   "items": [
+    {
+     "repo": "secworks/qarma",
+     "url": "https://github.com/secworks/qarma",
+     "description": "Verilog implementation of the lightweight block cipher QARMA",
+     "language": "Verilog",
+     "licence": "BSD-2-Clause",
+     "licence_class": "permissive",
+     "stars": 1,
+     "pushed_at": "2022-05-26T06:55:01Z",
+     "default_branch": "main"
+    }
+   ]
+  },
+  {
+   "primitive_type": "block-cipher",
+   "term": "QARMA",
+   "language": "VHDL",
+   "query": "\"QARMA\" cipher in:name,description,readme language:VHDL",
+   "total": 2,
+   "items": [
+    {
+     "repo": "isec-tugraz/memsec",
+     "url": "https://github.com/isec-tugraz/memsec",
+     "description": "Framework for building transparent memory encryption and authentication solutions",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 26,
+     "pushed_at": "2018-06-19T07:09:36Z",
+     "default_branch": "develop"
+    },
+    {
+     "repo": "Chair-for-Security-Engineering/SPEEDY",
+     "url": "https://github.com/Chair-for-Security-Engineering/SPEEDY",
+     "description": "Code repository for the SPEEDY family of ultra low-latency block ciphers",
+     "language": "VHDL",
+     "licence": "GPL-3.0",
+     "licence_class": "copyleft",
+     "stars": 3,
+     "pushed_at": "2021-07-16T10:03:29Z",
+     "default_branch": "main"
+    }
+   ]
+  }
+ ]
+}
