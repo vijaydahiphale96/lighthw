@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14T01:14:04Z",
+ "date": "2026-12-14T02:53:31Z",
  "iso_29192_2": {
   "url": "https://www.iso.org/standard/78477.html",
   "ok": false,
@@ -22,10 +22,15 @@
     }
    },
    "eprint": null,
+   "openalex": {
+    "error": "RuntimeError: giving up on https://api.openalex.org/works after 8 tries: HTTP 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated l"
+   },
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": true,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": null
   },
   {
    "name": "CLEFIA",
@@ -41,10 +46,21 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": true,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.17487/rfc6114",
+    "eprint": null,
+    "openalex": null,
+    "title": "The 128-Bit Blockcipher CLEFIA",
+    "year": 2011,
+    "venue": ""
+   }
   },
   {
    "name": "LEA",
@@ -60,10 +76,21 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": true,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-319-05149-9_1",
+    "eprint": null,
+    "openalex": null,
+    "title": "LEA: A 128-Bit Block Cipher for Fast Encryption on Common Processors",
+    "year": 2014,
+    "venue": "Lecture Notes in Computer Science Information Security Applications"
+   }
   },
   {
    "name": "HIGHT",
@@ -79,10 +106,21 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/11894063_4",
+    "eprint": null,
+    "openalex": null,
+    "title": "HIGHT: A New Block Cipher Suitable for Low-Resource Device",
+    "year": 2006,
+    "venue": "Lecture Notes in Computer Science Cryptographic Hardware and Embedded Systems - CHES 2006"
+   }
   },
   {
    "name": "SIMON",
@@ -105,13 +143,33 @@
     "sim": 1.0,
     "abstract": "In this paper we propose two families of block ciphers, SIMON and SPECK, each of which comes in a variety of widths and key sizes. While many lightweight block ciphers exist, most were designed to perform well on a single platform and were not meant to provide high performance across a range of devices. The aim of SIMON and SPECK is to fill the need for secure, flexible, and analyzable lightweight block ciphers. Each offers excellent performance on hardware and software platforms, is flexible enough to admit a variety of implementations on a given platform, and is amenable to analysis using existing techniques. Both perform exceptionally well across the full spectrum of lightweight applications, but SIMON is tuned for optimal performance in hardware, and SPECK for optimal performance in software."
    },
+   "openalex": {
+    "openalex": "W3030624396",
+    "doi": null,
+    "title": "The SIMON and SPECK Families of Lightweight Block Ciphers.",
+    "sim": 1.0,
+    "year": 2013,
+    "venue": "IACR Cryptology ePrint Archive",
+    "abstract": ""
+   },
    "lightweight_in": [
+    "openalex title",
     "eprint title",
     "eprint abstract"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in openalex title, eprint title, eprint abstract",
+   "design_paper": {
+    "via": "openalex",
+    "doi": null,
+    "eprint": "2013/404",
+    "openalex": "W3030624396",
+    "title": "The SIMON and SPECK Families of Lightweight Block Ciphers.",
+    "year": 2013,
+    "venue": "IACR Cryptology ePrint Archive"
+   }
   },
   {
    "name": "SPECK",
@@ -134,13 +192,33 @@
     "sim": 1.0,
     "abstract": "In this paper we propose two families of block ciphers, SIMON and SPECK, each of which comes in a variety of widths and key sizes. While many lightweight block ciphers exist, most were designed to perform well on a single platform and were not meant to provide high performance across a range of devices. The aim of SIMON and SPECK is to fill the need for secure, flexible, and analyzable lightweight block ciphers. Each offers excellent performance on hardware and software platforms, is flexible enough to admit a variety of implementations on a given platform, and is amenable to analysis using existing techniques. Both perform exceptionally well across the full spectrum of lightweight applications, but SIMON is tuned for optimal performance in hardware, and SPECK for optimal performance in software."
    },
+   "openalex": {
+    "openalex": "W3030624396",
+    "doi": null,
+    "title": "The SIMON and SPECK Families of Lightweight Block Ciphers.",
+    "sim": 1.0,
+    "year": 2013,
+    "venue": "IACR Cryptology ePrint Archive",
+    "abstract": ""
+   },
    "lightweight_in": [
+    "openalex title",
     "eprint title",
     "eprint abstract"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in openalex title, eprint title, eprint abstract",
+   "design_paper": {
+    "via": "openalex",
+    "doi": null,
+    "eprint": "2013/404",
+    "openalex": "W3030624396",
+    "title": "The SIMON and SPECK Families of Lightweight Block Ciphers.",
+    "year": 2013,
+    "venue": "IACR Cryptology ePrint Archive"
+   }
   },
   {
    "name": "GIFT",
@@ -163,10 +241,29 @@
     "sim": 1.0,
     "abstract": "In this article, we revisit the design strategy of PRESENT, leveraging all the advances provided by the research community in construction and cryptanalysis since its publication, to push the design up to its limits. We obtain an improved version, named GIFT, that provides a much increased efficiency in all domains (smaller and faster), while correcting the well-known weakness of PRESENT with regards to linear hulls. GIFT is a very simple and clean design that outperforms even SIMON or SKINNY for round-based implementations, making it one of the most energy efficient ciphers as of today. It reaches a point where almost the entire implementation area is taken by the storage and the Sboxes, where any cheaper choice of Sbox would lead to a very weak proposal. In essence, GIFT is composed of only Sbox and bit-wiring, but its natural bitslice data flow ensures excellent performances in all scenarios, from area-optimised hardware implementations to very fast software implementation on high-end platforms. We conducted a thorough analysis of our design with regards to state-of-the-art cryptanalysis, and we provide strong bounds with regards to differential/linear attacks."
    },
+   "openalex": {
+    "openalex": "W2741840250",
+    "doi": "10.1007/978-3-319-66787-4_16",
+    "title": "GIFT: A Small Present",
+    "sim": 1.0,
+    "year": 2017,
+    "venue": "Lecture notes in computer science",
+    "abstract": ""
+   },
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "openalex",
+    "doi": "10.1007/978-3-319-66787-4_16",
+    "eprint": "2017/622",
+    "openalex": "W2741840250",
+    "title": "GIFT: A Small Present",
+    "year": 2017,
+    "venue": "Lecture notes in computer science"
+   }
   },
   {
    "name": "SKINNY",
@@ -187,10 +284,21 @@
     "sim": 1.0,
     "abstract": "We present a new tweakable block cipher family SKINNY , whose goal is to compete with NSA recent design SIMON in terms of hardware/software performances, while proving in addition much stronger security guarantees with regards to differential/linear attacks. In particular, unlike SIMON, we are able to provide strong bounds for all versions, and not only in the single-key model, but also in the related-key or related-tweak model. SKINNY has flexible block/key/tweak sizes and can also benefit from very efficient threshold implementations for side-channel protection. Regarding performances, it outperforms all known ciphers for ASIC round-based implementations, while still reaching an extremely small area for serial implementations and a very good efficiency for software and micro-controllers implementations (SKINNY has the smallest total number of AND/OR/XOR gates used for encryption process). Secondly, we present MANTIS, a dedicated variant of SKINNY for low-latency implementations, that constitutes a very efficient solution to the problem of designing a tweakable block cipher for memory encryption. MANTIS basically reuses well understood, previously studied, known components. Yet, by putting those components together in a new fashion, we obtain a competitive cipher to PRINCE in latency and area, while being enhanced with a tweak input."
    },
+   "openalex": null,
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-662-53008-5_5",
+    "eprint": "2016/660",
+    "openalex": null,
+    "title": "The SKINNY Family of Block Ciphers and Its Low-Latency Variant MANTIS",
+    "year": 2016,
+    "venue": "Lecture Notes in Computer Science Advances in Cryptology – CRYPTO 2016"
+   }
   },
   {
    "name": "RECTANGLE",
@@ -211,6 +319,7 @@
     "sim": 1.0,
     "abstract": "In this paper, we propose a new lightweight block cipher named RECTANGLE. The main idea of the design of RECTANGLE is to allow lightweight and fast implementations using bit-slice techniques. RECTANGLE uses an SP-network. The substitution layer consists of 16 4 x 4 S-boxes in parallel. The permutation layer is composed of 3 rotations. As shown in this paper, RECTANGLE offers great performance in both hardware and software environment, which provides enough flexibility for different application scenario. The following are 3 main advantages of RECTANGLE. First, RECTANGLE is extremely hardware-friendly. For the 80-bit key version, a one-cycle-per-round parallel implementation only needs 1600 gates for a throughput of 246 Kbits/sec at 100 KHz clock and an energy efficiency of 3.0 pJ/bit. Second, RECTANGLE achieves a very competitive software speed among the existing lightweight block ciphers due to its bit-slice style. Using 128-bit SSE instructions, a bit-slice implementation of RECTANGLE reaches an average encryption speed of about 3.9 cycles/byte for messages around 3000 bytes. Last, but not least, we propose new design criteria for the RECTANGLE S-box. Due to our careful selection of the S-box and the asymmetric design of the permutation layer, RECTANGLE achieves a very good security-performance tradeoff. Our extensive and deep security analysis shows that the highest number of rounds that we can attack, is 18 (out of 25)."
    },
+   "openalex": null,
    "lightweight_in": [
     "crossref title",
     "eprint title",
@@ -218,7 +327,17 @@
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title, eprint title, eprint abstract",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/s11432-015-5459-7",
+    "eprint": "2014/084",
+    "openalex": null,
+    "title": "RECTANGLE: a bit-slice lightweight block cipher suitable for multiple platforms RECTANGLE: 适合多个平台的比特切片的轻量级分组密码",
+    "year": 2015,
+    "venue": "Science China Information Sciences"
+   }
   },
   {
    "name": "PRIDE",
@@ -233,11 +352,27 @@
     "type": "book-chapter",
     "abstract": ""
    },
-   "eprint": null,
+   "eprint": {
+    "eprint": "2014/453",
+    "title": "Block Ciphers - Focus On The Linear Layer (feat. PRIDE): Full Version",
+    "sim": 1.0,
+    "abstract": "The linear layer is a core component in any substitution-permutation network block cipher. Its design significantly influences both the security and the efficiency of the resulting block cipher. Surprisingly, not many general constructions are known that allow to choose trade-offs between security and efficiency. Especially, when compared to Sboxes, it seems that the linear layer is crucially understudied. In this paper, we propose a general methodology to construct good, sometimes optimal, linear layers allowing for a large variety of trade-offs. We give several instances of our construction and on top underline its value by presenting a new block cipher. PRIDE is optimized for 8-bit micro-controllers and significantly outperforms all academic solutions both in terms of code size and cycle count."
+   },
+   "openalex": null,
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-662-44371-2_4",
+    "eprint": "2014/453",
+    "openalex": null,
+    "title": "Block Ciphers – Focus on the Linear Layer (feat. PRIDE)",
+    "year": 2014,
+    "venue": "Lecture Notes in Computer Science Advances in Cryptology – CRYPTO 2014"
+   }
   },
   {
    "name": "PRINCE",
@@ -255,13 +390,24 @@
    "eprint": {
     "eprint": "2012/529",
     "title": "PRINCE - A Low-latency Block Cipher for Pervasive Computing Applications (Full version)",
-    "sim": 0.915,
+    "sim": 1.0,
     "abstract": "This paper presents a block cipher that is optimized with respect to latency when implemented in hardware. Such ciphers are desirable for many future pervasive applications with real-time security needs. Our cipher, named PRINCE, allows encryption of data within one clock cycle with a very competitive chip area compared to known solutions. The fully unrolled fashion in which such algorithms need to be implemented calls for innovative design choices. The number of rounds must be moderate and rounds must have short delays in hardware. At the same time, the traditional need that a cipher has to be iterative with very similar round functions disappears, an observation that increases the design space for the algorithm. An important further requirement is that realizing decryption and encryption results in minimum additional costs. PRINCE is designed in such a way that the overhead for decryption on top of encryption is negligible. More precisely for our cipher it holds that decryption for one key corresponds to encryption with a related key. This property we refer to as alpha-reflection is of independent interest and we prove its soundness against generic attacks."
    },
+   "openalex": null,
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-642-34961-4_14",
+    "eprint": "2012/529",
+    "openalex": null,
+    "title": "PRINCE – A Low-Latency Block Cipher for Pervasive Computing Applications",
+    "year": 2012,
+    "venue": "Lecture Notes in Computer Science Advances in Cryptology – ASIACRYPT 2012"
+   }
   },
   {
    "name": "LED",
@@ -284,10 +430,29 @@
     "sim": 1.0,
     "abstract": "We present a new block cipher LED. While dedicated to compact hardware implementation, and offering the smallest silicon footprint among comparable block ciphers, the cipher has been designed to simultaneously tackle three additional goals. First, we explore the role of an ultra-light (in fact non-existent) key schedule. Second, we consider the resistance of ciphers, and LED in particular, to related-key attacks: we are able to derive simple yet interesting AES-like security proofs for LED regarding related- or single-key attacks. And third, while we provide a block cipher that is very compact in hardware, we aim to maintain a reasonable performance profile for software implementation."
    },
+   "openalex": {
+    "openalex": "W2141124495",
+    "doi": "10.1007/978-3-642-23951-9_22",
+    "title": "The LED Block Cipher",
+    "sim": 1.0,
+    "year": 2011,
+    "venue": "Lecture notes in computer science",
+    "abstract": ""
+   },
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "openalex",
+    "doi": "10.1007/978-3-642-23951-9_22",
+    "eprint": "2012/600",
+    "openalex": "W2141124495",
+    "title": "The LED Block Cipher",
+    "year": 2011,
+    "venue": "Lecture notes in computer science"
+   }
   },
   {
    "name": "Midori",
@@ -304,11 +469,37 @@
      "abstract": ""
     }
    },
-   "eprint": null,
-   "lightweight_in": [],
+   "eprint": {
+    "eprint": "2015/1142",
+    "title": "Midori: A Block Cipher for Low Energy (Extended Version)",
+    "sim": 1.0,
+    "abstract": "In the past few years, lightweight cryptography has become a popular research discipline with a number of ciphers and hash functions proposed. The designers' focus has been predominantly to minimize the hardware area, while other goals such as low latency have been addressed rather recently only. However, the optimization goal of low energy for block cipher design has not been explicitly addressed so far. At the same time, it is a crucial measure of goodness for an algorithm. Indeed, a cipher optimized with respect to energy has wide applications, especially in constrained environments running on a tight power/energy budget such as medical implants. This paper presents the block cipher Midori that is optimized with respect to the energy consumed by the circuit per bit in encryption or decryption operation. We deliberate on the design choices that lead to low energy consumption in an electrical circuit, and try to optimize each component of the circuit as well as its entire architecture for energy. An added motivation is to make both encryption and decryption functionalities available by small tweak in the circuit that would not incur significant area or energy overheads. We propose two energy-efficient block ciphers Midori128 and Midori64 with block sizes equal to 128 and 64 bits respectively. These ciphers have the added property that a circuit that provides both the functionalities of encryption and decryption can be designed with very little overhead in terms of area and energy. We compare our results with other ciphers with similar characteristics: it was found that the energy consumptions of Midori64 and Midori128 are by far better when compared ciphers like PRINCE and NOEKEON."
+   },
+   "openalex": {
+    "openalex": "W2293947265",
+    "doi": "10.1007/978-3-662-48800-3_17",
+    "title": "Midori: A Block Cipher for Low Energy",
+    "sim": 1.0,
+    "year": 2015,
+    "venue": "Lecture notes in computer science",
+    "abstract": ""
+   },
+   "lightweight_in": [
+    "eprint abstract"
+   ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in eprint abstract",
+   "design_paper": {
+    "via": "openalex",
+    "doi": "10.1007/978-3-662-48800-3_17",
+    "eprint": "2015/1142",
+    "openalex": "W2293947265",
+    "title": "Midori: A Block Cipher for Low Energy",
+    "year": 2015,
+    "venue": "Lecture notes in computer science"
+   }
   },
   {
    "name": "Piccolo",
@@ -324,12 +515,23 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-642-23951-9_23",
+    "eprint": null,
+    "openalex": null,
+    "title": "Piccolo: An Ultra-Lightweight Blockcipher",
+    "year": 2011,
+    "venue": "Lecture Notes in Computer Science Cryptographic Hardware and Embedded Systems – CHES 2011"
+   }
   },
   {
    "name": "TWINE",
@@ -345,12 +547,23 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-642-35999-6_22",
+    "eprint": null,
+    "openalex": null,
+    "title": "$\\textnormal{\\textsc{TWINE}}$: A Lightweight Block Cipher for Multiple Platforms",
+    "year": 2013,
+    "venue": "Lecture Notes in Computer Science Selected Areas in Cryptography"
+   }
   },
   {
    "name": "KATAN/KTANTAN",
@@ -366,10 +579,21 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": false,
+   "inclusion_basis": "named in PRD-02 FR-2; the rule is not confirmed by fetched metadata (ISO page and ePrint PDFs refused automated access); kept by Vijay, Dec 13",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-642-04138-9_20",
+    "eprint": null,
+    "openalex": null,
+    "title": "KATAN and KTANTAN — A Family of Small and Efficient Hardware-Oriented Block Ciphers",
+    "year": 2009,
+    "venue": "Lecture Notes in Computer Science Cryptographic Hardware and Embedded Systems - CHES 2009"
+   }
   },
   {
    "name": "KLEIN",
@@ -385,12 +609,23 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-642-25286-0_1",
+    "eprint": null,
+    "openalex": null,
+    "title": "KLEIN: A New Family of Lightweight Block Ciphers",
+    "year": 2012,
+    "venue": "Lecture Notes in Computer Science RFID. Security and Privacy"
+   }
   },
   {
    "name": "ANU",
@@ -406,13 +641,24 @@
     "abstract": "Abstract This paper proposes an ultra lightweight cipher ANU. ANU is a balanced Feistel‐based network. ANU supports 64 bit plaintext and 128/80 bit key length, and it has total 25 rounds. It needs only 1015 gate equivalents for 128 bit key length that is less as compared with all existing lightweight ciphers. Its memory size is minimal, and power consumption is very less. It needs only 22 mW of dynamic power, while PRESENT cipher consumes 39 mW of power. This paper furnishes the complete security analysis of the ANU cipher design. Our security analysis shows that ANU can attain ample security level against linear and differential cryptanalysis, biclique attack, zero‐correlation attack, and algebraic attack. Biclique cryptanalysis provides maximal data complexity of 2 64 . ANU cipher not only needs less gate equivalents but also it consumes very less power and has less memory requirement. ANU cipher is best suited for applications like Internet of Things. The design of ANU cipher will have a positive impact in the field of lightweight cryptography. Copyright © 2016 John Wiley &amp; Sons, Ltd."
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title",
     "crossref abstract"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title, crossref abstract",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1002/sec.1692",
+    "eprint": null,
+    "openalex": null,
+    "title": "ANU: an ultra lightweight cipher design for security in IoT",
+    "year": 2016,
+    "venue": "Security and Communication Networks"
+   }
   },
   {
    "name": "ANU-II",
@@ -428,12 +674,23 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1109/bid.2017.8336586",
+    "eprint": null,
+    "openalex": null,
+    "title": "ANU-II: A fast and efficient lightweight encryption design for security in IoT",
+    "year": 2017,
+    "venue": "2017 International Conference on Big Data, IoT and Data Science (BID)"
+   }
   },
   {
    "name": "LiCi",
@@ -449,12 +706,23 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1109/etiict.2017.7977007",
+    "eprint": null,
+    "openalex": null,
+    "title": "LiCi: A new ultra-lightweight block cipher",
+    "year": 2017,
+    "venue": "2017 International Conference on Emerging Trends &amp; Innovation in ICT (ICEI)"
+   }
   },
   {
    "name": "LiCi-2",
@@ -470,12 +738,23 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/978-3-030-01177-2_71",
+    "eprint": null,
+    "openalex": null,
+    "title": "A Light Weight Cryptographic Solution for 6LoWPAN Protocol Stack",
+    "year": 2018,
+    "venue": "Advances in Intelligent Systems and Computing Intelligent Computing"
+   }
   },
   {
    "name": "LBlock",
@@ -498,13 +777,33 @@
     "sim": 1.0,
     "abstract": "In this paper, we propose a new lightweight block cipher called LBlock. Similar to many other lightweight block ciphers, the block size of LBlock is 64-bit and the key size is 80-bit. Our security evaluation shows that LBlock can achieve enough security margin against known attacks, such as differential cryptanalysis, linear cryptanalysis, impossible differential cryptanalysis and related-key attacks etc. Furthermore, LBlock can be implemented efficiently not only in hardware environments but also in software platforms such as 8-bit microcontroller. Our hardware implementation of LBlock requires about 1320 GE on 0.18 $\\mu m$ technology with a throughput of 200 Kbps at 100 KHz. The software implementation of LBlock on 8-bit microcontroller requires about 3955 clock cycles to encrypt a plaintext block."
    },
+   "openalex": {
+    "openalex": "W45372631",
+    "doi": "10.1007/978-3-642-21554-4_19",
+    "title": "LBlock: A Lightweight Block Cipher",
+    "sim": 1.0,
+    "year": 2011,
+    "venue": "Lecture notes in computer science",
+    "abstract": ""
+   },
    "lightweight_in": [
+    "openalex title",
     "eprint title",
     "eprint abstract"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in openalex title, eprint title, eprint abstract",
+   "design_paper": {
+    "via": "openalex",
+    "doi": "10.1007/978-3-642-21554-4_19",
+    "eprint": "2011/345",
+    "openalex": "W45372631",
+    "title": "LBlock: A Lightweight Block Cipher",
+    "year": 2011,
+    "venue": "Lecture notes in computer science"
+   }
   },
   {
    "name": "mCrypton",
@@ -520,12 +819,23 @@
     "abstract": ""
    },
    "eprint": null,
+   "openalex": null,
    "lightweight_in": [
     "crossref title"
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.1007/11604938_19",
+    "eprint": null,
+    "openalex": null,
+    "title": "mCrypton – A Lightweight Block Cipher for Security of Low-Cost RFID Tags and Sensors",
+    "year": 2006,
+    "venue": "Lecture Notes in Computer Science Information Security Applications"
+   }
   },
   {
    "name": "CRAFT",
@@ -546,6 +856,7 @@
     "sim": 1.0,
     "abstract": "Traditionally, countermeasures against physical attacks are integrated into the implementation of cryptographic primitives after the algorithms have been designed for achieving a certain level of cryptanalytic security. This picture has been changed by the introduction of PICARO, ZORRO, and FIDES, where efficient protection against Side-Channel Analysis (SCA) attacks has been considered in their design. In this work we present the tweakable block cipher CRAFT: the efficient protection of its implementations against Differential Fault Analysis (DFA) attacks has been one of the main design criteria, while we provide strong bounds for its security in the related-tweak model. Considering the area footprint of round-based hardware implementations, CRAFT outperforms the other lightweight ciphers with the same state and key size. This holds not only for unprotected implementations but also when fault-detection facilities, side-channel protection, and their combination are integrated into the implementation. In addition to supporting a 64-bit tweak, CRAFT has the additional property that the circuit realizing the encryption can support the decryption functionality as well with very little area overhead."
    },
+   "openalex": null,
    "lightweight_in": [
     "crossref title",
     "crossref abstract",
@@ -554,28 +865,17 @@
    ],
    "iso_29192_2_listed": false,
    "iso_29192_2_claimed": false,
-   "rule_confirmed": true
-  },
-  {
-   "name": "QARMA",
-   "named_in_prd": false,
-   "search_title": "The QARMA Block Cipher Family",
-   "crossref": {
-    "rejected_best": {
-     "doi": "10.1007/springerreference_10002",
-     "title": "cipher-block chain mode",
-     "sim": 0.5,
-     "venue": "SpringerReference",
-     "year": null,
-     "type": "reference-entry",
-     "abstract": ""
-    }
-   },
-   "eprint": null,
-   "lightweight_in": [],
-   "iso_29192_2_listed": false,
-   "iso_29192_2_claimed": false,
-   "rule_confirmed": false
+   "rule_confirmed": true,
+   "inclusion_basis": "fetched: 'lightweight' in crossref title, crossref abstract, eprint title, eprint abstract",
+   "design_paper": {
+    "via": "crossref",
+    "doi": "10.46586/tosc.v2019.i1.5-45",
+    "eprint": "2019/210",
+    "openalex": null,
+    "title": "CRAFT: Lightweight Tweakable Block Cipher with Efficient Protection Against DFA Attacks",
+    "year": 2019,
+    "venue": "IACR Transactions on Symmetric Cryptology"
+   }
   }
  ],
  "ascon": {

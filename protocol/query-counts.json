@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14T02:15:04Z",
+ "date": "2026-12-14T02:53:31Z",
  "years": [
   2012,
   2026
@@ -9,42 +9,31 @@
   {
    "query_id": "bc-present",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "(PRESENT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": 6188,
-   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28PRESENT%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
+   "date": "2026-12-14T02:53:31Z",
+   "query": "(\"PRESENT cipher\" OR \"PRESENT block cipher\" OR \"PRESENT-80\" OR \"PRESENT-128\" OR \"lightweight PRESENT\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
+   "hits": 148,
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22PRESENT+cipher%22+OR+%22PRESENT+block+cipher%22+OR+%22PRESENT-80%22+OR+%22PRESENT-128%22+OR+%22lightweight+PRESENT%22%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-present",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "(ti:PRESENT OR abs:PRESENT) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
-   "hits": 563,
-   "url": "https://export.arxiv.org/api/query?search_query=%28ti%3APRESENT+OR+abs%3APRESENT%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
+   "date": "2026-12-14T02:53:31Z",
+   "query": "(ti:\"PRESENT cipher\" OR abs:\"PRESENT cipher\" OR ti:\"PRESENT block cipher\" OR abs:\"PRESENT block cipher\" OR ti:\"PRESENT-80\" OR abs:\"PRESENT-80\" OR ti:\"PRESENT-128\" OR abs:\"PRESENT-128\" OR ti:\"lightweight PRESENT\" OR abs:\"lightweight PRESENT\") AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
+   "hits": 3,
+   "url": "https://export.arxiv.org/api/query?search_query=%28ti%3A%22PRESENT+cipher%22+OR+abs%3A%22PRESENT+cipher%22+OR+ti%3A%22PRESENT+block+cipher%22+OR+abs%3A%22PRESENT+block+cipher%22+OR+ti%3A%22PRESENT-80%22+OR+abs%3A%22PRESENT-80%22+OR+ti%3A%22PRESENT-128%22+OR+abs%3A%22PRESENT-128%22+OR+ti%3A%22lightweight+PRESENT%22+OR+abs%3A%22lightweight+PRESENT%22%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
   },
   {
    "query_id": "bc-present",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "local: (PRESENT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": 470,
+   "date": "2026-12-14T02:53:31Z",
+   "query": "local: (\"PRESENT cipher\" OR \"PRESENT block cipher\" OR \"PRESENT-80\" OR \"PRESENT-128\" OR \"lightweight PRESENT\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
+   "hits": 14,
    "scanned": 23386
-  },
-  {
-   "query_id": "bc-present",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "PRESENT cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 11,
-   "scanned": 2100,
-   "pages": 21,
-   "stop": "stop-rule",
-   "crossref_total": 14163
   },
   {
    "query_id": "bc-clefia",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(CLEFIA) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 51,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28CLEFIA%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -52,7 +41,7 @@
   {
    "query_id": "bc-clefia",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:CLEFIA OR abs:CLEFIA) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ACLEFIA+OR+abs%3ACLEFIA%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -60,40 +49,23 @@
   {
    "query_id": "bc-clefia",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (CLEFIA) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 1,
    "scanned": 23386
   },
   {
-   "query_id": "bc-clefia",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "CLEFIA cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 1,
-   "scanned": 1000,
-   "pages": 10,
-   "stop": "stop-rule",
-   "crossref_total": 13932
-  },
-  {
    "query_id": "bc-lea",
    "source": "openalex",
-   "date": "2026-12-14T02:11:25Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(LEA) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "earlier_errors": [
-    {
-     "date": "2026-12-14T01:10:28Z",
-     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
-    }
-   ],
    "hits": 44,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28LEA%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-lea",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:LEA OR abs:LEA) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ALEA+OR+abs%3ALEA%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -101,40 +73,23 @@
   {
    "query_id": "bc-lea",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (LEA) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 3,
    "scanned": 23386
   },
   {
-   "query_id": "bc-lea",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "LEA cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13950
-  },
-  {
    "query_id": "bc-hight",
    "source": "openalex",
-   "date": "2026-12-14T02:11:25Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(HIGHT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "earlier_errors": [
-    {
-     "date": "2026-12-14T01:10:28Z",
-     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
-    }
-   ],
    "hits": 35,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28HIGHT%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-hight",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:HIGHT OR abs:HIGHT) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AHIGHT+OR+abs%3AHIGHT%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -142,40 +97,23 @@
   {
    "query_id": "bc-hight",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (HIGHT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 0,
    "scanned": 23386
   },
   {
-   "query_id": "bc-hight",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "HIGHT cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13934
-  },
-  {
    "query_id": "bc-simon",
    "source": "openalex",
-   "date": "2026-12-14T02:11:25Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(SIMON) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "earlier_errors": [
-    {
-     "date": "2026-12-14T01:10:28Z",
-     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 503: {\"error\":\"Search temporarily unavailable\",\"message\":\"Anonymous search is paused while the search cluster recovers from heavy load. Please retry shortly, or use a free API key for uninterrupted access:"
-    }
-   ],
    "hits": 202,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28SIMON%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-simon",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:SIMON OR abs:SIMON) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 7,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ASIMON+OR+abs%3ASIMON%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -183,26 +121,15 @@
   {
    "query_id": "bc-simon",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (SIMON) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 23,
    "scanned": 23386
   },
   {
-   "query_id": "bc-simon",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "SIMON cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 14126
-  },
-  {
    "query_id": "bc-speck",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(SPECK) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 159,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28SPECK%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -210,7 +137,7 @@
   {
    "query_id": "bc-speck",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:SPECK OR abs:SPECK) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 4,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ASPECK+OR+abs%3ASPECK%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -218,26 +145,15 @@
   {
    "query_id": "bc-speck",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (SPECK) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 14,
    "scanned": 23386
   },
   {
-   "query_id": "bc-speck",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "SPECK cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13964
-  },
-  {
    "query_id": "bc-gift",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(GIFT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 73,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28GIFT%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -245,7 +161,7 @@
   {
    "query_id": "bc-gift",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:GIFT OR abs:GIFT) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AGIFT+OR+abs%3AGIFT%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -253,26 +169,15 @@
   {
    "query_id": "bc-gift",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (GIFT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 11,
    "scanned": 23386
   },
   {
-   "query_id": "bc-gift",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "GIFT cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13948
-  },
-  {
    "query_id": "bc-skinny",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(SKINNY) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 57,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28SKINNY%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -280,7 +185,7 @@
   {
    "query_id": "bc-skinny",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:SKINNY OR abs:SKINNY) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ASKINNY+OR+abs%3ASKINNY%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -288,26 +193,15 @@
   {
    "query_id": "bc-skinny",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (SKINNY) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 20,
    "scanned": 23386
   },
   {
-   "query_id": "bc-skinny",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "SKINNY cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13927
-  },
-  {
    "query_id": "bc-rectangle",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(RECTANGLE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 36,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28RECTANGLE%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -315,7 +209,7 @@
   {
    "query_id": "bc-rectangle",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:RECTANGLE OR abs:RECTANGLE) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ARECTANGLE+OR+abs%3ARECTANGLE%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -323,26 +217,15 @@
   {
    "query_id": "bc-rectangle",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (RECTANGLE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 5,
    "scanned": 23386
   },
   {
-   "query_id": "bc-rectangle",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "RECTANGLE cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13954
-  },
-  {
    "query_id": "bc-pride",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(PRIDE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 14,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28PRIDE%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -350,7 +233,7 @@
   {
    "query_id": "bc-pride",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:PRIDE OR abs:PRIDE) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3APRIDE+OR+abs%3APRIDE%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -358,26 +241,15 @@
   {
    "query_id": "bc-pride",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (PRIDE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 1,
    "scanned": 23386
   },
   {
-   "query_id": "bc-pride",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "PRIDE cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 494,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13917
-  },
-  {
    "query_id": "bc-prince",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(PRINCE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 97,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28PRINCE%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -385,7 +257,7 @@
   {
    "query_id": "bc-prince",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:PRINCE OR abs:PRINCE) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3APRINCE+OR+abs%3APRINCE%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -393,71 +265,39 @@
   {
    "query_id": "bc-prince",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (PRINCE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 25,
    "scanned": 23386
   },
   {
-   "query_id": "bc-prince",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "PRINCE cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13995
-  },
-  {
    "query_id": "bc-led",
    "source": "openalex",
-   "date": "2026-12-14T02:15:04Z",
-   "query": "(LED) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "earlier_errors": [
-    {
-     "date": "2026-12-14T01:10:28Z",
-     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 35s, or use a free API key for uninterrupted acc"
-    },
-    {
-     "date": "2026-12-14T02:11:25Z",
-     "error": "RuntimeError: giving up on https://api.openalex.org/works after 6 tries: HTTP 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 30s, or use a free API key for uninterrupted acc"
-    }
-   ],
-   "hits": 536,
-   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28LED%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
+   "date": "2026-12-14T02:53:31Z",
+   "query": "(\"LED cipher\" OR \"LED block cipher\" OR \"LED-64\" OR \"LED-128\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
+   "hits": 31,
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22LED+cipher%22+OR+%22LED+block+cipher%22+OR+%22LED-64%22+OR+%22LED-128%22%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
   },
   {
    "query_id": "bc-led",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "(ti:LED OR abs:LED) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
-   "hits": 18,
-   "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ALED+OR+abs%3ALED%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
+   "date": "2026-12-14T02:53:31Z",
+   "query": "(ti:\"LED cipher\" OR abs:\"LED cipher\" OR ti:\"LED block cipher\" OR abs:\"LED block cipher\" OR ti:\"LED-64\" OR abs:\"LED-64\" OR ti:\"LED-128\" OR abs:\"LED-128\") AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
+   "hits": 0,
+   "url": "https://export.arxiv.org/api/query?search_query=%28ti%3A%22LED+cipher%22+OR+abs%3A%22LED+cipher%22+OR+ti%3A%22LED+block+cipher%22+OR+abs%3A%22LED+block+cipher%22+OR+ti%3A%22LED-64%22+OR+abs%3A%22LED-64%22+OR+ti%3A%22LED-128%22+OR+abs%3A%22LED-128%22%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
   },
   {
    "query_id": "bc-led",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "local: (LED) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": 29,
+   "date": "2026-12-14T02:53:31Z",
+   "query": "local: (\"LED cipher\" OR \"LED block cipher\" OR \"LED-64\" OR \"LED-128\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
+   "hits": 3,
    "scanned": 23386
-  },
-  {
-   "query_id": "bc-led",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "LED cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13751
   },
   {
    "query_id": "bc-midori",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(Midori) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 47,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28Midori%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -465,7 +305,7 @@
   {
    "query_id": "bc-midori",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:Midori OR abs:Midori) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AMidori+OR+abs%3AMidori%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -473,26 +313,15 @@
   {
    "query_id": "bc-midori",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (Midori) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 10,
    "scanned": 23386
   },
   {
-   "query_id": "bc-midori",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "Midori cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13924
-  },
-  {
    "query_id": "bc-piccolo",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(Piccolo) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 35,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28Piccolo%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -500,7 +329,7 @@
   {
    "query_id": "bc-piccolo",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:Piccolo OR abs:Piccolo) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 1,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3APiccolo+OR+abs%3APiccolo%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -508,26 +337,15 @@
   {
    "query_id": "bc-piccolo",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (Piccolo) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 1,
    "scanned": 23386
   },
   {
-   "query_id": "bc-piccolo",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "Piccolo cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13951
-  },
-  {
    "query_id": "bc-twine",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(TWINE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 34,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28TWINE%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -535,7 +353,7 @@
   {
    "query_id": "bc-twine",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:TWINE OR abs:TWINE) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ATWINE+OR+abs%3ATWINE%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -543,26 +361,15 @@
   {
    "query_id": "bc-twine",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (TWINE) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 2,
    "scanned": 23386
   },
   {
-   "query_id": "bc-twine",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "TWINE cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13928
-  },
-  {
    "query_id": "bc-katan-ktantan",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(KATAN OR KTANTAN) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 26,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28KATAN+OR+KTANTAN%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -570,7 +377,7 @@
   {
    "query_id": "bc-katan-ktantan",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:KATAN OR abs:KATAN OR ti:KTANTAN OR abs:KTANTAN) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 3,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AKATAN+OR+abs%3AKATAN+OR+ti%3AKTANTAN+OR+abs%3AKTANTAN%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -578,26 +385,15 @@
   {
    "query_id": "bc-katan-ktantan",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (KATAN OR KTANTAN) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 2,
    "scanned": 23386
   },
   {
-   "query_id": "bc-katan-ktantan",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "KATAN KTANTAN cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13916
-  },
-  {
    "query_id": "bc-klein",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(KLEIN) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 36,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28KLEIN%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -605,7 +401,7 @@
   {
    "query_id": "bc-klein",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:KLEIN OR abs:KLEIN) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AKLEIN+OR+abs%3AKLEIN%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -613,26 +409,15 @@
   {
    "query_id": "bc-klein",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (KLEIN) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 2,
    "scanned": 23386
   },
   {
-   "query_id": "bc-klein",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "KLEIN cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 14033
-  },
-  {
    "query_id": "bc-anu",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ANU) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 13,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28ANU%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -640,7 +425,7 @@
   {
    "query_id": "bc-anu",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:ANU OR abs:ANU) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AANU+OR+abs%3AANU%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -648,26 +433,15 @@
   {
    "query_id": "bc-anu",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (ANU) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 0,
    "scanned": 23386
   },
   {
-   "query_id": "bc-anu",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "ANU cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13930
-  },
-  {
    "query_id": "bc-anu-ii",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(\"ANU-II\") AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 4,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22ANU-II%22%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -675,7 +449,7 @@
   {
    "query_id": "bc-anu-ii",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:\"ANU-II\" OR abs:\"ANU-II\") AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3A%22ANU-II%22+OR+abs%3A%22ANU-II%22%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -683,26 +457,15 @@
   {
    "query_id": "bc-anu-ii",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (\"ANU-II\") AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 0,
    "scanned": 23386
   },
   {
-   "query_id": "bc-anu-ii",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "ANU-II cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 499,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 16886
-  },
-  {
    "query_id": "bc-lici",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(LiCi) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 7,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28LiCi%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -710,7 +473,7 @@
   {
    "query_id": "bc-lici",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:LiCi OR abs:LiCi) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 1,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ALiCi+OR+abs%3ALiCi%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -718,26 +481,15 @@
   {
    "query_id": "bc-lici",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (LiCi) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 0,
    "scanned": 23386
   },
   {
-   "query_id": "bc-lici",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "LiCi cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13915
-  },
-  {
    "query_id": "bc-lici-2",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(\"LiCi-2\") AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 2,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22LiCi-2%22%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -745,7 +497,7 @@
   {
    "query_id": "bc-lici-2",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:\"LiCi-2\" OR abs:\"LiCi-2\") AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3A%22LiCi-2%22+OR+abs%3A%22LiCi-2%22%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -753,26 +505,15 @@
   {
    "query_id": "bc-lici-2",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (\"LiCi-2\") AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 0,
    "scanned": 23386
   },
   {
-   "query_id": "bc-lici-2",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "LiCi-2 cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13915
-  },
-  {
    "query_id": "bc-lblock",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(LBlock) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 33,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28LBlock%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -780,7 +521,7 @@
   {
    "query_id": "bc-lblock",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:LBlock OR abs:LBlock) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ALBlock+OR+abs%3ALBlock%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -788,26 +529,15 @@
   {
    "query_id": "bc-lblock",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (LBlock) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 1,
    "scanned": 23386
   },
   {
-   "query_id": "bc-lblock",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "LBlock cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13927
-  },
-  {
    "query_id": "bc-mcrypton",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(mCrypton) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 9,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28mCrypton%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -815,7 +545,7 @@
   {
    "query_id": "bc-mcrypton",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:mCrypton OR abs:mCrypton) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 0,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AmCrypton+OR+abs%3AmCrypton%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -823,26 +553,15 @@
   {
    "query_id": "bc-mcrypton",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (mCrypton) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 0,
    "scanned": 23386
   },
   {
-   "query_id": "bc-mcrypton",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "mCrypton cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 1,
-   "scanned": 996,
-   "pages": 10,
-   "stop": "stop-rule",
-   "crossref_total": 13912
-  },
-  {
    "query_id": "bc-craft",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(CRAFT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 75,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28CRAFT%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -850,7 +569,7 @@
   {
    "query_id": "bc-craft",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:CRAFT OR abs:CRAFT) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 5,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3ACRAFT+OR+abs%3ACRAFT%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -858,61 +577,15 @@
   {
    "query_id": "bc-craft",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (CRAFT) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 4,
    "scanned": 23386
   },
   {
-   "query_id": "bc-craft",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "CRAFT cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13930
-  },
-  {
-   "query_id": "bc-qarma",
-   "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "(QARMA) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": 15,
-   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28QARMA%29+AND+%28cipher+OR+encryption+OR+cryptography+OR+cryptographic%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
-  },
-  {
-   "query_id": "bc-qarma",
-   "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "(ti:QARMA OR abs:QARMA) AND (ti:cipher OR abs:cipher OR ti:encryption OR abs:encryption OR ti:cryptography OR abs:cryptography OR ti:cryptographic OR abs:cryptographic) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
-   "hits": 1,
-   "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AQARMA+OR+abs%3AQARMA%29+AND+%28ti%3Acipher+OR+abs%3Acipher+OR+ti%3Aencryption+OR+abs%3Aencryption+OR+ti%3Acryptography+OR+abs%3Acryptography+OR+ti%3Acryptographic+OR+abs%3Acryptographic%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
-  },
-  {
-   "query_id": "bc-qarma",
-   "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "local: (QARMA) AND (cipher OR encryption OR cryptography OR cryptographic) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
-   "hits": 2,
-   "scanned": 23386
-  },
-  {
-   "query_id": "bc-qarma",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "QARMA cipher encryption cryptography cryptographic FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 13912
-  },
-  {
    "query_id": "generic-lwbc",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(\"lightweight block cipher\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 508,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22lightweight+block+cipher%22%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -920,7 +593,7 @@
   {
    "query_id": "generic-lwbc",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:\"lightweight block cipher\" OR abs:\"lightweight block cipher\") AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 6,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3A%22lightweight+block+cipher%22+OR+abs%3A%22lightweight+block+cipher%22%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -928,26 +601,15 @@
   {
    "query_id": "generic-lwbc",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (\"lightweight block cipher\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 38,
    "scanned": 23386
   },
   {
-   "query_id": "generic-lwbc",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "lightweight block cipher FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 493,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 418545
-  },
-  {
    "query_id": "generic-lwc",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(\"lightweight cryptography\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 1042,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22lightweight+cryptography%22%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -955,7 +617,7 @@
   {
    "query_id": "generic-lwc",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:\"lightweight cryptography\" OR abs:\"lightweight cryptography\") AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 19,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3A%22lightweight+cryptography%22+OR+abs%3A%22lightweight+cryptography%22%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -963,26 +625,15 @@
   {
    "query_id": "generic-lwc",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (\"lightweight cryptography\") AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\")",
    "hits": 43,
    "scanned": 23386
   },
   {
-   "query_id": "generic-lwc",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "lightweight cryptography FPGA ASIC hardware VLSI gate equivalent",
-   "hits": 0,
-   "scanned": 498,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 307702
-  },
-  {
    "query_id": "ascon",
    "source": "openalex",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(Ascon) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\" OR \"hardware API\")",
    "hits": 318,
    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28Ascon%29+AND+%28FPGA+OR+ASIC+OR+hardware+OR+VLSI+OR+%22gate+equivalent%22+OR+%22hardware+API%22%29%2Cpublication_year%3A2012-2026&per-page=1"
@@ -990,7 +641,7 @@
   {
    "query_id": "ascon",
    "source": "arxiv",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "(ti:Ascon OR abs:Ascon) AND (ti:FPGA OR abs:FPGA OR ti:ASIC OR abs:ASIC OR ti:hardware OR abs:hardware OR ti:VLSI OR abs:VLSI OR ti:\"gate equivalent\" OR abs:\"gate equivalent\" OR ti:\"hardware API\" OR abs:\"hardware API\") AND submittedDate:[201201010000 TO 202612312359]",
    "hits": 8,
    "url": "https://export.arxiv.org/api/query?search_query=%28ti%3AAscon+OR+abs%3AAscon%29+AND+%28ti%3AFPGA+OR+abs%3AFPGA+OR+ti%3AASIC+OR+abs%3AASIC+OR+ti%3Ahardware+OR+abs%3Ahardware+OR+ti%3AVLSI+OR+abs%3AVLSI+OR+ti%3A%22gate+equivalent%22+OR+abs%3A%22gate+equivalent%22+OR+ti%3A%22hardware+API%22+OR+abs%3A%22hardware+API%22%29+AND+submittedDate%3A%5B201201010000+TO+202612312359%5D&max_results=1"
@@ -998,21 +649,10 @@
   {
    "query_id": "ascon",
    "source": "eprint",
-   "date": "2026-12-14T01:10:28Z",
+   "date": "2026-12-14T02:53:31Z",
    "query": "local: (Ascon) AND (FPGA OR ASIC OR hardware OR VLSI OR \"gate equivalent\" OR \"hardware API\")",
    "hits": 30,
    "scanned": 23386
-  },
-  {
-   "query_id": "ascon",
-   "source": "crossref",
-   "date": "2026-12-14T01:10:28Z",
-   "query": "Ascon FPGA ASIC hardware VLSI gate equivalent hardware API",
-   "hits": 0,
-   "scanned": 500,
-   "pages": 5,
-   "stop": "stop-rule",
-   "crossref_total": 223747
   }
  ]
 }
