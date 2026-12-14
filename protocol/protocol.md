@@ -9,6 +9,7 @@ of this file and the following:
 |---|---|
 | [`ciphers.yaml`](ciphers.yaml) | The in-scope primitives |
 | [`cipher-sources.json`](cipher-sources.json) | The fetched source for each primitive |
+| [`design-papers.csv`](design-papers.csv) | The design papers added whatever their year (FR-3c) |
 | [`queries.yaml`](queries.yaml) | The search queries |
 | [`queries-rendered.yaml`](queries-rendered.yaml) | The queries written out in full per source |
 | [`query-counts.json`](query-counts.json) | The AC-3 hit counts |
@@ -84,12 +85,18 @@ included. They form a separate, flagged category and are never compared with unp
 - software-only and microcontroller results;
 - fault-attack and side-channel-attack papers with no new implementation result;
 - duplicate versions of the same work: the most complete is kept, and the others are recorded;
-- manuscripts a member of the review team reviewed for a journal, matched against the git-ignored
-  `.reviewed-titles.txt` before any model sees a candidate (FR-6c). *Pending decisions D1 and D2:
-  which manuscripts the list covers, and whether published versions are excluded too.*
+- the confidential copy of a manuscript that a member of the review team reviewed for a journal:
+  the reviewer's files, emails and review-system pages. A public version (published, or posted as a
+  preprint) is a paper like any other, found only through the logged searches.
 
-*Pending decision D3:* whether each in-scope cipher's design paper is included whatever its year,
-as the pre-2012 baseline (for example PRESENT, 2007).
+**Design papers (FR-3c):** the design paper of each in-scope block cipher is a candidate whatever its
+year, as the baseline result, if it otherwise meets the inclusion rule. This covers the pre-2012
+papers that introduced PRESENT, CLEFIA, HIGHT, KATAN/KTANTAN, LED, Piccolo, LBlock and mCrypton.
+- The list, [`design-papers.csv`](design-papers.csv), comes from fetched metadata.
+- These papers are added as candidates with `source: design-paper`, and PRISMA counts them as
+  "other sources".
+- A design paper the fetch didn't find is looked up again in PRD-03, and reported if it is still
+  not found.
 
 ## 4. Search (FR-5)
 
@@ -130,7 +137,7 @@ There are two stages: titles and abstracts (PRD-03), then full texts (PRD-04). E
 | Decision | Reason codes |
 |---|---|
 | include | `in-scope` |
-| exclude | `out-of-scope-primitive`, `software-only`, `no-numbers`, `no-implementation`, `not-a-paper`, `out-of-years`, `not-english`, `duplicate`, `reviewed-manuscript`, `other: <text>` |
+| exclude | `out-of-scope-primitive`, `software-only`, `no-numbers`, `no-implementation`, `not-a-paper`, `out-of-years`, `not-english`, `duplicate`, `other: <text>` |
 | maybe | `no-abstract`, `unclear` |
 
 The title-and-abstract prompt is [`../prompts/screen.md`](../prompts/screen.md), and it is part of

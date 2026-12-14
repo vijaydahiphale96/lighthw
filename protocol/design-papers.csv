@@ -1,0 +1,25 @@
+cipher,via,doi,eprint,openalex,year,venue,title
+PRESENT,not-found,,,,,,
+CLEFIA,crossref,10.17487/rfc6114,,,2011,,The 128-Bit Blockcipher CLEFIA
+LEA,crossref,10.1007/978-3-319-05149-9_1,,,2014,Lecture Notes in Computer Science Information Security Applications,LEA: A 128-Bit Block Cipher for Fast Encryption on Common Processors
+HIGHT,crossref,10.1007/11894063_4,,,2006,Lecture Notes in Computer Science Cryptographic Hardware and Embedded Systems - CHES 2006,HIGHT: A New Block Cipher Suitable for Low-Resource Device
+SIMON,openalex,,2013/404,W3030624396,2013,IACR Cryptology ePrint Archive,The SIMON and SPECK Families of Lightweight Block Ciphers.
+SPECK,openalex,,2013/404,W3030624396,2013,IACR Cryptology ePrint Archive,The SIMON and SPECK Families of Lightweight Block Ciphers.
+GIFT,openalex,10.1007/978-3-319-66787-4_16,2017/622,W2741840250,2017,Lecture notes in computer science,GIFT: A Small Present
+SKINNY,crossref,10.1007/978-3-662-53008-5_5,2016/660,,2016,Lecture Notes in Computer Science Advances in Cryptology – CRYPTO 2016,The SKINNY Family of Block Ciphers and Its Low-Latency Variant MANTIS
+RECTANGLE,crossref,10.1007/s11432-015-5459-7,2014/084,,2015,Science China Information Sciences,RECTANGLE: a bit-slice lightweight block cipher suitable for multiple platforms RECTANGLE: 适合多个平台的比特切片的轻量级分组密码
+PRIDE,crossref,10.1007/978-3-662-44371-2_4,2014/453,,2014,Lecture Notes in Computer Science Advances in Cryptology – CRYPTO 2014,Block Ciphers – Focus on the Linear Layer (feat. PRIDE)
+PRINCE,crossref,10.1007/978-3-642-34961-4_14,2012/529,,2012,Lecture Notes in Computer Science Advances in Cryptology – ASIACRYPT 2012,PRINCE – A Low-Latency Block Cipher for Pervasive Computing Applications
+LED,openalex,10.1007/978-3-642-23951-9_22,2012/600,W2141124495,2011,Lecture notes in computer science,The LED Block Cipher
+Midori,openalex,10.1007/978-3-662-48800-3_17,2015/1142,W2293947265,2015,Lecture notes in computer science,Midori: A Block Cipher for Low Energy
+Piccolo,crossref,10.1007/978-3-642-23951-9_23,,,2011,Lecture Notes in Computer Science Cryptographic Hardware and Embedded Systems – CHES 2011,Piccolo: An Ultra-Lightweight Blockcipher
+TWINE,crossref,10.1007/978-3-642-35999-6_22,,,2013,Lecture Notes in Computer Science Selected Areas in Cryptography,$\textnormal{\textsc{TWINE}}$: A Lightweight Block Cipher for Multiple Platforms
+KATAN/KTANTAN,crossref,10.1007/978-3-642-04138-9_20,,,2009,Lecture Notes in Computer Science Cryptographic Hardware and Embedded Systems - CHES 2009,KATAN and KTANTAN — A Family of Small and Efficient Hardware-Oriented Block Ciphers
+KLEIN,crossref,10.1007/978-3-642-25286-0_1,,,2012,Lecture Notes in Computer Science RFID. Security and Privacy,KLEIN: A New Family of Lightweight Block Ciphers
+ANU,crossref,10.1002/sec.1692,,,2016,Security and Communication Networks,ANU: an ultra lightweight cipher design for security in IoT
+ANU-II,crossref,10.1109/bid.2017.8336586,,,2017,"2017 International Conference on Big Data, IoT and Data Science (BID)",ANU-II: A fast and efficient lightweight encryption design for security in IoT
+LiCi,crossref,10.1109/etiict.2017.7977007,,,2017,2017 International Conference on Emerging Trends &amp; Innovation in ICT (ICEI),LiCi: A new ultra-lightweight block cipher
+LiCi-2,crossref,10.1007/978-3-030-01177-2_71,,,2018,Advances in Intelligent Systems and Computing Intelligent Computing,A Light Weight Cryptographic Solution for 6LoWPAN Protocol Stack
+LBlock,openalex,10.1007/978-3-642-21554-4_19,2011/345,W45372631,2011,Lecture notes in computer science,LBlock: A Lightweight Block Cipher
+mCrypton,crossref,10.1007/11604938_19,,,2006,Lecture Notes in Computer Science Information Security Applications,mCrypton – A Lightweight Block Cipher for Security of Low-Cost RFID Tags and Sensors
+CRAFT,crossref,10.46586/tosc.v2019.i1.5-45,2019/210,,2019,IACR Transactions on Symmetric Cryptology,CRAFT: Lightweight Tweakable Block Cipher with Efficient Protection Against DFA Attacks
