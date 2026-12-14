@@ -74,6 +74,8 @@ class MockOpenRouter:
         self.key_calls = 0
         self.byok_usage = 0.0
         self.generation_lookups = 0
+        self.generation_misses = 0           # 404s per id before the record shows up (lag)
+        self._gen_seen: dict[str, int] = {}
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
         self.server.daemon_threads = True
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -138,7 +140,8 @@ class MockOpenRouter:
                     gid = parse_qs(u.query).get("id", [""])[0]
                     with mock.lock:
                         mock.generation_lookups += 1
-                    g = mock.generations.get(gid)
+                        seen = mock._gen_seen[gid] = mock._gen_seen.get(gid, 0) + 1
+                    g = mock.generations.get(gid) if seen > mock.generation_misses else None
                     return self._json(200 if g else 404, {"data": g} if g else {"error": {"code": 404}})
                 return self._json(404, {})
 

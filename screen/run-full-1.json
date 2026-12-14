@@ -1,0 +1,26 @@
+{
+ "label": "full",
+ "requested": 2142,
+ "already_done": 50,
+ "rule_no_abstract": 347,
+ "model_calls_planned": 1745,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 100,
+   "worst_anthropic": 1.1704,
+   "worst_openrouter": 0.1135,
+   "anthropic_remaining": 149.449074,
+   "openrouter_remaining": 30.0
+  },
+  {
+   "batch": 2,
+   "n": 100,
+   "worst_anthropic": 1.1795,
+   "worst_openrouter": 0.12,
+   "anthropic_remaining": 148.887548,
+   "openrouter_remaining": 30.0
+  }
+ ],
+ "stopped": "no /generation record for gen-1797231085-nrfGucCkhd23vjRd52L3: can't confirm it used Vijay's own key"
+}

@@ -101,6 +101,19 @@ def test_run_pins_provider_logs_and_ledgers(mock, tmp_path):
     assert r.run(sorted(cs), cs, ab)["model_calls_planned"] == 1      # only the unparseable one again
 
 
+def test_late_generation_record_waits_then_stops_if_never_found(mock, tmp_path, monkeypatch):
+    monkeypatch.setattr(SC, "GEN_MAX_DELAY_S", 0.02)
+    cs, ab = cands(tmp_path)
+    mock.generation_misses = 10           # record lags (full run, Dec 14): wait for it, don't stop
+    s = runner(mock, tmp_path, workers=1).run(["c1"], cs, ab)
+    assert s["stopped"] is None
+    assert SC.decisions(tmp_path / "calls.jsonl")[0]["decision"] == "include"
+    mock.generation_misses = SC.GEN_TRIES  # never shows up within the wait: still fails closed
+    (tmp_path / "x").mkdir()
+    s = runner(mock, tmp_path / "x", workers=1).run(["c2"], cs, ab)
+    assert s["stopped"] and "no /generation record" in s["stopped"]
+
+
 def test_run_stops_on_first_call_not_on_own_key(tmp_path):
     with MockOpenRouter(behaviors={SLUG: {"kind": "ok", "content_fn": answer}},
                         models=CATALOG_M, endpoints=CATALOG_EP) as m:

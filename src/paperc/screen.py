@@ -58,6 +58,8 @@ BATCH = 100
 WORKERS = 4
 TRIES = 3
 SEED = 20261213
+GEN_TRIES = 20          # /generation lookups before the run stops (~4 min at 15 s cap)
+GEN_MAX_DELAY_S = 15
 PILOT_N = 50
 PILOT_DESIGNS = 5
 SHEET_EXCLUDE_SHARE = 0.10
@@ -250,15 +252,17 @@ class Runner:
         return out
 
     def generation(self, gid: str) -> dict:
+        # /generation can lag the reply by over a minute under load (full run, Dec 14: one record
+        # missing after ~55 s, present later with is_byok true). Wait up to ~4 min; still fail closed.
         delay = self.generation_wait
-        for _ in range(8):
+        for _ in range(GEN_TRIES):
             try:
                 return self.client.generation(gid)["data"]
             except ApiError as e:
                 if e.status not in (404, None) and not e.retryable:
                     raise
             time.sleep(delay)
-            delay = min(delay * 2, 10)
+            delay = min(delay * 2, GEN_MAX_DELAY_S)
         raise StopRun(f"no /generation record for {gid}: can't confirm it used Vijay's own key")
 
     def one(self, c: dict, abstract: str) -> None:
