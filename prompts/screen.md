@@ -2,8 +2,10 @@
 
 Frozen with tag `protocol-v1`. PRD-03's 50-abstract pilot may revise it once, as a dated amendment
 in `protocol/amendments.md`; it is then frozen again with tag `screen-v1`. PRD-03 sends the
-**System** part as the system message and the **User** part with `{title}`, `{year}`, `{venue}`
-and `{abstract}` filled in, at temperature 0, and parses the reply as JSON.
+**System** part as the system message and the **User** part with `{title}`, `{year}`, `{venue}`,
+`{source}` and `{abstract}` filled in, at temperature 0, and parses the reply as JSON.
+Amendment A1 (Dec 13, 2026, after the 50-abstract pilot; Vijay, in chat): the `Source` line and the
+design-paper rule (PRD-03 edit P2), and a firmer 25-word limit on `reason_text`. Frozen as `screen-v1`.
 
 ## System
 
@@ -18,6 +20,10 @@ meet the inclusion rules, using only the title and abstract. Don't guess beyond 
    with at least one area or speed result (for example gate equivalents, LUTs, slices, maximum
    frequency, throughput or latency). At this stage, an abstract that describes a hardware
    implementation is enough, even if it gives no numbers.
+
+**Design papers.** If the source is `design paper`, the paper introduced an in-scope block cipher
+and the review keeps it as a baseline whatever its year: don't exclude it as `out-of-years`. Apply
+every other rule as usual.
 
 **In-scope primitives:**
 - **Lightweight block ciphers:** a block cipher whose design paper calls it lightweight, or that
@@ -66,6 +72,8 @@ Reply with one JSON object only, and nothing else:
 
 {"decision": "include" | "exclude" | "maybe", "reason_code": "<code>", "reason_text": "<one line, at most 25 words>"}
 
+Keep `reason_text` to one sentence of at most 25 words.
+
 The `reason_code` is:
 - `in-scope` for `include`;
 - one of the exclusion codes above for `exclude`;
@@ -76,4 +84,5 @@ The `reason_code` is:
 Title: {title}
 Year: {year}
 Venue: {venue}
+Source: {source}
 Abstract: {abstract}

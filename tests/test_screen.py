@@ -74,7 +74,8 @@ def test_prompt_and_user_message_from_frozen_file():
     system, tmpl, sha = SC.load_prompt()
     assert "Reply with one JSON object only" in system and "{abstract}" in tmpl and len(sha) == 64
     c = {"title": "T", "year": "2007", "venue": "", "design_paper": "PRESENT", "sources": "design-paper:PRESENT"}
-    msg = SC.user_message(tmpl + "\nSource: {source}", c, "A {weird} abstract")
+    assert "Source: {source}" in tmpl and "out-of-years" in system and "design paper" in system   # A1
+    msg = SC.user_message(tmpl, c, "A {weird} abstract")
     assert "Source: design paper" in msg and "A {weird} abstract" in msg and "Venue: unknown" in msg
 
 

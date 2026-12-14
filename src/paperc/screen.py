@@ -52,7 +52,7 @@ MODEL_CHECK = SCREEN / "model-check.json"
 
 MODEL = "anthropic/claude-sonnet-5.5"
 PROVIDER_TAG = "anthropic"
-MAX_TOKENS = 400
+MAX_TOKENS = 600          # amendment A1 (was 400 for the protocol-v1 pilot)
 TEMPERATURE = 0
 BATCH = 100
 WORKERS = 4
