@@ -1,0 +1,50 @@
+# PRD-02 FR-2 (edit E2): the in-scope primitives and the source for each inclusion.
+#
+# Rule: a block cipher whose design paper calls it lightweight, or that ISO/IEC 29192-2 lists.
+# AES is out (ISO/IEC 18033-3, not lightweight under the rule), even when a paper compares with it.
+# Screening includes any block cipher that meets the rule, even one no query names; such a cipher
+# is added here by a dated amendment (amendments.md).
+#
+# `design_paper` is only a search string: the bibliographic record (DOI, venue, year) and the
+# "lightweight" check come from fetched metadata (`make cipher-sources` -> cipher-sources.json),
+# never from this file. `named_in_prd: false` marks ciphers added under the rule in this session
+# (not in PRD-02's example list) for Vijay to confirm at the freeze.
+
+block_ciphers:
+  - {name: PRESENT,   query: [PRESENT],        iso_29192_2: true,  named_in_prd: true,  design_paper: "PRESENT: An Ultra-Lightweight Block Cipher"}
+  - {name: CLEFIA,    query: [CLEFIA],         iso_29192_2: true,  named_in_prd: true,  design_paper: "The 128-Bit Blockcipher CLEFIA"}
+  - {name: LEA,       query: [LEA],            iso_29192_2: true,  named_in_prd: true,  design_paper: "LEA: A 128-Bit Block Cipher for Fast Encryption on Common Processors"}
+  - {name: HIGHT,     query: [HIGHT],          iso_29192_2: false, named_in_prd: true,  design_paper: "HIGHT: A New Block Cipher Suitable for Low-Resource Device"}
+  - {name: SIMON,     query: [SIMON],          iso_29192_2: false, named_in_prd: true,  design_paper: "The SIMON and SPECK Families of Lightweight Block Ciphers"}
+  - {name: SPECK,     query: [SPECK],          iso_29192_2: false, named_in_prd: true,  design_paper: "The SIMON and SPECK Families of Lightweight Block Ciphers"}
+  - {name: GIFT,      query: [GIFT],           iso_29192_2: false, named_in_prd: true,  design_paper: "GIFT: A Small Present"}
+  - {name: SKINNY,    query: [SKINNY],         iso_29192_2: false, named_in_prd: true,  design_paper: "The SKINNY Family of Block Ciphers and Its Low-Latency Variant MANTIS"}
+  - {name: RECTANGLE, query: [RECTANGLE],      iso_29192_2: false, named_in_prd: true,  design_paper: "RECTANGLE: a bit-slice lightweight block cipher suitable for multiple platforms"}
+  - {name: PRIDE,     query: [PRIDE],          iso_29192_2: false, named_in_prd: true,  design_paper: "Block Ciphers - Focus on the Linear Layer (feat. PRIDE)"}
+  - {name: PRINCE,    query: [PRINCE],         iso_29192_2: false, named_in_prd: true,  design_paper: "PRINCE - A Low-Latency Block Cipher for Pervasive Computing Applications"}
+  - {name: LED,       query: [LED],            iso_29192_2: false, named_in_prd: true,  design_paper: "The LED Block Cipher"}
+  - {name: Midori,    query: [Midori],         iso_29192_2: false, named_in_prd: true,  design_paper: "Midori: A Block Cipher for Low Energy"}
+  - {name: Piccolo,   query: [Piccolo],        iso_29192_2: false, named_in_prd: true,  design_paper: "Piccolo: An Ultra-Lightweight Blockcipher"}
+  - {name: TWINE,     query: [TWINE],          iso_29192_2: false, named_in_prd: true,  design_paper: "TWINE: A Lightweight Block Cipher for Multiple Platforms"}
+  - {name: KATAN/KTANTAN, query: [KATAN, KTANTAN], iso_29192_2: false, named_in_prd: true, design_paper: "KATAN and KTANTAN - A Family of Small and Efficient Hardware-Oriented Block Ciphers"}
+  - {name: KLEIN,     query: [KLEIN],          iso_29192_2: false, named_in_prd: true,  design_paper: "KLEIN: A New Family of Lightweight Block Ciphers"}
+  - {name: ANU,       query: [ANU],            iso_29192_2: false, named_in_prd: true,  design_paper: "ANU: an ultra lightweight cipher design for security in IoT"}
+  - {name: ANU-II,    query: [ANU-II],         iso_29192_2: false, named_in_prd: true,  design_paper: "ANU-II: A fast and efficient lightweight encryption design for security in IoT", note: "Vijay's P1; in under the rule like any other cipher; never called secure"}
+  - {name: LiCi,      query: [LiCi],           iso_29192_2: false, named_in_prd: true,  design_paper: "LiCi: A new ultra-lightweight block cipher"}
+  - {name: LiCi-2,    query: [LiCi-2],         iso_29192_2: false, named_in_prd: true,  design_paper: "A Light Weight Cryptographic Solution for 6LoWPAN Protocol Stack", note: "Vijay's P2 (third author); in under the rule like any other cipher; never called secure"}
+  - {name: LBlock,    query: [LBlock],         iso_29192_2: false, named_in_prd: false, design_paper: "LBlock: A Lightweight Block Cipher"}
+  - {name: mCrypton,  query: [mCrypton],       iso_29192_2: false, named_in_prd: false, design_paper: "mCrypton - A Lightweight Block Cipher for Security of Low-Cost RFID Tags and Sensors"}
+  - {name: CRAFT,     query: [CRAFT],          iso_29192_2: false, named_in_prd: false, design_paper: "CRAFT: Lightweight Tweakable Block Cipher with Efficient Protection Against DFA Attacks"}
+  - {name: QARMA,     query: [QARMA],          iso_29192_2: false, named_in_prd: false, design_paper: "The QARMA Block Cipher Family"}
+
+ascon:
+  name: Ascon
+  query: [Ascon]
+  variants: [Ascon-128, Ascon-128a, Ascon-80pq, Ascon-Hash, Ascon-Hasha, Ascon-Xof, Ascon-Xofa,
+             Ascon-AEAD128, Ascon-Hash256, Ascon-XOF128, Ascon-CXOF128, permutation]
+  sources:
+    - "Ascon v1.2: Lightweight Authenticated Encryption and Hashing"     # the CAESAR/NIST LWC versions
+    - "NIST SP 800-232"                                                # Ascon-AEAD128, -Hash256, -XOF128, -CXOF128
+
+# ISO/IEC 29192-2:2019 is checked against the ISO catalogue page (cipher-sources.json, `iso`).
+iso_29192_2_page: "https://www.iso.org/standard/78477.html"

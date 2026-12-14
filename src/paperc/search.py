@@ -1,0 +1,267 @@
+"""PRD-02 FR-5 and AC-3 (edits E1, E7): the protocol's queries, rendered per source, and a
+count-only runner. PRD-03 extends this module into the full logged search (`make search`).
+
+    python -m paperc.search render  [--queries protocol/queries.yaml]        print rendered queries
+    python -m paperc.search count   --out FILE [--raw DIR] [--sources ...]    AC-3 hit counts (net mode)
+
+A query is an AND of OR-groups of terms (`groups` in queries.yaml). Each source gets it as:
+- OpenAlex: `title_and_abstract.search` boolean filter, plus a publication-year filter;
+- arXiv: `(ti:t OR abs:t ...) AND (...)` with a `submittedDate` range;
+- IACR ePrint: no boolean search, so every ePrint record is harvested once through OAI-PMH
+  and the query is applied locally to title and abstract (`local_match`);
+- Crossref: no boolean search, so its relevance-ranked results for the query's terms are
+  paged (100 a page) and filtered locally; paging stops after 5 pages in a row with no match.
+A count of 0 is reported as 0; nothing is tuned to make a query return hits (edit E7).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from paperc import refs
+
+ROOT = Path(__file__).resolve().parents[2]
+QUERIES = ROOT / "protocol" / "queries.yaml"
+SOURCES = ("openalex", "arxiv", "eprint", "crossref")
+
+CROSSREF_ROWS = 100
+CROSSREF_STOP_PAGES = 5          # stop after this many consecutive pages with no local match
+CROSSREF_MAX_PAGES = 200         # safety cap; hitting it is logged, never silent
+ARXIV_PAUSE = 3.0                # arXiv API terms: one request every 3 seconds
+EPRINT_OAI = "https://eprint.iacr.org/oai"
+
+
+@dataclass(frozen=True)
+class Query:
+    id: str
+    groups: tuple[tuple[str, ...], ...]   # AND of OR-groups
+    years: tuple[int, int]
+
+
+def load(path: Path = QUERIES) -> tuple[dict, list[Query]]:
+    doc = yaml.safe_load(path.read_text())
+    years = tuple(doc["years"])
+    groups = doc["term_groups"]
+    qs = []
+    for q in doc["queries"]:
+        gs = tuple(tuple(groups[g] if isinstance(g, str) else g) for g in q["groups"])
+        qs.append(Query(q["id"], gs, years))
+    return doc, qs
+
+
+# ----------------------------------------------------------------------------- rendering
+
+def _quote(t: str) -> str:
+    return f'"{t}"' if re.search(r"[\s\-]", t) else t
+
+
+def render_openalex(q: Query) -> str:
+    return " AND ".join("(" + " OR ".join(_quote(t) for t in g) + ")" for g in q.groups)
+
+
+def render_arxiv(q: Query) -> str:
+    def term(t):
+        t = _quote(t)
+        return f"ti:{t} OR abs:{t}"
+    body = " AND ".join("(" + " OR ".join(term(t) for t in g) + ")" for g in q.groups)
+    y0, y1 = q.years
+    return f"{body} AND submittedDate:[{y0}01010000 TO {y1}12312359]"
+
+
+def render_crossref(q: Query) -> str:
+    """Crossref ranks by relevance over all terms; the boolean query is applied locally."""
+    seen, terms = set(), []
+    for g in q.groups:
+        for t in g:
+            if t.lower() not in seen:
+                seen.add(t.lower())
+                terms.append(t)
+    return " ".join(terms)
+
+
+def rendered(q: Query) -> dict:
+    return {"openalex": render_openalex(q), "arxiv": render_arxiv(q),
+            "crossref": render_crossref(q), "eprint": "local: " + render_openalex(q)}
+
+
+# ----------------------------------------------------------------------------- local matching
+
+def term_regex(t: str) -> str:
+    """Case-insensitive whole-word match; a final 's' is optional; spaces and hyphens interchange."""
+    words = [re.escape(w) for w in re.split(r"[\s\-]+", t.strip())]
+    return r"(?<![\w-])" + r"[\s\-]+".join(words) + r"s?(?![\w-])"
+
+
+def local_match(q: Query, text: str) -> bool:
+    return all(any(re.search(term_regex(t), text, re.I) for t in g) for g in q.groups)
+
+
+# ----------------------------------------------------------------------------- sources
+
+def _cache(raw: Path | None, name: str, body: str) -> None:
+    if raw:
+        raw.mkdir(parents=True, exist_ok=True)
+        (raw / name).write_text(body)
+
+
+def count_openalex(q: Query, raw: Path | None) -> dict:
+    y0, y1 = q.years
+    params = {"filter": f"title_and_abstract.search:{render_openalex(q)},publication_year:{y0}-{y1}",
+              "per-page": 1}
+    r = refs.http("https://api.openalex.org/works", params=params, raw=True)
+    _cache(raw, f"openalex-{q.id}.json", r.text)
+    return {"hits": r.json()["meta"]["count"], "url": r.url}
+
+
+def count_arxiv(q: Query, raw: Path | None) -> dict:
+    time.sleep(ARXIV_PAUSE)
+    r = refs.http("https://export.arxiv.org/api/query",
+                  params={"search_query": render_arxiv(q), "max_results": 1}, raw=True)
+    _cache(raw, f"arxiv-{q.id}.xml", r.text)
+    m = re.search(r"<opensearch:totalResults[^>]*>(\d+)<", r.text)
+    if not m:
+        raise RuntimeError(f"arXiv gave no totalResults for {q.id}")
+    return {"hits": int(m.group(1)), "url": r.url}
+
+
+def _text(v) -> str:
+    if isinstance(v, list):
+        return " ".join(map(str, v))
+    return str(v or "")
+
+
+def count_crossref(q: Query, raw: Path | None) -> dict:
+    y0, y1 = q.years
+    cursor, page, empty_run, matched, scanned, stop = "*", 0, 0, 0, 0, "stop-rule"
+    total = None
+    while True:
+        page += 1
+        params = {"query.bibliographic": render_crossref(q), "rows": CROSSREF_ROWS, "cursor": cursor,
+                  "filter": f"from-pub-date:{y0}-01-01,until-pub-date:{y1}-12-31",
+                  "select": "DOI,title,abstract"}
+        r = refs.http("https://api.crossref.org/works", params=params, raw=True)
+        msg = r.json()["message"]
+        total = msg.get("total-results", total)
+        items = msg.get("items", [])
+        _cache(raw, f"crossref-{q.id}-p{page:03d}.json", r.text)
+        hits = sum(local_match(q, _text(it.get("title")) + " " + re.sub(r"<[^>]+>", " ", it.get("abstract", "")))
+                   for it in items)
+        matched += hits
+        scanned += len(items)
+        empty_run = 0 if hits else empty_run + 1
+        if not items:
+            stop = "exhausted"
+            break
+        if empty_run >= CROSSREF_STOP_PAGES:
+            break
+        if page >= CROSSREF_MAX_PAGES:
+            stop = "safety-cap"
+            break
+        cursor = msg.get("next-cursor") or ""
+        if not cursor:
+            stop = "exhausted"
+            break
+    return {"hits": matched, "scanned": scanned, "pages": page, "stop": stop, "crossref_total": total}
+
+
+_OAI = {"o": "http://www.openarchives.org/OAI/2.0/", "dc": "http://purl.org/dc/elements/1.1/"}
+
+
+def harvest_eprint(raw: Path) -> list[dict]:
+    """Every ePrint record (id, year, title, abstract) via OAI-PMH, cached page by page in `raw`."""
+    raw.mkdir(parents=True, exist_ok=True)
+    recs, token, page = [], None, 0
+    while True:
+        page += 1
+        f = raw / f"oai-p{page:04d}.xml"
+        if f.exists():
+            body = f.read_text()
+        else:
+            params = {"verb": "ListRecords", **({"resumptionToken": token} if token else {"metadataPrefix": "oai_dc"})}
+            body = refs.http(EPRINT_OAI, params=params, raw=True).text
+            f.write_text(body)
+            time.sleep(1.0)
+        root = ET.fromstring(body)
+        for rec in root.iter(f"{{{_OAI['o']}}}record"):
+            ident = rec.findtext("o:header/o:identifier", "", _OAI)
+            md = rec.find("o:metadata", _OAI)
+            if md is None:
+                continue
+            m = re.search(r"(\d{4})/(\d+)$", ident)
+            recs.append({
+                "id": f"{m.group(1)}/{m.group(2)}" if m else ident,
+                "year": int(m.group(1)) if m else None,
+                "title": " ".join(e.text or "" for e in md.iter(f"{{{_OAI['dc']}}}title")),
+                "abstract": " ".join(e.text or "" for e in md.iter(f"{{{_OAI['dc']}}}description")),
+            })
+        tok = root.find(".//o:resumptionToken", _OAI)
+        token = (tok.text or "").strip() if tok is not None else ""
+        if not token:
+            break
+    (raw / "records.json").write_text(json.dumps(recs))
+    return recs
+
+
+def count_eprint(q: Query, records: list[dict]) -> dict:
+    y0, y1 = q.years
+    inside = [r for r in records if r["year"] and y0 <= r["year"] <= y1]
+    hits = sum(local_match(q, r["title"] + " " + r["abstract"]) for r in inside)
+    return {"hits": hits, "scanned": len(inside)}
+
+
+# ----------------------------------------------------------------------------- CLI
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="paperc.search")
+    ap.add_argument("--queries", type=Path, default=QUERIES)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("render")
+    c = sub.add_parser("count")
+    c.add_argument("--out", type=Path, required=True)
+    c.add_argument("--raw", type=Path)
+    c.add_argument("--sources", nargs="+", default=list(SOURCES), choices=SOURCES)
+    a = ap.parse_args(argv)
+    doc, qs = load(a.queries)
+    if a.cmd == "render":
+        print(yaml.safe_dump({q.id: rendered(q) for q in qs}, sort_keys=False, allow_unicode=True, width=200))
+        return 0
+
+    when = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    records = harvest_eprint(a.raw / "eprint-oai") if "eprint" in a.sources else []
+    results, failed = [], 0
+    for q in qs:
+        for src in a.sources:
+            entry = {"query_id": q.id, "source": src, "date": when, "query": rendered(q)[src]}
+            try:
+                if src == "openalex":
+                    entry.update(count_openalex(q, a.raw))
+                elif src == "arxiv":
+                    entry.update(count_arxiv(q, a.raw))
+                elif src == "crossref":
+                    entry.update(count_crossref(q, a.raw))
+                else:
+                    entry.update(count_eprint(q, records))
+            except Exception as e:      # reported, never skipped silently
+                failed += 1
+                entry.update(hits=None, error=f"{type(e).__name__}: {str(e)[:300]}")
+            results.append(entry)
+            print(f"{q.id:24s} {src:9s} {entry.get('hits')!s:>8}  {entry.get('error', '')}", flush=True)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps({"date": when, "years": list(qs[0].years) if qs else None,
+                                 "eprint_records": len(records), "results": results}, indent=1) + "\n")
+    print(f"{len(results)} counts, {failed} failed -> {a.out}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
