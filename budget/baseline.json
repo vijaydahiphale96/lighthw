@@ -1,0 +1,13 @@
+{
+ "recorded_utc": "2026-12-14T04:18:49Z",
+ "decision": "PRD-03 edit P12 (Vijay, in chat, Dec 13): keep the key, count spend above this baseline",
+ "usage": 100.544943795,
+ "byok_usage": 67.1513485,
+ "limit": 250,
+ "limit_remaining": 149.455056205,
+ "usage_monthly": 96.198178138,
+ "byok_usage_monthly": 67.1513485,
+ "usage_weekly": 0,
+ "byok_usage_weekly": 0,
+ "include_byok_in_limit": false
+}
