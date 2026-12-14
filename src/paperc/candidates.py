@@ -544,7 +544,12 @@ def main(argv=None) -> int:
     c.add_argument("first", type=Path)
     c.add_argument("second", type=Path)
     c.add_argument("--out", type=Path, required=True)
+    fc = sub.add_parser("fetch-crossref")
+    fc.add_argument("--raw", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "fetch-crossref":
+        fetch_crossref(a.raw)
+        return 0
     if a.cmd == "compare":
         return compare(a.first, a.second, a.out)
     if a.cmd == "fetch-extra":

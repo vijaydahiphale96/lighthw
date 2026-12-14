@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -67,9 +67,18 @@ help:
 	@echo "make search-count        PRD-02 AC-3: hit count per query and source (net mode, no key)"
 	@echo "make design-seed         PRD-02 FR-13: GitHub search for open Verilog/VHDL designs (net mode, no key)"
 	@echo "make cipher-sources      PRD-02 FR-2: fetch each cipher's design-paper metadata (net mode, no key)"
+	@echo "make search              PRD-03 FR-1-FR-3: logged search, design papers, Crossref abstracts, candidates (net, no key)"
+	@echo "make search-rerun        PRD-03 AC-1: same-day rerun into build/ and compare candidates"
+	@echo "make screen-model-check  PRD-03: pinned slug and list price from the public catalog (no key)"
+	@echo "make screen-key-check    PRD-03: .env has the key (not printed); both budgets from /key (no model call)"
+	@echo "make screen-pilot-sample PRD-03 P2: the 50 pilot candidates"
+	@echo "make screen-run IDS= LABEL=  PRD-03 FR-4: PAID screening calls; only with Vijay's OK in chat"
+	@echo "make snowball            PRD-03 FR-7: one round of snowballing (P6)"
+	@echo "make screen-sheet / screen-import / included   PRD-03 FR-6, FR-9"
+	@echo "make prisma              PRD-03 FR-8, AC-4: counts, check and flow diagram"
 
 dirs:
-	@mkdir -p build runs
+	@mkdir -p build runs search screen budget
 	@: > $(EMPTY_ENV)
 
 image: dirs
@@ -224,3 +233,17 @@ screen-import: dirs ensure-image
 # FR-9: screen/included.csv, stage1.csv and agreement.json (after screen-import).
 included: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.screen included
+
+# FR-7, edit P6: one round of snowballing from the AI's include + maybe seeds (net for the fetch,
+# tool for the rest), then the candidates are rebuilt with the snowball records that pass.
+snowball: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(SCREEN_RW) $(IMAGE) python -m paperc.snowball seeds --out screen/snowball-seeds.txt
+	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.snowball fetch --seeds screen/snowball-seeds.txt --raw search/raw
+	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.snowball select --raw search/raw --out search
+	docker run --rm $(NET_FLAGS) $(SEARCH_RW) $(IMAGE) python -m paperc.candidates fetch-crossref --raw search/raw
+	@$(MAKE) --no-print-directory candidates
+
+# FR-8, AC-4, edit P9: PRISMA counts (and their check) and the flow diagram.
+prisma: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(SCREEN_RW) $(IMAGE) python -m paperc.prisma build
+	docker run --rm $(TOOL_FLAGS) $(SEARCH_RW) $(SCREEN_RW) $(IMAGE) python -m paperc.prisma figure
