@@ -12,7 +12,7 @@ record and the inclusion check come only from what is fetched:
 
 A cipher with neither is reported as "rule not confirmed from fetched metadata"; nothing is filled
 in from memory. `design_paper` is the fetched record of each cipher's design paper (Crossref, else
-OpenAlex, else ePrint): PRD-03 adds these papers as candidates whatever their year (decision D3).
+OpenAlex, else ePrint): the source cited for the cipher's inclusion.
 """
 
 from __future__ import annotations
@@ -88,7 +88,7 @@ def openalex_lookup(title: str) -> dict | None:
 
 
 def design_record(e: dict) -> dict | None:
-    """The design paper as fetched: Crossref, else OpenAlex, else ePrint (D3, Vijay, Dec 13)."""
+    """The design paper as fetched: Crossref, else OpenAlex, else ePrint."""
     for via in ("crossref", "openalex", "eprint"):
         rec = e.get(via) or {}
         if rec.get("doi") or rec.get("eprint") or rec.get("openalex"):
@@ -114,22 +114,7 @@ def main(argv=None) -> int:
     f = sub.add_parser("fetch")
     f.add_argument("--out", type=Path, required=True)
     f.add_argument("--eprint", type=Path)
-    d = sub.add_parser("design-papers", help="write the D3 design-paper list (CSV) from a fetch file")
-    d.add_argument("sources", type=Path)
-    d.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
-    if a.cmd == "design-papers":
-        import csv
-        src = json.loads(a.sources.read_text())
-        with a.out.open("w", newline="") as fh:
-            w = csv.writer(fh)
-            w.writerow(["cipher", "via", "doi", "eprint", "openalex", "year", "venue", "title"])
-            for e in src["block_ciphers"]:
-                r = e.get("design_paper") or {}
-                w.writerow([e["name"], r.get("via", "not-found"), r.get("doi") or "", r.get("eprint") or "",
-                            r.get("openalex") or "", r.get("year") or "", r.get("venue") or "", r.get("title") or ""])
-        print(f"wrote {a.out}")
-        return 0
     doc = yaml.safe_load(CIPHERS.read_text())
     records = json.loads(a.eprint.read_text()) if a.eprint and a.eprint.exists() else []
     iso = iso_page(doc["iso_29192_2_page"])

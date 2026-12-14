@@ -9,7 +9,6 @@ of this file and the following:
 |---|---|
 | [`ciphers.yaml`](ciphers.yaml) | The in-scope primitives |
 | [`cipher-sources.json`](cipher-sources.json) | The fetched source for each primitive |
-| [`design-papers.csv`](design-papers.csv) | The design papers added whatever their year (FR-3c) |
 | [`queries.yaml`](queries.yaml) | The search queries |
 | [`queries-rendered.yaml`](queries-rendered.yaml) | The queries written out in full per source |
 | [`query-counts.json`](query-counts.json) | The AC-3 hit counts |
@@ -89,10 +88,9 @@ included. They form a separate, flagged category and are never compared with unp
   the reviewer's files, emails and review-system pages. A public version (published, or posted as a
   preprint) is a paper like any other, found only through the logged searches.
 
-**Design papers (FR-3c):** the design paper of each in-scope block cipher is a candidate whatever its
-year, as the baseline result, if it otherwise meets the inclusion rule. The list,
-[`design-papers.csv`](design-papers.csv), comes from fetched metadata. These papers are added as
-candidates with `source: design-paper` and counted in PRISMA as "other sources".
+**Years (FR-3c):** there is no exception to 2012–2026. A cipher's design paper from before 2012
+(for example PRESENT 2007, KATAN/KTANTAN 2009, LED and Piccolo 2011) is out, and the paper states
+this as a limitation.
 
 ## 4. Search (FR-5)
 
