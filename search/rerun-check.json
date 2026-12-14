@@ -1,0 +1,9 @@
+{
+ "first": "search/candidates.csv",
+ "second": "build/search-rerun/candidates.csv",
+ "first_n": 2142,
+ "second_n": 2142,
+ "missing_in_rerun": [],
+ "new_in_rerun": [],
+ "pass": true
+}
