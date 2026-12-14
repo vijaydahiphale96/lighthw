@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -62,6 +62,7 @@ help:
 	@echo "make venue               PRD-01 FR-9/FR-10: snapshot the venue pages into ../paper/venue (net mode, no key)"
 	@echo "make venue-check         PRD-01 AC-5: check paper/venue.yaml against the snapshots (tool mode)"
 	@echo "make check-secrets       PRD-01 AC-4: .env ignored and untracked, no key in either repo's history"
+	@echo "make schema              PRD-02 FR-7: regenerate schema/row.json from paperc.schema (tool mode)"
 
 dirs:
 	@mkdir -p build runs
@@ -115,3 +116,8 @@ venue-check: dirs ensure-image
 # AC-4: .env ignored and untracked, no key pattern in either repo's history (tool mode).
 check-secrets: dirs ensure-image
 	@docker run --rm $(TOOL_FLAGS) -v "$(abspath $(PAPER))":/paper:ro $(IMAGE) bash scripts/check-secrets.sh /work /paper
+
+# PRD-02 FR-7: schema/row.json is generated from paperc.schema (tool mode writes build/, then copied).
+schema: dirs ensure-image
+	@$(TOOL_RUN) python -m paperc.schema write --out build/row.json
+	@mkdir -p schema && cp build/row.json schema/row.json && echo "schema/row.json updated"

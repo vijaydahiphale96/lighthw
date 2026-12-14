@@ -1,0 +1,145 @@
+{
+  "row_id": "T0001-r01",
+  "paper_id": "T0001",
+  "table_or_figure": "Table 3",
+  "page": 7,
+  "primitive_type": "block-cipher",
+  "platform": "asic",
+  "cipher": "PRESENT",
+  "variant": null,
+  "block_bits": 64,
+  "key_bits": 80,
+  "function": "enc",
+  "architecture": "pipelined",
+  "datapath_bits": 64,
+  "rounds_per_cycle": 1,
+  "key_schedule": "on-the-fly",
+  "protection": "none",
+  "device_or_node": "65nm",
+  "device_family": null,
+  "node_nm": 65,
+  "cell_library": "SYN65LP standard cells",
+  "tool": "Design Compiler",
+  "tool_version": null,
+  "result_stage": "synthesis",
+  "area_ge": 1600,
+  "luts": null,
+  "ffs": null,
+  "slices": null,
+  "les": null,
+  "alms": null,
+  "brams": null,
+  "fmax_mhz": 500,
+  "freq_reported_mhz": null,
+  "latency_cycles": 32,
+  "latency_basis": "block",
+  "throughput_mbps": 0.2,
+  "throughput_freq_mhz": 0.1,
+  "message_bytes": null,
+  "power_uw": 4.0,
+  "power_type": "total",
+  "power_freq_mhz": 0.1,
+  "energy_per_bit_pj": null,
+  "speed_grade_reported": false,
+  "constraints_reported": true,
+  "test_vectors_reported": false,
+  "code_url": null,
+  "lwc_api_compliant": null,
+  "provenance": {
+    "cipher": {
+      "quote": "PRESENT-80",
+      "page": 7
+    },
+    "block_bits": {
+      "quote": "64-bit block",
+      "page": 2
+    },
+    "key_bits": {
+      "quote": "80-bit key",
+      "page": 2
+    },
+    "function": {
+      "quote": "encryption only",
+      "page": 6
+    },
+    "architecture": {
+      "quote": "round-based architecture",
+      "page": 6
+    },
+    "datapath_bits": {
+      "quote": "64-bit datapath",
+      "page": 6
+    },
+    "rounds_per_cycle": {
+      "quote": "one round per clock cycle",
+      "page": 6
+    },
+    "key_schedule": {
+      "quote": "round keys are generated on the fly",
+      "page": 6
+    },
+    "device_or_node": {
+      "quote": "65 nm",
+      "page": 7
+    },
+    "node_nm": {
+      "quote": "65 nm",
+      "page": 7
+    },
+    "cell_library": {
+      "quote": "SYN65LP standard cells",
+      "page": 7
+    },
+    "tool": {
+      "quote": "Synopsys Design Compiler",
+      "page": 7
+    },
+    "result_stage": {
+      "quote": "after synthesis",
+      "page": 7
+    },
+    "area_ge": {
+      "quote": "1600",
+      "page": 7
+    },
+    "fmax_mhz": {
+      "quote": "500 MHz",
+      "page": 7
+    },
+    "latency_cycles": {
+      "quote": "32 cycles",
+      "page": 7
+    },
+    "latency_basis": {
+      "quote": "32 cycles per block",
+      "page": 7
+    },
+    "throughput_mbps": {
+      "quote": "200 kbps @ 100 kHz",
+      "page": 7
+    },
+    "throughput_freq_mhz": {
+      "quote": "@ 100 kHz",
+      "page": 7
+    },
+    "power_uw": {
+      "quote": "4.0 µW",
+      "page": 7
+    },
+    "power_type": {
+      "quote": "total power",
+      "page": 7
+    },
+    "power_freq_mhz": {
+      "quote": "at 100 kHz",
+      "page": 7
+    },
+    "constraints_reported": {
+      "quote": "clock constraint of 2 ns",
+      "page": 7
+    }
+  },
+  "provenance_type": "primary",
+  "secondary_of": null,
+  "quoted_in": null
+}

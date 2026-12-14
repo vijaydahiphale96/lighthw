@@ -1,0 +1,165 @@
+{
+  "row_id": "T0004-r02",
+  "paper_id": "T0004",
+  "table_or_figure": "Table 5",
+  "page": 11,
+  "primitive_type": "ascon",
+  "platform": "fpga",
+  "cipher": "ascon",
+  "variant": "Ascon-AEAD128",
+  "block_bits": 128,
+  "key_bits": 128,
+  "function": "aead",
+  "architecture": "round-based",
+  "datapath_bits": 320,
+  "rounds_per_cycle": 1,
+  "key_schedule": "none",
+  "protection": "none",
+  "device_or_node": "xc7a35t-1",
+  "device_family": "Artix-7",
+  "node_nm": null,
+  "cell_library": null,
+  "tool": "Vivado",
+  "tool_version": "2023.2",
+  "result_stage": "post-place-and-route",
+  "area_ge": null,
+  "luts": 1200,
+  "ffs": 700,
+  "slices": 400,
+  "les": null,
+  "alms": null,
+  "brams": 0,
+  "fmax_mhz": 250,
+  "freq_reported_mhz": null,
+  "latency_cycles": 8,
+  "latency_basis": "block",
+  "throughput_mbps": 3890,
+  "throughput_freq_mhz": 250,
+  "message_bytes": 1536,
+  "power_uw": null,
+  "power_type": null,
+  "power_freq_mhz": null,
+  "energy_per_bit_pj": null,
+  "speed_grade_reported": true,
+  "constraints_reported": true,
+  "test_vectors_reported": true,
+  "code_url": "https://example.org/ascon-aead128-rtl",
+  "lwc_api_compliant": true,
+  "provenance": {
+    "cipher": {
+      "quote": "Ascon-AEAD128",
+      "page": 11
+    },
+    "variant": {
+      "quote": "Ascon-AEAD128 (NIST SP 800-232)",
+      "page": 1
+    },
+    "block_bits": {
+      "quote": "128-bit rate",
+      "page": 3
+    },
+    "key_bits": {
+      "quote": "128-bit key",
+      "page": 3
+    },
+    "function": {
+      "quote": "authenticated encryption",
+      "page": 3
+    },
+    "architecture": {
+      "quote": "round-based",
+      "page": 4
+    },
+    "datapath_bits": {
+      "quote": "320-bit state",
+      "page": 4
+    },
+    "rounds_per_cycle": {
+      "quote": "one permutation round per cycle",
+      "page": 4
+    },
+    "device_or_node": {
+      "quote": "xc7a35t-1",
+      "page": 11
+    },
+    "device_family": {
+      "quote": "Artix-7",
+      "page": 11
+    },
+    "tool": {
+      "quote": "Vivado 2023.2",
+      "page": 11
+    },
+    "tool_version": {
+      "quote": "Vivado 2023.2",
+      "page": 11
+    },
+    "result_stage": {
+      "quote": "post place-and-route",
+      "page": 11
+    },
+    "luts": {
+      "quote": "1200",
+      "page": 11
+    },
+    "ffs": {
+      "quote": "700",
+      "page": 11
+    },
+    "slices": {
+      "quote": "400",
+      "page": 11
+    },
+    "brams": {
+      "quote": "0",
+      "page": 11
+    },
+    "fmax_mhz": {
+      "quote": "250",
+      "page": 11
+    },
+    "latency_cycles": {
+      "quote": "8 cycles per 128-bit block",
+      "page": 11
+    },
+    "latency_basis": {
+      "quote": "8 cycles per 128-bit block",
+      "page": 11
+    },
+    "throughput_mbps": {
+      "quote": "3890",
+      "page": 11
+    },
+    "throughput_freq_mhz": {
+      "quote": "at 250 MHz",
+      "page": 11
+    },
+    "message_bytes": {
+      "quote": "1536-byte messages",
+      "page": 11
+    },
+    "speed_grade_reported": {
+      "quote": "-1 speed grade",
+      "page": 11
+    },
+    "constraints_reported": {
+      "quote": "timing constraints are in the repository",
+      "page": 12
+    },
+    "test_vectors_reported": {
+      "quote": "NIST KAT files",
+      "page": 12
+    },
+    "code_url": {
+      "quote": "https://example.org/ascon-aead128-rtl",
+      "page": 12
+    },
+    "lwc_api_compliant": {
+      "quote": "compliant with the LWC hardware API",
+      "page": 4
+    }
+  },
+  "provenance_type": "primary",
+  "secondary_of": null,
+  "quoted_in": null
+}

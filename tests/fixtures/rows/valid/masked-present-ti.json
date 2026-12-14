@@ -1,0 +1,109 @@
+{
+  "row_id": "T0003-r01",
+  "paper_id": "T0003",
+  "table_or_figure": "Table 4",
+  "page": 9,
+  "primitive_type": "block-cipher",
+  "platform": "asic",
+  "cipher": "PRESENT",
+  "variant": null,
+  "block_bits": 64,
+  "key_bits": 80,
+  "function": "enc",
+  "architecture": "serialized",
+  "datapath_bits": 4,
+  "rounds_per_cycle": null,
+  "key_schedule": "on-the-fly",
+  "protection": "threshold",
+  "device_or_node": "90nm",
+  "device_family": null,
+  "node_nm": 90,
+  "cell_library": null,
+  "tool": null,
+  "tool_version": null,
+  "result_stage": "synthesis",
+  "area_ge": 3500,
+  "luts": null,
+  "ffs": null,
+  "slices": null,
+  "les": null,
+  "alms": null,
+  "brams": null,
+  "fmax_mhz": null,
+  "freq_reported_mhz": null,
+  "latency_cycles": 547,
+  "latency_basis": "block",
+  "throughput_mbps": null,
+  "throughput_freq_mhz": null,
+  "message_bytes": null,
+  "power_uw": null,
+  "power_type": null,
+  "power_freq_mhz": null,
+  "energy_per_bit_pj": null,
+  "speed_grade_reported": null,
+  "constraints_reported": null,
+  "test_vectors_reported": null,
+  "code_url": null,
+  "lwc_api_compliant": null,
+  "provenance": {
+    "cipher": {
+      "quote": "PRESENT-80",
+      "page": 9
+    },
+    "block_bits": {
+      "quote": "PRESENT-80",
+      "page": 9
+    },
+    "key_bits": {
+      "quote": "PRESENT-80",
+      "page": 9
+    },
+    "function": {
+      "quote": "encryption",
+      "page": 3
+    },
+    "architecture": {
+      "quote": "serialized",
+      "page": 3
+    },
+    "datapath_bits": {
+      "quote": "4-bit datapath",
+      "page": 3
+    },
+    "key_schedule": {
+      "quote": "on the fly",
+      "page": 3
+    },
+    "protection": {
+      "quote": "three-share threshold implementation",
+      "page": 1
+    },
+    "device_or_node": {
+      "quote": "90 nm",
+      "page": 9
+    },
+    "node_nm": {
+      "quote": "90 nm",
+      "page": 9
+    },
+    "result_stage": {
+      "quote": "synthesis results",
+      "page": 9
+    },
+    "area_ge": {
+      "quote": "3500 GE",
+      "page": 9
+    },
+    "latency_cycles": {
+      "quote": "547 clock cycles",
+      "page": 9
+    },
+    "latency_basis": {
+      "quote": "547 clock cycles per block",
+      "page": 9
+    }
+  },
+  "provenance_type": "primary",
+  "secondary_of": null,
+  "quoted_in": null
+}

@@ -1,0 +1,157 @@
+{
+  "row_id": "T0002-r03",
+  "paper_id": "T0002",
+  "table_or_figure": "Table 2",
+  "page": 5,
+  "primitive_type": "block-cipher",
+  "platform": "fpga",
+  "cipher": "SIMON",
+  "variant": null,
+  "block_bits": 64,
+  "key_bits": 128,
+  "function": "enc",
+  "architecture": "round-based",
+  "datapath_bits": 64,
+  "rounds_per_cycle": 1,
+  "key_schedule": "on-the-fly",
+  "protection": "none",
+  "device_or_node": "xc7a100t-1",
+  "device_family": "Artix-7",
+  "node_nm": null,
+  "cell_library": null,
+  "tool": "Vivado",
+  "tool_version": "2019.1",
+  "result_stage": "post-place-and-route",
+  "area_ge": null,
+  "luts": 0,
+  "ffs": 150,
+  "slices": 60,
+  "les": null,
+  "alms": null,
+  "brams": 0,
+  "fmax_mhz": 300,
+  "freq_reported_mhz": null,
+  "latency_cycles": 44,
+  "latency_basis": "block",
+  "throughput_mbps": 436.4,
+  "throughput_freq_mhz": null,
+  "message_bytes": null,
+  "power_uw": 12000,
+  "power_type": "dynamic",
+  "power_freq_mhz": 100,
+  "energy_per_bit_pj": null,
+  "speed_grade_reported": true,
+  "constraints_reported": false,
+  "test_vectors_reported": true,
+  "code_url": null,
+  "lwc_api_compliant": null,
+  "provenance": {
+    "cipher": {
+      "quote": "SIMON 64/128",
+      "page": 5
+    },
+    "block_bits": {
+      "quote": "64/128",
+      "page": 5
+    },
+    "key_bits": {
+      "quote": "64/128",
+      "page": 5
+    },
+    "function": {
+      "quote": "encryption",
+      "page": 4
+    },
+    "architecture": {
+      "quote": "round-based",
+      "page": 4
+    },
+    "datapath_bits": {
+      "quote": "64-bit",
+      "page": 4
+    },
+    "rounds_per_cycle": {
+      "quote": "one round per cycle",
+      "page": 4
+    },
+    "key_schedule": {
+      "quote": "on-the-fly key expansion",
+      "page": 4
+    },
+    "device_or_node": {
+      "quote": "xc7a100t-1",
+      "page": 5
+    },
+    "device_family": {
+      "quote": "Artix-7",
+      "page": 5
+    },
+    "tool": {
+      "quote": "Vivado 2019.1",
+      "page": 5
+    },
+    "tool_version": {
+      "quote": "Vivado 2019.1",
+      "page": 5
+    },
+    "result_stage": {
+      "quote": "post-implementation",
+      "page": 5
+    },
+    "luts": {
+      "quote": "0",
+      "page": 5
+    },
+    "ffs": {
+      "quote": "150",
+      "page": 5
+    },
+    "slices": {
+      "quote": "60",
+      "page": 5
+    },
+    "brams": {
+      "quote": "0",
+      "page": 5
+    },
+    "fmax_mhz": {
+      "quote": "300",
+      "page": 5
+    },
+    "latency_cycles": {
+      "quote": "44",
+      "page": 5
+    },
+    "latency_basis": {
+      "quote": "44 cycles per block",
+      "page": 5
+    },
+    "throughput_mbps": {
+      "quote": "436.4",
+      "page": 5
+    },
+    "power_uw": {
+      "quote": "12 mW",
+      "page": 6
+    },
+    "power_type": {
+      "quote": "dynamic power",
+      "page": 6
+    },
+    "power_freq_mhz": {
+      "quote": "at 100 MHz",
+      "page": 6
+    },
+    "speed_grade_reported": {
+      "quote": "speed grade -1",
+      "page": 5
+    },
+    "test_vectors_reported": {
+      "quote": "verified against the test vectors of the design paper",
+      "page": 4
+    }
+  },
+  "provenance_type": "primary",
+  "secondary_of": null,
+  "quoted_in": null
+}
