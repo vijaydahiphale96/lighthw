@@ -43,8 +43,9 @@ def licence_class(spdx: str | None) -> str:
     return "unclear"
 
 
-def search(term: str, language: str) -> dict:
-    q = f'"{term}" in:name,description,readme language:{language}'
+def search(term: str, language: str, cipher_word: bool) -> dict:
+    # GitHub matches word prefixes ("LEA" finds "learn"), so block ciphers also need "cipher".
+    q = f'"{term}"{" cipher" if cipher_word else ""} in:name,description,readme language:{language}'
     r = net.get("https://api.github.com/search/repositories",
                 params={"q": q, "per_page": PER_QUERY},
                 headers={"Accept": "application/vnd.github+json"}).json()
@@ -71,7 +72,7 @@ def main(argv=None) -> int:
         for lang in ("Verilog", "VHDL"):
             entry = {"primitive_type": kind, "term": term, "language": lang}
             try:
-                entry.update(search(term, lang))
+                entry.update(search(term, lang, kind == "block-cipher"))
             except Exception as e:
                 entry["error"] = f"{type(e).__name__}: {str(e)[:200]}"
             out.append(entry)
