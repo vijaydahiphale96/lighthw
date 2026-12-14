@@ -159,7 +159,17 @@ These rules are in [`normalization.md`](normalization.md):
 finalizes it. [`resynth-candidates.md`](resynth-candidates.md) gives the selection rule and the
 seed designs for PRD-06.
 
-## 9. Freeze (FR-14)
+## 9. Models
+
+- **Screening (PRD-03):** `anthropic/claude-sonnet-5.5` through OpenRouter, pinned to the Anthropic
+  provider, at temperature 0.
+- **Extraction (PRD-04):** `anthropic/claude-opus-5.5`, or Sonnet 5.5 if the PRD-04 pilot's cost
+  projection doesn't fit the budget.
+- **Numeric cross-check (PRD-04):** `deepseek/deepseek-v4-pro`, a model from a different provider.
+
+Every call is logged with the model slug, provider, date, token counts and response.
+
+## 10. Freeze (FR-14)
 
 The protocol, schema, queries and screening prompt are committed and tagged `protocol-v1` after
 the review team approves the summary. There is no public registration (OSF would be a public step under
