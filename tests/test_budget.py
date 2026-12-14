@@ -80,3 +80,30 @@ def test_cli_never_prints_key(mock, monkeypatch, capsys, tmp_path):
     for text in (out.out, out.err, log.read_text()):
         assert FAKE_KEY not in text
     assert "REFUSED" in out.err and "ALLOWED" in out.out
+
+
+# ----------------------------------------------------------------------------- PRD-03 FR-4, edit P11
+
+def test_two_budgets_refuse_when_anthropic_credit_would_pass(mock, tmp_path):
+    led = tmp_path / "ledger.jsonl"
+    budget.ledger_append({"list_cost_usd": 140.0, "upstream_inference_cost": 0}, led)
+    with pytest.raises(budget.CapError, match="refused before any call"):
+        budget.check_two(10.01, 0.5, client=client(mock), ledger=led)
+    assert mock.chat_calls == []
+    assert budget.check_two(10.0, 0.5, client=client(mock), ledger=led).allowed
+
+
+def test_two_budgets_use_larger_of_ledger_and_key_byok(mock, tmp_path):
+    led = tmp_path / "ledger.jsonl"
+    budget.ledger_append({"list_cost_usd": 1.0, "upstream_inference_cost": 2.0}, led)
+    assert budget.ledger_spent(led) == 2.0
+    mock.byok_usage = 100.0
+    d = budget.check_two(0.0, 0.0, client=client(mock), ledger=led)
+    assert d.anthropic_remaining_usd == 50.0 and d.anthropic_spent_key_byok_usd == 100.0
+    with pytest.raises(budget.CapError):
+        budget.check_two(50.01, 0.0, client=client(mock), ledger=led)
+
+
+def test_two_budgets_refuse_when_openrouter_cap_would_pass(mock, tmp_path):
+    with pytest.raises(budget.CapError):                     # $18 left under the $30 cap (usage $12)
+        budget.check_two(1.0, 18.01, client=client(mock), ledger=tmp_path / "none.jsonl")
