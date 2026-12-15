@@ -1,0 +1,27 @@
+# PRD-05 FR-1 sampling plan (edits V1-V3, Vijay, in chat, Dec 15, Option A).
+# Committed before the draw. `make audit-sheet` reads it; the same file gives the same sheet.
+seed: 20261215
+
+# Random part: papers drawn at random from all papers with rows until the drawn papers hold at
+# least `min_rows` rows; every row of a drawn paper is checked in full. Then random Ascon papers
+# are added until at least `min_ascon_papers` drawn papers are Ascon papers.
+random_part:
+  min_rows: 40
+  min_ascon_papers: 5
+
+# Targeted part (rows outside the random part): one sheet line per suspect value. Every value in
+# the first three strata; `one_null_each` values drawn at random from each side of the fourth.
+targeted:
+  strata: [quote-fail, out-of-range, both-differ, one-null]
+  one_null_each: 30          # 30 where the first model gave null, 30 where the second did
+
+# PRD-02 FR-11 outliers (paperc.metrics.outliers) outside the random part are checked in full.
+outliers: true
+
+# Papers with no rows (edit V3): every included paper with full text and no rows, plus this many
+# random abstract-only papers with no rows (checked against the stored abstract).
+no_rows:
+  abstract_only: 6
+
+# Scoring (FR-5): numbers match within this relative tolerance after unit normalization.
+tolerance: 0.01
