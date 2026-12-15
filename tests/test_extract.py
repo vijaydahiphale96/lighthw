@@ -397,3 +397,19 @@ def test_line_end_hyphen_normalized_but_numbers_untouched():
     assert not checks.on_text("from 10- 20 cycles", ["from 1020 cycles"])
     assert checks.on_text("Side-Channel Analysis", ["Side-\nChannel Analysis"])
     assert not checks.on_text("Iter-PreK   Iterative", ["This work (Iter-PreK)   Iterative"])   # dropped ")" stays a failure
+
+
+def test_paper_with_new_full_text_is_extracted_again(tmp_path, monkeypatch):
+    _, _, psha = X.load_prompt(X.PROMPT)
+    calls = tmp_path / "calls.jsonl"
+    calls.write_text("".join(json.dumps({"kind": "extract", "paper_id": p, "prompt_sha256": psha, "mode": m,
+                                         "parsed": {"rows": []}}) + "\n"
+                             for p, m in [("a", "abstract"), ("b", "abstract"), ("c", "fulltext")]))
+    now = {"a": "fulltext", "b": "abstract", "c": "fulltext"}   # a got a free copy since
+    monkeypatch.setattr(X, "sources_by_id", dict)
+    monkeypatch.setattr(X, "text_layer", dict)
+    monkeypatch.setattr(X, "job", lambda p, s, l, t: {"mode": now[p["cand_id"]], "source_kind": "k", "text": "t",
+                                                       "pages_sent": [], "selection": "all"})
+    papers = {p: {"cand_id": p, "title": p, "year": "2020", "venue": "V"} for p in now}
+    items, skipped = X.extract_items(list(now), papers, calls=calls)
+    assert [i[0] for i in items] == ["a"] and sorted(skipped) == [("b", "done"), ("c", "done")]

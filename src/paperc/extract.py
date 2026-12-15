@@ -435,14 +435,15 @@ def latest(calls: Path, kind: str, prompt_sha: str) -> dict[str, dict]:
 def extract_items(ids: list[str], papers: dict[str, dict], calls: Path = CALLS,
                   text_dir: Path = TEXT) -> tuple[list, list]:
     system, template, psha = load_prompt(PROMPT)
-    done = set(latest(calls, "extract", psha))
+    done = latest(calls, "extract", psha)
     srcs, layer = sources_by_id(), text_layer()
     items, skipped = [], []
     for pid in ids:
-        if pid in done:
+        j = job(papers[pid], srcs.get(pid), layer, text_dir)
+        # Done unless a paper extracted from its abstract has since got full text (a later free copy)
+        if pid in done and not (j and j["mode"] == "fulltext" and done[pid].get("mode") == "abstract"):
             skipped.append((pid, "done"))
             continue
-        j = job(papers[pid], srcs.get(pid), layer, text_dir)
         if j is None:
             skipped.append((pid, "no text and no abstract"))
             continue

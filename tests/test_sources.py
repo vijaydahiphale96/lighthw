@@ -122,3 +122,12 @@ def test_thesis_must_name_the_paper_before_its_references():
     cites_only = "Chapter 1 Elliptic curves\n...\nBibliography\n[4] A compact PRESENT core for RFID tags. 2015."
     assert S.thesis_reports(good, title)
     assert not S.thesis_reports(cites_only, title)
+
+
+def test_accepted_reason_ignores_www_and_scheme():
+    rec = {"accepted_url": "https://iieta.org/download/file/fid/1",
+           "considered": [{"url": "http://example.org/x", "verdict": "refuse", "reason": "no"},
+                          {"url": "https://www.iieta.org/download/file/fid/1/", "verdict": "accept",
+                           "reason": "publisher open access (CC BY)"}]}
+    assert S.accepted_reason(rec) == "publisher open access (CC BY)"
+    assert S.same_url("http://www.a.org/p/", "https://a.org/p") and not S.same_url("a.org/p", "a.org/q")

@@ -700,6 +700,24 @@ def fetch_oa(papers: list[dict], meta: dict[str, dict], attempts: Path = ATTEMPT
     return {"papers": len(todo), "skipped_already_done": len(papers) - len(todo), **stats}
 
 
+def same_url(a: str, b: str) -> bool:
+    """Two spellings of one URL: scheme, a leading `www.` and a trailing slash don't matter."""
+    def k(u: str) -> str:
+        u = re.sub(r"^https?://", "", (u or "").strip(), flags=re.I)
+        return re.sub(r"^www\.", "", u, flags=re.I).rstrip("/")
+    return k(a) == k(b)
+
+
+def accepted_reason(rec: dict) -> str:
+    """The reason the title search gave for its accepted URL (Dec 15: `www.` once hid a publisher OA reason)."""
+    url = rec.get("accepted_url") or ""
+    acc = [c for c in rec.get("considered") or [] if c.get("verdict") == "accept"]
+    hit = next((c for c in acc if same_url(c.get("url", ""), url)), None)
+    if hit is None and len(acc) == 1:
+        hit = acc[0]
+    return (hit or {}).get("reason") or ""
+
+
 def fetch_url(pid: str, url: str, why: str, papers: list[dict], meta: dict[str, dict],
               attempts: Path = ATTEMPTS) -> dict:
     """Edit F2: download one URL the chat's title web search accepted, with the same checks."""
@@ -1036,7 +1054,7 @@ def main(argv=None) -> int:
                 if not url:
                     n["no url"] += 1
                     continue
-                why = next((c.get("reason") for c in rec.get("considered") or [] if c.get("url") == url), "")
+                why = accepted_reason(rec)
                 e = fetch_url(pid, url, why or "accepted by the title search", papers, meta)
                 n[e.get("status")] += 1
                 print(f"{pid}: {e.get('status')} {e.get('reason') or e.get('host') or ''}", flush=True)
