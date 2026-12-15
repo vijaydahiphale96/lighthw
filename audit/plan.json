@@ -1,0 +1,2433 @@
+{
+ "inputs": {
+  "papers_with_rows": 296,
+  "rows": 1420,
+  "rows_sha256": "f4fbe71dac6aba1d14cf74289c1223581b7679c0f747cf9d233be620c661a91e"
+ },
+ "items": {
+  "R0001": "c06f6804f-r01",
+  "R0002": "c2920e17c-r06",
+  "R0003": "c4651f39a-r04",
+  "R0004": "cb2eb43b9-r01",
+  "R0005": "cb2eb43b9-r02",
+  "R0006": "cb2eb43b9-r03",
+  "R0007": "cb2eb43b9-r04",
+  "R0008": "cb9cbfd64-r01",
+  "R0009": "cb9cbfd64-r02",
+  "R0010": "cb9cbfd64-r03",
+  "R0011": "cb9cbfd64-r04",
+  "R0012": "ca9550308-r01",
+  "R0013": "c423fd3b8-r01",
+  "R0014": "c423fd3b8-r02",
+  "R0015": "c423fd3b8-r03",
+  "R0016": "c423fd3b8-r04",
+  "R0017": "c423fd3b8-r05",
+  "R0018": "c423fd3b8-r06",
+  "R0019": "c1cdfd9a7-r11",
+  "R0020": "cec558efa-r01",
+  "R0021": "c77772029-r01",
+  "R0022": "cd6bd22cb-r01",
+  "R0023": "cd6bd22cb-r02",
+  "R0024": "cd6bd22cb-r03",
+  "R0025": "cd6bd22cb-r04",
+  "R0026": "cd6bd22cb-r05",
+  "R0027": "cd6bd22cb-r06",
+  "R0028": "cd6bd22cb-r07",
+  "R0029": "cd6bd22cb-r08",
+  "R0030": "cd6bd22cb-r09",
+  "R0031": "c892fff5b-r01",
+  "R0032": "ccf7aa423-r01",
+  "R0033": "ccf7aa423-r02",
+  "R0034": "c8d4724f7-r02",
+  "R0035": "c8d4724f7-r03",
+  "R0036": "cf287ad02-r01",
+  "R0037": "c1875ef86-r01",
+  "R0038": "cde213d30-r01",
+  "R0039": "cde213d30-r02",
+  "R0040": "c7601dc4a-r25",
+  "R0041": "c0561cea7-r01",
+  "R0042": "c088b7cae-r01",
+  "R0043": "c08b87e22-r01",
+  "R0044": "c08b87e22-r02",
+  "R0045": "c08b87e22-r03",
+  "R0046": "c09d18952-r01",
+  "R0047": "c0bb41768-r03",
+  "R0048": "c0c90efdd-r01",
+  "R0049": "c1af09d22-r17",
+  "R0050": "c1af09d22-r18",
+  "R0051": "c1af09d22-r26",
+  "R0052": "c1af09d22-r27",
+  "R0053": "c1af09d22-r28",
+  "R0054": "c2128977b-r01",
+  "R0055": "c2920e17c-r01",
+  "R0056": "c2920e17c-r05",
+  "R0057": "c2920e17c-r07",
+  "R0058": "c2920e17c-r09",
+  "R0059": "c297ae49c-r01",
+  "R0060": "c301189b6-r01",
+  "R0061": "c319f81cb-r02",
+  "R0062": "c33a5fe9e-r01",
+  "R0063": "c3a144182-r01",
+  "R0064": "c3a144182-r02",
+  "R0065": "c3a144182-r03",
+  "R0066": "c431d78ff-r01",
+  "R0067": "c4651f39a-r01",
+  "R0068": "c4651f39a-r02",
+  "R0069": "c48e6a715-r01",
+  "R0070": "c48e6a715-r03",
+  "R0071": "c4f76afc9-r01",
+  "R0072": "c5138341d-r01",
+  "R0073": "c5138341d-r02",
+  "R0074": "c557eee2a-r01",
+  "R0075": "c557eee2a-r02",
+  "R0076": "c557eee2a-r03",
+  "R0077": "c5b8814db-r01",
+  "R0078": "c5b8814db-r02",
+  "R0079": "c5b8814db-r03",
+  "R0080": "c5e52c7df-r02",
+  "R0081": "c623ab0b0-r01",
+  "R0082": "c623ab0b0-r02",
+  "R0083": "c663d895c-r01",
+  "R0084": "c68decc61-r01",
+  "R0085": "c68decc61-r02",
+  "R0086": "c72834150-r01",
+  "R0087": "c72834150-r02",
+  "R0088": "c72834150-r03",
+  "R0089": "c72834150-r04",
+  "R0090": "c72834150-r05",
+  "R0091": "c72834150-r06",
+  "R0092": "c72834150-r07",
+  "R0093": "c72834150-r08",
+  "R0094": "c72834150-r09",
+  "R0095": "c72834150-r10",
+  "R0096": "c72834150-r11",
+  "R0097": "c72834150-r12",
+  "R0098": "c7601dc4a-r23",
+  "R0099": "c7601dc4a-r24",
+  "R0100": "c7601dc4a-r26",
+  "R0101": "c77547d06-r01",
+  "R0102": "c79baea87-r19",
+  "R0103": "c7ae6e0a9-r01",
+  "R0104": "c7ae6e0a9-r02",
+  "R0105": "c7f93c8fb-r01",
+  "R0106": "c840c7e20-r01",
+  "R0107": "c8f4a3a9b-r04",
+  "R0108": "c95e35c52-r01",
+  "R0109": "c95e35c52-r03",
+  "R0110": "c960314a9-r01",
+  "R0111": "c9669582b-r01",
+  "R0112": "ca749af4a-r01",
+  "R0113": "ca749af4a-r03",
+  "R0114": "ca749af4a-r04",
+  "R0115": "cab2bceae-r01",
+  "R0116": "caecee175-r05",
+  "R0117": "caecee175-r06",
+  "R0118": "cb5b577b0-r11",
+  "R0119": "cb5b577b0-r12",
+  "R0120": "cb97f778f-r01",
+  "R0121": "cc16fd1c4-r01",
+  "R0122": "cc16fd1c4-r02",
+  "R0123": "cc16fd1c4-r03",
+  "R0124": "cc16fd1c4-r04",
+  "R0125": "cc16fd1c4-r05",
+  "R0126": "cc16fd1c4-r06",
+  "R0127": "cc16fd1c4-r07",
+  "R0128": "cc16fd1c4-r08",
+  "R0129": "cc16fd1c4-r09",
+  "R0130": "cc16fd1c4-r10",
+  "R0131": "cc16fd1c4-r11",
+  "R0132": "cc16fd1c4-r12",
+  "R0133": "cc50ae34e-r01",
+  "R0134": "cc716eeff-r01",
+  "R0135": "cc732fe9f-r01",
+  "R0136": "cc732fe9f-r02",
+  "R0137": "cc7fc3b4b-r01",
+  "R0138": "cca8c4e84-r05",
+  "R0139": "ccdb8280d-r01",
+  "R0140": "cce3c6e54-r01",
+  "R0141": "cd463f081-r32",
+  "R0142": "cd96b6b70-r02",
+  "R0143": "ce2dd8ed5-r03",
+  "R0144": "ce2dd8ed5-r04",
+  "R0145": "cf740b4ec-r01",
+  "R0146": "cf740b4ec-r03",
+  "R0147": "cf740b4ec-r04",
+  "R0148": "c14f8d685-r11",
+  "R0149": "c14f8d685-r12",
+  "R0150": "c14f8d685-r16",
+  "R0151": "c14f8d685-r17",
+  "R0152": "c14f8d685-r18",
+  "R0153": "c14f8d685-r20",
+  "R0154": "c14f8d685-r21",
+  "R0155": "c14f8d685-r24",
+  "R0156": "c14f8d685-r25",
+  "R0157": "c14f8d685-r27",
+  "R0158": "c14f8d685-r28",
+  "R0159": "c14f8d685-r31",
+  "R0160": "c14f8d685-r32",
+  "R0161": "c14f8d685-r34",
+  "R0162": "c14f8d685-r35",
+  "R0163": "c14f8d685-r38",
+  "R0164": "c14f8d685-r39",
+  "R0165": "c14f8d685-r40",
+  "R0166": "c14f8d685-r41",
+  "R0167": "c14f8d685-r42",
+  "R0168": "c20988552-r03",
+  "R0169": "c20988552-r04",
+  "R0170": "c20988552-r05",
+  "R0171": "c20988552-r06",
+  "R0172": "c3506c7c7-r10",
+  "R0173": "c713a4d30-r01",
+  "R0174": "c77547d06-r31",
+  "R0175": "c77547d06-r34",
+  "R0176": "c77547d06-r40",
+  "R0177": "c77547d06-r43",
+  "R0178": "c77547d06-r46",
+  "R0179": "c77547d06-r47",
+  "R0180": "c77547d06-r48",
+  "R0181": "c77547d06-r49",
+  "R0182": "c77547d06-r50",
+  "R0183": "c77547d06-r52",
+  "R0184": "c77547d06-r53",
+  "R0185": "c77547d06-r54",
+  "R0186": "cb9d1480e-r04",
+  "R0187": "cb9d1480e-r05",
+  "R0188": "cb9d1480e-r06",
+  "R0189": "cd73942e4-r03",
+  "R0190": "cd73942e4-r04",
+  "R0191": "ceb2ba36c-r52",
+  "R0192": "c0561cea7-r02",
+  "R0193": "c0a12f64c-r06",
+  "R0194": "c10258a37-r01",
+  "R0195": "c10258a37-r02",
+  "R0196": "c10258a37-r03",
+  "R0197": "c2920e17c-r03",
+  "R0198": "c32fd44b3-r04",
+  "R0199": "c49203b54-r01",
+  "R0200": "c49203b54-r02",
+  "R0201": "c49203b54-r03",
+  "R0202": "c49203b54-r04",
+  "R0203": "c6366efe7-r01",
+  "R0204": "c6366efe7-r02",
+  "R0205": "c6366efe7-r03",
+  "R0206": "c77547d06-r02",
+  "R0207": "c77547d06-r03",
+  "R0208": "c77547d06-r04",
+  "R0209": "c77547d06-r05",
+  "R0210": "c77547d06-r06",
+  "R0211": "c77547d06-r07",
+  "R0212": "c77547d06-r08",
+  "R0213": "c79baea87-r28",
+  "R0214": "c79baea87-r29",
+  "R0215": "c79baea87-r30",
+  "R0216": "c79baea87-r32",
+  "R0217": "c8d66eabc-r01",
+  "R0218": "c8d66eabc-r02",
+  "R0219": "c8d66eabc-r03",
+  "R0220": "c8fc12ccc-r01",
+  "R0221": "c8fc12ccc-r02",
+  "R0222": "c8fc12ccc-r03",
+  "R0223": "c8fc12ccc-r04",
+  "R0224": "c8fc12ccc-r05",
+  "R0225": "c8fc12ccc-r06",
+  "R0226": "cc1964059-r01",
+  "R0227": "cc1964059-r02",
+  "R0228": "cc1964059-r04",
+  "R0229": "cd463f081-r01",
+  "R0230": "cd463f081-r02",
+  "R0231": "cd463f081-r03",
+  "R0232": "cd463f081-r04",
+  "R0233": "cd463f081-r05",
+  "R0234": "cd463f081-r06",
+  "R0235": "cd463f081-r07",
+  "R0236": "cd463f081-r08",
+  "R0237": "cd463f081-r09",
+  "R0238": "cd463f081-r10",
+  "R0239": "cd463f081-r11",
+  "R0240": "cd463f081-r12",
+  "R0241": "cd463f081-r13",
+  "R0242": "cd463f081-r14",
+  "R0243": "cd463f081-r15",
+  "R0244": "cd463f081-r16",
+  "R0245": "cd463f081-r17",
+  "R0246": "cd463f081-r18",
+  "R0247": "cd463f081-r19",
+  "R0248": "cd463f081-r20",
+  "R0249": "cd463f081-r21",
+  "R0250": "cd463f081-r22",
+  "R0251": "cd463f081-r23",
+  "R0252": "cd463f081-r24",
+  "R0253": "cd463f081-r25",
+  "R0254": "cd463f081-r26",
+  "R0255": "cd463f081-r27",
+  "R0256": "cd463f081-r28",
+  "R0257": "cd463f081-r29",
+  "R0258": "cd463f081-r30",
+  "R0259": "cd463f081-r31",
+  "R0260": "cf6b8bb89-r02",
+  "R0261": "cf740b4ec-r02",
+  "R0262": "cfb5be329-r01",
+  "R0263": "c01f09ad4-r11",
+  "R0264": "c01f09ad4-r17",
+  "R0265": "c01f09ad4-r19",
+  "R0266": "c1303da83-r01",
+  "R0267": "c1303da83-r02",
+  "R0268": "c1cdfd9a7-r07",
+  "R0269": "c3176bf91-r04",
+  "R0270": "c38033a56-r01",
+  "R0271": "c38033a56-r15",
+  "R0272": "c6ab3c0d0-r03",
+  "R0273": "c77547d06-r32",
+  "R0274": "c77547d06-r44",
+  "R0275": "c77547d06-r56",
+  "R0276": "c79ee85ce-r02",
+  "R0277": "c8e70fc8f-r04",
+  "R0278": "ca6415121-r09",
+  "R0279": "ca6415121-r40",
+  "R0280": "ca6415121-r45",
+  "R0281": "cab42e7e2-r11",
+  "R0282": "ccc185708-r18",
+  "R0283": "ceb2ba36c-r05",
+  "R0284": "ceb2ba36c-r06",
+  "R0285": "ceb2ba36c-r07",
+  "R0286": "ceb2ba36c-r41",
+  "R0287": "cfe92ca24-r04",
+  "R0288": "c00fdd9d7-r07",
+  "R0289": "c10ca6250-r02",
+  "R0290": "c1bdc841d-r02",
+  "R0291": "c1bdc841d-r03",
+  "R0292": "c3506c7c7-r01",
+  "R0293": "c50ae82a2-r01",
+  "R0294": "c513b0c97-r04",
+  "R0295": "c6781f946-r01",
+  "R0296": "c6fc6b832-r04",
+  "R0297": "c705f2409-r03",
+  "R0298": "c705f2409-r06",
+  "R0299": "c7833409f-r06",
+  "R0300": "c7cc8133f-r02",
+  "R0301": "ca6415121-r58",
+  "R0302": "cbc4f1949-r03",
+  "R0303": "cd3a7b1d3-r04",
+  "R0304": "cd75c570a-r12",
+  "R0305": "cdf476361-r02",
+  "R0306": "ce00b7d22-r01",
+  "R0307": "ce00b7d22-r14",
+  "R0308": "ceb2ba36c-r20",
+  "R0309": "cec1eaf46-r25",
+  "R0310": "cec1eaf46-r67",
+  "R0311": "cf8f63fde-r03"
+ },
+ "lines": 959,
+ "lines_by_part": {
+  "no-rows": 10,
+  "random": 560,
+  "targeted": 389
+ },
+ "no_rows_abstract": [
+  "c264e1ca9",
+  "c426c79cd",
+  "c690bdd36",
+  "c792632e2",
+  "ce1592554",
+  "cfcfd1ebe"
+ ],
+ "no_rows_open": [
+  "c6b39ecec",
+  "ca15914a6",
+  "cc3b7d3c5",
+  "cca8c4e84"
+ ],
+ "outlier_no_group_rows": 986,
+ "outlier_rows": [],
+ "outlier_small_group_rows": 97,
+ "outlier_small_groups": 36,
+ "outliers_total": 0,
+ "pool_sizes": {
+  "both-differ": 117,
+  "one-null": 2537,
+  "one-null:first-null": 1545,
+  "one-null:second-null": 992,
+  "out-of-range": 45,
+  "quote-fail": 167
+ },
+ "population": {
+  "both-differ": 122,
+  "one-null": 2604,
+  "out-of-range": 45,
+  "quote-fail": 174
+ },
+ "random_ascon_papers": [
+  "c06f6804f",
+  "cb2eb43b9",
+  "c423fd3b8",
+  "c892fff5b",
+  "c8706ee4c"
+ ],
+ "random_papers": [
+  "c06f6804f",
+  "cb2eb43b9",
+  "cb9cbfd64",
+  "ca9550308",
+  "c423fd3b8",
+  "cec558efa",
+  "c77772029",
+  "cd6bd22cb",
+  "c892fff5b",
+  "ccf7aa423",
+  "cb6c6da88",
+  "cf287ad02",
+  "c1875ef86",
+  "cde213d30",
+  "c8706ee4c"
+ ],
+ "random_rows": [
+  "c06f6804f-r01",
+  "c2920e17c-r06",
+  "c4651f39a-r04",
+  "cb2eb43b9-r01",
+  "cb2eb43b9-r02",
+  "cb2eb43b9-r03",
+  "cb2eb43b9-r04",
+  "cb9cbfd64-r01",
+  "cb9cbfd64-r02",
+  "cb9cbfd64-r03",
+  "cb9cbfd64-r04",
+  "ca9550308-r01",
+  "c423fd3b8-r01",
+  "c423fd3b8-r02",
+  "c423fd3b8-r03",
+  "c423fd3b8-r04",
+  "c423fd3b8-r05",
+  "c423fd3b8-r06",
+  "c1cdfd9a7-r11",
+  "cec558efa-r01",
+  "c77772029-r01",
+  "cd6bd22cb-r01",
+  "cd6bd22cb-r02",
+  "cd6bd22cb-r03",
+  "cd6bd22cb-r04",
+  "cd6bd22cb-r05",
+  "cd6bd22cb-r06",
+  "cd6bd22cb-r07",
+  "cd6bd22cb-r08",
+  "cd6bd22cb-r09",
+  "c892fff5b-r01",
+  "ccf7aa423-r01",
+  "ccf7aa423-r02",
+  "c8d4724f7-r02",
+  "c8d4724f7-r03",
+  "cf287ad02-r01",
+  "c1875ef86-r01",
+  "cde213d30-r01",
+  "cde213d30-r02",
+  "c7601dc4a-r25"
+ ],
+ "seed": 20261215,
+ "targeted": [
+  {
+   "field": "block_bits",
+   "row_id": "c0561cea7-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c0561cea7-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "device_family",
+   "row_id": "c088b7cae-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "device_or_node",
+   "row_id": "c088b7cae-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "function",
+   "row_id": "c088b7cae-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "message_bytes",
+   "row_id": "c088b7cae-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c088b7cae-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c08b87e22-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c08b87e22-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c08b87e22-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c08b87e22-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "c09d18952-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "c0bb41768-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c0c90efdd-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "device_or_node",
+   "row_id": "c1af09d22-r17",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "device_or_node",
+   "row_id": "c1af09d22-r18",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "device_or_node",
+   "row_id": "c1af09d22-r26",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "device_or_node",
+   "row_id": "c1af09d22-r27",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "device_or_node",
+   "row_id": "c1af09d22-r28",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "architecture",
+   "row_id": "c2128977b-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c2128977b-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "function",
+   "row_id": "c2128977b-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "c2920e17c-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_freq_mhz",
+   "row_id": "c2920e17c-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "c2920e17c-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "c2920e17c-r05",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "c2920e17c-r07",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "c2920e17c-r09",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c297ae49c-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "c301189b6-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "slices",
+   "row_id": "c319f81cb-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c33a5fe9e-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c3a144182-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c3a144182-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c3a144182-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c431d78ff-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c431d78ff-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c4651f39a-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c4651f39a-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "variant",
+   "row_id": "c4651f39a-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c4651f39a-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "variant",
+   "row_id": "c4651f39a-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "rounds_per_cycle",
+   "row_id": "c48e6a715-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "rounds_per_cycle",
+   "row_id": "c48e6a715-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c4f76afc9-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "architecture",
+   "row_id": "c5138341d-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "architecture",
+   "row_id": "c5138341d-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c557eee2a-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c557eee2a-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c557eee2a-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c557eee2a-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c5b8814db-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c5b8814db-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c5b8814db-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c5e52c7df-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c623ab0b0-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c623ab0b0-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c623ab0b0-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c623ab0b0-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "c663d895c-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "message_bytes",
+   "row_id": "c68decc61-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "message_bytes",
+   "row_id": "c68decc61-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "fmax_mhz",
+   "row_id": "c72834150-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r05",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r05",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r06",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r06",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r07",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r07",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r08",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r08",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r09",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r09",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r10",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r10",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r11",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r11",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "constraints_reported",
+   "row_id": "c72834150-r12",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "c72834150-r12",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "luts",
+   "row_id": "c7601dc4a-r23",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "luts",
+   "row_id": "c7601dc4a-r24",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "luts",
+   "row_id": "c7601dc4a-r26",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "c77547d06-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "c79baea87-r19",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "architecture",
+   "row_id": "c7ae6e0a9-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "architecture",
+   "row_id": "c7ae6e0a9-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c7f93c8fb-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "c840c7e20-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "c8f4a3a9b-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "rounds_per_cycle",
+   "row_id": "c95e35c52-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "rounds_per_cycle",
+   "row_id": "c95e35c52-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c960314a9-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c9669582b-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "ca749af4a-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "ca749af4a-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "ca749af4a-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cab2bceae-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "cab2bceae-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "caecee175-r05",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "caecee175-r06",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "cb5b577b0-r11",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "cb5b577b0-r12",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "cb97f778f-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r05",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r06",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r07",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r08",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r09",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r10",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r11",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cc16fd1c4-r12",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "cc50ae34e-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "cc716eeff-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cc732fe9f-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cc732fe9f-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "code_url",
+   "row_id": "cc7fc3b4b-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "reference",
+   "row_id": "cca8c4e84-r05",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "ccdb8280d-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "cce3c6e54-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "result_stage",
+   "row_id": "cce3c6e54-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool",
+   "row_id": "cce3c6e54-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "tool_version",
+   "row_id": "cce3c6e54-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r32",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd96b6b70-r02",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "architecture",
+   "row_id": "ce2dd8ed5-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "protection",
+   "row_id": "ce2dd8ed5-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "architecture",
+   "row_id": "ce2dd8ed5-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "protection",
+   "row_id": "ce2dd8ed5-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "datapath_bits",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "cf740b4ec-r01",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "datapath_bits",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "cf740b4ec-r03",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "cipher",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "datapath_bits",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "cf740b4ec-r04",
+   "stratum": "quote-fail"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r11",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r12",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r16",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r17",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r18",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r20",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r21",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r24",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r25",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r27",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r28",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r31",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r32",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r34",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r35",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r38",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r39",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r40",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r41",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c14f8d685-r42",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c20988552-r03",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c20988552-r04",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c20988552-r05",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c20988552-r06",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c3506c7c7-r10",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c663d895c-r01",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c713a4d30-r01",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r31",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r34",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r40",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r43",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r46",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r47",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r48",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r49",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r50",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r52",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r53",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c77547d06-r54",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cb9d1480e-r04",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cb9d1480e-r05",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cb9d1480e-r06",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cd73942e4-r03",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cd73942e4-r04",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "ceb2ba36c-r52",
+   "stratum": "out-of-range"
+  },
+  {
+   "field": "luts",
+   "row_id": "c0561cea7-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c0561cea7-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "c08b87e22-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c0a12f64c-r06",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c10258a37-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c10258a37-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c10258a37-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c2920e17c-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c2920e17c-r07",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c32fd44b3-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "*",
+   "row_id": "c49203b54-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "*",
+   "row_id": "c49203b54-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "*",
+   "row_id": "c49203b54-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "*",
+   "row_id": "c49203b54-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "slices",
+   "row_id": "c557eee2a-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "slices",
+   "row_id": "c557eee2a-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "slices",
+   "row_id": "c557eee2a-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c6366efe7-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c6366efe7-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "c6366efe7-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r05",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r06",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r07",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "c77547d06-r08",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "c79baea87-r28",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "c79baea87-r29",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "c79baea87-r30",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "c79baea87-r32",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "*",
+   "row_id": "c8d66eabc-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "*",
+   "row_id": "c8d66eabc-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "*",
+   "row_id": "c8d66eabc-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "ffs",
+   "row_id": "c8fc12ccc-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "luts",
+   "row_id": "c8fc12ccc-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "ffs",
+   "row_id": "c8fc12ccc-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "luts",
+   "row_id": "c8fc12ccc-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "ffs",
+   "row_id": "c8fc12ccc-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "luts",
+   "row_id": "c8fc12ccc-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "ffs",
+   "row_id": "c8fc12ccc-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "luts",
+   "row_id": "c8fc12ccc-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "ffs",
+   "row_id": "c8fc12ccc-r05",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "luts",
+   "row_id": "c8fc12ccc-r05",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "ffs",
+   "row_id": "c8fc12ccc-r06",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "luts",
+   "row_id": "c8fc12ccc-r06",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "cc1964059-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "cc1964059-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "cc1964059-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r03",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r04",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r05",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r05",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r06",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r06",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r07",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r07",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r08",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r08",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r09",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r09",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r10",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r10",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r11",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r11",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r12",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r12",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r13",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r13",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r14",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r14",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r15",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r15",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r16",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r16",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r17",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r17",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r18",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r18",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r19",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r19",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r20",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r20",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r21",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r21",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r22",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r22",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r23",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r23",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r24",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r24",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r25",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r25",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r26",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r26",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r27",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r27",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r28",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r28",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r29",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r29",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r30",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r30",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cd463f081-r31",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r31",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_freq_mhz",
+   "row_id": "cd463f081-r32",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "cf6b8bb89-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "cf6b8bb89-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "throughput_mbps",
+   "row_id": "cf740b4ec-r02",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "area_ge",
+   "row_id": "cfb5be329-r01",
+   "stratum": "both-differ"
+  },
+  {
+   "field": "rounds_per_cycle",
+   "row_id": "c01f09ad4-r11",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "datapath_bits",
+   "row_id": "c01f09ad4-r17",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "message_bytes",
+   "row_id": "c01f09ad4-r19",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "c10258a37-r03",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "c1303da83-r01",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "datapath_bits",
+   "row_id": "c1303da83-r02",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "c1cdfd9a7-r07",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c3176bf91-r04",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "c38033a56-r01",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c38033a56-r15",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "c6ab3c0d0-r03",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "c72834150-r03",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c77547d06-r32",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c77547d06-r44",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c77547d06-r46",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c77547d06-r56",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "brams",
+   "row_id": "c79ee85ce-r02",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "slices",
+   "row_id": "c8e70fc8f-r04",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "ca6415121-r09",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "ca6415121-r40",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "ca6415121-r45",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "power_uw",
+   "row_id": "cab42e7e2-r11",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "caecee175-r05",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "rounds_per_cycle",
+   "row_id": "ccc185708-r18",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "energy_per_bit_pj",
+   "row_id": "cd463f081-r06",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "ceb2ba36c-r05",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "ceb2ba36c-r06",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "ceb2ba36c-r07",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "ceb2ba36c-r41",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "luts",
+   "row_id": "cfe92ca24-r04",
+   "side": "first-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "c00fdd9d7-r07",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "datapath_bits",
+   "row_id": "c10ca6250-r02",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "c1bdc841d-r02",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "latency_cycles",
+   "row_id": "c1bdc841d-r03",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c3506c7c7-r01",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "c38033a56-r01",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "freq_reported_mhz",
+   "row_id": "c4651f39a-r02",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c50ae82a2-r01",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c513b0c97-r04",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "luts",
+   "row_id": "c513b0c97-r04",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c6781f946-r01",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c6fc6b832-r04",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c705f2409-r03",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c705f2409-r06",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "c72834150-r03",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c72834150-r08",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c7833409f-r06",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "c7cc8133f-r02",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "ca6415121-r58",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "luts",
+   "row_id": "cbc4f1949-r03",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "cd3a7b1d3-r04",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "cd75c570a-r12",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "cdf476361-r02",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "ce00b7d22-r01",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "ce00b7d22-r14",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "ceb2ba36c-r20",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "cec1eaf46-r25",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "key_bits",
+   "row_id": "cec1eaf46-r67",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "node_nm",
+   "row_id": "cec1eaf46-r67",
+   "side": "second-null",
+   "stratum": "one-null"
+  },
+  {
+   "field": "block_bits",
+   "row_id": "cf8f63fde-r03",
+   "side": "second-null",
+   "stratum": "one-null"
+  }
+ ]
+}
