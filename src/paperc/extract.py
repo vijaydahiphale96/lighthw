@@ -869,8 +869,12 @@ def has_comparison_table(pid: str, text_dir: Path = TEXT) -> bool:
 
 def pilot_sample(papers: list[dict], srcs: dict[str, dict], layer: dict[str, str], n: int = PILOT_N,
                  seed: int = SEED, text_dir: Path = TEXT) -> list[str]:
-    full = sorted(p["cand_id"] for p in papers if (srcs.get(p["cand_id"]) or {}).get("access") == "open"
-                  and layer.get(p["cand_id"]) == "yes")
+    full, seen = [], set()
+    for p in sorted(papers, key=lambda p: p["cand_id"]):   # one paper per distinct PDF (a thesis can serve two)
+        s = srcs.get(p["cand_id"]) or {}
+        if s.get("access") == "open" and layer.get(p["cand_id"]) == "yes" and s.get("sha256") not in seen:
+            seen.add(s.get("sha256"))
+            full.append(p["cand_id"])
     rng = random.Random(seed)
     by = {p["cand_id"]: p for p in papers}
     ascon = [i for i in full if by[i]["primitive_type"] in ("ascon", "both")]
