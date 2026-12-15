@@ -1,0 +1,16 @@
+{
+ "label": "pilot",
+ "kind": "cross",
+ "calls_planned": 9,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 9,
+   "worst_anthropic": 0.0,
+   "worst_openrouter": 0.6366,
+   "anthropic_remaining": 124.849256,
+   "openrouter_remaining": 30.0
+  }
+ ],
+ "stopped": null
+}
