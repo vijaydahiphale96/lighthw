@@ -516,20 +516,33 @@ def ref_key(cites) -> str | None:
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"<>,;]+", re.I)
 
 
-MATCHER = 3   # bump to redo cached matches (v2, Dec 15: best score, near-ties left unmatched, title search;
-              # v3: line-break hyphens joined in the reference title)
+MATCHER = 4   # bump to redo cached matches (v2, Dec 15: best score, near-ties left unmatched, title search;
+              # v3: line-break hyphens joined; v4: several candidate titles per reference)
+
+
+def ref_titles(ref: str) -> list[str]:
+    """Candidate titles inside a reference entry, most likely first: the quoted part; the text after a
+    "(YYYY)"; then each '. '-separated segment after the first (the authors) that isn't a venue line.
+    A line-break hyphen ("implemen- tation") is joined first."""
+    ref = re.sub(r"(\w)-\s+([a-z])", r"\1\2", ref or "")
+    out = []
+    m = re.search(r"[\u201c\"](.{15,300}?)[,.]?[\u201d\"]", ref)
+    if m:
+        out.append(m.group(1).strip())
+    body = re.sub(r"^\s*\[\d+\]\s*", "", ref)
+    y = re.search(r"\((?:19|20)\d\d[a-z]?\)\s*(.+?)(?:\.\s|$)", body)
+    if y:
+        out.append(y.group(1).strip())
+    segs = [s.strip() for s in re.split(r"\.\s+", body) if s.strip()]
+    for s in segs[1:]:
+        if len(s) >= 15 and not re.match(r"(?i)(in[:\s]|proc|vol|pp\.|pages|journal|ieee|acm|springer|lecture)", s):
+            out.append(s)
+    return list(dict.fromkeys(out))
 
 
 def ref_title(ref: str) -> str | None:
-    """The title inside a reference entry: the quoted part, else the longest '. '-separated segment.
-    A line-break hyphen ("implemen- tation") is joined first."""
-    ref = re.sub(r"(\w)-\s+([a-z])", r"\1\2", ref or "")
-    m = re.search(r"[\u201c\"](.{15,300}?)[,.]?[\u201d\"]", ref or "")
-    if m:
-        return m.group(1).strip()
-    segs = [s.strip() for s in re.split(r"\.\s+", re.sub(r"^\s*\[\d+\]\s*", "", ref or "")) if s.strip()]
-    segs = segs[1:] if len(segs) > 1 else segs       # the first segment is the author list
-    return max(segs, key=len) if segs else None
+    t = ref_titles(ref)
+    return t[0] if t else None
 
 
 def match_reference(ref: str, papers: list[dict]) -> tuple[str | None, str]:
@@ -549,10 +562,14 @@ def match_reference(ref: str, papers: list[dict]) -> tuple[str | None, str]:
         if len(inside) > 1 and len(checks.loose(inside[1]["title"])) == len(checks.loose(inside[0]["title"])):
             return None, "ambiguous"
         return inside[0]["cand_id"], "title in reference"
-    rt = ref_title(ref)
-    if not rt:
+    rts = ref_titles(ref)
+    if not rts:
         return None, "unmatched"
-    scored = sorted(((sim(rt, p["title"]), p["cand_id"]) for p in papers), reverse=True)
+    best: dict[str, float] = {}
+    for rt in rts:
+        for p in papers:
+            best[p["cand_id"]] = max(best.get(p["cand_id"], 0.0), sim(rt, p["title"]))
+    scored = sorted(((v, k) for k, v in best.items()), reverse=True)
     if scored and scored[0][0] >= 0.9:
         if len(scored) > 1 and scored[0][0] - scored[1][0] < 0.03:
             return None, "ambiguous"
@@ -591,17 +608,17 @@ def openalex_lookup(ref: str):
     """The OpenAlex work whose title is at least 0.9 similar to the reference's own title (net mode,
     OPENALEX_API_KEY only)."""
     from paperc import net
-    rt = ref_title(ref)
-    if not rt:
-        return None
-    q = re.sub(r"[^\w\s-]", " ", rt)[:250]
-    r = net.get("https://api.openalex.org/works", params={"filter": f"title.search:{q}", "per-page": 5,
-                                                          "select": "id,doi,title,publication_year"})
     best = None
-    for w in (r.json() if r else {}).get("results", []):
-        s = sim(w.get("title") or "", rt)
-        if s >= 0.9 and (best is None or s > best[0]):
-            best = (s, w)
+    for rt in ref_titles(ref)[:3]:
+        q = re.sub(r"[^\w\s-]", " ", rt)[:250]
+        r = net.get("https://api.openalex.org/works", params={"filter": f"title.search:{q}", "per-page": 5,
+                                                              "select": "id,doi,title,publication_year"})
+        for w in (r.json() if r else {}).get("results", []):
+            s = sim(w.get("title") or "", rt)
+            if s >= 0.9 and (best is None or s > best[0]):
+                best = (s, w)
+        if best:
+            break
     if not best:
         return None
     w = best[1]

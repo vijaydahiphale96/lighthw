@@ -361,3 +361,12 @@ def test_match_reference_best_and_ambiguous():
     assert X.match_reference("Z. Doe. Something. doi:10.1234/ZZ.", papers) == ("c", "doi")
     assert X.ref_title('A. B, "SIMON and SPECK: Block ciphers for the internet of things," NIST LWC, 2015.') == \
         "SIMON and SPECK: Block ciphers for the internet of things"
+
+
+def test_ref_titles_skip_venue_lines():
+    r = ("[19] El Hadj Youssef W, Abdelli A (2020) Hardware implemen- tation of secure lightweight cryptographic "
+         "designs for iot applications. In: Security and Communication Networks 2020(1):8860598")
+    assert X.ref_titles(r)[0] == "Hardware implementation of secure lightweight cryptographic designs for iot applications"
+    r2 = ("David Knichel and Amir Moradi. Low-latency hardware private circuits. In Proceedings of the 2022 ACM SIGSAC "
+          "Conference on Computer and Communications Security, pages 1799-1812")
+    assert X.ref_titles(r2)[0] == "Low-latency hardware private circuits"
