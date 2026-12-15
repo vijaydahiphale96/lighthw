@@ -363,3 +363,9 @@ secondary-import: dirs ensure-image
 recheck-theses: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(SOURCES_RW) $(IMAGE) python -m paperc.sources recheck-theses
 	@$(MAKE) --no-print-directory sources
+
+# Edit F2: log the chat's title-search records and download the accepted URLs (net, no OpenRouter key).
+web-ingest: dirs ensure-image
+	@test -n "$(FILES)" || { echo "usage: make web-ingest FILES='build/web/result-01.jsonl ...'"; exit 2; }
+	docker run --rm $(NET_FLAGS) $(FETCH_ENV) $(SOURCES_RW) $(IMAGE) python -m paperc.sources web-ingest $(FILES)
+	@$(MAKE) --no-print-directory sources

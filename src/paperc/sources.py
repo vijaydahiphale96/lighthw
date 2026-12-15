@@ -964,6 +964,8 @@ def main(argv=None) -> int:
     sub.add_parser("text")
     sub.add_parser("hosts")
     sub.add_parser("recheck-theses")
+    wi = sub.add_parser("web-ingest")
+    wi.add_argument("files", nargs="+", type=Path)
     a = ap.parse_args(argv)
 
     if a.cmd == "meta":
@@ -1010,6 +1012,32 @@ def main(argv=None) -> int:
         info = extract_text(read_csv(SOURCES_CSV))
         write_csv(TEXTINFO, info, ["paper_id", "sha256", "pages", "chars", "text_layer"])
         print(f"{len(info)} PDFs -> {TEXT}; text layer {dict(Counter(i['text_layer'] for i in info))}")
+        return 0
+    if a.cmd == "web-ingest":
+        # Edit F2: the chat's title-search records go to sources/web-search.jsonl as they are; each
+        # accepted URL is downloaded with the same checks as every other step (refused hosts, PDF, title).
+        papers = load_papers()
+        ids = {p["cand_id"] for p in papers}
+        logged = {(e["paper_id"], e.get("date")) for e in read_jsonl(WEBSEARCH)}
+        meta = load_meta()
+        n = Counter()
+        for f in a.files:
+            for rec in read_jsonl(f):
+                pid = rec.get("paper_id")
+                if pid not in ids or (pid, rec.get("date")) in logged:
+                    n["skipped"] += 1
+                    continue
+                with WEBSEARCH.open("a") as w:
+                    w.write(json.dumps({**rec, "logged_utc": now()}, sort_keys=True) + "\n")
+                url = rec.get("accepted_url")
+                if not url:
+                    n["no url"] += 1
+                    continue
+                why = next((c.get("reason") for c in rec.get("considered") or [] if c.get("url") == url), "")
+                e = fetch_url(pid, url, why or "accepted by the title search", papers, meta)
+                n[e.get("status")] += 1
+                print(f"{pid}: {e.get('status')} {e.get('reason') or e.get('host') or ''}", flush=True)
+        print(json.dumps(dict(n)))
         return 0
     if a.cmd == "recheck-theses":
         # The rule for theses was tightened during the first run (Dec 14): recheck the kept ones offline.
