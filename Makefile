@@ -324,7 +324,7 @@ extract-estimate: dirs ensure-image
 # PAID. Never run without Vijay's OK in chat for this batch (PRD-04 FR-5, execution guide).
 extract-run: dirs ensure-image
 	@test -n "$(IDS)" -a -n "$(LABEL)" || { echo "usage: make extract-run IDS=extract/pilot-ids.txt LABEL=pilot"; exit 2; }
-	docker run --rm $(MODEL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.extract run --ids $(IDS) --label $(LABEL)
+	docker run --rm $(MODEL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.extract run --ids $(IDS) --label $(LABEL) $(if $(ANTHROPIC_CAP),--anthropic-cap $(ANTHROPIC_CAP))
 
 # PAID (OpenRouter credit, the $30 cap). Never run without Vijay's OK in chat.
 extract-cross: dirs ensure-image

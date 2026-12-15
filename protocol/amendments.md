@@ -32,3 +32,29 @@ required every provenance entry to carry a 1-based PDF page, which an abstract d
 - **Checks.** Such a quote is checked against the stored abstract (PRD-04 FR-7), and the row is
   flagged `abstract-only`.
 - Nothing else changes: fields, units, the zero rule and the quote rule are as frozen in `protocol-v1`.
+
+## A3 (Dec 15, 2026): extraction prompt after the 10-paper pilot; extraction model; tag `extract-v1`
+
+Approved by the review team in chat after the PRD-04 pilot (FR-5). The pilot extracted 10 papers
+(fixed seed, one per distinct PDF, 3 Ascon) with the draft prompt and `anthropic/claude-opus-5.5`,
+and cross-checked 9 with the second model.
+
+- **Row label.** The second model could not tell apart rows that share cipher, architecture and
+  device (for example several masking schemes for one cipher in one table), so most disagreements
+  were mismatched rows. Each row now carries a number-free `label` (the design's name as the paper
+  writes it), which the harness passes to the second model and does not store.
+- **One row per configuration.** Results for several configurations in table columns (security
+  orders, unrolling factors) had been collapsed into one row; each configuration is now its own row.
+- **Quotes.** 48 of 103 rows failed the schema because `cipher` had no quote: the prompt now says
+  `cipher` needs one. 7 quotes gave the printed page number instead of the PDF page: the prompt now
+  says the page is the `=== Page N ===` marker. Quotes are copied character for character from one
+  line or sentence; numbers are never inferred from words ("no block RAM"); `in-scope` is the include
+  code.
+- **Output cap.** One reply was cut at 32,000 output tokens; the cap is now 64,000
+  (`paperc.extract.MAX_TOKENS`).
+- **Model.** Extraction uses `anthropic/claude-sonnet-5.5`, the fallback PRD-04 FR-6 and protocol
+  section 9 name, instead of Opus 5.5 (decided in chat on Dec 15 after the pilot's cost projection).
+  The pilot ran Opus; the 10 pilot papers are extracted first with the frozen prompt and Sonnet as a
+  check before the rest.
+- Nothing else changes: the screening rules, schema (with A2), checks and second model are as before.
+  No pilot output is kept in the dataset.

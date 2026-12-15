@@ -1,7 +1,7 @@
 # Full-text screening and extraction prompt (PRD-04 FR-4, FR-5, FR-6)
 
 Draft v0 (Dec 14, 2026), written before the 10-paper pilot. Revised once after the pilot (Dec 15,
-proposed as amendment A3, pending Vijay's OK; PRD-04 FR-5): a number-free `label` per row, one row
+amendment A3, approved by Vijay in chat; PRD-04 FR-5): a number-free `label` per row, one row
 per configuration column, a quote for `cipher`, the page marker rule, exact quotes, no values
 inferred from words, `in-scope` as the include code. Then frozen with the tag `extract-v1` (edit F9)
 and recorded in `protocol/amendments.md`. PRD-04 sends the **System** part as the system message and the **User**

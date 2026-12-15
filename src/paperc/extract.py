@@ -63,7 +63,7 @@ RESOLVE = EX / "resolve.jsonl"
 MODEL_CHECK = EX / "model-check.json"
 ROWS = EX / "rows.jsonl"
 
-MODEL = "anthropic/claude-opus-5.5"          # Vijay, in chat, Dec 13 (PRD-02 chat)
+MODEL = "anthropic/claude-sonnet-5.5"        # Vijay, in chat, Dec 15 (amendment A3; FR-6 fallback; the pilot ran Opus 5.5)
 PROVIDER_TAG = "anthropic"
 CROSS_MODEL = "deepseek/deepseek-v4-pro-0813"  # edit F6: dated slug
 CROSS_PROVIDER = "deepinfra/fp8"               # edit F6: one provider; confirmed at the pilot
@@ -298,13 +298,15 @@ class Caller:
     def __init__(self, label: str, client: OpenRouter, *, model: str, provider: dict, own_key: bool,
                  kind: str, max_tokens: int, calls: Path = CALLS, requests: Path = REQUESTS,
                  ledger: Path = budget.LEDGER, model_check_file: Path = MODEL_CHECK, workers: int = WORKERS,
-                 generation_wait: float = 1.0, gen_tries: int = 20, gen_max_delay: float = 15):
+                 generation_wait: float = 1.0, gen_tries: int = 20, gen_max_delay: float = 15,
+                 anthropic_cap: float = budget.ANTHROPIC_CAP_USD):
         self.label, self.client, self.model, self.provider, self.own_key = label, client, model, provider, own_key
         self.kind, self.max_tokens, self.calls, self.requests, self.ledger = kind, max_tokens, calls, requests, ledger
         self.p_in, self.p_out = prices(model, model_check_file)
         self.workers, self.generation_wait = workers, generation_wait
         self.gen_tries, self.gen_max_delay = gen_tries, gen_max_delay
         self.budget_log = ledger.parent / "checks.jsonl"
+        self.anthropic_cap = anthropic_cap
         self.lock = threading.Lock()
         self.stop: str | None = None
 
@@ -409,7 +411,7 @@ class Caller:
             else:
                 wa, wo = 0.0, sum(per)
             d = budget.check_two(wa, wo, label=f"{self.label}-b{b // BATCH + 1:03d}", client=self.client,
-                                 ledger=self.ledger, log=self.budget_log)
+                                 ledger=self.ledger, log=self.budget_log, anthropic_cap=self.anthropic_cap)
             checks_.append({"batch": b // BATCH + 1, "n": len(chunk), "worst_anthropic": round(wa, 4),
                             "worst_openrouter": round(wo, 4), "anthropic_remaining": d.anthropic_remaining_usd,
                             "openrouter_remaining": d.openrouter_remaining_usd})
@@ -937,6 +939,8 @@ def main(argv=None) -> int:
         r = sub.add_parser(name)
         r.add_argument("--ids", type=Path, required=True)
         r.add_argument("--label", required=True)
+        r.add_argument("--anthropic-cap", type=float, default=budget.ANTHROPIC_CAP_USD,
+                       help="a lower Anthropic cap (spend above the baseline) than the $150 credit; never higher")
     sub.add_parser("resolve")
     sub.add_parser("rows")
     a = ap.parse_args(argv)
@@ -972,8 +976,9 @@ def main(argv=None) -> int:
         client = OpenRouter(api_key=__import__("os").environ.get("OPENROUTER_API_KEY"))
         if a.cmd == "run":
             items, skipped = extract_items(ids_of(a.ids), papers)
+            cap = min(a.anthropic_cap, budget.ANTHROPIC_CAP_USD)
             c = Caller(a.label, client, model=MODEL, provider={"order": [PROVIDER_TAG], "allow_fallbacks": False},
-                       own_key=True, kind="extract", max_tokens=MAX_TOKENS)
+                       own_key=True, kind="extract", max_tokens=MAX_TOKENS, anthropic_cap=cap)
             s = c.run(items, parse_extract)
             s["skipped"] = dict(Counter(w for _, w in skipped))
         else:
