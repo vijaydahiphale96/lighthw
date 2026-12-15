@@ -516,11 +516,14 @@ def ref_key(cites) -> str | None:
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"<>,;]+", re.I)
 
 
-MATCHER = 2   # bump to redo cached matches (v2, Dec 15: best score, near-ties left unmatched, title search)
+MATCHER = 3   # bump to redo cached matches (v2, Dec 15: best score, near-ties left unmatched, title search;
+              # v3: line-break hyphens joined in the reference title)
 
 
 def ref_title(ref: str) -> str | None:
-    """The title inside a reference entry: the quoted part, else the longest '. '-separated segment."""
+    """The title inside a reference entry: the quoted part, else the longest '. '-separated segment.
+    A line-break hyphen ("implemen- tation") is joined first."""
+    ref = re.sub(r"(\w)-\s+([a-z])", r"\1\2", ref or "")
     m = re.search(r"[\u201c\"](.{15,300}?)[,.]?[\u201d\"]", ref or "")
     if m:
         return m.group(1).strip()
