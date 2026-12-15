@@ -516,9 +516,23 @@ def ref_key(cites) -> str | None:
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"<>,;]+", re.I)
 
 
+MATCHER = 2   # bump to redo cached matches (v2, Dec 15: best score, near-ties left unmatched, title search)
+
+
+def ref_title(ref: str) -> str | None:
+    """The title inside a reference entry: the quoted part, else the longest '. '-separated segment."""
+    m = re.search(r"[\u201c\"](.{15,300}?)[,.]?[\u201d\"]", ref or "")
+    if m:
+        return m.group(1).strip()
+    segs = [s.strip() for s in re.split(r"\.\s+", re.sub(r"^\s*\[\d+\]\s*", "", ref or "")) if s.strip()]
+    segs = segs[1:] if len(segs) > 1 else segs       # the first segment is the author list
+    return max(segs, key=len) if segs else None
+
+
 def match_reference(ref: str, papers: list[dict]) -> tuple[str | None, str]:
-    """Edit F5: DOI in the reference, else an included title inside the reference text, else the best
-    title at least 0.9 similar to a span of the reference. (paper_id or None, how)."""
+    """Edit F5: DOI in the reference; else the included titles contained in the reference (the longest);
+    else the best title at least 0.9 similar to the reference's own title. A near-tie between two
+    included papers (within 0.03) is left unmatched as `ambiguous`."""
     m = DOI_RE.search(ref or "")
     if m:
         d = m.group(0).rstrip(".").lower()
@@ -526,31 +540,28 @@ def match_reference(ref: str, papers: list[dict]) -> tuple[str | None, str]:
             if p["doi"] and p["doi"].lower() == d:
                 return p["cand_id"], "doi"
     r = checks.loose(ref).lower()
-    rn = norm(ref)
-    best, how = None, ""
-    for p in papers:
-        t = checks.loose(p["title"]).lower()
-        if len(t) >= 20 and t in r:
-            return p["cand_id"], "title in reference"
-    for p in papers:
-        tn = norm(p["title"])
-        if not tn or len(tn) < 20:
-            continue
-        w = len(tn)
-        # slide a window the title's length over the reference (cheap word prefilter first)
-        if len(set(tn.split()) & set(rn.split())) < 0.6 * len(set(tn.split())):
-            continue
-        for i in range(0, max(1, len(rn) - w + 1), 4):
-            if sim(rn[i:i + w], tn) >= 0.9:
-                return p["cand_id"], "title similarity >= 0.9"
-    return best, how
+    inside = [p for p in papers if len(checks.loose(p["title"])) >= 20 and checks.loose(p["title"]).lower() in r]
+    if inside:
+        inside.sort(key=lambda p: -len(checks.loose(p["title"])))
+        if len(inside) > 1 and len(checks.loose(inside[1]["title"])) == len(checks.loose(inside[0]["title"])):
+            return None, "ambiguous"
+        return inside[0]["cand_id"], "title in reference"
+    rt = ref_title(ref)
+    if not rt:
+        return None, "unmatched"
+    scored = sorted(((sim(rt, p["title"]), p["cand_id"]) for p in papers), reverse=True)
+    if scored and scored[0][0] >= 0.9:
+        if len(scored) > 1 and scored[0][0] - scored[1][0] < 0.03:
+            return None, "ambiguous"
+        return scored[0][1], "title similarity >= 0.9"
+    return None, "unmatched"
 
 
 def resolve_all(calls: Path, papers: list[dict], out: Path = RESOLVE, lookup=None) -> dict:
     """Net: every secondary row's reference matched once (cached by its hash in extract/resolve.jsonl).
     `lookup(ref) -> (openalex_id, doi, title, year) | None` is the OpenAlex search for unmatched ones."""
     _, _, psha = load_prompt(PROMPT)
-    have = {e["ref_key"] for e in read_jsonl(out)}
+    have = {e["ref_key"] for e in read_jsonl(out) if e.get("matcher") == MATCHER}
     n = Counter()
     for pid, call in sorted(latest(calls, "extract", psha).items()):
         for r in paper_rows(pid, call):
@@ -561,15 +572,11 @@ def resolve_all(calls: Path, papers: list[dict], out: Path = RESOLVE, lookup=Non
                 continue
             ref = r["_cites"]["reference"]["quote"]
             mid, how = match_reference(ref, papers)
-            rec = {"ref_key": k, "reference": ref, "date": now(), "paper_id": mid, "how": how}
-            if mid is None and lookup is not None:
+            rec = {"ref_key": k, "reference": ref, "date": now(), "paper_id": mid, "how": how, "matcher": MATCHER}
+            if mid is None and how != "ambiguous" and lookup is not None:
                 hit = lookup(ref)
                 if hit:
                     rec.update(openalex=hit[0], doi=hit[1], title=hit[2], year=hit[3], how="openalex search")
-                else:
-                    rec["how"] = "unmatched"
-            elif mid is None:
-                rec["how"] = "unmatched"
             with out.open("a") as f:
                 f.write(json.dumps(rec, sort_keys=True) + "\n")
             have.add(k)
@@ -578,18 +585,25 @@ def resolve_all(calls: Path, papers: list[dict], out: Path = RESOLVE, lookup=Non
 
 
 def openalex_lookup(ref: str):
-    """The OpenAlex work whose title appears in the reference text (net mode, OPENALEX_API_KEY only)."""
+    """The OpenAlex work whose title is at least 0.9 similar to the reference's own title (net mode,
+    OPENALEX_API_KEY only)."""
     from paperc import net
-    q = re.sub(r"[^\w\s]", " ", ref)[:300]
-    r = net.get("https://api.openalex.org/works", params={"search": q, "per-page": 5,
+    rt = ref_title(ref)
+    if not rt:
+        return None
+    q = re.sub(r"[^\w\s-]", " ", rt)[:250]
+    r = net.get("https://api.openalex.org/works", params={"filter": f"title.search:{q}", "per-page": 5,
                                                           "select": "id,doi,title,publication_year"})
-    rl = checks.loose(ref).lower()
+    best = None
     for w in (r.json() if r else {}).get("results", []):
-        t = checks.loose(w.get("title") or "").lower()
-        if len(t) >= 20 and t in rl:
-            return (w["id"].rsplit("/", 1)[-1], (w.get("doi") or "").replace("https://doi.org/", "") or None,
-                    w.get("title"), w.get("publication_year"))
-    return None
+        s = sim(w.get("title") or "", rt)
+        if s >= 0.9 and (best is None or s > best[0]):
+            best = (s, w)
+    if not best:
+        return None
+    w = best[1]
+    return (w["id"].rsplit("/", 1)[-1], (w.get("doi") or "").replace("https://doi.org/", "") or None,
+            w.get("title"), w.get("publication_year"))
 
 
 def new_cand_id(rec: dict) -> str:
@@ -690,7 +704,7 @@ def build(papers: list[dict], calls: Path = CALLS, resolve: Path = RESOLVE, sec_
     _, _, csha = load_prompt(CROSS_PROMPT)
     ext = latest(calls, "extract", psha)
     cross = latest(calls, "cross", csha)
-    res = {e["ref_key"]: e for e in read_jsonl(resolve)}
+    res = {e["ref_key"]: e for e in read_jsonl(resolve) if e.get("matcher") == MATCHER}
     secdec = {r["paper_id"]: r for r in read_csv(sec_decisions)}
     one_round = {k for k, r in secdec.items() if r.get("final") == "include"}   # F5: not chased further
     srcs = srcs if srcs is not None else sources_by_id()

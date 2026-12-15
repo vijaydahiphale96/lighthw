@@ -55,7 +55,7 @@ def candidates() -> list[dict]:
     seen: dict[str, dict] = {}
     cited_by: dict[str, set] = {}
     for rec in X.read_jsonl(X.RESOLVE):
-        if rec.get("paper_id") or not rec.get("openalex"):
+        if rec.get("matcher") != X.MATCHER or rec.get("paper_id") or not rec.get("openalex"):
             continue
         cid = X.new_cand_id(rec)
         cited_by.setdefault(cid, set())
@@ -81,7 +81,7 @@ def candidates() -> list[dict]:
                 ABSTRACTS.mkdir(parents=True, exist_ok=True)
                 (ABSTRACTS / f"{cid}.txt").write_text(ab)
         seen[cid] = row
-    res = {e["ref_key"]: e for e in X.read_jsonl(X.RESOLVE)}
+    res = {e["ref_key"]: e for e in X.read_jsonl(X.RESOLVE) if e.get("matcher") == X.MATCHER}
     _, _, psha = X.load_prompt(X.PROMPT)
     for pid, call in X.latest(X.CALLS, "extract", psha).items():
         for r in X.paper_rows(pid, call):

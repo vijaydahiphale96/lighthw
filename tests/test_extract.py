@@ -348,3 +348,16 @@ def test_extract_refused_by_budget_before_any_call(tmp_path):
         with pytest.raises(budget.CapError):
             c.run([("p1", "s", "u" * 30000, {})], X.parse_extract)
         assert m.chat_calls == []
+
+
+def test_match_reference_best_and_ambiguous():
+    papers = [{"cand_id": "a", "doi": "", "title": "Lightweight Hardware Architectures for PRESENT Cipher in FPGA"},
+              {"cand_id": "b", "doi": "", "title": "Lightweight Hardware Architectures for the Present Cipher in FPGA"},
+              {"cand_id": "c", "doi": "10.1234/zz", "title": "Something else entirely about SPECK"}]
+    ref = 'C. Lara-Nino, "Light-weight hardware architectures for the present cipher in FPGA," IEEE TCAS, 2017.'
+    assert X.match_reference(ref, papers) == ("b", "title similarity >= 0.9")
+    assert X.match_reference("X. Y, Lightweight hardware architectures for PRESENT and the cipher in FPGA. 2017.",
+                             papers)[1] in ("ambiguous", "unmatched")
+    assert X.match_reference("Z. Doe. Something. doi:10.1234/ZZ.", papers) == ("c", "doi")
+    assert X.ref_title('A. B, "SIMON and SPECK: Block ciphers for the internet of things," NIST LWC, 2015.') == \
+        "SIMON and SPECK: Block ciphers for the internet of things"
