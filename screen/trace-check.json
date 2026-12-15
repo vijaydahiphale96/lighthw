@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-15",
+ "check": "AC-1 second half: every included paper traced to a logged query, design-paper list or fetched snowball link",
+ "included": 616,
+ "untraceable": 0,
+ "source_entries": {
+  "query": 1083,
+  "snowball": 153,
+  "design": 23
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-15T04:22:22Z",
+ "stage": "title-abstract",
+ "decisions": "final (Vijay's check applied)",
+ "databases": {
+  "identified": {
+   "openalex": 2117,
+   "arxiv": 45,
+   "eprint": 166
+  },
+  "identified_total": 2328,
+  "duplicates_removed": 195,
+  "excluded_by_automation": {},
+  "screened": 2133,
+  "excluded": {
+   "no-implementation": 503,
+   "no-numbers": 3,
+   "not-a-paper": 98,
+   "not-english": 27,
+   "out-of-scope-primitive": 762,
+   "software-only": 169
+  },
+  "excluded_total": 1562,
+  "maybe_pending": {},
+  "maybe_pending_total": 0,
+  "undecided": 0,
+  "included": 571
+ },
+ "other_methods": {
+  "identified": {
+   "design-paper": 23,
+   "snowball": 18272
+  },
+  "identified_total": 18295,
+  "duplicates_removed": 1489,
+  "excluded_by_automation": {
+   "out-of-years": 2647,
+   "no-keyword-match": 12073
+  },
+  "screened": 2086,
+  "excluded": {
+   "no-implementation": 152,
+   "not-a-paper": 54,
+   "not-english": 1,
+   "out-of-scope-primitive": 1816,
+   "software-only": 18
+  },
+  "excluded_total": 2041,
+  "maybe_pending": {},
+  "maybe_pending_total": 0,
+  "undecided": 0,
+  "included": 45
+ },
+ "full_text": null,
+ "included_total": 616,
+ "sought_for_full_text": 616
+}

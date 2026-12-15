@@ -1,0 +1,14 @@
+{
+ "excludes_sampled": 269,
+ "excludes_vijay_would_include": 0,
+ "miss_estimate": 0.0,
+ "miss_estimate_95ci_wilson": [
+  0.0,
+  0.0141
+ ],
+ "ai_includes": 672,
+ "ai_includes_vijay_excluded": 141,
+ "maybes_resolved_include": 85,
+ "maybes_resolved_exclude": 774,
+ "included": 616
+}

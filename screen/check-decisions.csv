@@ -1,0 +1,1801 @@
+cand_id,my_decision,my_reason
+c00754b85,exclude,out-of-scope-primitive: PRINCE-based glitch PUF evaluation without cipher implementation
+c00a42202,include,in-scope (protected): FPGA implementation of logic-locked GIFT block cipher IP
+c00e0eff3,include,in-scope: Spartan-6 FPGA hardware implementation of TWINE-80 block cipher
+c00fdd9d7,include,"in-scope: integrated Cyclone IV FPGA platform for PRESENT, Piccolo, PRINTcipher, LED"
+c0124ea91,exclude,out-of-scope-primitive: blockchain and ML framework for cyber threat intelligence
+c014816f3,include,in-scope (no-abstract): FPGA implementations of the Ascon permutation function
+c01848c55,exclude,"no-implementation: FPGA search engine for permutation matrices, not a cipher implementation"
+c01a779f4,include,in-scope: ASIC hardware implementation of ANU lightweight block cipher
+c01c04f25,exclude,no-implementation: differential and boomerang cryptanalysis of LBlock
+c01f09ad4,include,in-scope (protected): CRAFT design paper with unprotected and protected hardware implementations
+c0220cc86,exclude,out-of-scope-primitive: GF(2^m) finite field arithmetic for ECC
+c0225213e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c02357328,exclude,"no-implementation: application-level cryptography for SCADA systems, no hardware implementation"
+c0256ba7b,exclude,out-of-scope-primitive: AES-128 and SM4 ASIC coprocessor only
+c025cff55,include,in-scope: Artix-7 FPGA unified implementation of Ascon and ISAP
+c02764399,exclude,no-implementation: FPAA-FPGA TRNG system using Ascon hash without standalone cipher benchmark
+c028847dd,include,in-scope (protected): low-latency threshold implementation of PRINCE block cipher
+c028953e7,include,"in-scope: FPGA PAR implementations of KLEIN, Midori, and PRINCE with optimized S-boxes"
+c02a1e12d,include,in-scope: FPGA implementation of AEAD combiner using Ascon and LOCUS-AEAD
+c02bb10f9,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c02ffb0e1,exclude,"no-implementation: mathematical study of cellular automata avalanche effect, no cipher implementation"
+c030e383b,exclude,out-of-scope-primitive: kernel data randomization with no in-scope cipher named
+c0344f21d,include,in-scope (no-abstract): hardware implementation of SIMON lightweight block cipher with RSA
+c034d2dea,exclude,out-of-scope-primitive: hardware Trojan detection evaluated on PRESENT host circuit
+c03bfa387,exclude,out-of-scope-primitive: hardware Trojan detection method without named in-scope cipher
+c03d716f5,include,in-scope: custom bit-permutation hardware extension on NIOS II FPGA processor for PRESENT
+c0409bdee,exclude,out-of-scope-primitive: proposes custom minimal-polynomial cipher on FPGA; SPECK only compared in software
+c0411aab3,exclude,"out-of-scope-primitive: RC5 FPGA implementation only, not a lightweight block cipher"
+c041ae3e0,exclude,"out-of-scope-primitive: cache side-channel defense for RSA/HMD, no in-scope cipher"
+c0443ef39,include,in-scope: Zynq-7000 FPGA and 28nm ASIC implementations of SIMON variants
+c046aefb2,exclude,not-a-paper: university thesis/dissertation in Digital Collections of Colorado repository
+c04a08acf,include,in-scope (protected): SC-DDPL side-channel protected PRESENT FPGA implementation
+c04d5cc6f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c04e00b6c,exclude,out-of-scope-primitive: chiplet root-of-trust HSM architecture with no in-scope cipher
+c04f27374,exclude,not-a-paper: Chapman & Hall/CRC eBooks chapter
+c050588af,include,in-scope (protected): adiabatic CMOS/FinFET DPA-resistant hardware design of PRESENT-80
+c050a3c96,exclude,out-of-scope-primitive: PQC Kyber/Dilithium and Keccak RISC-V ASIC accelerator
+c0561cea7,include,in-scope: newly proposed LEA-SIoT lightweight block cipher implemented on Artix-7 FPGA
+c057bd9f6,include,in-scope: custom 40nm ASIC unrolled PRINCE core for physical security evaluation
+c057c72a8,include,in-scope: 0.18um CMOS reconfigurable chip including HIGHT lightweight block cipher
+c060f6d19,include,in-scope (protected): unprotected and TI-protected FPGA implementations including Ascon
+c06357b08,include,in-scope: FPGA prototype of optimized LED lightweight block cipher
+c0670638b,exclude,not-a-paper: CRC Press eBooks practical guide book
+c068cd58a,include,"in-scope: FPGA implementations of Ascon-128 on Artix-7, Virtex-7, and Spartan-6"
+c06933adb,exclude,not-english: Indonesian-language paper on SPECK implementation for wireless sensor network
+c06c11646,include,in-scope: ANU-II lightweight block cipher Spartan-6 FPGA implementation
+c06c6fa72,exclude,"out-of-scope-primitive: neural-like polynomial data encryption on FPGA, not a lightweight block cipher"
+c06ec6685,exclude,no-implementation: construction of hardware-friendly S-boxes without full cipher
+c06f6804f,include,in-scope: reconfigurable FPGA implementation of Ascon-Hash256 and Ascon-XOF128
+c073d4a2b,include,in-scope: Artix-7 FPGA implementation of SPECK-64/128
+c07588c3e,exclude,"no-implementation: chaotic S-box construction and quantum cost evaluation, no cipher hardware"
+c076116a2,exclude,"out-of-scope-primitive: FPGA statistical quality evaluation of a PUF, no in-scope cipher"
+c0768ff71,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c07a2e381,exclude,no-implementation: differential power analysis attack on SIMON and LED
+c07e639b9,exclude,"no-implementation: missing abstract and title lacks hardware, FPGA, or ASIC indicators for LEA"
+c07fd794c,exclude,"out-of-scope-primitive: uses AES-128, SHA-256, and PUFs on NXP microcontroller"
+c0852eb5d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c088b7cae,include,in-scope (no-abstract): HLS hardware implementation of TWINE block cipher
+c08b87e22,include,in-scope: Nexys4 FPGA RISC-V SoC with PRINCE and PRESENT-80 accelerators
+c08bc0121,include,in-scope (protected): 2D/3D IC ASIC implementation of camouflaged SIMON lightweight block cipher
+c08ca23dd,exclude,no-implementation: LEA-based MAC/AEAD structure with no hardware implementation indicated in title
+c08f55777,include,in-scope: FPGA hardware architectures of lightweight block cipher LEA
+c091d025f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c097f3c73,include,in-scope (no-abstract): optimized hardware implementation of ASCON cipher
+c098d83b8,exclude,"out-of-scope-primitive: compiler for secure two-party computation, not block cipher/Ascon hardware"
+c09c5b060,include,in-scope: FPGA implementation of Ascon and AES-GCM for bitstream reconfiguration
+c09d18952,include,in-scope (protected): ASCON hardware implementations including threshold implementation
+c0a019d0a,exclude,no-implementation: S-box TI decomposition search and ARM software masking without full cipher hardware
+c0a12f64c,include,"in-scope (protected): FPGA TVLA-verified NullFresh masked implementations of PRINCE, Midori, and SKINNY"
+c0a30af93,exclude,"out-of-scope-primitive: proposes CASH keyed hash function, not block cipher or Ascon"
+c0a4d9da9,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of hybrid XTEA/IDEA cipher compared with XTEA and QTL) (A2)
+c0a6fd0b8,include,in-scope: FPGA hardware implementation of PRESENT block cipher
+c0a86d378,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of 64-bit Secure Force lightweight block cipher) (A2)
+c0acaf133,include,in-scope: TSMC 180nm ASIC implementation of PRESENT with composite-field S-box
+c0adef20b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c0af0a344,exclude,"no-implementation: sensor security protocol using existing embedded security modules, no cipher ASIC/FPGA implementation"
+c0af6efe1,exclude,no-implementation: formal masking verification tool tested on gadgets and PRESENT S-box
+c0af95546,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c0b221d31,exclude,software-only: software security mechanism for IoT network security
+c0b25c40b,exclude,out-of-scope-primitive: HMAC-based CAN authentication without in-scope cipher
+c0b42128f,include,in-scope: FPGA hardware implementations of Piccolo-80 lightweight block cipher
+c0b5fbb45,include,in-scope (protected): glitch-manipulated side-channel-protected hardware evaluated on CLEFIA alongside AES and SM4
+c0b852838,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c0b96b714,exclude,"out-of-scope-primitive: Artix-7 FPGA implementation of COMET-AES, COMET-CHAM, and GIFT-COFB AEAD modes"
+c0bb41768,include,in-scope: Intel MAX 10 FPGA implementation of PRESENT block cipher
+c0bcb8a52,include,in-scope (no-abstract): design paper for KATAN and KTANTAN lightweight block ciphers
+c0bfc447a,include,in-scope: LED and Simeck lightweight block ciphers implemented on Pynq Z2 FPGA
+c0c0dfe4b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c0c1543ac,exclude,no-implementation: standalone PRIDE S-box and logic gates without full cipher implementation
+c0c20f5d4,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c0c3d4818,exclude,out-of-scope-primitive: non-canonical cipher (introduces low-latency tweakable block cipher Blink with hardware evaluation) (A2)
+c0c57a8ea,exclude,no-implementation: standalone key schedule design without a full block cipher hardware implementation
+c0c5b8efe,exclude,"out-of-scope-primitive: general MicroBlaze FPGA HW/SW partitioning, no cipher mentioned"
+c0c6cd54d,exclude,no-implementation: survey of lightweight cryptographic algorithms with no new implementation
+c0c6f449a,exclude,no-implementation: survey analyzing published PRESENT and Hummingbird-2 FPGA results without new implementation
+c0c7ab249,exclude,not-english: Chinese-language paper published in 计算机科学
+c0c90efdd,include,in-scope: 180nm ASIC and FPGA implementation of CLEFIA
+c0c950937,include,in-scope: Zynq-7000 FPGA Ascon-Hash accelerator architecture
+c0cac91c4,include,in-scope (protected): Ascon hardware accelerator with PUF-based key protection
+c0cbeb066,exclude,"no-implementation: testbed architecture for evaluating IoT security, no cipher ASIC/FPGA implementation"
+c0d0c6650,exclude,no-implementation: standalone S-box error detection architectures without full cipher implementation
+c0dbc22c3,exclude,"out-of-scope-primitive: PUF, ECDH/ECC, AES, and blockchain framework"
+c0dc18eaa,exclude,no-implementation: differential fault attack cryptanalysis of ANU only
+c0dc56119,include,in-scope (no-abstract): LEA design paper baseline
+c0e05c9bd,include,in-scope (protected): FPGA implementation of RECTANGLE with fault detection schemes
+c0e241bf7,exclude,out-of-scope-primitive: Romulus and Remus AEAD modes without standalone SKINNY hardware implementation
+c0e2570c5,include,in-scope: PRESENT-80/128 VLSI architecture implemented on Virtex-5 FPGA
+c0e3ea16b,exclude,no-implementation: theoretical encryption/decryption similarity study with no hardware indication
+c0eafb616,exclude,"out-of-scope-primitive: proposes hardware Trojan targeting Piccolo, not cipher implementation"
+c0ef6050d,exclude,out-of-scope-primitive: non-canonical cipher (FPGA hardware architecture for Eight-Sided Fortress lightweight block cipher) (A2)
+c0f1d28ca,include,in-scope: pipelined FPGA architectures of LILLIPUT lightweight block cipher
+c0f2a1f3f,exclude,out-of-scope-primitive: PUF-based blockchain consensus without an in-scope cipher
+c0f2f0065,exclude,no-implementation: compact 4-bit and 8-bit S-box search without full cipher hardware implementation
+c0f54aead,exclude,no-implementation: MDS matrix XOR count optimization without full cipher implementation
+c0f815156,exclude,no-implementation: survey summarizing features and performance of NIST LWC finalists
+c0f8ffee6,exclude,out-of-scope-primitive: AES-only hardware implementation
+c0f9cb8bd,include,in-scope (no-abstract): design paper for KLEIN lightweight block cipher family
+c0fb7d6c8,include,in-scope (no-abstract): area-optimized hardware architecture of Piccolo-80 lightweight block cipher
+c0fc139d1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c0fd89a1c,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1006980c,include,in-scope: Intel FPGA implementation of PRESENT and DM-PRESENT
+c101ef509,exclude,no-implementation: IoT serial-offload latency comparison without standalone SPECK FPGA core metrics
+c10258a37,include,in-scope (protected): Spartan-6/Artix-7 FPGA evaluation of Ascon with side-channel countermeasures
+c108cf7b6,exclude,no-implementation: S-box construction method without full cipher implementation
+c10ca6250,include,in-scope: FPGA-synthesized TTA processor with custom hardware operations for Ascon-AEAD128
+c1106edce,include,in-scope: LED design paper kept as baseline despite 2011 year
+c1153f649,exclude,no-implementation: multi-criteria selection model for hash algorithms without hardware implementation
+c117ea6c7,include,"in-scope: ZedBoard FPGA partial reconfiguration system implementing Ascon, AEGIS, and Deoxys-II"
+c1189be99,exclude,software-only: simulated IoT testbed on ARM/ESP32/STM32 microcontrollers without new ASIC/FPGA hardware
+c118e31ac,exclude,no-implementation: automated generation of masked SKINNY S-box only without full cipher core
+c11977092,include,in-scope: FPGA implementation of LED block cipher with PHOTON hash function
+c119edc28,exclude,no-implementation: MANET-IoT authentication and key agreement protocol
+c11a959c3,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c11de6478,exclude,no-implementation: power analysis attack method evaluated on unrolled PRINCE FPGA
+c11e45a74,include,in-scope: FPGA and 65nm ASIC implementation of PRESENT and AES
+c11f992c4,exclude,out-of-scope-primitive: PUF and TRNG FPGA module without lightweight block cipher or Ascon
+c1206ad19,include,in-scope: GF22FDx ASIC benchmarking of NIST LWC finalists including Ascon
+c1235a6a6,exclude,not-a-paper: CRC Press eBook chapter surveying lightweight cryptographic protocols
+c1235b718,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c125df2a4,exclude,out-of-scope-primitive: Elliptic Curve Cryptography on embedded processors
+c12de443d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1303da83,include,in-scope: Virtex-5 FPGA implementation of CLEFIA lightweight block cipher
+c13405d35,exclude,no-implementation: survey and benchmarking review of ARX symmetric-key primitives
+c134d034e,include,in-scope (protected): DPA-resistant TFET adiabatic logic PRESENT-80 circuit implementation
+c13aa1e11,exclude,out-of-scope-primitive: modified Hybrid SPECK algorithm with no hardware implementation indicated
+c14755faa,exclude,"out-of-scope-primitive: implements COMET-CHAM and SCHWAEMM AEAD modes, not standalone CHAM"
+c1492336e,exclude,out-of-scope-primitive: side-channel linearization attack on Trivium stream cipher
+c14ea8bd2,exclude,out-of-scope-primitive: theoretical online permutation-based AE constructions without Ascon/block cipher
+c14f8d685,include,in-scope (protected): masked low-latency hardware implementations of Ascon
+c1507e872,exclude,"out-of-scope-primitive: FPGA implementation of a TRNG, not an in-scope cipher"
+c1528f8e8,exclude,out-of-scope-primitive: generic reconfigurable cryptographic array with no in-scope primitive named
+c152ad31f,include,in-scope (protected): FPGA and ASIC DFA-protected Ascon-AEAD128 implementations
+c152c068c,include,in-scope: presents LUT-based unrolled FPGA hard-IP implementation of full PRINCE core
+c156da543,include,in-scope: Zynq UltraScale+ FPGA implementation of GIFT cipher
+c15d200e7,exclude,out-of-scope-primitive: non-canonical cipher (90 nm hardware implementation of lightweight cipher uBlock) (A2)
+c16431462,include,in-scope (protected): masked FPGA leakage verification including full Ascon round
+c165a5857,include,in-scope: Xilinx Artix-7 FPGA RTL implementation of TWINE-80
+c1664b594,exclude,out-of-scope-primitive: AES and Blowfish software evaluation on WearOS
+c1667d2d8,exclude,out-of-scope-primitive: FPGA bitstream reconfiguration security without in-scope lightweight cipher
+c1679f98a,include,"in-scope (protected): DPA-resistant FPGA soft-core processor for SIMON, PRESENT, LED, and TWINE"
+c168d35f3,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c16b6307d,exclude,out-of-scope-primitive: DTLS cryptographic engine with no in-scope primitive mentioned
+c17124f6d,exclude,out-of-scope-primitive: non-canonical cipher (FPGA hardware implementation of FeW lightweight block cipher) (A2)
+c1715babd,exclude,not-a-paper: Wiley eBooks chapter on Midori128 FPGA implementation
+c171eb9e4,exclude,no-implementation: NoC security/encryption title with no mention of in-scope cipher or hardware implementation
+c1792ba1f,exclude,not-a-paper: Elsevier eBooks volume or chapter without cipher implementation
+c17b21011,exclude,"out-of-scope-primitive: FPGA implementation of a TRNG only, no block cipher"
+c183829fb,exclude,"out-of-scope-primitive: ASIC implementation of Montgomery ladder (public-key), not an in-scope cipher"
+c18389dce,include,in-scope (no-abstract): hardware architecture for RECTANGLE lightweight block cipher
+c183cca96,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1858237c,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1875ef86,include,in-scope: proposes GFLE lightweight block cipher with 0.18 um ASIC results
+c188885c1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c18c50592,exclude,no-implementation: FPGA current-consumption SCA analysis of PRESENT rather than hardware core benchmark
+c18d2a52e,exclude,out-of-scope-primitive: AES-128-only Artix-7 FPGA implementation
+c18e9063f,include,in-scope: 90nm/130nm hardware architecture including PRESENT-GCM
+c18f6f8f5,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of LILLIPUT lightweight block cipher) (A2)
+c191e4cea,include,in-scope (protected): side-channel protected ASIC post-route implementation of Ascon permutation
+c1934a46a,exclude,no-implementation: impossible differential cryptanalysis of Khudra
+c1941dd8d,exclude,no-implementation: quantum cryptanalysis attack on Even-Mansour cipher
+c198f80e0,exclude,no-implementation: mathematical diffusion layer and matrix construction without cipher hardware
+c19da50c0,include,in-scope (no-abstract): reconfigurable hardware implementation of Ascon hash functions
+c19e3b689,include,in-scope: area-optimized FPGA implementation of SIMECK-64/128 block cipher
+c1a1c0e75,exclude,out-of-scope-primitive: implements AES-GCM and Deoxys AEAD schemes only
+c1a6f82d6,include,in-scope: ASIC implementation incorporating CRAFT lightweight block cipher
+c1a9b441e,exclude,"out-of-scope-primitive: modified SPECK KDF evaluated with statistical tests, no ASIC/FPGA implementation"
+c1a9dae42,exclude,"out-of-scope-primitive: FPGA LCG-based PRBG for image confusion, not an in-scope cipher"
+c1a9dcb6b,exclude,no-implementation: algorithmic fault-attack vulnerability analysis tool without cipher hardware
+c1ac27986,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1adb2d2c,exclude,out-of-scope-primitive: non-canonical cipher (high-throughput hardware architectures of TEA block cipher family) (A2)
+c1ae9987b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1af09d22,include,in-scope: PRESENT-80/128/256 block cipher implementation on Artix-7 FPGA
+c1af38a0a,include,in-scope: 28-nm CMOS VLSI implementation of KATAN encryption and decryption
+c1b09df61,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1b25166e,exclude,"no-implementation: quantum circuit synthesis of S-boxes, not ASIC/FPGA cipher implementation"
+c1b40d1f8,include,in-scope (protected): ASIC and FPGA benchmarks of side-channel and fault-resistant Ascon
+c1b4455f1,include,in-scope (no-abstract): FPGA implementation of SIMON lightweight block cipher
+c1b748038,exclude,no-implementation: impossible differential cryptanalysis of reduced-round LBlock
+c1b753175,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1ba695f1,exclude,out-of-scope-primitive: SIKE post-quantum key encapsulation FPGA implementation
+c1bbf70a8,include,in-scope: compact ASIC hardware and software implementations of HIGHT
+c1bdc841d,include,"in-scope (protected): masked FPGA/ASIC implementations of SKINNY, CRAFT, LED, Midori, and PRESENT"
+c1bdfad68,exclude,not-english: written in Turkish rather than English
+c1c10e953,include,in-scope: RISC-V instruction set extensions accelerating Ascon for PQC and AEAD/hashing
+c1c4f2ba1,exclude,out-of-scope-primitive: non-canonical cipher (benchmarking of lightweight cryptographic algorithms for IoT) (A2)
+c1c7faf82,exclude,no-implementation: electromagnetic fault injection attack on Ascon using ChipShouter
+c1c91c500,include,in-scope (protected): first- and second-order masked Ascon hardware implementation
+c1c9406ef,exclude,out-of-scope-primitive: NTT hardware accelerator for homomorphic encryption
+c1cadf87d,exclude,out-of-scope-primitive: modeling attack on double arbiter PUFs
+c1cc6582f,include,in-scope: FPGA implementation of GIFT-128 and Ascon-128a on Xilinx Zynq7020
+c1cdfd9a7,include,in-scope: FPGA RISC-V coprocessor for LBlock lightweight block cipher
+c1d271b81,exclude,not-a-paper: Springer eBook chapter without abstract
+c1d3de888,exclude,out-of-scope-primitive: DES-based cipher with no in-scope lightweight block cipher
+c1d4346aa,exclude,out-of-scope-primitive: hardware Trojan detection simulated on PRESENT without ASIC/FPGA cipher results
+c1d7b1163,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1d8e852a,exclude,out-of-scope-primitive: non-canonical cipher (fault-detection hardware architecture for Simeck on FPGA) (A2)
+c1d9eecfa,exclude,out-of-scope-primitive: GIFT-COFB AEAD mode only without standalone GIFT cipher
+c1da7ee6b,exclude,"out-of-scope-primitive: generic FPGA authenticated encryption, no lightweight cipher or Ascon indicated"
+c1df34a1a,exclude,out-of-scope-primitive: TriviA and uTriviA Trivium-based authenticated encryption schemes
+c1e894a6c,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1ec39af2,exclude,out-of-scope-primitive: chaotic encryption scheme based on discrete-space chaotic map
+c1ed1e95c,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1eeca3fd,include,"in-scope: Rust-HDL Ascon hash accelerator on Zynq-7000 FPGA with LUT, FF, and throughput"
+c1f111220,exclude,out-of-scope-primitive: AES S-box and AES-128 FPGA implementation only
+c1f2c55e7,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1f2cc0dc,include,in-scope: FPGA hardware implementation of 128-bit LEA lightweight cipher
+c1f3eac9c,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1f5487bc,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1f7a0c07,exclude,no-implementation: ECG CNN accelerator using Ascon for transmission without standalone Ascon hardware benchmark
+c1f9444bc,include,in-scope: ASCON-AEAD128 FPGA SoC implementation on Intel Cyclone V
+c1f995245,include,in-scope: FPGA implementation of Speck64/128 combined with chaotic generator
+c1fa6b181,exclude,"out-of-scope-primitive: Xtensa ISA extensions only for AES, DES, 3DES, and SHA"
+c1fa7ab31,exclude,out-of-scope-primitive: Ed25519 digital signature FPGA implementations only
+c1fc78160,exclude,out-of-scope-primitive: non-canonical cipher (Spartan and Virtex FPGA implementations of Lilliput lightweight block cipher) (A2)
+c1fca2a61,exclude,out-of-scope-primitive: hardware Trojan attack on post-quantum SABER scheme
+c1fd3e6f1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c1ffaf712,exclude,"out-of-scope-primitive: PRINCE-based PRNG evaluated with statistical tests, no cipher hardware"
+c201bbaa5,exclude,out-of-scope-primitive: secure FPGA fabric and toolchain with no in-scope cipher mentioned
+c201c7ec1,exclude,out-of-scope-primitive: chaotic Hopfield neural network PRNG and image encryption on FPGA
+c20378e16,include,in-scope: FPGA implementation of chaos-improved ASCON variant on Artix-7
+c20495d24,exclude,no-implementation: differential fault analysis on LED-64
+c2078f470,exclude,software-only: wearable software cryptography library evaluated via assembly instructions
+c2087a849,include,in-scope (protected): CAPA-protected hardware implementation of KATAN and AES
+c208a8401,include,in-scope: FPGA logic gate implementing Ascon-AEAD128 verification on Zynq-7020
+c208ddb2a,include,in-scope: VHDL FPGA evaluation of pipelined LEA lightweight cipher
+c2093aa8d,exclude,out-of-scope-primitive: SUNDAE AE mode hardware study without standalone in-scope block cipher
+c20988552,include,in-scope (protected): single-cycle masked Ascon and AES hardware circuits
+c20fcf7c0,include,in-scope: NIST LWC Round 2 FPGA hardware benchmarking including Ascon
+c2128977b,include,in-scope (protected): SCA-protected low-latency hardware architectures for PRINCE and Midori
+c213fb661,exclude,out-of-scope-primitive: RISC-V TEE enclave architecture with no in-scope cipher hardware
+c216452db,exclude,no-implementation: laser fault attack sensitivity profiling in 65nm FPGA
+c216abaf2,exclude,no-implementation: survey analyzing 43 lightweight ciphers with no new hardware implementation
+c2180968d,include,in-scope: RECTANGLE lightweight block cipher Virtex-5 FPGA and 180nm ASIC implementation
+c218a2a0d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c21d517ca,exclude,"software-only: C implementations of SIMON, PRESENT, and Ascon on ESP32 microcontroller"
+c2218fd5b,exclude,out-of-scope-primitive: non-canonical cipher (proposes lightweight block cipher ALLPC with hardware and software analysis) (A2)
+c22312b6b,exclude,not-a-paper: thesis implementing out-of-scope Romulus-N on FPGA
+c2240d285,include,in-scope (protected): masked HLS-synthesized PRESENT implementation on Artix-7 FPGA
+c22485522,include,in-scope: 200 MHz FPGA implementation of adaptive Ascon-128 AEAD module
+c226da627,exclude,out-of-scope-primitive: chaos-based stream cipher hardware implementation
+c227be306,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c22af4afe,include,in-scope: FPGA and ASIC comparative implementations including Ascon
+c22b083cf,exclude,out-of-scope-primitive: spintronic hardware obfuscation for binary deep neural networks
+c22e3ef0f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c23147a00,exclude,no-implementation: DPA attack and algorithmic masking proposal on PRESENT without ASIC/FPGA benchmark
+c23751a9b,exclude,"no-implementation: structural/cryptanalytic observations on Piccolo, no hardware implementation indicated"
+c23a8a718,exclude,out-of-scope-primitive: non-canonical cipher (newly proposed lightweight block cipher implemented on Virtex-6 FPGA) (A2)
+c23baff72,exclude,no-implementation: differential sequence cryptanalysis of Hummingbird-2
+c24083e22,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c2419ce4c,exclude,out-of-scope-primitive: power analysis of standard Kuznyechik cipher on Arduino Nano
+c245ab77c,exclude,no-implementation: FPGA hardware Trojan delay sensors for remote power analysis attack
+c2483bec8,include,in-scope (protected): masked FPGA implementation of PRINCE resistant to power analysis
+c249207c9,include,in-scope: ASIC hardware implementations of SIMON and SPECK in 180 nm CMOS
+c24fdc260,exclude,out-of-scope-primitive: bilinear pairings and identity-based public-key encryption attack
+c2533eac5,exclude,not-a-paper: book chapter comparing cryptographic libraries for wireless sensor networks
+c25f0e830,exclude,software-only: GPU-based implementation of lightweight block cipher
+c2609d73c,exclude,out-of-scope-primitive: non-canonical cipher (FPGA hardware implementation of XTEA cipher) (A2)
+c261b6333,exclude,out-of-scope-primitive: non-canonical cipher (proposes lightweight block cipher Lilliput with hardware performance evaluation) (A2)
+c264adaa2,exclude,"out-of-scope-primitive: modified AES MixColumn FPGA implementation, AES only"
+c264e1ca9,include,in-scope: RISC-V hardware coprocessor for Ascon on FPGA and ASIC
+c265a1c52,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c2674a385,exclude,out-of-scope-primitive: non-canonical cipher (FPGA hardware/software co-design implementing BORON) (A2)
+c269413fc,exclude,out-of-scope-primitive: FPGA accelerator for RNS-HEAAN homomorphic encryption
+c26d0225c,exclude,no-implementation: overview of memristive cryptography without new cipher hardware implementation
+c26ea9b1a,exclude,no-implementation: simulated DPA/CPA security evaluation of CMOS/MRAM Ascon without new hardware implementation
+c26f46119,exclude,out-of-scope-primitive: homomorphic encryption FPGA hardware accelerator
+c2709fa26,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c270b728f,include,in-scope: FPGA implementation of ASCON-128 on Xilinx Zynq-7000
+c270ed1f0,include,in-scope: LBlock FPGA implementation on Xilinx Spartan-6
+c270f6e58,include,in-scope: FPGA hardware-software co-design with Ascon authenticated encryption engine
+c2727eab4,include,in-scope: lightweight hardware implementations of Ascon-128 and Ascon-128a
+c27b429b6,exclude,no-implementation: gem5 simulation-only NoC evaluation using Ascon without ASIC/FPGA implementation
+c27e1d778,exclude,out-of-scope-primitive: hardware Trojan detection on AES circuit
+c280b4bdf,include,in-scope (no-abstract): CLEFIA design paper baseline
+c2841caf9,include,in-scope: FPGA reusable datapath implementing LED block cipher and PHOTON
+c28cefae8,include,in-scope: FPGA hardware architectures for LED and PRESENT block ciphers
+c29053dfe,exclude,out-of-scope-primitive: CRYSTALS-Kyber post-quantum and SHA-3/Keccak hardware implementation
+c290d65a2,include,in-scope (protected): FPGA threshold implementation of Simon and Speck via HLS
+c2920e17c,include,in-scope: FPGA and ASIC serialized hardware implementation of Ascon-128
+c297ae49c,include,in-scope: ASIC chip with SIMON-based cryptographically secure shield
+c29d30b87,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of XTEA with RERO error detection) (A2)
+c2a152d8d,exclude,"out-of-scope-primitive: lattice-based public-key cryptography in hardware, not an in-scope cipher"
+c2a783ac2,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of QARMA-64 RoCC accelerator on RISC-V) (A2)
+c2a88506a,include,in-scope: FPGA implementation of PRESENT with optimized S-box
+c2a9189eb,include,in-scope: FPGA hardware implementation of Ascon-128 cipher
+c2a9db64d,exclude,out-of-scope-primitive: side-channel attack on BIKE post-quantum KEM
+c2add3382,include,in-scope: FPGA RISC-V processor with PRESENT and PRINCE instruction set extensions
+c2ae1627a,exclude,"no-implementation: IoT security review with generic node proof-of-concept, no ASIC/FPGA benchmark"
+c2aed1723,exclude,out-of-scope-primitive: ECC-only implementation on Virtex-5 FPGA
+c2af1d50a,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c2b4b7131,exclude,out-of-scope-primitive: modular exponentiation fault detection on ARM and FPGA
+c2b631b45,exclude,no-implementation: review of lightweight cryptography techniques without new implementation
+c2b7176c0,exclude,no-implementation: RTL power side-channel assessment framework using existing PRESENT IP as testbench
+c2b749878,exclude,no-implementation: MITM and biclique cryptanalysis of Khudra
+c2bab4297,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c2bb78b7a,include,in-scope: CMOS ASIC implementation of baseline and Trojan-tampered Ascon designs
+c2bdf95ad,include,in-scope: RRAM compute-in-memory chip implementing ISO/IEC PRESENT lightweight block cipher
+c2c1a6a68,exclude,out-of-scope-primitive: chaotic neural network and DNA encryption scheme
+c2c39756f,exclude,out-of-scope-primitive: secure execution processor on FPGA with no in-scope cipher
+c2c4f7308,exclude,out-of-scope-primitive: low-resource ARX-based PRNG hardware implementation
+c2c72b6b6,include,in-scope (protected): proposes BAKSHEESH lightweight block cipher with hardware/TI benchmarks
+c2cd8c013,include,in-scope: compact Virtex-5 FPGA implementation of PRESENT
+c2d0c3ae5,exclude,"out-of-scope-primitive: FPGA implementation of 4D memristor chaotic image encryption, not a lightweight block cipher"
+c2d44a67d,exclude,no-implementation: review of graph learning for hardware security
+c2d65e04f,exclude,out-of-scope-primitive: ARIA block cipher implementation on RISC-V
+c2d779d44,exclude,no-implementation: analytical energy model only without hardware implementation
+c2d85fef6,exclude,"out-of-scope-primitive: LM-DAE mode built on modified elastic-tweak SKINNY-128-256, not standard SKINNY"
+c2e0f8114,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c2e211e75,include,in-scope (protected): FPGA side-channel protected integrated ECC and Ascon implementation
+c2e402aad,exclude,out-of-scope-primitive: generic fault-tolerant cryptographic circuit without named in-scope cipher
+c2e5a1a02,exclude,out-of-scope-primitive: RNS polynomial multiplier for BFV homomorphic encryption
+c2e6e392f,exclude,out-of-scope-primitive: non-canonical cipher (FPGA Verilog implementation and performance analysis of TEA) (A2)
+c2e778944,exclude,no-implementation: standalone 5-bit S-box design without full cipher
+c2eb0d054,exclude,out-of-scope-primitive: Fan-Vercauteren homomorphic encryption FPGA accelerator
+c2ec47784,exclude,out-of-scope-primitive: chaotic TRNG/PRNG study with no block cipher or Ascon
+c2f0b64fb,include,in-scope: 180nm CMOS ASIC implementations of HIGHT and PRESENT block ciphers
+c2f172fdc,exclude,no-implementation: probing-based leakage detection tool evaluating existing masked circuits
+c2f3eeb2f,include,in-scope: FPGA implementations of SIMON and SPECK on Spartan-6 and Zynq-7000
+c2f414ead,exclude,out-of-scope-primitive: SPHINCS+ post-quantum signature scheme
+c2f4f4496,exclude,"out-of-scope-primitive: hardware ECDSA frame attestation for C2PA camera provenance, not an in-scope cipher"
+c2f6695c6,exclude,no-implementation: SAT-based standalone S-box area optimization without full cipher
+c2f95c992,exclude,no-implementation: finite-photon simulation framework using Ascon-128 without ASIC/FPGA hardware
+c2fb5a0ac,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c2ff85d42,include,in-scope: Artix-7 FPGA implementation and benchmarking of NIST LWC finalists including Ascon
+c3003a4aa,include,in-scope: 45nm ASIC benchmarking of Twinkle alongside Ascon-128a and QARMA-64
+c300ee153,exclude,out-of-scope-primitive: hardware Trojan technique targeting bit-serial lightweight cryptography
+c301189b6,include,in-scope: FPGA hardware implementation of lightweight block cipher INFLEX
+c30328982,exclude,out-of-scope-primitive: non-canonical cipher (proposed lightweight block cipher Shadow with FPGA and ASIC implementations) (A2)
+c303b5032,exclude,"out-of-scope-primitive: blockchain in autonomous vehicles, not a cipher implementation"
+c30c31b31,exclude,out-of-scope-primitive: hardware memory verification module on RISC-V SoC with no in-scope cipher
+c30d63286,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c30e67d66,include,in-scope: Spartan-3 FPGA implementation of full Flexible SIMON engine reporting slice counts
+c30fb0044,exclude,out-of-scope-primitive: review of DES and AES FPGA implementations only
+c31297f38,include,in-scope: FPGA hardware implementation of SIMON block cipher with GCM
+c312ef8d1,exclude,no-implementation: S-box search method without full cipher hardware implementation
+c31359236,exclude,out-of-scope-primitive: multi-party computation and verifiable secret sharing
+c3176bf91,include,in-scope: Virtex-5 and Spartan-3 FPGA implementation of ANU cipher with PHOTON
+c3182a444,exclude,not-a-paper: university student project/thesis report in DR-NTU repository
+c3186e3c7,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c319f81cb,include,in-scope: FPGA hardware implementation of SIMON lightweight block cipher
+c31bb9a0c,exclude,out-of-scope-primitive: cryptographic protocols for low-power IoT networks
+c31d95ed8,exclude,not-english: Russian journal article despite English abstract
+c31eb8bdc,exclude,out-of-scope-primitive: non-canonical cipher (Virtex-5 FPGA and TSMC 90nm ASIC implementation of Hummingbird) (A2)
+c32018538,exclude,out-of-scope-primitive: non-canonical cipher (12-stage pipelined FPGA hardware implementation of RoadRunneR) (A2)
+c3209681a,exclude,out-of-scope-primitive: hardware attacks on homomorphic encryption election system
+c322c727d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c323bf399,exclude,no-implementation: micro-architectural side-channel attack on block ciphers without hardware implementation
+c3253a2dd,exclude,software-only: software performance evaluation of lightweight block ciphers in WSNs
+c3283b3fe,exclude,no-implementation: constructing vectorial Boolean functions without full cipher hardware implementation
+c328cc184,exclude,no-implementation: security problem analysis in intelligent sensor groups
+c32a059c9,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c32b1b0cc,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of LKE including a lightweight block cipher) (A2)
+c32b67a98,include,in-scope (no-abstract): PRIDE lightweight block cipher design paper
+c32cc122f,exclude,out-of-scope-primitive: non-canonical cipher (proposed lightweight block cipher DABC with ASIC and FPGA implementations) (A2)
+c32fd44b3,include,in-scope: FPGA hardware implementation of ANU-II lightweight block cipher
+c3304450f,exclude,out-of-scope-primitive: foundry-side side-channel hardware Trojan insertion via ECO
+c33394787,exclude,out-of-scope-primitive: non-canonical cipher (proposed ELiF lightweight block cipher family with hardware results) (A2)
+c3365fa8d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c3373dff5,include,in-scope: 65 nm RISC-V SoC ASIC with Ascon hardware engine
+c3374a2f1,exclude,out-of-scope-primitive: protected masked AES-only Spartan-6 FPGA implementation
+c3390477c,exclude,"out-of-scope-primitive: PRINCE-based glitch PUF only, no cipher implementation reported"
+c33a5fe9e,include,in-scope: proposed lightweight block cipher LECipher with 0.18um ASIC results
+c33e8d2af,include,in-scope: hardware key scheduler design for HIGHT block cipher
+c33f01105,exclude,no-implementation: automated rebound attack cryptanalysis on ACE permutation
+c341e0488,exclude,no-implementation: biclique cryptanalysis of reduced-round Piccolo block cipher
+c342a34dd,include,in-scope: FPGA SoC hardware IP implementing ASCON alongside RSA and DES
+c343eb5fc,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c343edd06,include,in-scope: PRINCE block cipher implemented on Virtex-4 and Kintex-7 FPGAs
+c3457cf43,include,in-scope: FPGA hardware implementation and optimization of KATAN
+c3482401d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c34a0501f,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementations of lightweight block cipher QTL) (A2)
+c34cf92b9,exclude,"out-of-scope-primitive: non-cryptographic hash functions (GIFT-NC) on FPGA, not block cipher"
+c34e583b0,exclude,"no-implementation: standalone 3-share TI 4-bit S-box implementation for PRESENT, no full cipher"
+c34ed52b2,exclude,out-of-scope-primitive: non-canonical cipher (proposes BORON lightweight block cipher with ASIC gate equivalent and power results) (A2)
+c34fd8f46,exclude,out-of-scope-primitive: configurable circular arbiter PUF design
+c3506c7c7,include,in-scope (protected): threshold-implemented PRINCE hardware for low-energy and low-latency
+c35298197,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c352e2e28,exclude,no-implementation: RTL side-channel leakage assessment tool evaluating existing masked SIMON benchmark
+c3538d756,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c353a0f97,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c3562b5da,exclude,out-of-scope-primitive: non-canonical cipher (hardware-based design of lightweight primitive LEAIoT with utilization and throughput) (A2)
+c35cdd28e,exclude,out-of-scope-primitive: non-canonical cipher (fault-protected FPGA implementation of lightweight block cipher) (A2)
+c35d89521,include,in-scope (no-abstract): hardware structures of HIGHT and PRESENT block ciphers
+c360a3ad4,exclude,out-of-scope-primitive: non-canonical cipher (hardware design and modeling of lightweight block ciphers) (A2)
+c362c57dc,exclude,out-of-scope-primitive: Ring-Binary-LWE post-quantum cryptography FPGA accelerator
+c363fabe7,exclude,software-only: HIGHT encryption implementation on microcontroller rather than ASIC or FPGA hardware
+c36407047,exclude,not-a-paper: Springer eBook chapter on hardware assurance without abstract
+c366192b9,include,in-scope (no-abstract): Midori lightweight block cipher hardware architectures
+c36caa9cf,exclude,no-implementation: clock-glitching fault injection attack study using Ascon FPGA testbed
+c375fe7f8,exclude,out-of-scope-primitive: Feistel-modified PRESENT variant without ASIC/FPGA hardware metrics for standard PRESENT
+c37f723d0,exclude,out-of-scope-primitive: non-canonical cipher (proposes lightweight block cipher NFBC with Artix-7 FPGA implementation) (A2)
+c38033a56,include,in-scope: Orthros design paper with 90nm ASIC hardware implementation results
+c38253085,exclude,out-of-scope-primitive: FPGA motor control drive with no cryptographic cipher
+c382f1f37,include,in-scope (no-abstract): FPGA comparative study of Ascon hardware implementations
+c3834df25,exclude,no-implementation: masked SKINNY and AES S-box PINI gadgets only without full cipher core
+c384a834e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c3876d1da,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c388fca2c,include,in-scope: hardware implementation of SPECK lightweight block cipher using Sklansky adder
+c38e544df,include,in-scope (protected): DPA-resilient TFET CML circuit implementation of KATAN32
+c38f3fbd5,include,in-scope: Zynq UltraScale+ FPGA hardware implementation of ASCON-AEAD128 authentication
+c38f9b75f,exclude,out-of-scope-primitive: homomorphic encryption modular multiplier FPGA accelerator
+c3941b49c,exclude,out-of-scope-primitive: lightweight stream cipher RRSC-128/64-V1
+c3961c39b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c399f2aa4,include,in-scope (protected): CPA-resistant SIMON128 ASIC and FPGA datapath implementations
+c39ccf4d2,exclude,out-of-scope-primitive: Rust HLS toolchain for Zero Trust without lightweight cipher or Ascon
+c39ef7ead,exclude,no-implementation: CAN-bus 3D printer framework using Ascon without standalone cipher hardware benchmark
+c3a144182,include,in-scope: Artix-7 FPGA implementation of Ascon-128 and Ascon-XOF128 with replay protection
+c3a7ca69d,include,in-scope: FPGA bit-serial implementation of SIMON
+c3a9eacc2,exclude,not-a-paper: university thesis on Midori fault diagnosis architectures
+c3aa8d9c5,include,in-scope: FPGA implementation of PRESENT and GIFT alongside ECC and RSA
+c3ac20d4a,exclude,"no-implementation: physical attack security evaluation in institutional repository, no new hardware implementation"
+c3b3feae1,exclude,out-of-scope-primitive: neural network FPGA implementation without in-scope lightweight cipher
+c3b46605f,include,"in-scope (no-abstract): compact hardware implementations of mCrypton, NOEKEON, and SEA"
+c3b4eb4c3,exclude,out-of-scope-primitive: Grain-128a stream cipher software implementation on ARM Cortex-M3
+c3b758e0d,exclude,no-implementation: standalone S-box hardware hazard analysis without full cipher
+c3b938398,include,"in-scope: 65nm ASIC implementations of PRINCE, Midori, and SKINNY"
+c3bb3d2ab,exclude,out-of-scope-primitive: QUARK hash function software implementation
+c3c077e31,include,in-scope: Spartan-3 FPGA implementation of SPECK
+c3c0a8d3d,exclude,out-of-scope-primitive: RFET circuit obfuscation validated on adder/subtractor without cipher implementation
+c3c1740db,exclude,out-of-scope-primitive: polynomial multiplier accelerator for lattice-based post-quantum cryptography
+c3c3932b9,include,in-scope (no-abstract): FPGA performance evaluation of PRESENT cipher
+c3c63d582,exclude,out-of-scope-primitive: public-key modular multi-exponentiation hardware implementation
+c3cdc2599,exclude,no-implementation: pre-silicon SCA evaluation framework with no cipher hardware implementation
+c3d42e8ca,include,in-scope: FPGA implementations of Ascon-128 and Ascon-128a
+c3d5432e0,exclude,"no-implementation: algorithmic modification of XTEA with chaotic keys, no hardware"
+c3db5a6ae,exclude,no-implementation: brute-force attack analysis of PRESENT on COPACOBANA
+c3dcfd722,exclude,no-implementation: standalone Ascon S-box in QCA without full cipher or ASIC/FPGA
+c3de6e8b9,exclude,"out-of-scope-primitive: formal verification of UAV JSON input filter, no cryptography"
+c3dfb4ca7,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c3e480e31,include,"in-scope: FPGA evaluation of PRESENT alongside AES, SHA, and SPONGENT for WSN"
+c3e53003b,exclude,no-implementation: standalone S-box ASIC benchmarks without a full cipher
+c3e61cae4,include,in-scope: compact FPGA hardware implementation of SIMON block cipher
+c3e86a817,exclude,no-implementation: formal fault verification tool evaluated on CRAFT and LED-64 netlists
+c3ecee08f,exclude,no-implementation: zero-correlation linear cryptanalysis of reduced-round SIMON
+c3edeb720,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c3ee7aaec,exclude,no-implementation: standalone chaotic permutation layer only without full cipher implementation
+c3f0b9e4d,exclude,out-of-scope-primitive: non-canonical cipher (bit-serial hardware implementation technique for SPN-based primitives) (A2)
+c3f1539fc,exclude,out-of-scope-primitive: non-canonical cipher (new lightweight block cipher Kanarya with 1130 GE hardware results) (A2)
+c3f82ed5c,exclude,no-implementation: biclique cryptanalysis of LBlock
+c3f9fadb5,exclude,no-implementation: padding oracle attack on cryptographic hardware
+c3fb132ed,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c400286fd,exclude,out-of-scope-primitive: SRAM-PUF authentication protocol on microcontroller with no cipher
+c40783041,include,in-scope: FPGA hardware implementations of PRIDE and PRESENT block ciphers
+c408139ab,include,in-scope (protected): EDA flow generating masked gate-level implementation of GIFT block cipher
+c40a8b297,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c412326bf,exclude,no-implementation: PRESENT 8-bit S-box and single-round adiabatic simulation without full cipher
+c41403503,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c417840a2,exclude,no-implementation: survey or overview of lightweight cryptography for IoT
+c417ac12d,exclude,out-of-scope-primitive: AES-only FPGA implementation
+c41ca06aa,exclude,"out-of-scope-primitive: TinyJAMBU cryptanalysis, out-of-scope primitive and no hardware implementation"
+c41d8f789,exclude,out-of-scope-primitive: non-canonical cipher (pipelined FPGA hardware implementation of SLIM lightweight block cipher) (A2)
+c41eb866f,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of PICO lightweight block cipher) (A2)
+c4205181c,exclude,out-of-scope-primitive: TEE-based confidential computing and ML framework with no in-scope cipher hardware
+c423fd3b8,include,in-scope: hardware accelerators including Ascon-Xof with power/energy evaluation
+c42525986,include,in-scope: Xilinx FPGA implementation of PRESENT cipher core with self-test
+c426c79cd,include,in-scope: Verilog RTL hardware implementation of SPECK block cipher
+c4277f13b,exclude,no-implementation: cryptanalysis and protocol flaw evaluation of Pandaka
+c42965c53,exclude,out-of-scope-primitive: PQC/LWC medical communication protocol with no named in-scope cipher hardware
+c429ea778,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c42c1d2e7,include,in-scope: FPGA accelerator for Ascon-CXOF and SHAKE-XOF on AUP-ZU3
+c4305777e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c430ff5cd,exclude,out-of-scope-primitive: non-canonical cipher (hardware implementation of Simeck32/64 cipher) (A2)
+c4311b480,exclude,out-of-scope-primitive: ESTATE and SUNDAE AEAD modes without standalone in-scope block cipher
+c431d78ff,include,in-scope: 65nm ASIC bit-serial implementation of LEA-128
+c43530ae0,exclude,not-a-paper: university thesis on CMOS PUFs
+c43af0c28,exclude,out-of-scope-primitive: non-canonical cipher (new lightweight block cipher ALLPC with hardware implementation) (A2)
+c43d2a482,exclude,software-only: XML data transport protocol timing without ASIC/FPGA implementation
+c43d708a4,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c43eae1d8,exclude,out-of-scope-primitive: non-canonical cipher (single-cycle unrolled hardware implementations of six lightweight block ciphers) (A2)
+c43f3fb4a,exclude,no-implementation: laser fault injection attack analysis on error detection codes
+c4404a6ba,exclude,out-of-scope-primitive: AES-only hardware implementation
+c440aa28a,exclude,out-of-scope-primitive: non-canonical cipher (Artix-7 FPGA hardware implementation of BipBip tweakable block cipher) (A2)
+c44173772,exclude,no-implementation: cryptanalysis of SPEEDY block cipher
+c444186fb,exclude,out-of-scope-primitive: non-canonical cipher (introduces lightweight block cipher NVLC with 1134 GE hardware result) (A2)
+c44534e57,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c44592ba0,exclude,"not-a-paper: conference proceedings volume, not an individual research paper"
+c445e1d51,exclude,no-implementation: differential power analysis attack on LED without new hardware implementation
+c4476f7f0,include,in-scope: Verilog hardware accelerator for SIMON-64/128 integrated with RISC-V
+c44bcb5c8,include,in-scope: ASIC (180nm CMOS) and FPGA (Virtex-4/6) implementations of PRINCE
+c44e21048,exclude,out-of-scope-primitive: SPHINCS+ post-quantum digital signature FPGA accelerator only
+c44f34677,include,in-scope: Virtex-6 FPGA implementation of PRESENT with key rotation and substitution
+c450213b1,exclude,software-only: IoT comparative benchmarking of ciphers without ASIC or FPGA hardware synthesis metrics
+c450957e2,include,in-scope: reconfigurable accelerator for Ascon and AES on ZCU102 FPGA
+c4529f111,exclude,not-a-paper: Wiley eBook on block cipher design and hardware implementation
+c454781fb,exclude,out-of-scope-primitive: AES-only FPGA implementation
+c454ef115,exclude,out-of-scope-primitive: Grain-128 stream cipher FPGA implementation only
+c457f6da1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c459a5dc3,exclude,out-of-scope-primitive: generic RTL scan-chain protection during HLS without in-scope cipher
+c45c7c139,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c45d1fce9,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c45f2d1ad,exclude,"no-implementation: register-balancing for masked AES and PRESENT S-boxes only, no full cipher"
+c462adbda,include,in-scope: bit-serial ASIC implementations of PRESENT and SKINNY (with AES)
+c464bfe1e,exclude,"out-of-scope-primitive: hardware and software monitors for real-time embedded systems, not cryptographic hardware"
+c4651f39a,include,in-scope: Ascon-AEAD128 CAN FD secure layer on Artix-7 FPGA
+c46551d8c,include,in-scope: RRAM-based FPGA implementation of ASCON reporting energy and PDP
+c469a753e,exclude,no-implementation: FPGA PUF data-binding system using PRINCE without standalone cipher core benchmark
+c46c778fd,exclude,not-english: Greek-language thesis/report (abstract in Greek)
+c46ee7a6b,include,in-scope: FPGA hardware architecture and implementation of PRESENT
+c46fb3b51,exclude,no-implementation: cryptanalysis of lightweight ciphers using metaheuristics
+c4740a5f7,include,in-scope: pipelined FPGA implementation of LEA block cipher
+c4746c834,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c47494b7f,exclude,out-of-scope-primitive: non-canonical cipher (LiCGRA FPGA and 45nm ASIC for NIST LWC algorithms) (A2)
+c47590911,include,in-scope (no-abstract): low-latency high-throughput LED cipher hardware architecture
+c47a8a668,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c47e8e9ba,include,in-scope: PRESENT-80/128 multi-mode processor on Virtex-5 FPGA and 0.18 um ASIC
+c47f9ab97,exclude,"out-of-scope-primitive: SystemC virtual prototype simulator for generic cryptographic SoC, no in-scope cipher"
+c48a391d7,exclude,not-a-paper: book introduction in law and governance series
+c48c898e5,exclude,out-of-scope-primitive: non-canonical cipher (newly proposed NDN ultralightweight block cipher with ASIC performance evaluation) (A2)
+c48ca9d43,include,in-scope (no-abstract): FPGA hardware architectures for PRESENT
+c48e6a715,include,in-scope: Kintex UltraScale and Artix-7 FPGA implementations of Ascon
+c48fbeedd,include,in-scope (no-abstract): FPGA-based enhanced LEA lightweight block cipher
+c4914c6cc,exclude,out-of-scope-primitive: synchronous binary counter VLSI design with no cipher
+c49203b54,include,"in-scope (protected): DPA-resistant FPGA implementation using Ascon, PRINCE, and QARMA"
+c493ebb78,exclude,out-of-scope-primitive: RGB image encryption algorithm with no lightweight block cipher hardware
+c494c69d6,exclude,no-implementation: review/survey of NIST LWC finalists with no new hardware implementation
+c49814587,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c49ba29ea,exclude,"out-of-scope-primitive: RISC-V microprocessor agile design, no cryptographic cipher"
+c4a9409dd,include,in-scope: Verilog HDL hardware implementation and area optimization of PRESENT
+c4abd62d1,exclude,out-of-scope-primitive: non-canonical cipher (Cyclone II FPGA implementation of RoadRunneR-128 block cipher) (A2)
+c4ad37aa5,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c4afdbfa5,include,in-scope: FPGA implementation of bare Ascon permutation using Chisel
+c4b20c48b,exclude,out-of-scope-primitive: Chisel vs HLS evaluation on tiny designs without cryptography
+c4b4f01aa,exclude,out-of-scope-primitive: AES S-box comparison in 28nm FD-SOI without an in-scope cipher
+c4b7e48ea,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c4b7e735d,exclude,no-implementation: RTL power-randomization countermeasure evaluated on PRESENT and AES S-boxes only
+c4b880e00,exclude,software-only: PRESENT implemented on ATmega328P microcontroller
+c4bc4289f,exclude,not-english: written in Portuguese
+c4c11479e,exclude,no-implementation: power side-channel attack on FPGA block ciphers
+c4c47973e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c4c97fb67,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c4cad5dca,include,in-scope: LED-128 lightweight block cipher Spartan-6 FPGA implementation
+c4d251fcb,include,"in-scope: FPGA design, implementation, and evaluation of PRESENT cipher"
+c4d6b5bff,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c4d82af6d,exclude,out-of-scope-primitive: ECC and pseudorandom stream cipher framework
+c4d900d96,exclude,not-english: Chinese-language journal (Shuxue de shijian yu renshi)
+c4da47abd,exclude,out-of-scope-primitive: non-canonical cipher (Artix-7 FPGA implementation of newly proposed lightweight block cipher ExpanderGraph-128) (A2)
+c4db9c271,exclude,no-implementation: DevOps lifecycle framework for IoT with no cipher hardware
+c4dc61966,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c4e0cf9d4,include,in-scope (no-abstract): unified hardware architecture of LEA lightweight block cipher
+c4e4308de,exclude,no-implementation: DPA evaluation of commercial off-the-shelf coprocessors without new cipher hardware
+c4ea8ea0c,exclude,out-of-scope-primitive: survey of BFV homomorphic encryption hardware implementations
+c4eaf59db,exclude,out-of-scope-primitive: non-canonical cipher (generic architecture for lightweight block ciphers) (A2)
+c4eef2b73,include,in-scope (protected): fault-detection FPGA implementations of QARMA-64 and QARMA-128
+c4ef7656b,exclude,no-implementation: lightweight linear layer construction without full block cipher implementation
+c4f2e39af,exclude,out-of-scope-primitive: PUF construction without cipher hardware implementation
+c4f33f5ec,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c4f465f1b,exclude,not-a-paper: Elsevier eBooks chapter
+c4f614423,exclude,no-implementation: chosen-input side-channel attack on PRINCE and MANTIS without new hardware design
+c4f6ee469,include,"in-scope: FPGA SoC with KLEIN lightweight cipher accelerator (with ChaCha, SHA3-512)"
+c4f76afc9,include,in-scope: 65nm CMOS ASIC implementation of PRESENT lightweight block cipher
+c4f8b0174,exclude,out-of-scope-primitive: non-canonical cipher (compact area hardware architecture of XXTEA) (A2)
+c4fb903ab,exclude,software-only: Ascon-AEAD128 running on ESP32-S3CAM microcontroller without FPGA or ASIC
+c4fdb4d80,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c5004d0d6,include,in-scope: PRINCE block cipher implemented on Virtex-4 and Virtex-6 FPGAs
+c500adebe,exclude,not-a-paper: PhD dissertation in Digital WPI repository
+c501218f6,exclude,out-of-scope-primitive: CSPRNG architecture using PRESENT; only reports overall PRNG FPGA metrics
+c501b211e,exclude,out-of-scope-primitive: ECC modulo multiplier hardware designs
+c5023f56b,include,in-scope (protected): Spartan-6 FPGA implementation of SIMON with Private Circuits II protection
+c50ae82a2,include,in-scope (protected): masked round-based hardware implementations of PRINCE and AES
+c50bf619d,exclude,out-of-scope-primitive: RISC-V memory-protection processor prototype without in-scope cipher
+c50d5369e,exclude,"out-of-scope-primitive: perspective on stream ciphers, which are out-of-scope primitives"
+c50e13747,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c510cfdc0,exclude,out-of-scope-primitive: fault-attack resilient AES implementation only
+c511656aa,exclude,no-implementation: adiabatic CMOS synthesis and standalone S-box without a full cipher
+c5125b34a,exclude,no-implementation: UAV communications security paper with no hardware implementation indicated
+c5138341d,include,in-scope (protected): first-order masked PRINCE core FPGA implementation
+c513b0c97,include,in-scope: Virtex-5 FPGA implementation of PRESENT-80 with TRNG-PRNG key generation
+c5163f5c2,exclude,out-of-scope-primitive: FPGA IPsec gateway without in-scope lightweight cipher
+c518fa77b,include,in-scope (protected): DPA-resistant MTJ/CMOS simulation of PRESENT-80 S-box and round
+c519c5aeb,exclude,out-of-scope-primitive: run-time hardware Trojan detection and formal verification
+c51c301de,exclude,out-of-scope-primitive: chaos-based image encryption algorithm
+c51dad43e,exclude,"out-of-scope-primitive: chaotic and LFSR medical image encryption scheme, not a block cipher"
+c5200ac21,exclude,out-of-scope-primitive: AI quality assurance standard proposal
+c525017f5,exclude,out-of-scope-primitive: cloud storage access control using bilinear Diffie-Hellman
+c5251caca,exclude,software-only: ANU-II reports MCU Flash memory and execution time without ASIC/FPGA hardware
+c5264b28b,include,in-scope (protected): energy-recovery DPA-resistant PRESENT-80 hardware core
+c526c244e,include,in-scope (protected): ASIC and FPGA Ascon AEAD and hash with side-channel and fault protection
+c52a8d5b4,exclude,no-implementation: S-box fault diagnosis and error simulations without full cipher hardware implementation
+c52ba6d5d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c52e9e8a1,include,in-scope: FPGA hardware implementation of CLEFIA with full key expansion
+c53833aba,exclude,not-a-paper: Springer eBook or eBook chapter on side-channel protection
+c5389a404,exclude,no-implementation: standalone chaos-based 4x4 S-box without full cipher
+c53aaff5b,include,in-scope: Virtex-4 FPGA IP-core implementation of PRINCE block cipher
+c53d7895a,exclude,"no-implementation: SCA power trace dataset of PRESENT Round 1 only, not full cipher core"
+c545f27e8,include,in-scope (no-abstract): novel datapath hardware designs of lightweight cipher RECTANGLE
+c548a76fe,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c5495fa0a,include,in-scope (protected): FPGA implementation and TI countermeasure cost for unrolled PRINCE
+c54b5eea9,exclude,no-implementation: masked two-input AND gate hardware gadget without cipher implementation
+c54dd9389,exclude,"out-of-scope-primitive: hardware Trojan insertion technique, not a cipher implementation"
+c557eee2a,include,in-scope: Xilinx Zynq-7020 FPGA implementation of LED block cipher
+c5581801b,include,in-scope: dynamic partial reconfigurable FPGA hardware architectures for SPECK and SIMON
+c55cbc4e2,include,in-scope (protected): first-order TI hardware benchmarks of PFB_Plus with extended SKINNY TBC
+c55de28ea,include,in-scope: crypto-agile FPGA architecture including ASCON and AES-128
+c55ec2f69,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c560dbbcb,include,in-scope: Spartan-7 FPGA VLSI architectures of RECTANGLE lightweight block cipher
+c56290ed3,include,in-scope: Cyclone V FPGA implementation of SKINNY-64 block cipher
+c56344c0b,include,in-scope: pipelined hardware architecture for LEA lightweight block cipher
+c5653f7f5,include,in-scope (protected): adiabatic DPA-resistant UTB-SOI hardware implementation of PRESENT-80
+c5673392b,include,in-scope: ASIC and FPGA implementations of PRESENT
+c56787f72,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c56dae27a,include,in-scope: Verilog RTL architecture of SPECK lightweight block cipher for VLSI
+c56eb5e35,include,in-scope (no-abstract): HIGHT design paper kept regardless of publication year
+c572cbbd8,exclude,out-of-scope-primitive: non-canonical cipher (Virtex-6 FPGA implementation of RC7-RLGC described as a lightweight block cipher) (A2)
+c5731bf08,exclude,out-of-scope-primitive: systematic review of quantum machine learning
+c574e475f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c57b815e4,exclude,no-implementation: cube attack on Trojan-compromised Ascon
+c57d588dc,exclude,out-of-scope-primitive: non-canonical cipher (proposes new lightweight block cipher HDLBC in Integration) (A2)
+c57fd6a48,exclude,out-of-scope-primitive: sensor system with generic symmetric-key and hash module
+c5814681c,include,in-scope: introduces GIFT lightweight block cipher with area-optimized hardware implementation evaluation
+c581cd010,exclude,no-implementation: related-key differential cryptanalysis of LBlock
+c58760506,include,in-scope: FPGA implementation of KATAN lightweight block cipher
+c58b83598,exclude,"no-implementation: mathematical construction of MDS matrices, no full cipher hardware implementation"
+c59654ce3,exclude,no-implementation: theoretical design of diffusion layers and S-boxes without full cipher hardware
+c59972862,include,in-scope: Virtex-5 FPGA implementation of LED lightweight block cipher for NoC encryption
+c599be94d,include,in-scope (protected): obfuscated Midori-based hardware encryption module with area/power results
+c599c12d8,exclude,out-of-scope-primitive: chaotic Chua's circuit for image encryption
+c599f1464,exclude,no-implementation: simulation of UAV swarm trust-cryptographic protocol
+c59a0c184,exclude,out-of-scope-primitive: AES-only FPGA/ASIC implementation
+c59f10cd6,include,in-scope: FPGA-based reconfigurable hardware accelerators for SIMON
+c59fc3c39,exclude,out-of-scope-primitive: FPGA ring oscillator design without any block cipher implementation
+c5a738921,include,in-scope: FPGA hardware architecture of Ascon-128
+c5aca974a,exclude,"out-of-scope-primitive: PUF design on Artix-7 FPGA, no cipher implementation"
+c5b0ee0fc,exclude,out-of-scope-primitive: post-quantum authenticated key exchange using ML-KEM
+c5b3df3c0,include,in-scope: Cyclone V FPGA SoC implementation with ASCON authenticated encryption core
+c5b5da328,exclude,out-of-scope-primitive: chaotic fractional logistic map FPGA encryption system
+c5b8814db,include,in-scope: Artix-7 FPGA implementations of SIMON 64/128
+c5b8c1258,exclude,software-only: Python software implementation of PRESENT with no hardware results
+c5b9d1847,exclude,"no-implementation: formal verification tool for fault injection resistance, no new cipher hardware"
+c5bd81b7a,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c5bde0882,exclude,no-implementation: survey paper on lightweight block ciphers
+c5c35eec0,exclude,software-only: GIFT-128 optimization on 64-bit ARM processor
+c5c3af2bd,include,in-scope: energy-efficient loop-unrolled SIMON-128 and AES-256 on Artix-7 FPGA
+c5c3f230c,include,in-scope: proposed BRIGHT-SIMON lightweight block cipher on Spartan-6 FPGA
+c5c5d4abe,exclude,out-of-scope-primitive: non-canonical cipher (Artix-7 FPGA implementation of lightweight block ciphers using DSP48E1) (A2)
+c5c75d6eb,exclude,out-of-scope-primitive: survey of software public-key cryptography in WSNs
+c5c8330ab,exclude,no-implementation: review of Zero Trust security frameworks with no cipher hardware implementation
+c5d195406,exclude,no-implementation: survey of lightweight cryptographic algorithms on FPGA
+c5d76bf03,include,"in-scope: Zynq-7020 FPGA implementation of PRINCE, Ascon, and AES"
+c5d92e4c6,exclude,"out-of-scope-primitive: ASIP architecture excluding cryptographic units, no in-scope cipher"
+c5de5c0a0,exclude,out-of-scope-primitive: non-canonical cipher (hardware and co-design implementation of XTEA on programmable SoC) (A2)
+c5e2346d1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c5e31e8eb,exclude,not-a-paper: editor's note surveying VLSI IoT design challenges
+c5e52c7df,include,in-scope: LiCi-2 lightweight block cipher design paper with 1051 GE hardware result
+c5e580834,include,in-scope: FPGA implementation of RECTANGLE lightweight block cipher
+c5e76d5a4,include,in-scope: FPGA implementation of newly proposed lightweight block cipher M-SPECK
+c5e813799,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c5eb45156,exclude,not-a-paper: Elsevier eBook chapter on lightweight cryptographic algorithms
+c5eba3fbe,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c5f4acedb,include,in-scope: FPGA integrated hardware implementation of PRESENT and SPONGENT
+c5f69c3d6,exclude,no-implementation: ASIC error-detection benchmarking of standalone MixColumn/MDS matrices without full cipher
+c5fbb550e,exclude,"no-implementation: standalone Piccolo S-box hardware only, no full cipher implementation"
+c5fc4ae23,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c5fda57c1,include,in-scope: FPGA and ASIC implementations of Ascon-128 and Ascon-128a
+c60042290,include,in-scope: FPGA hardware implementations and API overhead analysis including Ascon-128
+c60044052,exclude,"no-implementation: TIGFET DFF circuit tested on unnamed 8-bit S-box only, no full cipher"
+c605f7003,include,in-scope: Ascon hardware implementation with CAN on Artix-7 FPGA
+c6067b4ae,exclude,out-of-scope-primitive: RSA public-key hardware architecture
+c607ac4fa,exclude,no-implementation: educational learning strategies for embedded cryptography
+c60aa8910,exclude,out-of-scope-primitive: RFET-based analog hardware Trojan trigger design
+c610afe08,exclude,"out-of-scope-primitive: clock synchronization using video streams, not cryptography"
+c6116eb92,exclude,out-of-scope-primitive: MBAN lightweight authentication protocol with no in-scope cipher hardware
+c612fee6f,exclude,out-of-scope-primitive: FPGA implementation of SM4 block cipher only
+c61658ffa,exclude,no-implementation: comparative analysis/survey title with no hardware indication
+c61936a38,include,in-scope: FPGA hardware implementation of RECTANGLE lightweight block cipher
+c61a1a40f,exclude,out-of-scope-primitive: pointer authentication CFI hardware without benchmarking an in-scope cipher core
+c61c47dd5,exclude,out-of-scope-primitive: AEGIS-128 authenticated encryption is out-of-scope
+c61dc7167,exclude,no-implementation: differential fault analysis attack on KLEIN with no hardware implementation
+c6210ef96,include,in-scope (protected): SCA-protected PRESENT and TuLP hardware implementation
+c623ab0b0,include,in-scope: ASIC implementation of ASCON-Hash permutation core in Sky130 CMOS
+c62b287d9,exclude,"no-implementation: title lacks hardware, FPGA, or ASIC implementation indication for SIMON"
+c62f238d2,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c631afbd5,exclude,out-of-scope-primitive: LIN bus encryption and HMAC security layer with no in-scope cipher
+c63259ee7,exclude,"no-implementation: WSN network-layer framework using SPECK and PRESENT, no hardware implementation"
+c633a6544,exclude,out-of-scope-primitive: hardware Trojan side-channel implementation on FPGA
+c634ad712,exclude,out-of-scope-primitive: non-cryptographic Zenodo manuscript
+c63596d39,exclude,out-of-scope-primitive: AES-only FPGA implementation
+c6366efe7,include,"in-scope (protected): second-order masked hardware implementations of Skinny, Midori, and Prince"
+c636e2c17,exclude,out-of-scope-primitive: non-canonical cipher (newly proposed low-latency PRF Gleeok with 15nm ASIC hardware results) (A2)
+c6379f5c1,exclude,no-implementation: meet-in-the-middle cryptanalysis of round-reduced Khudra
+c63ba0d96,exclude,out-of-scope-primitive: embedded memory authentication and execution tracing on FPGA
+c63c90530,include,in-scope: GIFT lightweight cipher hardware core integrated into RISC-V Pulpino platform
+c64b35462,exclude,"no-implementation: masked SKINNY S-box with AEAD application, not standalone SKINNY block cipher core"
+c64be41e3,include,in-scope: pipelined Piccolo-80 and Piccolo-128 FPGA and ASIC implementations
+c64feb812,exclude,out-of-scope-primitive: PUF-based CAN authentication framework with no cipher hardware core
+c651283c9,exclude,out-of-scope-primitive: Ascon-Sign PQC signature FPGA wrapper without standalone Ascon hardware benchmark
+c6538e1de,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of lightweight block cipher BORON) (A2)
+c653ed6b8,include,in-scope (protected): 40nm ASIC implementation of SKINNY with EDC fault countermeasures
+c656a1946,exclude,no-implementation: masked logic gadget construction with no cipher implementation mentioned
+c65b0ea31,exclude,no-implementation: review of IoT security weaknesses and attacks
+c65b5e660,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c65c2f540,include,"in-scope: FPGA hardware implementations of LED, SIMON, and Simeck"
+c65ea79b4,exclude,"out-of-scope-primitive: proposes MATTER tweakable block cipher using Ascon permutation, not standard Ascon"
+c65ee2160,include,in-scope: 32nm ASIC implementations of PRINCE lightweight block cipher
+c6635b273,include,in-scope: compact 4-bit datapath CLEFIA architecture on Artix-7 FPGA
+c66363539,include,in-scope: FPGA hardware implementation of Ascon-Hash256-based DRBG
+c663d895c,include,in-scope: FPGA and 180-nm CMOS RISC-V SoC accelerator using unified Ascon core
+c664829b2,exclude,out-of-scope-primitive: DNN accelerator using Trivium stream cipher and HMAC
+c6674e84b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c669ae277,include,"in-scope: Kintex-7 FPGA implementations of LBlock, Piccolo, TWINE, and KLEIN"
+c67668f45,include,in-scope: NIST LWC Round 2 FPGA hardware benchmarking report including Ascon
+c6781f946,include,in-scope: FPGA implementation of PRESENT cipher with optimized S-box architectures
+c678eb444,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c67a06a1c,exclude,out-of-scope-primitive: automated FPGA partial reconfiguration framework with no cipher
+c67b0c2a8,exclude,out-of-scope-primitive: Kyber post-quantum NTT accelerator on FPGA
+c67b8fe6c,exclude,not-a-paper: Lund University dissertation on Grain-128AEAD and IoT security
+c67bf0f3d,exclude,out-of-scope-primitive: chaotic image cryptosystem using modified SIMON on STM32 microcontroller
+c67bf75cd,exclude,"out-of-scope-primitive: modified Chaotic-ASCON for ECG security, not standard Ascon hardware"
+c67e04f92,include,in-scope: FPGA implementations of LED-64
+c67ee9580,exclude,"no-implementation: mMIG logic compaction and FSA on S-boxes and ARX blocks, not full cipher core"
+c67f0f8ea,exclude,software-only: white-box lightweight block cipher implementations for IoT
+c683a05a3,include,in-scope (no-abstract): compact hardware implementations of CLEFIA block cipher
+c6852accd,include,in-scope (protected): adiabatic CMOS/MTJ CPA-resistant hardware design for PRESENT-80
+c68d03d58,include,"in-scope: FPGA evaluation of AES, TEA, and PRESENT block ciphers"
+c68decc61,include,in-scope: RISC-V Ascon hardware engine on Artix-7 FPGA with area and power results
+c68eccb5f,exclude,out-of-scope-primitive: non-canonical cipher (FPGA hardware implementations of Simeck32/64 crypto-core) (A2)
+c68fc4a30,include,"in-scope: FPGA implementation of Ascon alongside PHOTON-Beetle, Sparkle, and Xoodyak"
+c690bdd36,include,"in-scope: Kintex-7 FPGA hardware implementations of SIMON, SPECK, PRESENT, LED, TWINE"
+c691569e7,exclude,no-implementation: survey or comparative analysis of lightweight cryptographic algorithms
+c692c267a,include,in-scope: high-speed FPGA implementation of RECTANGLE lightweight block cipher
+c69538160,exclude,no-implementation: SIFA countermeasures on 3/4/5-bit and AES S-boxes without full in-scope cipher hardware
+c6996553c,exclude,no-implementation: RFET SCA countermeasure evaluated only on Piccolo and PRESENT S-boxes
+c6a38123d,exclude,out-of-scope-primitive: GIFT-COFB AEAD mode only without standalone GIFT implementation
+c6a4076ef,exclude,out-of-scope-primitive: Rudraksh PQC KEM using Ascon only as internal hash and PRNG sub-component
+c6a57a09d,exclude,out-of-scope-primitive: HLS hardware implementation of AES only
+c6aa58531,include,"in-scope: Verilog RTL hardware design of SPECK reporting area, speed, energy"
+c6ab3c0d0,include,in-scope: SIMON-based BitCryptor processor on Xilinx Spartan-3 FPGA
+c6adda1b7,include,in-scope (protected): Vivado FPGA fault-resilient implementation of KLEIN lightweight block cipher
+c6af0ab57,exclude,out-of-scope-primitive: non-canonical cipher (0.18 um ASIC hardware implementation of ITUbee block cipher) (A2)
+c6b1ae3dd,include,in-scope: TWINE lightweight block cipher design paper with hardware results
+c6b2fdee2,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c6b39ecec,include,in-scope (no-abstract): ASIC benchmarking of NIST LWC Round 2 candidates including Ascon
+c6b4b66c4,include,in-scope: newly proposed LIBC lightweight block cipher with GE hardware results
+c6b50a72e,exclude,"out-of-scope-primitive: Keccak, SHA-3, Keyak, and Ketje SIMD extensions"
+c6b7c3683,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c6bc92b61,exclude,no-implementation: differential fault analysis of full LBlock
+c6bfa9d0f,exclude,out-of-scope-primitive: Simon-based unkeyed hash construction with no hardware implementation
+c6bfb697b,include,in-scope: Ascon-128 hardware memory encryption architecture on CVA6 RISC-V SoC
+c6c593525,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c6c6b3cee,exclude,"no-implementation: hardware circuit reverse-engineering for symmetric crypto recovery, no cipher implementation"
+c6c9b60d3,include,in-scope: parallel hardware architecture for HIGHT lightweight block cipher
+c6d00abe4,exclude,"out-of-scope-primitive: post-quantum lattice-based KEMs (Florete, Espada, Sable) only"
+c6d74c607,include,"in-scope: hardware implementations of SIMON, SPECK, Simeck, CHAM, LED, Piccolo, and TWINE"
+c6d7798a9,exclude,not-a-paper: book chapter on FPGA cryptographic implementations
+c6d97fc40,exclude,no-implementation: FPGA Rainbow Table cryptanalytic attack against PRESENT
+c6dd95e19,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c6e0a95b6,exclude,out-of-scope-primitive: non-canonical cipher (proposes LBC-IoT lightweight block cipher with 548 GE hardware results) (A2)
+c6e2a3178,exclude,no-implementation: related-key cryptanalysis of Khudra block cipher
+c6e330522,exclude,out-of-scope-primitive: DFA protection implemented only on AES-128
+c6e46058b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c6e6c13da,include,in-scope (no-abstract): FPGA and ASIC implementations of Ascon
+c6e82816d,exclude,out-of-scope-primitive: non-canonical cipher (VLSI hardware implementation of ESF and QTL lightweight ciphers) (A2)
+c6eb49f09,include,in-scope: Spartan-3 FPGA implementation of mCrypton
+c6ec80b05,exclude,out-of-scope-primitive: non-canonical cipher (90nm ASIC implementation of newly proposed lightweight block cipher Chakra-1) (A2)
+c6f30175b,exclude,"no-implementation: IoT security protocols, no hardware cipher implementation indicated"
+c6f54b547,exclude,no-implementation: survey on low-power lightweight cryptography hardware without new implementation
+c6f8840da,exclude,no-implementation: simulation-only terminal authentication scheme without cipher hardware implementation
+c6f8d7efc,include,in-scope (protected): ASIC and FPGA threshold implementations of SKINNY
+c6fc6b832,include,in-scope: FPGA implementation of unified ECC and PRESENT-80 hardware architecture
+c6fcb9a98,exclude,"no-implementation: missing abstract and title covers only memristor ANU-II key generation, not full cipher"
+c6fdfd27c,include,in-scope (no-abstract): FPGA implementation of PRESENT lightweight block cipher
+c6fe19314,exclude,"no-implementation: image encryption, watermarking, and compression experiments without ASIC/FPGA hardware"
+c704ebc14,include,in-scope: FPGA hardware implementations of PRESENT and HIGHT block ciphers
+c7054a663,exclude,out-of-scope-primitive: LFSR-based IPsec VPN cryptography with no in-scope cipher
+c705f2409,include,in-scope: Artix-7 FPGA implementation of RISC-V instruction decryption using ASCON-128a
+c7095b3b4,exclude,no-implementation: review of pre-silicon side-channel leakage assessment methodologies
+c70d7fe0b,exclude,out-of-scope-primitive: AES S-box ASIC designs only
+c70e0a33d,include,in-scope: FPGA hardware architectures for Piccolo block cipher
+c70ed9572,exclude,"out-of-scope-primitive: hardware Trojan detection tool (FANCI), no cipher implementation"
+c7112029f,include,"in-scope: FPGA and ASIC implementations of KLEIN, LED, Lilliput, KTANTAN"
+c713a4d30,include,in-scope: 40 nm ASIC accelerator including HIGHT and LEA
+c71650fc1,exclude,"out-of-scope-primitive: MKV is a standard 128-bit block cipher, not lightweight"
+c719f63cb,exclude,no-implementation: related-key boomerang cryptanalysis of KATAN-32/48/64
+c71ad1cdb,include,in-scope (no-abstract): design paper for LBlock lightweight block cipher
+c71ae6657,exclude,out-of-scope-primitive: CRYSTALS-KYBER post-quantum algorithm only
+c71d6eed2,exclude,out-of-scope-primitive: non-canonical cipher (Extended Hummingbird lightweight cipher implementation on Artix-7 FPGA) (A2)
+c71f36b5c,exclude,out-of-scope-primitive: non-canonical cipher (QARMA part-iterative 55nm CMOS ASIC implementation) (A2)
+c72226b0b,include,in-scope (protected): Spartan-6 FPGA architecture for 128-bit SIMON with PPA and CPA resistance analysis
+c72385567,exclude,software-only: PUF-ASCON authentication protocol evaluated on ESP32 and desktop
+c72834150,include,in-scope: scalar and pipelined SIMON FPGA implementations and optimization
+c730b4d5b,exclude,"not-english: Spanish abstract in university repository, not an English research paper"
+c733c238b,exclude,out-of-scope-primitive: non-canonical cipher (XXTEA-192 lightweight block cipher FPGA implementation on Spartan-6 and Virtex) (A2)
+c734ea680,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c747a2c77,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c748ecdec,include,in-scope (no-abstract): VLSI architecture and FPGA implementation of PRESENT
+c74aef6aa,include,"in-scope: Artix-7 FPGA implementations including LED alongside DES, TDES, and AES"
+c74f94d62,exclude,"out-of-scope-primitive: OS kernel register randomization on RISC-V, no in-scope cipher"
+c750fa639,exclude,"out-of-scope-primitive: CAESAR AEAD modes (NORX, Tiaoxin, SILC, COLM, JAMBU) without Ascon"
+c7553113d,include,in-scope: CMOS/STT-MRAM ASIC hardware implementation of Ascon
+c755c5dc1,exclude,no-implementation: S-box construction only without full cipher hardware implementation
+c755dfc4f,exclude,no-implementation: mathematical S-box structure-recovery decomposition only
+c756c3fb7,include,in-scope: Verilog RTL synthesis and VLSI implementation of SPECK
+c756df475,exclude,out-of-scope-primitive: generic CGRCA pipelining architecture without mentioned lightweight cipher or Ascon
+c75ac27bd,exclude,not-a-paper: Springer eBooks chapter on general IoT sensor network challenges
+c75b62a34,include,in-scope: compact high-speed hardware implementation of CLEFIA-128 block cipher
+c75c3baca,include,in-scope: reconfigurable ASCON hardware accelerator extension for RISC-V soft microcontrollers
+c75cd94a4,exclude,out-of-scope-primitive: side-channel hardware Trojan targeting PRESENT threshold implementation
+c75e4a837,include,in-scope (protected): first-order masked low-latency protected hardware implementations of PRINCE
+c75ec9b3e,exclude,out-of-scope-primitive: Virtex-7 FPGA implementation of TinyJAMBU AEAD cipher only
+c7601dc4a,include,in-scope: 32nm and 45nm ASIC implementations of Ascon-128 and Ascon-128a
+c7605fc11,exclude,"out-of-scope-primitive: SystemC gate-level power SCA assessment framework, no cipher"
+c76068480,exclude,out-of-scope-primitive: double-block-length hash function
+c763b310b,exclude,out-of-scope-primitive: Lynx AEAD scheme without standalone in-scope block cipher
+c7640c769,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c765fc459,exclude,out-of-scope-primitive: Merkle-tree verification for neural network systolic array
+c7683ded4,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c76b26886,exclude,out-of-scope-primitive: RISC-V CFI memory encryption mechanism without named in-scope cipher
+c76c081df,include,in-scope (protected): FPGA HLS masked implementation of PRESENT with AES and Serpent
+c7719597e,include,in-scope: Verilog VLSI implementation and synthesis of SPECK
+c772b41e9,include,in-scope (protected): masked and fault-resistant PRESENT hardware implementation
+c774027a0,exclude,out-of-scope-primitive: error detection hardware for post-quantum cryptographic schemes
+c77547d06,include,in-scope: PRINCE design paper for low-latency hardware implementation
+c7765e309,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c77772029,include,"in-scope: FPGA and ASIC crypto processor implementing HIGHT alongside AES, ARIA, and ECC"
+c778dccfe,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c77b8bc5f,exclude,out-of-scope-primitive: non-canonical cipher (side-channel protected FPGA implementation of PIPO block cipher) (A2)
+c77e69071,include,in-scope (protected): fault-diagnosis ASIC and FPGA implementations of CLEFIA
+c7818468f,exclude,"no-implementation: standalone GF(2^8) inversion S-box component only, no full cipher implementation"
+c7833409f,include,in-scope: Xilinx Spartan-6 FPGA implementations of SIMON-64/128
+c7845cd73,exclude,"out-of-scope-primitive: non-canonical cipher (FPGA implementations of TEA, XTEA, and XXTEA lightweight ciphers) (A2)"
+c78582440,include,in-scope (protected): SCA and fault-protected TI hardware implementation of LED
+c78a07700,exclude,no-implementation: differential fault analysis on HIGHT
+c78e17d99,exclude,out-of-scope-primitive: Spook AEAD scheme is an out-of-scope primitive
+c78e593ed,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c78efb2f2,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c78f220e8,exclude,out-of-scope-primitive: DPA-hardened RISC-V microprocessor without cipher core
+c792632e2,include,"in-scope (protected): second-order masked implementations of SKINNY, Midori, PRESENT, PRINCE, GIFT, RECTANGLE"
+c792b1526,exclude,software-only: microcontroller-based comparison with no ASIC/FPGA implementation
+c7934c7d0,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c7989996e,exclude,software-only: ARM Cortex-M3 microcontroller implementations of GIFT block cipher
+c79988f62,exclude,no-implementation: standalone S-box HLS FPGA evaluation without full in-scope cipher
+c79baea87,include,in-scope: hardware implementation of LEA lightweight block cipher
+c79c0b5ab,exclude,not-a-paper: Elsevier eBooks chapter on quantum computing history and applications
+c79d9b28f,exclude,"out-of-scope-primitive: custom hybrid fusing RECTANGLE S-box, LED structure, and SPECK key schedule"
+c79dfff97,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c79e2b560,exclude,no-implementation: survey on performance metrics for lightweight encryption algorithms
+c79ee85ce,include,in-scope: FPGA hardware architecture implementing Ascon-Hash256
+c79f0e9de,include,in-scope (no-abstract): FPGA-based ASCON-128 implementation
+c7a544c7f,include,in-scope: FPGA hardware implementation and comparison of XTEA and RECTANGLE
+c7a763932,exclude,no-implementation: S-box layer optimization only without full RoadRunneR cipher
+c7ac44a68,exclude,"out-of-scope-primitive: 5G SDN multimedia hybrid cipher framework, not lightweight block cipher"
+c7ad710d7,exclude,out-of-scope-primitive: FPGA bitstream reverse engineering tool evaluated on AES
+c7ae5331b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c7ae6e0a9,include,in-scope: RISC-V FPGA instruction set extension accelerating PRESENT and AES
+c7b26752e,exclude,no-implementation: systematic literature review on lightweight authentication algorithms
+c7b512aa2,include,in-scope: SIMON 64/128 ASIC synthesis in 180 nm and 90 nm CMOS
+c7b755fd8,exclude,out-of-scope-primitive: proposes quaternary-logic FPGA audio encryption; Ascon only cited as comparison baseline
+c7bc0645a,exclude,no-implementation: related-key impossible differential cryptanalysis of TWINE
+c7bdbaec0,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c7c0f1e86,exclude,out-of-scope-primitive: general FPGA dynamic partial reconfiguration framework without an in-scope cipher
+c7c297447,include,in-scope: 180nm CMOS ASIC implementation of flexible CLEFIA block cipher
+c7c3c7776,include,in-scope: Virtex-5 FPGA implementations of LBlock lightweight block cipher
+c7c448258,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c7ca6b494,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c7cc8133f,include,in-scope (protected): masked and logic-balanced PRESENT on 28nm CMOS ASIC
+c7e22c9cc,exclude,not-a-paper: thesis from Auckland University of Technology repository
+c7e52acd1,include,in-scope (protected): DPA-resilient TFET CML hardware design for KATAN32
+c7e6588c9,include,in-scope: PYNQ FPGA hardware accelerator using Ascon encryption/decryption
+c7e724dbd,include,in-scope: FPGA implementation of SIMON-64/128
+c7e73305e,include,in-scope: 16-bit iterative hardware implementation of PRESENT block cipher
+c7e733380,exclude,out-of-scope-primitive: non-canonical cipher (new lightweight block cipher JAC_Jo with FPGA/GE hardware results) (A2)
+c7e86ae9f,exclude,"out-of-scope-primitive: modified PRESENT with key shuffling for WSN, no standard ASIC/FPGA core metrics"
+c7f20742d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c7f208c28,include,in-scope: FPGA VHDL hardware-software co-design of SIMON 64/128
+c7f454cad,include,in-scope (protected): FPGA RISC-V coprocessor with SCA mitigation including Speck
+c7f461557,exclude,"out-of-scope-primitive: physical-layer phase-encrypted IEEE 802.15.4 transceiver, no in-scope cipher"
+c7f5b9922,exclude,out-of-scope-primitive: non-canonical cipher (proposed ultra-lightweight block cipher ULBC synthesized on FPGA) (A2)
+c7f5df58d,exclude,"out-of-scope-primitive: ELmD authenticated encryption mode, not lightweight block cipher or Ascon"
+c7f93c8fb,include,"in-scope: 55nm CMOS reconfigurable ASIC architecture mapping PRESENT, SPECK, and SIMON"
+c7fbf0aca,include,in-scope: new lightweight block cipher IVLBC with hardware circuit comparison
+c7fc2b4db,exclude,no-implementation: power analysis attack on unrolled PRINCE block cipher
+c7fcf2090,include,"in-scope (protected): TCHES 2-share zero-randomness masked Midori, PRESENT, and PRINCE hardware implementations"
+c8087275e,exclude,out-of-scope-primitive: IoT TEE attestation architecture on FPGA with no in-scope cipher
+c8095a19b,include,in-scope: hardware design space exploration of NIST standard Ascon family
+c80d7707f,exclude,"out-of-scope-primitive: LFSR reversible-logic image encryption, not a lightweight block cipher"
+c810f8e36,exclude,out-of-scope-primitive: automotive CAN-FD security architecture without in-scope cipher
+c817a5aa5,exclude,no-implementation: side-channel static power analysis without new cipher hardware implementation
+c81942160,include,in-scope: high-throughput PRESENT cipher hardware framework for medical IoT
+c81c8a3bc,include,"in-scope (protected): fault-tolerant ASCON-128 FPGA architecture with area, speed, and power results"
+c81d9680e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c81e22369,exclude,no-implementation: machine learning detection of S-box modifications in PRESENT
+c81ebda76,include,in-scope: FPGA implementation of PRINCE IP core with MicroBlaze
+c81f14b9a,include,in-scope: VHDL Xilinx FPGA implementation of PRESENT block cipher
+c81fdf2d3,include,in-scope (protected): SC-DDPL power-analysis-resistant PRESENT core on Cyclone-IV FPGA
+c821326c9,include,in-scope: FPGA 4-bit iterative and key-dependent implementations of PRESENT block cipher
+c8245f939,exclude,out-of-scope-primitive: FPGA results for TweGIFT-64-LOCUS and LOTUS AEAD modes only
+c826171f5,exclude,no-implementation: software simulation tool and guide for bit-serial Simon
+c82823ed7,include,in-scope: design paper for SIMON and SPECK with hardware performance results
+c8285dfc2,exclude,out-of-scope-primitive: AEGIS128-only ASIC implementation
+c829ace01,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c82d6b539,include,in-scope (protected): adiabatic CBSPAL VLSI implementation and power-attack evaluation of PRESENT
+c8310cdb4,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c8319cb7e,exclude,out-of-scope-primitive: modified PRESENT over GF(2^8) with no hardware implementation indicated
+c8321fbf4,exclude,not-a-paper: CRC Press eBooks review chapter on mobile security
+c8342ba1f,exclude,out-of-scope-primitive: FHE NTT hardware architecture
+c83465c23,exclude,out-of-scope-primitive: DRAM error-correction and memory encryption without in-scope cipher
+c835df94e,exclude,out-of-scope-primitive: standalone AES S-box design without full in-scope cipher
+c83d3f458,exclude,not-english: Korean abstract fragment in Korean journal indicates non-English paper
+c840c7e20,include,in-scope: area-efficient 16-bit serial PRINCE implementation on Xilinx FPGAs
+c84212ec9,exclude,out-of-scope-primitive: adiabatic logic implementation of AES S-box and single round only
+c843cd785,exclude,"software-only: ESP32 microcontroller implementation, no ASIC or FPGA hardware"
+c847e72f8,include,in-scope (protected): RISC-V fault-detection hardware architecture for SKINNY block ciphers
+c8494ab0b,exclude,out-of-scope-primitive: prime-field masked hardware implementation of AES and AES-prime only
+c849b2227,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c84ca1346,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c850469e7,exclude,out-of-scope-primitive: chaos-based algorithm without ASIC/FPGA implementation of in-scope ciphers
+c851dfc8a,exclude,out-of-scope-primitive: Spongift authenticated encryption scheme rather than canonical GIFT hardware core
+c858e7d6e,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of two lightweight involutional block ciphers) (A2)
+c85a1aa38,exclude,out-of-scope-primitive: FPGA implementation for FV homomorphic encryption
+c85df03b3,include,"in-scope (protected): HLS fault-resistant DMR hardware implementations of SIMON, TWINE, AES"
+c85edff02,include,in-scope: FPGA hardware implementation of SIMON
+c86092fdf,exclude,no-implementation: theoretical design of recursive diffusion layers without cipher hardware
+c860e84b5,exclude,out-of-scope-primitive: chaotic-map stream cipher for image encryption
+c862d64ae,exclude,no-implementation: deep learning SCA leakage assessment methodology without new cipher hardware
+c863bd9f0,include,in-scope (protected): fault and SCA-resistant Ascon hardware implementation using STT-MRAM
+c867e9e82,include,in-scope: FPGA synthesis and implementation of SIMON and SPECK block ciphers
+c8688deb5,exclude,out-of-scope-primitive: DVFS SCA countermeasure test-chip without named in-scope cipher
+c869a2aa1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c86a52f64,exclude,not-a-paper: book or book chapter in Springer Analog Circuits and Signal Processing series
+c86d78df0,exclude,"out-of-scope-primitive: FPGA LFI digital sensors, no in-scope cipher specified"
+c86dec7b9,exclude,out-of-scope-primitive: analysis of ISO/IEC 29192 stream cryptographic algorithms
+c86f6c57b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c8706ee4c,include,in-scope: FPGA implementations of Ascon and NIST LWC candidates
+c87265fbb,exclude,out-of-scope-primitive: non-Ascon hash function HashLEA in software only
+c87617fce,include,in-scope (protected): fault-resistant hardware synthesis evaluated on CLEFIA alongside AES and Camellia
+c877d8894,exclude,out-of-scope-primitive: non-canonical cipher (new 32-bit low-latency block cipher BEANIE with hardware results) (A2)
+c87848237,exclude,no-implementation: standalone ASCON S-box-only FPGA synthesis without full cipher
+c878b540c,exclude,no-implementation: review of VLSI cryptography architectures for IoT
+c87ac160e,exclude,out-of-scope-primitive: chaotic stream cipher DCC-128
+c87af4c47,exclude,"out-of-scope-primitive: FPGA IP protection via public/secret-key encryption, not a lightweight cipher"
+c87b7cf15,exclude,"out-of-scope-primitive: CPU microarchitectural timekeeping side-channel mitigation, no cipher"
+c87c2aacb,exclude,"out-of-scope-primitive: PRINCE-based glitch PUF evaluation, not a cipher implementation"
+c87cabb4c,include,in-scope: Midori lightweight block cipher design with hardware energy results
+c87dc44eb,exclude,out-of-scope-primitive: no canonical cipher or Ascon named and no hardware implementation in title
+c87efe031,include,in-scope (protected): fault-detection ASCON implementations on Spartan-7 and Kintex-7 FPGAs
+c8844b28d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c886f5a71,exclude,no-implementation: survey comparing IoT development boards with no new cipher hardware
+c88a19d3d,exclude,no-implementation: overview and theoretical summary without new hardware implementation
+c88a6e67d,include,in-scope: Artix-7 FPGA implementation of modified SPECK lightweight block cipher
+c88ce07a9,exclude,out-of-scope-primitive: non-canonical cipher (Artix-7 FPGA implementation of XTEA and Hummingbird ciphers) (A2)
+c88d35044,exclude,out-of-scope-primitive: simulated memory safety pointer authentication without an in-scope cipher core
+c88f9519d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c890ac720,include,in-scope: Kintex-7 FPGA implementations of SIMON and RoadRunneR lightweight ciphers
+c89255f79,exclude,out-of-scope-primitive: non-canonical cipher (threshold implementation of cryptographic hardware accelerators) (A2)
+c892fff5b,include,in-scope: 40nm CMOS SoC implementing Ascon alongside Falcon and NTRU
+c8942afd4,include,in-scope (protected): threshold implementation and fault-resistant hardware for LED cipher
+c8974312a,exclude,out-of-scope-primitive: non-canonical cipher (lightweight cryptographic algorithm implementation for IoT healthcare) (A2)
+c89a30e2c,include,in-scope (protected): DPA-protected SKINNY implementation on Artix-7 FPGA
+c89ce2d24,exclude,out-of-scope-primitive: HLS hardware accelerators for elliptic-curve cryptography primitives
+c89ebfd64,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c8a0524a0,exclude,"out-of-scope-primitive: custom image encryption on FPGA, not a lightweight block cipher"
+c8a364c2c,include,in-scope: Virtex-5 FPGA implementation of CLEFIA lightweight block cipher
+c8a8eaa1d,exclude,no-implementation: algorithmic comparison without specific in-scope cipher or hardware implementation
+c8ac037d7,exclude,out-of-scope-primitive: Xoodyak side-channel evaluation and masked hardware only
+c8ac352c9,exclude,no-implementation: standalone Feather S-box design without full cipher implementation
+c8b1f267d,include,in-scope: high-throughput SPECK implementations on Artix-7 FPGA
+c8b8963dd,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c8b8fdb4f,exclude,no-implementation: lightweight cryptographic protocols overview without cipher hardware focus
+c8bc1ea55,exclude,"no-implementation: missing abstract and title lacks hardware, FPGA, ASIC, or full-cipher implementation indicators"
+c8bcfb983,exclude,out-of-scope-primitive: non-canonical cipher (proposes low-latency tweakable block cipher Dialga with QARMAv2 hardware benchmarks) (A2)
+c8be7ee9b,exclude,out-of-scope-primitive: non-canonical cipher (proposes lightweight block cipher INLEC (low energy)) (A2)
+c8c33966e,include,in-scope: MPSoC hardware integration and area evaluation of Ascon and AEGIS cores
+c8c5bb07f,exclude,no-implementation: differential fault attack against SIMON key schedule
+c8c875e18,exclude,no-implementation: linear hull cryptanalysis of Simeck with no hardware implementation
+c8ca2a47b,include,in-scope: new lightweight block cipher LPHD with UMC 0.18um ASIC results
+c8cc803e2,exclude,out-of-scope-primitive: Raspberry Pi LoRa prototype using AES-128-GCM
+c8cd6db8a,include,in-scope (protected): FPGA RISC-V memory encryption engine using DOM-masked Ascon-p
+c8d131d3c,exclude,"out-of-scope-primitive: review of lightweight post-quantum cryptography (Kyber, NTRU)"
+c8d2cdc14,include,in-scope (protected): second-order masked hardware architecture of PRESENT
+c8d4724f7,include,in-scope: Artix-7 FPGA implementation of SIMON-128 block cipher
+c8d4bcb0b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c8d66eabc,include,in-scope: Spartan-7 and Artix-7 FPGA implementation of PRESENT
+c8d6af60f,exclude,out-of-scope-primitive: non-canonical cipher (FPGA fault-detection implementation of XTEA block cipher) (A2)
+c8da6c95d,exclude,out-of-scope-primitive: SCA key-refreshing sensor framework with no in-scope cipher indicated
+c8df9a337,include,in-scope: HIGHT lightweight block cipher implemented on Spartan-6 FPGA
+c8e0ee759,include,in-scope: 7nm FinFET ASIC hardware architectures for MATTER using Ascon permutation
+c8e17214b,exclude,out-of-scope-primitive: LTV homomorphic encryption FPGA implementation
+c8e6f1a82,include,in-scope: FPGA implementation of PRESENT block cipher layers and top encryptor
+c8e70fc8f,include,in-scope: FPGA implementation of PRESENT-80/128/256 for RFID authentication
+c8e880946,exclude,no-implementation: ML-based chat encryption mechanism evaluation without cipher hardware
+c8ec1d48d,exclude,out-of-scope-primitive: reversible circuit fault testing with AES-256 key generation
+c8ee5fe1d,exclude,"no-implementation: RTL information-flow verification tool for HLS cryptographic hardware, no cipher implementation"
+c8f295085,exclude,"no-implementation: analysis framework for HW/SW implementations, no cipher specified"
+c8f4a3a9b,include,in-scope: FPGA hardware implementation of KATAN block ciphers
+c8f5fb19d,exclude,no-implementation: standalone PRESENT S-box FPGA architecture without full cipher core
+c8f83a866,include,in-scope (protected): d-order masked hardware implementation of Ascon
+c8f936e94,exclude,out-of-scope-primitive: ASIC fault-detection architectures for Pomaranch stream cipher
+c8f9743ea,exclude,out-of-scope-primitive: non-canonical cipher (proposed ultra-lightweight block cipher DULBC in VLSI journal) (A2)
+c8fc12ccc,include,in-scope: area-efficient serial hardware architectures for Piccolo-128 block cipher
+c903b774d,exclude,out-of-scope-primitive: non-canonical cipher (TI-protected Artix-7 FPGA implementation of LowMC block cipher) (A2)
+c904dc6bb,include,in-scope (protected): Virtex-5 FPGA masked and unmasked implementations of SIMON
+c906af090,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c90f843dc,exclude,out-of-scope-primitive: FPGA accelerator for bootstrappable fully homomorphic encryption
+c91305c83,include,in-scope: Zynq-7000 FPGA power and performance evaluation of CAESAR finalists including Ascon
+c91706062,include,"in-scope: unrolled, round-based, and serialized Ascon-128/128a hardware architectures"
+c91e6b00a,include,in-scope (protected): masked and delay-protected hardware architecture for ASCON against DPA attacks
+c91f2b690,exclude,out-of-scope-primitive: AES-only ASIC hardware architectures
+c926c0d13,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c92f15f1d,exclude,out-of-scope-primitive: non-canonical cipher (Simeck lightweight block cipher design with 130nm/65nm ASIC results) (A2)
+c93212842,exclude,out-of-scope-primitive: software-only AES implementation on leon3 processor
+c93454ca9,exclude,out-of-scope-primitive: non-canonical cipher (newly proposed SCAN-C lightweight block cipher with 1197 GE hardware) (A2)
+c934a151d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c936b3cad,exclude,out-of-scope-primitive: asymmetric lightweight cryptosystem on Artix-7 FPGA
+c93759a45,include,in-scope: Spartan-6 FPGA implementation of clock-gated PRESENT cipher
+c9387f47a,include,in-scope: Verilog HDL implementation of PRESENT block cipher with DNA cryptography
+c9392207d,exclude,no-implementation: systematic review of FPGA Ascon implementations
+c93984040,exclude,no-implementation: analytical ASIC area estimator without implementing an in-scope cipher
+c93b76f82,exclude,no-implementation: randomness-free masked PRINCE and SKINNY S-boxes only without full cipher core
+c93d58695,exclude,out-of-scope-primitive: chaotic maps and DNA sequence encoding cipher
+c93f470d8,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c93fb4bec,exclude,out-of-scope-primitive: proposes custom Hsilu permutation; Ascon only used for comparison
+c9431819e,exclude,out-of-scope-primitive: AES-only VLSI architecture
+c94378c67,exclude,out-of-scope-primitive: non-canonical cipher (proposes Loong lightweight block cipher with hardware evaluation) (A2)
+c9453af17,exclude,no-implementation: verification-focused title with no FPGA/ASIC benchmark indicated and unknown venue
+c9472ed4e,exclude,software-only: cipher execution speed evaluation on application-based IoT processors
+c94888b5d,exclude,no-implementation: IoV MCOE system architecture using LBlock without ASIC/FPGA implementation
+c9496e7b8,include,in-scope: Xilinx FPGA implementation of Lorentz-chaotic-keyed PRESENT architecture
+c95202a32,include,in-scope: PRESENT-80 implementation on Virtex-5 FPGA and 0.18 um CMOS
+c952e1814,exclude,no-implementation: comparison of SIMON and Simeck with no hardware implementation indicated in title
+c9567f119,exclude,no-implementation: fixed-point cryptanalysis of Simeck-based PGV-5 hash function
+c95cbe081,exclude,out-of-scope-primitive: 28-nm software-defined accelerator chip using Ascon only as PUF configuration sub-component
+c95df87f7,include,in-scope (protected): PRESENT-80 hardware implementation with concurrent fault detection
+c95e35c52,include,in-scope: FPGA implementation of Ascon on Kintex UltraScale and Spartan-7
+c960314a9,include,in-scope: Zynq-7000 FPGA implementation of Ascon with PUF key
+c96152c9b,exclude,out-of-scope-primitive: non-canonical cipher (proposes SHOT lightweight block cipher with FPGA results) (A2)
+c961d542d,exclude,out-of-scope-primitive: post-quantum lattice cryptography processor
+c96290f19,exclude,"out-of-scope-primitive: custom PERMS and PRESENT S-box hybrid cipher, not standard PRESENT"
+c9669582b,include,in-scope: design paper for LiCi block cipher reporting 1153 GE hardware results
+c96a924a4,exclude,no-implementation: cryptanalysis and side-channel attack framework without cipher hardware implementation
+c96b431e2,include,in-scope: FPGA implementation of E-LUKS using PRESENT and SPONGENT
+c97610756,include,in-scope (protected): parity fault-detection scheme for PRESENT on Virtex-5 FPGA
+c97787f42,include,in-scope: FPGA serial architecture for PRINCE compared with PRESENT
+c97e1cbcf,include,in-scope: LED block cipher hardware implementation on Zynq XC7Z020
+c97f50bec,exclude,no-implementation: survey on side-channel anomaly detection with no cipher implementation
+c987177d2,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9882678b,exclude,out-of-scope-primitive: non-canonical cipher (Shadow lightweight block cipher round-based Xilinx FPGA implementation) (A2)
+c9890df03,exclude,out-of-scope-primitive: chaos-theory-based cipher for LoRaWAN
+c98a1b8eb,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c98cbf98a,exclude,no-implementation: linear cryptanalysis of WARP lightweight block cipher
+c98d24090,exclude,no-implementation: standalone S-box construction without full cipher implementation
+c98d579ae,exclude,"out-of-scope-primitive: FPGA HSM with PUF and unspecified hybrid encryption, no lightweight block cipher or Ascon"
+c991293b8,exclude,"out-of-scope-primitive: FPGA DCSK-CDMA chaotic image encryption system, not a lightweight block cipher"
+c992f9181,include,in-scope: 65 nm CMOS compute-in-memory ASIC implementation of Ascon-AEAD128 and Ascon-Hash256
+c993730ca,exclude,"out-of-scope-primitive: ML-based IoT threat modeling framework, not cipher hardware"
+c99411b86,exclude,no-implementation: ASIC voltage-sensor SCA Trojan attack paper using PRESENT as victim core
+c996a010c,exclude,no-implementation: standalone S-box hardware structures without full cipher implementation
+c997be6b2,exclude,not-a-paper: CRC Press eBook chapter
+c998a55cd,include,in-scope (protected): adiabatic ultra-low-power bit-serialized SIMON-32/64 hardware core
+c99bdb858,include,in-scope (no-abstract): comparative performance analysis of PRESENT cipher
+c99d865d5,include,in-scope: Virtex-5 FPGA and 180nm ASIC implementations of PRESENT
+c9a011c98,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9a398240,exclude,no-implementation: survey on robot cybersecurity
+c9a989c5d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9aa98a6f,exclude,out-of-scope-primitive: GIFT-COFB AEAD scheme without standalone GIFT block cipher hardware
+c9aabad25,exclude,out-of-scope-primitive: generic CPA countermeasure without named in-scope cipher
+c9aad62f0,exclude,not-english: Vietnamese title and venue
+c9ab95f4f,exclude,out-of-scope-primitive: non-canonical cipher (new lightweight block cipher HDHL in VLSI journal) (A2)
+c9ac8bc4d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9af115ea,exclude,out-of-scope-primitive: generic static-power SCA countermeasure without named in-scope cipher
+c9afc2025,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of newly proposed low-cost Secure Cipher) (A2)
+c9b4f149e,exclude,out-of-scope-primitive: lightweight MAC family for body sensor networks
+c9b56365c,exclude,out-of-scope-primitive: AES-only FPGA implementation
+c9bc836a6,include,in-scope: FPGA implementation of Ascon-128 and Ascon-128a AEAD and hashing
+c9bd4a065,exclude,"no-implementation: LLM Verilog generation benchmark on primitive subtasks, not full PRESENT core"
+c9bea97a5,exclude,no-implementation: standalone S-box-only DPL design without a full in-scope cipher
+c9c316cd2,include,in-scope (protected): parallelized Ascon hardware architecture with CPA resistance evaluation
+c9c74051b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9c8346ef,exclude,out-of-scope-primitive: ML-KEM post-quantum lattice NTT hardware implementation
+c9cacaa65,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9cb6244d,exclude,out-of-scope-primitive: non-canonical cipher (hardware implementations of lightweight Simeck block cipher) (A2)
+c9d2c1003,include,in-scope (no-abstract): reconfigurable compact hardware architecture of CLEFIA
+c9d2d3b70,include,in-scope: FPGA implementations of Piccolo
+c9d3fa9d1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9da49e37,exclude,no-implementation: review paper on lightweight cryptography without new hardware results
+c9dc59ea8,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of Hummingbird lightweight cipher on Virtex-5) (A2)
+c9deef6cc,include,in-scope (protected): high-order masked hardware implementation of HOMA with extended SKINNY
+c9e5bb13a,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9e6018dc,include,in-scope: FPGA and 180nm ASIC implementation of Ascon
+c9e7fd835,exclude,software-only: C software benchmarks of lightweight block ciphers on LEON3 soft-core processor
+c9eb1aca8,exclude,no-implementation: SAT-based linear cryptanalysis of WARP
+c9eb68a84,include,in-scope (protected): fault-resistant masked SIMON microarchitecture with area overhead
+c9ef861af,exclude,out-of-scope-primitive: PUF architecture using Ascon-Hash obfuscation without reported cipher hardware
+c9f148483,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9f3e1faf,exclude,no-implementation: standalone S-box VLSI design without full cipher implementation
+c9f7dfbaf,include,in-scope (protected): low-entropy masked Ascon on Artix-7 FPGA and 65nm ASIC
+c9fb1d876,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+c9fb7cf6d,include,in-scope (protected): Spartan-3 FPGA implementation of TI-protected Speck core
+c9fc10982,exclude,no-implementation: SMT-based cryptanalysis of SIMON with no hardware implementation
+c9fee6297,include,in-scope: FPGA implementation of Ascon-128 integrated with PicoRV32 RISC-V
+ca02da382,include,in-scope (protected): DPA/fault-resistant m-Tdpl PRESENT ASIC in 180nm
+ca02dd730,exclude,"out-of-scope-primitive: PUF-based CANBus authentication/encryption framework, no in-scope cipher indicated"
+ca03d7522,exclude,"no-implementation: fault analysis attack on TWINE evaluated on FPGA, not hardware benchmark"
+ca04faf51,include,in-scope (protected): three-stage parallel Ascon hardware architecture with CPA resistance analysis
+ca05a425a,exclude,no-implementation: mathematical MDS matrix construction without cipher hardware implementation
+ca071d7c3,exclude,out-of-scope-primitive: AES on FPGA and RSA in MATLAB
+ca089099d,exclude,out-of-scope-primitive: lightweight stream cipher hardware evaluation
+ca091558b,exclude,out-of-scope-primitive: Lesamnta-LW based authenticated encryption
+ca0bc1e3b,exclude,no-implementation: standalone S-box circuit without a full cipher implementation
+ca0d8155d,exclude,no-implementation: survey of lightweight block cipher implementations
+ca115708a,include,in-scope (no-abstract): hardware design of PRESENT lightweight block cipher
+ca15914a6,include,in-scope: FPGA and microcontroller implementations of PRESENT
+ca18eb38e,exclude,"out-of-scope-primitive: hardware Trojan design targeting PRINCE on FPGA, not a cipher implementation"
+ca1902bf7,exclude,out-of-scope-primitive: NoC IO authentication protocol without in-scope block cipher
+ca1df3f0a,exclude,"out-of-scope-primitive: 2D MoS2 hardware hash function and homomorphic encryption, no in-scope cipher"
+ca1fbcb31,exclude,out-of-scope-primitive: smart grid ICS security and anomaly detection without hardware cipher
+ca273383f,include,in-scope: modified SIMON hardware core in Morpheus II processor (area/performance)
+ca2a8dbe4,exclude,no-implementation: ASCON-based authentication protocol and blockchain analysis without hardware implementation
+ca2b93120,include,in-scope: SIMON32/64 implementations on Tang Nano 9K and Altera Cyclone II FPGAs
+ca2c24301,exclude,no-implementation: related-key boomerang cryptanalysis of ANU block cipher
+ca2e5d6ae,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca315d59b,exclude,"out-of-scope-primitive: FPGA hardware fingerprinting IDS using Random Forest, no cipher"
+ca344b72e,exclude,software-only: SIMD software optimizations of white-box block cipher implementations
+ca349f741,exclude,no-implementation: comparative literature study without new hardware implementation
+ca37f593e,include,in-scope (protected): threshold implementations of PRINCE and Midori64 on FPGA
+ca383bce8,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca3869e71,exclude,software-only: benchmark suite evaluating NIST LWC ciphers on microcontrollers
+ca38d9a44,exclude,no-implementation: mathematical study of permutations over finite fields without cipher hardware
+ca3a0c4cb,exclude,"out-of-scope-primitive: error correction for PRINCE-based PUF, not a cipher implementation"
+ca429631c,exclude,no-implementation: linear layer and MDS matrix XOR gate optimization without full cipher implementation
+ca457845d,exclude,no-implementation: standalone SLIM S-box hardware without full cipher implementation
+ca50246a4,exclude,no-implementation: RLUT security survey and FPGA IP licensing protocol without cipher implementation
+ca515a56d,exclude,no-implementation: S-box-only analysis without a full cipher hardware implementation
+ca52baffb,exclude,no-implementation: standalone 5-bit Ascon S-box FPGA implementation without full cipher
+ca54e11ca,exclude,out-of-scope-primitive: FHE accelerator architecture on FPGA
+ca55b7867,exclude,out-of-scope-primitive: non-canonical cipher (FPGA/VLSI hardware implementation of LILLIPUT lightweight block cipher) (A2)
+ca587e36b,include,in-scope: Virtex-4 FPGA crypto core unifying PRESENT and a new lightweight cipher
+ca593bf67,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca5999d31,include,in-scope: 0.18um ASIC implementation of PRINCE block cipher
+ca59d0d1f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca5c90cc0,exclude,out-of-scope-primitive: non-canonical cipher (proposes Khudra lightweight block cipher for FPGAs) (A2)
+ca61e5507,exclude,"no-implementation: mathematical MDS matrix construction, no full cipher hardware implementation"
+ca626a648,exclude,no-implementation: mathematical construction of diffusion layers without cipher hardware
+ca6281da7,include,in-scope: Spartan-6 FPGA energy evaluation of PRESENT and lightweight block ciphers
+ca636caf5,include,in-scope (no-abstract): VLSI architecture for PRESENT with FPGA and ASIC implementations
+ca63e6b85,include,in-scope (protected): SIFA- and SCA-protected hardware implementation of PRESENT
+ca6410834,exclude,out-of-scope-primitive: non-canonical cipher (hardware-oriented lightweight block cipher) (A2)
+ca6415121,include,in-scope (protected): first- and higher-order Threshold Implementation of SIMON on FPGAs
+ca6682e5b,exclude,out-of-scope-primitive: ASIC implementation of SNOW3G and ZUC stream ciphers only
+ca669405e,include,"in-scope: 180 nm CMOS ASIC implementations of PRESENT, SIMON, and LED"
+ca6812033,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca68c6cbf,include,in-scope: LUT-based unrolled FPGA implementation of PRINCE block cipher
+ca6d2eaaf,exclude,out-of-scope-primitive: non-canonical cipher (enhancing lightweight encryption algorithm for IoT applications) (A2)
+ca7165a4a,include,in-scope (protected): masked FPGA/ASIC hardware architecture of Midori-64
+ca71a536d,exclude,out-of-scope-primitive: non-canonical cipher (comparison of lightweight cryptographic algorithms) (A2)
+ca7204df5,exclude,"no-implementation: IoV security paper, no hardware cipher implementation indicated"
+ca745f95c,exclude,"out-of-scope-primitive: Stable Diffusion AI accelerator, not cryptographic cipher"
+ca749af4a,include,in-scope: UMC55 ASIC hardware implementation of RECTANGLE-80 and RECTANGLE-128
+ca7750238,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca7ec8689,exclude,no-implementation: S-box and MDS matrix synthesis optimization without full cipher
+ca807874c,include,in-scope: FPGA implementations of PRINCE
+ca816b16c,exclude,no-implementation: electrical substation cybersecurity overview with no cipher hardware implementation
+ca83df083,exclude,out-of-scope-primitive: low-power NTT hardware architecture for Kyber post-quantum cryptography
+ca84b2e91,exclude,no-implementation: survey/analysis of LWC prospects without new hardware implementation
+ca85b947a,exclude,out-of-scope-primitive: masked SHA-3 hash implementation only
+ca85e8cab,exclude,out-of-scope-primitive: V2G key agreement protocol on FPGA with no in-scope cipher
+ca866ddc5,exclude,out-of-scope-primitive: non-canonical cipher (FPGA hardware implementation of XTEA lightweight block cipher) (A2)
+ca8aae3ec,include,in-scope: Verilog RTL hardware implementation of SPECK for VLSI systems
+ca8b444e7,exclude,no-implementation: differential fault analysis attack on KLEIN-96
+ca8bc46f4,exclude,out-of-scope-primitive: AES-128-only FPGA implementation
+ca8f1f23e,include,in-scope: FPGA-based Verilog implementation of LEA lightweight cipher for image transmission
+ca9187dd5,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca92587e6,exclude,no-implementation: hardware Trojan and cube attack on Ascon
+ca933745e,exclude,out-of-scope-primitive: FPGA implementation of LHash and AES engines only
+ca93838b2,exclude,no-implementation: survey or evaluation of lightweight IoT security protocols
+ca9550308,include,in-scope (protected): masked and DFA-resistant PRESENT in 65nm CMOS
+ca956fe38,exclude,out-of-scope-primitive: post-quantum cryptography RISC-V extension only
+ca99ecb8e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ca9dda385,exclude,out-of-scope-primitive: non-canonical cipher (new lightweight block cipher implemented on Virtex-6 FPGA) (A2)
+ca9fa59c4,exclude,out-of-scope-primitive: unified hardware design for GCM and SGCM modes
+caa1c4eb7,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+caa655c64,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+caa716599,exclude,not-a-paper: Chapman & Hall/CRC eBook chapter
+caa7fabb3,exclude,no-implementation: standalone PRESENT S-box on Virtex-5 FPGA without full cipher
+caa8592cd,exclude,not-english: Portuguese-language title and document in LA Referencia repository
+caaaf19f1,include,in-scope: 28nm CMOS ASIC implementation of PRINCE
+caaee3a89,exclude,out-of-scope-primitive: RISC-V control-flow/pointer obfuscation processor without benchmarking an in-scope cipher core
+caaf4ebfa,include,in-scope: FPGA implementation and power modeling of KATAN64
+cab2bceae,include,in-scope: 0.18um ASIC implementation of RoadRunneR-80 block cipher
+cab352870,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cab42e7e2,include,in-scope: new lightweight block cipher ULB with UMC 180nm ASIC results
+cab8a6c72,exclude,"no-implementation: persistent fault analysis attack on Ascon via simulation, no hardware implementation"
+cabbfbb8e,include,in-scope: FPGA implementation of novel Feistel lightweight ciphers and PRESENT/SPECK/SIMON comparison
+cabead53e,exclude,out-of-scope-primitive: CAESAR AEAD candidates including SILC-LED rather than standalone LED block cipher
+cabff61b9,include,in-scope: NetFPGA 1G (Xilinx FPGA) implementation of PRESENT block cipher
+cabffa3e1,include,in-scope (protected): masked hardware implementations of LEA and HIGHT
+cac49e106,include,in-scope (protected): ASIC threshold implementation of PRESENT with hardware Trojan analysis
+cac4f9e06,exclude,software-only: software implementation of PRESENT
+cac608d8b,include,in-scope: FPGA implementation of PRESENT-80 and PRESENT-128 on Artix-7
+cac614595,include,in-scope: ASCON-based FPGA bitstream defense implemented on Xilinx Pynq
+cac66e0e3,exclude,out-of-scope-primitive: AES and ECDH in Python software only
+cac80e360,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cace06628,include,in-scope (protected): adiabatic CBSPAL circuit-level PRESENT implementation and SCA evaluation
+cace81c3b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cacfaa41f,exclude,out-of-scope-primitive: non-canonical cipher (hardware implementation of Simeck lightweight block cipher) (A2)
+cad068499,include,"in-scope: FPGA hardware implementations of PRESENT, LEA, and CLEFIA"
+cad211ff8,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cad373248,include,"in-scope: Kintex-7 FPGA implementations of PRESENT, GIFT, and AES"
+cad59da06,exclude,no-implementation: deep-learning side-channel attack on Midori-64
+cadaaebf2,include,"in-scope: FPGA area and power evaluation of LiCi, ANU-II, and QTL"
+cadabd2e1,exclude,out-of-scope-primitive: memory safety tagging scheme without in-scope block cipher
+cadb5375f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cadcd761d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cadda093f,include,in-scope (no-abstract): fault diagnosis hardware architecture for SKINNY block cipher
+cae2e9e3b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cae954c52,include,"in-scope (protected): masked HW/SW cooperative security processor supporting Simon, Chaskey, AES"
+caeac3ace,exclude,no-implementation: side-channel trace preprocessing method without new cipher hardware
+caec02aac,exclude,out-of-scope-primitive: non-canonical cipher (novel BRISI lightweight cipher design and hardware implementation) (A2)
+caecee175,include,in-scope: hardware implementation of LED block cipher
+caeed2250,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+caf198b91,exclude,no-implementation: hardware Trojan key-retrieval attack on SIMON rather than cipher implementation benchmark
+caf234e31,exclude,out-of-scope-primitive: hardware Trojan detection architecture using PRESENT without benchmarking PRESENT core
+caf28d595,include,in-scope: high-throughput 32-bit PRESENT architecture on Zynq FPGA
+caf7d40be,include,in-scope (protected): automated masked hardware generation verified on PRESENT with AES and Keccak
+caf7ee7a3,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cafdd8b74,include,in-scope: low-power hardware realization of PRESENT using linear transformations
+caff83891,include,in-scope (protected): adiabatic logic hardware implementation of power-analysis resistant PRESENT
+cb01ca280,exclude,out-of-scope-primitive: non-canonical cipher (Artix-7 FPGA synthesis of newly proposed ARX lightweight block cipher) (A2)
+cb05b96eb,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb05cab10,include,in-scope (no-abstract): title indicates implementations of canonical CRAFT cipher in electrical engineering journal
+cb0d82ed8,include,in-scope: fabricated GF22FDx CMOS ASIC implementation of ASCON
+cb1813fd0,exclude,"out-of-scope-primitive: IoT physical layer security threats, not a cipher hardware implementation"
+cb1cbeb6a,exclude,out-of-scope-primitive: DNA-inspired optical image encryption on Arduino
+cb1d01565,exclude,no-implementation: S-box-only hardware footprints without full cipher implementation
+cb1d1e171,exclude,out-of-scope-primitive: memristive hyperchaotic neural-network image encryption
+cb1f4614c,exclude,"out-of-scope-primitive: sLiSCP sponge permutation family, not a block cipher or Ascon"
+cb2072df3,include,in-scope (protected): FPGA benchmarking of SCA-resistant NIST LWC finalists including Ascon
+cb21c29d5,exclude,no-implementation: survey of microarchitectural side-channel attacks and defenses
+cb25decb8,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb26656bf,exclude,"no-implementation: review and comparative analysis of lightweight cryptography, no new hardware implementation"
+cb2964056,include,in-scope: 7-stage pipelined FPGA implementation of Ascon
+cb2b4a2dd,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb2d64914,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb2ea5116,exclude,no-implementation: simulation-only adaptive protocol optimization without hardware cipher implementation
+cb2eb43b9,include,in-scope: Ascon-128 and Ascon-128a FPGA implementation on Xilinx 7-series
+cb39c1b7a,exclude,out-of-scope-primitive: FPGA implementations of Spook v2 NIST LWC candidate
+cb3a20e8e,include,in-scope: unified AES and PRESENT core on FPGA-SoC and 180 nm ASIC
+cb3de7887,include,in-scope: FPGA hardware implementation of Midori-128 using Chisel
+cb42795fe,exclude,not-a-paper: book chapter reviewing FPGA security case studies
+cb43e6748,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb446d070,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb448adf2,include,in-scope: FPGA implementation incorporating a modified Ascon core for IoT image encryption
+cb4517535,exclude,out-of-scope-primitive: RISC-V stack CFI hardware without named in-scope cipher
+cb46600c7,include,in-scope: 0.18-um CMOS ASIC implementation of LEA block cipher
+cb4a64811,include,"in-scope (no-abstract): hardware design space exploration of NIST LWC candidates, plausibly including Ascon"
+cb4aebc9f,exclude,"out-of-scope-primitive: generic bit-permutation ISA instruction, no cipher hardware implementation"
+cb4c00a87,exclude,no-implementation: smart-grid comparative survey without specified ASIC/FPGA synthesis or RTL implementation
+cb4ce134b,exclude,no-implementation: logic-locked PRIDE S-box only without full cipher implementation
+cb4e06678,exclude,software-only: modified masked Ascon software repository for ChipWhisperer
+cb50643db,exclude,"software-only: parallel synchronous software model running on a processor, no ASIC/FPGA hardware"
+cb50d2ada,exclude,no-implementation: FPGA statistical power analysis vulnerability study of PRINCE without hardware benchmark metrics
+cb54e2c20,exclude,out-of-scope-primitive: AES-only S-box design using LFSR
+cb58719bc,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of SFN lightweight block cipher) (A2)
+cb5b577b0,include,in-scope: low-area FPGA implementation of PRESENT lightweight block cipher
+cb5be779b,exclude,"out-of-scope-primitive: modified Speck-R derivative cipher, not canonical SPECK"
+cb60a2020,exclude,out-of-scope-primitive: IoT authentication and key management protocol
+cb6bbfb57,exclude,no-implementation: standalone PRESENT S-box logic gate optimization without full cipher
+cb6c6da88,include,in-scope (protected): FPGA fault-detection architectures for Simon and Speck
+cb6cadc07,exclude,out-of-scope-primitive: non-canonical cipher (hardware implementations of Shadow-32 and Shadow-64 lightweight block ciphers) (A2)
+cb712d4ee,include,in-scope: hardware-software co-design with ASCON hardware IP core
+cb7525b5b,include,in-scope (no-abstract): design paper for mCrypton lightweight block cipher
+cb769ede4,include,in-scope: new lightweight block cipher with hardware implementation compared against PRESENT
+cb77209b8,exclude,out-of-scope-primitive: modified KLEIN variant and linear-layer XOR count without standard KLEIN hardware
+cb77ab2f4,exclude,software-only: title specifies higher-order masking software implementations of PIPO
+cb79be741,include,"in-scope (no-abstract): RTL implementations and FPGA benchmarking of CAESAR Round 2 ciphers, plausibly Ascon"
+cb7a13195,exclude,out-of-scope-primitive: MANTIS-based PUF evaluated for PUF feasibility rather than cipher implementation
+cb7c5acdf,include,in-scope: ASIC hardware implementation comparing Koala PRF with Orthros and Prince
+cb8154fb9,include,in-scope: 16-nm PQC KEM ASIC incorporating ASCON PRNG/XOF/hash hardware
+cb827adf4,exclude,out-of-scope-primitive: non-canonical cipher (energy analysis of lightweight AEAD hardware circuits) (A2)
+cb87f45a1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb9045353,exclude,"not-a-paper: book chapter evaluating stream ciphers (Trivium, Grain, Sprout)"
+cb97f778f,include,in-scope: new lightweight block cipher MFOX in LQCB AE with ASIC GE results
+cb9b32f85,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cb9cbfd64,include,in-scope (protected): VHDL/Genus fault-detection ASIC implementation of SKINNY-128-256 and SKINNY-Hash
+cb9cf214d,include,in-scope: Spartan-7 FPGA accelerator integrating SIMON block cipher and CRC-32
+cb9d1480e,include,in-scope (protected): masked low-latency hardware implementation of unrolled Ascon
+cba44f408,include,in-scope: FPGA hardware architecture of LED lightweight block cipher
+cbabd6c27,include,in-scope (protected): SIFA-protected hardware implementation of GIFT-64
+cbb0f885e,exclude,no-implementation: systematic literature review on weather station cybersecurity with no hardware implementation
+cbb138749,exclude,out-of-scope-primitive: microgrid cybersecurity architecture with no in-scope cipher
+cbb24728d,exclude,no-implementation: standalone PRIDE 4-bit S-box in HyperFET simulation without full cipher
+cbb2e4637,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cbb7cebb0,include,in-scope (protected): FPGA-benchmarked fault diagnosis schemes for Midori-64 and Midori-128
+cbb89e54b,include,in-scope: 180nm ASIC SoC implementation of ASCON-128 and ASCON-Hash
+cbbb0a2e5,exclude,no-implementation: impossible differential cryptanalysis of LBlock
+cbbb89e7c,exclude,no-implementation: overview of IoT certificates and remote attestation
+cbbdc7183,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of proposed RSBPNDS block cipher) (A2)
+cbbe24497,exclude,out-of-scope-primitive: AES-only hardware architecture
+cbc4f1949,include,in-scope: synthesized RISC processor ISA hardware extensions for ASCON and LWC algorithms
+cbc656b77,include,"in-scope: reconfigurable hardware security engines for NIST LWC finalists, plausibly including Ascon"
+cbc96d7db,exclude,no-implementation: quantum cryptanalysis attacks on permutation-based PRFs
+cbcbccf69,exclude,software-only: masked software implementation on AMD64 SIMD for Ascon-p
+cbcc2d493,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cbcd48f5c,exclude,software-only: IoT embedded evaluation platform on tiny devices without ASIC or FPGA synthesis
+cbcfcecb9,exclude,no-implementation: differential cryptanalysis of reduced-round Midori128
+cbd424e1e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cbd433de4,exclude,no-implementation: MILP differential cryptanalysis of Shadow
+cbd6782c4,include,in-scope: programmable Ascon-128/128a/80pq hardware on ASIC and Spartan-7 FPGA
+cbd732adb,include,"in-scope: FPGA multi-cipher HSM integrating SIMON, PRESENT, and AES-128"
+cbda30147,exclude,no-implementation: survey/overview title on lightweight cryptography for IoT
+cbe0dc7db,exclude,"no-implementation: analytical energy model validated against published designs, no new hardware"
+cbe4c9f76,include,in-scope: FPGA VHDL implementation of original and enhanced LEA block cipher
+cbe5853ad,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cbe70144b,exclude,software-only: execution time on IoT embedded platforms without FPGA or ASIC implementation
+cbe857856,include,in-scope (protected): masked three-phase dual-rail PRESENT in 180nm technology
+cbe9c9904,include,in-scope: performance comparison of PRESENT hardware and software implementations across platforms
+cbed19676,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cbf296d2a,exclude,no-implementation: S-box-only hardware mapping without a full cipher implementation
+cbf442d20,exclude,out-of-scope-primitive: somewhat homomorphic encryption hardware architecture
+cbf71efc0,exclude,no-implementation: formal side-channel/fault verification tool without new cipher hardware
+cbfea0ceb,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cbffe9ba3,include,in-scope (no-abstract): title indicates hardware analysis of SPECK using different adder architectures
+cc000a291,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cc0283ae9,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cc02b2e81,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cc04677eb,include,in-scope (protected): SCA-resistant FPGA implementations of Ascon (with ACORN and AES-GCM)
+cc05b2854,exclude,out-of-scope-primitive: non-canonical cipher (compact and threshold implementations of uBlock on FPGA and ASIC) (A2)
+cc06aaedf,exclude,out-of-scope-primitive: non-canonical cipher (newly proposed 64-bit lightweight block cipher implemented on Kintex-7 FPGA) (A2)
+cc09e1607,exclude,no-implementation: formal verification of Ascon RTL in JasperGold without ASIC/FPGA implementation
+cc0c99508,exclude,no-implementation: engineering education pedagogy paper with no cipher hardware
+cc0d1bc5f,include,in-scope: Xilinx PYNQ-Z2 FPGA SoC implementation of Ascon
+cc0f836ad,exclude,out-of-scope-primitive: PUF-based software obfuscation HDE without in-scope cipher
+cc15c06cb,exclude,no-implementation: comprehensive survey without new hardware implementation
+cc16fd1c4,include,in-scope (protected): ASIC VHDL/Genus fault-detection implementation of SKINNY block cipher and SKINNY-Hash
+cc1964059,include,in-scope: proposed DNA-PRESENT lightweight block cipher with hardware metrics
+cc1ae60d7,include,in-scope (protected): power side-channel aware ASIC synthesis evaluated on PRESENT
+cc1c72f93,exclude,not-a-paper: Springer eBooks chapter on compact CLEFIA FPGA implementation
+cc1ee30c6,exclude,out-of-scope-primitive: AES-only Spartan-6 FPGA implementation
+cc1f819f7,include,in-scope (protected): RISC CPU hardware extension with masking supporting SIMON
+cc20964df,include,"in-scope (protected): LCP-encoded SIMON co-processor resistant to SCA, FIA, and Trojans"
+cc23ffd36,exclude,out-of-scope-primitive: proposes HealthCrypt on ARM Cortex-M0; canonical ciphers only cited as competitors
+cc2685d69,exclude,out-of-scope-primitive: PUF-based TPM without an in-scope lightweight cipher
+cc27d2124,exclude,out-of-scope-primitive: bitstream fault attack on ACORN stream cipher
+cc283d00f,include,in-scope (protected): threshold implementation of PRINCE with GE and DPA evaluation
+cc2be8773,include,in-scope (no-abstract): Ascon hardware implementations and side-channel evaluation
+cc2d9aa4a,exclude,out-of-scope-primitive: non-canonical cipher (round-based XXTEA-192 hardware implementation on Xilinx FPGAs) (A2)
+cc302cd0b,exclude,out-of-scope-primitive: non-canonical cipher (ASIC and FPGA implementations of Shadow lightweight block cipher) (A2)
+cc362b8d1,include,in-scope (protected): ASIC 28/65 nm PRESENT hardware with PPA and S-PSCA evaluation
+cc364ba7e,exclude,out-of-scope-primitive: SoC security enclave framework with no in-scope cipher reported
+cc3b08f60,include,in-scope (protected): Xilinx FPGA implementation of KLEIN with fault diagnosis
+cc3b7d3c5,include,in-scope: design paper for SKINNY and MANTIS with ASIC hardware results
+cc3e7aa5a,exclude,out-of-scope-primitive: NORX AEAD scheme only
+cc40a0b03,exclude,out-of-scope-primitive: reconfigurable Boolean function unit for stream ciphers
+cc42ad44a,exclude,no-implementation: blockchain encryption scheme using modified SLIM with no hardware implementation
+cc44e3e24,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cc45cd076,exclude,out-of-scope-primitive: non-canonical cipher (Integration VLSI paper on optimized SAND-2 lightweight cipher) (A2)
+cc4b91d95,include,in-scope: RISC-V ISA hardware extension for Ascon on Xilinx FPGA
+cc4e51c3e,exclude,no-implementation: analytical framework ranking cipher metrics without new hardware implementation
+cc4faaf43,exclude,out-of-scope-primitive: non-canonical cipher (proposes Chakra-3 lightweight block cipher with 90nm ASIC synthesis results) (A2)
+cc50ae34e,include,in-scope (protected): FPGA implementation of masked Ascon integrated with PUF
+cc5301135,include,in-scope (protected): ASIC layout-level SIFA protection validated on masked PRESENT cipher
+cc5a29fbd,exclude,"no-implementation: formal leakage verification tool evaluated on masked AES, no in-scope cipher hardware"
+cc5b3d354,exclude,out-of-scope-primitive: hybrid RNG with ChaCha20 and standard ciphers
+cc5f07c80,exclude,no-implementation: standalone 8-bit S-box design without full cipher implementation
+cc60614ec,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cc6199d85,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of novel lightweight MBRISI cipher) (A2)
+cc625a81c,exclude,"out-of-scope-primitive: Kintex-7 FPGA engine for Kyber, Dilithium, and CNN only"
+cc627f390,exclude,out-of-scope-primitive: cluster key management scheme for wireless sensor networks
+cc66ab05d,exclude,out-of-scope-primitive: EMI fault sensor countermeasure without named in-scope cipher
+cc6717321,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cc68ee7e7,exclude,out-of-scope-primitive: hardware evaluation of Sparkle (Schwaemm and Esch) only
+cc69165a3,exclude,no-implementation: standalone 5-bit S-box ASIC design without a full cipher
+cc6931368,include,in-scope: compares GIFT and BOGI lightweight block ciphers in hardware and software
+cc69982ba,include,"in-scope: Artix-7 FPGA iterative, unrolled, and pipelined implementations of SIMON 64/128"
+cc6edb110,exclude,not-a-paper: Springer eBooks publication (book or eBook chapter)
+cc6fa6129,exclude,out-of-scope-primitive: industrial HSM on FPGA with no in-scope cipher
+cc70d454d,include,in-scope: ASIC pipelined hardware implementation of Simon32/64
+cc7141cc1,exclude,out-of-scope-primitive: AES-only time share masked implementation
+cc716eeff,include,in-scope (protected): FPGA and ASIC implementations of KLEIN with threshold implementation countermeasure
+cc732fe9f,include,in-scope: Spartan-3 FPGA implementation of mCrypton lightweight block cipher
+cc75a4f29,include,in-scope: FPGA and ASIC serial and pipelined implementations of KLEIN
+cc79cbbfc,include,in-scope: hardware implementation combining Ascon modules with SPHINCS+
+cc7c416aa,include,in-scope: ASIC hardware benchmarking of NIST LWC candidates including Ascon and Pyjamask
+cc7e95937,include,in-scope: reconfigurable GF12nm ASIC and Spartan-7 FPGA for Ascon
+cc7fc3b4b,include,in-scope: FPGA verification framework applied to PRESENT and SPONGENT cores
+cc81274ca,exclude,no-implementation: PLC network encryption and ML IPS without cipher hardware implementation
+cc819177e,include,in-scope: FPGA hardware acceleration of PRESENT block cipher via custom instructions
+cc8c1328a,exclude,out-of-scope-primitive: chaotic SCML authenticated encryption scheme
+cc9178535,include,in-scope: FPGA round-based and pipelined hardware implementations of Simeck
+cc91fc3e2,include,in-scope: newly proposed lightweight block cipher NBLBC with 0.18um ASIC and FPGA results
+cc95b716c,include,in-scope (protected): fault-detection Virtex-7 FPGA architectures for LED and HIGHT
+cc96b431c,exclude,out-of-scope-primitive: cryptographic commitment chains for generative AI
+cc9844829,include,in-scope (no-abstract): title indicates area-saving RISC-V SoC hardware implementation with Ascon
+cc9af9807,exclude,out-of-scope-primitive: non-canonical cipher (Xilinx FPGA flexible hardware architecture for m-Crypton block cipher) (A2)
+cc9d04583,include,in-scope: PRESENT Verilog FPGA implementation on NETFPGA-10G
+cc9df16fb,exclude,"no-implementation: SAT-based S-box gate optimization only, no full cipher hardware implementation"
+cca0759b6,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cca5fda85,exclude,out-of-scope-primitive: non-canonical cipher (introduces BipBip block cipher with 10 nm ASIC implementation results) (A2)
+cca8c4e84,include,in-scope: ASIC benchmarking of NIST LWC Round 2 candidates including Ascon
+ccaa71215,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ccab7e632,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ccacabf48,exclude,no-implementation: generalized cryptanalysis procedure for ARX-based block ciphers
+ccae13f29,exclude,"out-of-scope-primitive: DeeR-Hash lightweight hash function, not Ascon or a block cipher"
+ccb1497d5,include,in-scope: Spartan-3 FPGA implementations of PRESENT block cipher modes
+ccb1de29a,include,"in-scope: ASIC and FPGA implementations of Dipper, PRESENT, GIFT, and SIMON"
+ccb55c5bb,exclude,"out-of-scope-primitive: buffer overflow detection hardware on FPGA, no cipher"
+ccb807d89,include,in-scope (no-abstract): Midori lightweight block cipher design paper
+ccba81422,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ccbafdc5d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ccbb92ee7,exclude,no-implementation: EDA randomness optimization for masked gadgets without cipher implementation
+ccbd3246c,include,in-scope: new low-latency block cipher LLBC with 45nm ASIC results
+ccbfc5697,exclude,no-implementation: survey of security in energy harvesting networks with no hardware results
+ccc185708,include,"in-scope (protected): FPGA 3-share TI protected implementations of SIMON, SPECK, PRESENT, LED, TWINE"
+ccc31f3e1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ccc7b598f,exclude,no-implementation: gate/FF-level DPA countermeasure method without named block cipher
+cccb88ed2,exclude,out-of-scope-primitive: non-canonical cipher (NCFET DPA-resilient ultra-lightweight block cipher hardware design) (A2)
+cccc19e2d,exclude,out-of-scope-primitive: Grain-128a stream cipher only
+ccccfb99b,include,in-scope (protected): side-channel-protected PRESENT on Spartan-6 FPGA
+ccd0b4e21,exclude,out-of-scope-primitive: non-canonical cipher (Virtex-4 FPGA implementation of XXTEA lightweight block cipher) (A2)
+ccd255290,exclude,no-implementation: survey of lightweight block ciphers with no new hardware implementation
+ccd85538b,exclude,no-implementation: side-channel attacks on Rotating S-boxes Masking
+ccd8652d1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ccdb8280d,include,in-scope (protected): ASCON-128/128a FPGA and ASIC implementations with power-analysis countermeasure
+ccdc004ed,exclude,software-only: software execution time and randomness evaluation of modified PRESENT-80
+ccdd46722,exclude,"out-of-scope-primitive: lightweight logic locking for hardware IP security, not a cipher"
+ccdea4786,exclude,out-of-scope-primitive: non-canonical cipher (QARMAv2 lightweight tweakable block cipher with unrolled hardware benchmarks) (A2)
+ccdf3d408,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cce043f7e,exclude,out-of-scope-primitive: modified AES hardware architecture only
+cce108c38,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cce3987a6,include,in-scope (no-abstract): hardware architectures of improved-LEA lightweight block cipher
+cce3c6e54,include,in-scope: Cadence ASIC implementation of PRESENT lightweight block cipher
+cce727358,exclude,"not-a-paper: book chapter in Studies in Systems, Decision and Control"
+cce9c3c63,exclude,out-of-scope-primitive: logic synthesis optimization with no cipher implementation
+ccea79543,include,in-scope: FPGA hardware implementations of ANU lightweight block cipher across datapaths
+ccedad982,exclude,out-of-scope-primitive: non-canonical cipher (Virtex-4 FPGA implementation of Loong lightweight block cipher) (A2)
+ccf139325,include,in-scope (no-abstract): hardware architecture for SIMON block cipher
+ccf2c7f56,exclude,out-of-scope-primitive: non-canonical cipher (design paper for SFN lightweight block cipher) (A2)
+ccf392358,include,in-scope: optimized scalar and pipelined FPGA implementations of HIGHT block cipher
+ccf4f6c18,include,in-scope (no-abstract): VLSI hardware architecture for PRESENT lightweight cipher
+ccf7aa423,include,in-scope: FPGA and ASIC hardware implementations of PRESENT
+ccf91a93d,exclude,out-of-scope-primitive: non-canonical cipher (proposes SAND lightweight block cipher with ASIC hardware implementation) (A2)
+ccfb43ec2,exclude,no-implementation: comparative survey of encryption algorithms without ASIC or FPGA implementation
+ccfb6e13f,exclude,no-implementation: formal masking verification tool evaluated on PRINCE/AES without new cipher hardware
+ccff6c184,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of TEA lightweight block cipher) (A2)
+cd01b09f6,exclude,out-of-scope-primitive: general HPC/automotive crypto tile without mentioned lightweight cipher or Ascon
+cd07904bd,exclude,software-only: experiments on PC and Raspberry Pi 3 only; no ASIC/FPGA hardware
+cd09d089b,exclude,out-of-scope-primitive: chaotic pseudo-random bit generator on ARM Cortex
+cd0a95739,include,in-scope: Zynq-7000 FPGA benchmarking of 3rd-round CAESAR candidates including Ascon
+cd0d7e47e,exclude,no-implementation: MaskedHLS evaluated only on masked PRESENT and AES S-boxes without full cipher
+cd0e20caf,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd0e42f3c,exclude,no-implementation: matrix XOR optimization for Pyjamask without ASIC/FPGA cipher implementation
+cd0e9abc5,exclude,out-of-scope-primitive: non-canonical cipher (FPGA and ASIC implementation of QARMA-64 RISC-V Ibex accelerator) (A2)
+cd1510bfd,include,in-scope: Artix-7 FPGA optimization and evaluation of SKINNY block cipher
+cd16443ee,exclude,"out-of-scope-primitive: instruction set randomization using XOR, transposition, and AES"
+cd1a1b492,include,in-scope: HLS hardware implementation of Ascon suite on PYNQ-Z2 FPGA
+cd1ce6059,exclude,no-implementation: standalone TI S-box FPGA implementation without full cipher
+cd1e2cea3,exclude,"out-of-scope-primitive: pre-silicon hardware Trojan detection, not cipher hardware"
+cd22fe3a1,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd23c1e12,exclude,out-of-scope-primitive: PUF-based authentication primitive without lightweight cipher implementation
+cd241093d,exclude,out-of-scope-primitive: Binary Ring-LWE post-quantum cryptography accelerator
+cd24c01df,include,in-scope (protected): FPGA implementation and secure VLSI physical design of GIFT-128
+cd27198b0,exclude,"out-of-scope-primitive: VLSI trusted virtual sensors, not a cipher"
+cd2924ca8,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd2950bff,exclude,not-a-paper: Springer eBook chapter cataloging lightweight primitives
+cd29d0e9e,include,in-scope (no-abstract): low-area FPGA implementation of PRESENT cipher
+cd2b60935,exclude,no-implementation: standalone S-box DPA evaluation without full cipher implementation
+cd2bfc68f,include,in-scope: 180nm ASIC implementation of PRESENT-based authenticated encryption
+cd2c2bd38,exclude,no-implementation: magazine overview of nanoelectronic IoT security without cipher implementation
+cd2ec5974,exclude,no-implementation: deep-learning side-channel attack on FPGAs without new cipher implementation
+cd2ed7fc8,exclude,not-a-paper: institutional repository student project or thesis at DR-NTU
+cd2f66001,exclude,out-of-scope-primitive: non-canonical cipher (new lightweight block cipher Splight with SMIC 180nm ASIC implementation) (A2)
+cd304e55e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd34dace8,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd354e26f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd3591fa7,exclude,"out-of-scope-primitive: chaotic system image encryption on FPGA, not a lightweight block cipher"
+cd371d15d,include,in-scope: hardware implementation of Sycon compared against Ascon permutation and AEAD
+cd3a7b1d3,include,in-scope: FPGA/SoPC hardware implementation of PRESENT and HIGHT
+cd3ab88c2,include,in-scope: FPGA implementation of PRESENT integrated with BIST
+cd3e0d519,include,"in-scope (protected): second-order SCA-masked hardware implementations of SKINNY, Midori, PRESENT, PRINCE"
+cd4320bee,exclude,"no-implementation: missing abstract and title lacks hardware, FPGA, ASIC, or architecture indicators"
+cd463f081,include,in-scope: FPGA implementations of RECTANGLE block cipher architectures
+cd48ebc32,exclude,out-of-scope-primitive: non-canonical cipher (proposes DRcipher lightweight block cipher with ASIC synthesis results) (A2)
+cd4a0dbcb,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation and evaluation of lightweight cipher LTLBC) (A2)
+cd51c5fa2,exclude,out-of-scope-primitive: AES-128 only FPGA implementation
+cd53ce2c4,exclude,out-of-scope-primitive: ChaCha20 stream cipher with chaotic maps
+cd565fbf0,exclude,"no-implementation: FPGA implementation of Mix-Column-Serial MDS layer only, no full LED cipher"
+cd594b1f8,exclude,"out-of-scope-primitive: designs and benchmarks a Pelican-based MAC scheme, not block cipher or Ascon"
+cd5995e59,exclude,"out-of-scope-primitive: invasive attack detection shield architecture, no cipher"
+cd5bca38b,exclude,"software-only: healthcare WSN hybrid framework reporting memory footprint and latency, no ASIC/FPGA core"
+cd6238a93,include,in-scope: secure SoC hardware design integrating Ascon with dual DMA controllers
+cd62a1c44,exclude,out-of-scope-primitive: MBAN mutual authentication protocol with no in-scope block cipher or Ascon
+cd653112f,include,in-scope: introduces lightweight block cipher FLLBC with 0.18um ASIC area and power
+cd67aedb7,exclude,no-implementation: review paper of lightweight block ciphers
+cd67b389b,exclude,software-only: IoT overview and memory comparison of AES and SPECK without ASIC/FPGA hardware
+cd698c94f,exclude,"out-of-scope-primitive: chaotic modified KLEIN-64 and Keccak-256 scheme, not standard KLEIN"
+cd6b5671e,exclude,no-implementation: survey comparing existing hardware implementations of lightweight block ciphers
+cd6bd22cb,include,in-scope (protected): TI-protected hardware evaluation of PRINCE
+cd6d4a7b4,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd6d88703,exclude,no-implementation: PUF mutual authentication protocol using Ascon without standalone cipher hardware benchmark
+cd6e77663,include,in-scope (no-abstract): FPGA implementation of NIST LWC finalists including Ascon
+cd70274a7,exclude,"not-english: paper title is in Ukrainian, not written in English"
+cd72454de,exclude,"no-implementation: theoretical diffusion layer design method, no hardware implementation"
+cd73942e4,include,in-scope (protected): 65nm ASIC implementation of SRiMDPL-protected PRESENT core
+cd747643d,include,in-scope: hardware implementation of LED block cipher
+cd74ca922,exclude,out-of-scope-primitive: delay PUF evaluation on ASIC and FPGA with no cipher
+cd7526d9e,exclude,out-of-scope-primitive: non-canonical cipher (7-series FPGA implementation of SIMECK 32/64 block cipher) (A2)
+cd75c570a,include,in-scope: SPEEDY lightweight block cipher design paper with CMOS hardware evaluation
+cd77bdf8c,exclude,no-implementation: feasibility evaluation of lightweight ciphers on CAN-bus networks
+cd77d9db1,include,in-scope: Ascon FPGA hardware architecture with throughput and slice metrics
+cd79b26a6,exclude,no-implementation: deep learning side-channel leakage assessment methodology tested on PRESENT
+cd79d1712,exclude,no-implementation: MILP-based differential and linear cryptanalysis of SPECK
+cd7a63ac2,exclude,out-of-scope-primitive: non-canonical cipher (Artix-7 FPGA implementation of CSL lightweight block cipher) (A2)
+cd7e9d61e,include,in-scope: FPGA and ASIC cost comparison of Ascon-p and GASTON with CPA analysis
+cd8173c15,exclude,out-of-scope-primitive: IoT device for detecting radioactive elements; not cryptography
+cd88c2d1c,exclude,"no-implementation: NB-IoT hybrid lightweight and post-quantum communication framework, not cipher hardware"
+cd8ae7a07,exclude,"out-of-scope-primitive: payment/banking architecture using AES, RSA, ECC, SHA-3, PQC"
+cd8d27929,include,in-scope: FPGA and 65nm ASIC RISC-V memory encryption using PRINCE block cipher
+cd8fd8caf,include,in-scope: FPGA implementations of HIGHT lightweight block cipher across multiple architectures
+cd90c7c3a,include,in-scope: Xilinx FPGA resource analysis of LED and ZORRO
+cd9648ec0,include,in-scope: Spartan-3 FPGA implementation of LED-64/128 lightweight block cipher
+cd96b6b70,include,in-scope: FPGA hardware implementation of HIGHT lightweight block cipher
+cd98b0666,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cd9b972f6,exclude,no-implementation: survey of NIST LWC second-round candidates without new hardware results
+cd9c97840,include,in-scope: FPGA hardware architectures and evaluation for PRESENT cipher
+cd9dede59,include,in-scope: proposes TweGIFT (from GIFT) and TweAES with hardware results
+cd9e572cb,exclude,out-of-scope-primitive: non-canonical cipher (novel lightweight block cipher LCB implemented on Virtex-7 FPGA) (A2)
+cda003751,exclude,out-of-scope-primitive: hardware implementations of Elephant and Xoodyak only
+cda711a59,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of SIT lightweight block cipher) (A2)
+cda88c147,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cdac45da7,exclude,no-implementation: fault analysis of PRINCE without a new hardware implementation
+cdad54db6,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cdb02dc5f,exclude,no-implementation: survey on edge computing security
+cdb24f41d,exclude,"not-a-paper: dissertation on RNS power countermeasures, no lightweight cipher"
+cdb271d67,exclude,out-of-scope-primitive: AES-only ASIC hardware implementation
+cdb277dd4,include,in-scope: PRESENT hardware coprocessor closely coupled to LEON3 processor
+cdb40be8f,exclude,no-implementation: file-level symmetric algorithm LWC with no ASIC/FPGA hardware implementation
+cdb472554,exclude,out-of-scope-primitive: non-canonical cipher (ASIC implementation of QTL lightweight block cipher) (A2)
+cdb89107d,exclude,out-of-scope-primitive: DTLS 1.3 and ECC hardware engine without in-scope cipher
+cdb8ebd47,include,in-scope: Virtex-7 FPGA implementation of MEC S-box PRESENT cipher
+cdba9adee,exclude,"out-of-scope-primitive: APE authenticated permutation-based encryption scheme, not Ascon or block cipher"
+cdbde1401,exclude,software-only: RISC-V cycle study with two custom instructions for edge-AI without hardware core metrics
+cdbed7bf7,exclude,out-of-scope-primitive: AES-only FPGA BRAM side-channel leakage analysis
+cdc01dd10,include,in-scope: FPGA RISC-V custom instructions implementing LED and SIMON
+cdc179e59,exclude,"out-of-scope-primitive: logic locking and IC obfuscation mechanism, not a cipher implementation"
+cdc25cec5,exclude,no-implementation: ECC-based S-box design with no ASIC/FPGA cipher implementation
+cdc308f65,include,in-scope (no-abstract): FPGA BRAM comparison of PRESENT and KLEIN ciphers
+cdc72c59d,exclude,out-of-scope-primitive: AES software implementation on low-end microcontrollers
+cdcbc243c,include,in-scope (no-abstract): high-throughput configurable SIMON hardware architecture
+cdcbf92a5,exclude,out-of-scope-primitive: non-canonical cipher (proposed SHC-64 lightweight block cipher on Artix-7 FPGA) (A2)
+cdcc0dbc6,include,in-scope (protected): threshold and fault-protected hardware implementation of PRESENT
+cdcc61124,include,in-scope: FPGA hardware architectures and realizations for PRESENT block cipher
+cdcc69cf4,exclude,out-of-scope-primitive: lattice-based NTT hardware IP core
+cdd31e7d5,include,in-scope (no-abstract): hardware-software co-design of CLEFIA lightweight block cipher
+cdda6dc98,exclude,out-of-scope-primitive: non-canonical cipher (introduces lightweight block cipher SPNRX with 0.13 um ASIC area (1093 GE)) (A2)
+cddf3a4ee,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cde213d30,include,in-scope: FPGA implementation of KLEIN lightweight block cipher
+cde30d43d,exclude,out-of-scope-primitive: Quark lightweight hash function
+cde49b654,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cde556393,include,in-scope: loop-unrolled SIMON64/128 FPGA implementation with glitch-reduction techniques
+cde87185a,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cde975ddd,include,"in-scope (protected): Threshold Implementations of PRINCE with area, latency, and power"
+cdf098c85,exclude,"software-only: GPU acceleration of NIST lightweight AEAD schemes, no FPGA/ASIC"
+cdf2ee49c,exclude,out-of-scope-primitive: custom ASCON-KECCAK hybrid replacing Ascon permutation with Keccak
+cdf476361,include,in-scope: compact ASIC hardware implementation of CLEFIA block cipher
+cdf6effa4,exclude,no-implementation: missing abstract and title does not indicate ASIC or FPGA hardware implementation
+cdf700a79,include,in-scope (no-abstract): hardware evaluation and side-channel analysis of Ascon-p and Gaston
+cdfc7b85d,exclude,not-a-paper: full CHES 2013 workshop proceedings volume rather than individual paper
+cdfceef1f,include,in-scope: FPGA RISC-V processor extension with Ascon encryption authentication
+cdfd385a1,exclude,no-implementation: related-key cryptanalysis attacks on KTANTAN32/48/64
+cdfe998c3,include,in-scope: ForkSkinny design paper with hardware implementation results
+ce00b7d22,include,in-scope: KATAN/KATANTAN FPGA implementations on Altera Stratix II
+ce00c261c,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of SLIM lightweight block cipher) (A2)
+ce02ab2f2,include,in-scope: Zynq-7000 FPGA RISC-V custom instruction coprocessor accelerating Ascon and ChaCha20
+ce05ff542,exclude,out-of-scope-primitive: stream cipher hardware implementation
+ce073a88a,include,in-scope: PRESENT-80/128 hardware architectures on Xilinx Virtex-5 FPGA
+ce0938a9f,exclude,"out-of-scope-primitive: FPGA implementation of RC5, not a lightweight block cipher"
+ce0e95cb4,include,in-scope: 90nm ASIC implementation of PRESENT alongside AES and public-key algorithms
+ce1592554,include,in-scope (protected): masked FPGA implementations of proposed small-pSquare and SKINNY
+ce18a19a9,exclude,out-of-scope-primitive: hardware benchmarking of SHA-3 contest hash functions
+ce1a7370d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ce1aafcbc,include,in-scope: Piccolo-80 hardware implementation using VTM memristor logic
+ce1d8cb79,exclude,no-implementation: related-key boomerang cryptanalysis of KATAN32/48/64
+ce1e2ebcb,include,in-scope: iterative and serial hardware implementations of LED block cipher
+ce21ece42,exclude,out-of-scope-primitive: Ring-Binary-LWE post-quantum cryptography FPGA accelerator
+ce25d11ad,exclude,out-of-scope-primitive: generic shift-register countermeasure without named in-scope cipher
+ce27afd2e,exclude,"out-of-scope-primitive: proposes GRP and PRESENT-S-box hybrid cipher on LPC2129 MCU, not standard PRESENT"
+ce27eff82,exclude,no-implementation: systematic literature review on cryptographic ML models
+ce2dd8ed5,include,"in-scope (protected): FPGA second-order masked implementations of LED, Midori, SKINNY, and PRINCE"
+ce3360d23,exclude,software-only: ELMO power leakage modelling of software instructions for AES and PRESENT
+ce33b42a8,include,in-scope (no-abstract): FPGA-based hybrid architecture integrating PRESENT and Hummingbird
+ce34200c2,include,in-scope (protected): TI-masked 16-bit serial FPGA implementation of PRESENT
+ce3489264,exclude,out-of-scope-primitive: RISC-V extension for post-quantum cryptography and Keccak only
+ce39fb7a1,include,in-scope: proposes new lightweight block cipher with FPGA synthesis results
+ce3f974a4,exclude,out-of-scope-primitive: non-canonical cipher (FPGA and ASIC hardware implementations of Lilliput lightweight block cipher) (A2)
+ce408cb40,exclude,out-of-scope-primitive: non-canonical cipher (proposes new lightweight block cipher with Virtex-6 FPGA results) (A2)
+ce43d9020,exclude,"no-implementation: masked Ascon, PRESENT, and PRINCE S-boxes only without full cipher core"
+ce45bcdfa,exclude,no-implementation: standalone 8-bit S-box ASIC design without full cipher
+ce45db5e7,include,in-scope: FPGA and ASIC coprocessor implementing ASCON family
+ce4cd8ca3,exclude,"out-of-scope-primitive: RISC-V coprocessor for SHA-256, SHA-512, and SM3 only"
+ce4d9941f,exclude,no-implementation: low-depth Ascon and AES S-box circuit optimization only without full cipher core
+ce4dbea85,include,in-scope (no-abstract): hardware-efficient Ascon-based authenticated encryption scheme
+ce5184119,exclude,out-of-scope-primitive: non-canonical cipher (NCFET and 40nm CMOS DPA-resistant SLIM cipher design) (A2)
+ce52457f8,exclude,out-of-scope-primitive: 3D hardware security architectures with no in-scope cipher
+ce52c94a2,include,in-scope (protected): Artix-7 FPGA SCA benchmarking of NIST LWC finalists including Ascon
+ce57f02d0,include,in-scope (no-abstract): PRESENT design paper baseline kept regardless of year
+ce61d1ea6,exclude,out-of-scope-primitive: Kyber and Dilithium PQC software on ESP32 microcontroller
+ce61e9bbd,exclude,no-implementation: survey of lightweight symmetric cryptography with no hardware results
+ce62f6031,exclude,out-of-scope-primitive: FPGA implementations of Subterranean 2.0 and ChaCha only
+ce6853132,exclude,out-of-scope-primitive: PLL/RO laser fault injection sensor with no cipher implementation
+ce68cb5d4,exclude,"out-of-scope-primitive: chaotic map speech encryption system, not a lightweight block cipher"
+ce6c3015c,exclude,not-a-paper: Springer eBooks publication (book or eBook chapter)
+ce6ccc2fc,exclude,out-of-scope-primitive: non-canonical cipher (Spartan-3 FPGA implementation of SLIM lightweight block cipher) (A2)
+ce6f7ce47,exclude,out-of-scope-primitive: searchable symmetric encryption protocol with no in-scope hardware cipher
+ce7184e8a,exclude,not-english: Indonesian-language paper on MAVLink security using SIMECK
+ce722ca7e,exclude,"out-of-scope-primitive: Beetle-based lightweight hash function, not Ascon or a lightweight block cipher"
+ce72359f1,exclude,"no-implementation: standalone Piccolo S-box simulation only, no full cipher hardware implementation"
+ce732f096,include,in-scope (protected): threshold-implemented protected CLEFIA-128 hardware (no abstract)
+ce78bef98,exclude,software-only: network simulation and embedded-platform verification benchmarks with no ASIC/FPGA cipher implementation
+ce78c5c1c,exclude,not-a-paper: CRC Press eBook chapter on zero-knowledge proof framework
+ce7af22a5,exclude,no-implementation: modeling methodology for SCA-resilient circuits without cipher hardware implementation
+ce7e8f76f,exclude,"no-implementation: review and simulation of IoT cryptographic modules, no PRESENT hardware implementation"
+ce81cf8f4,include,in-scope: FPGA and 180 nm ASIC implementations of Ascon-128
+ce824e284,include,in-scope: FPGA hardware implementations of Ascon-128 and Ascon-128a
+ce82fa23a,include,in-scope: FPGA and 0.18um ASIC implementations of LBlock and XXTEA
+ce8353400,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ce838f78d,exclude,out-of-scope-primitive: hardware Trojan and watermarking side-channel generator on FPGA
+ce85026ac,exclude,out-of-scope-primitive: non-canonical cipher (Spartan and Virtex FPGA implementation of Shadow lightweight cipher) (A2)
+ce87b3102,exclude,out-of-scope-primitive: non-canonical cipher (threshold-implemented PSCA-resistant HLS hardware for ARX lightweight block ciphers) (A2)
+ce87fe914,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ce88462f3,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ce8df64b5,include,in-scope: FPGA implementation of modified KATAN lightweight block cipher
+ce8e27d3c,exclude,"out-of-scope-primitive: memory architecture for SCA mitigation, no in-scope cipher indicated"
+ce93c7426,exclude,"out-of-scope-primitive: autonomous marine navigation system, unrelated to cryptography"
+ce98789c0,include,in-scope: modified LED (MLED) cipher-decipher implementation on Artix-7 FPGA
+ce9a40370,exclude,out-of-scope-primitive: modified round-reduced SIMON used as ORF for MK-3 S-box hardware obfuscation
+ce9b6a5ab,exclude,out-of-scope-primitive: AES-only FPGA and ASIC accelerator validation framework
+ce9d1d64f,include,in-scope: FPGA and ASIC implementation of PRESENT alongside AES
+ce9e60954,exclude,out-of-scope-primitive: lattice-based public-key encryption on reconfigurable hardware
+cea18f756,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cea258aca,exclude,out-of-scope-primitive: CNN MATLAB-to-FPGA accelerator workflow with no cryptographic primitive
+cea3767f5,exclude,out-of-scope-primitive: non-canonical cipher (higher-order masked small-pSquare lightweight block cipher on 65nm ASIC) (A2)
+cea7e3c37,exclude,no-implementation: review of performance evaluation criteria and tools with no new hardware implementation
+ceac92cab,exclude,"no-implementation: comparative study of UWSN clustering, routing, and security algorithms"
+ceafbdd4d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ceb121495,exclude,no-implementation: systematic review and taxonomy of robotic cybersecurity
+ceb241647,exclude,software-only: RV32I assembly software implementation of GIFT on HiFive1 board
+ceb2ba36c,include,in-scope: QARMA lightweight block cipher design with ASIC hardware results
+ceb2e28c6,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ceb497ebf,exclude,out-of-scope-primitive: proposes modified LED variant (FLED) without ASIC or FPGA hardware implementation
+ceb6d9861,exclude,"software-only: SIMON, SPECK, HIGHT, ECC comparison in mobile cloud"
+ceb94c34c,exclude,out-of-scope-primitive: lightweight hash function HVH (not Ascon)
+cebe8b384,exclude,out-of-scope-primitive: non-canonical cipher (FPGA adaptive cryptography engine implementing XTEA32/64 and RTEA32/64) (A2)
+cec056dda,include,in-scope (no-abstract): dual CLEFIA and AES cipher core on FPGA
+cec1eaf46,include,in-scope (protected): threshold-implemented FPGA cores of SIMON
+cec47fac5,exclude,not-a-paper: full CHES 2017 conference proceedings volume
+cec558efa,include,in-scope: Cyclone II FPGA implementation of LBlock lightweight block cipher
+cec70933f,exclude,software-only: ARM Cortex-M3 bitsliced software implementations of GIFT
+cec7e5c2b,include,in-scope: FPGA and ASIC implementations of modified KLEIN
+cecb4bea2,exclude,out-of-scope-primitive: DryGASCON is an out-of-scope primitive
+cecffdefc,exclude,no-implementation: IoT vehicle data transmission scheme adopting PRESENT without ASIC/FPGA hardware metrics
+ced25b99b,exclude,"no-implementation: general IoT lightweight cryptography paper, no hardware implementation indicated"
+ced45855c,exclude,no-implementation: RTL side-channel analysis framework using PRESENT only as test benchmark
+ceda4578e,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cedde2342,exclude,out-of-scope-primitive: DTLS-PSK dual-factor authentication unit without in-scope cipher
+cede046d0,exclude,no-implementation: OPC UA protocol feasibility study for IIoT without cipher hardware
+cede49fde,include,in-scope: FPGA dynamic partial reconfiguration implementing ASCON alongside AEGIS and DEOXYS-II
+cee1c587f,include,in-scope: GIFT design paper with hardware implementation results
+cee1d053a,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cee8e47e4,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+ceec8b1a1,include,in-scope (protected): DPA-resistant masked hardware architecture for PRESENT
+cef00283a,include,"in-scope: FPGA evaluation of LED, PRESENT, and XTEA alongside AES and DES"
+cef0b720b,exclude,out-of-scope-primitive: threshold implementation of AES-based SAEAES only
+cef2572d3,exclude,out-of-scope-primitive: certificateless public-key agreement protocol on OpenMote-b
+cef2c7943,include,"in-scope: Cyclone II FPGA evaluation of Ascon, PRESENT, Shadow, SLIM, and XTEA"
+cef460a81,include,in-scope (no-abstract): hardware architectures for image encryption using PRINCE cipher
+cef67c559,exclude,out-of-scope-primitive: GLUON lightweight hash function family
+cef75df2f,exclude,"out-of-scope-primitive: digital sensor for laser fault injection detection, not a cipher"
+cef76e0c1,exclude,not-a-paper: French PhD thesis on homomorphic encryption hardware
+cef927287,include,"in-scope: hardware architecture comparison of CLEFIA, PRESENT, and AES"
+cef9adbc2,exclude,out-of-scope-primitive: non-canonical cipher (FPGA datapath hardware implementations of RoadRunneR block cipher) (A2)
+cf0062639,exclude,no-implementation: meet-in-the-middle cryptanalysis of reduced-round TweAES and NBC
+cf00d3974,exclude,no-implementation: theoretical bounds and search algorithm for threshold implementation coverings
+cf024e6de,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf03b2306,exclude,software-only: CPA and software masking countermeasure for uBlock only
+cf044c8f9,include,in-scope (protected): threshold implementation of SIMON on FPGA under 100 slices
+cf08e5c4e,exclude,out-of-scope-primitive: non-canonical cipher (low-area and loop-unrolled high-throughput hardware implementations of LILLIPUT lightweigh) (A2)
+cf093ebae,include,in-scope: Spartan-3 FPGA iterative and serial implementations of Piccolo-128
+cf0a0e117,include,in-scope: Zynq-7020 FPGA hardware evaluation of Ascon AEAD and XOF
+cf0a4db8e,exclude,out-of-scope-primitive: masked RISC-V CPU for software crypto without cipher hardware core
+cf0c5a32d,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf0eb903a,exclude,no-implementation: GPU-based brute force cryptanalysis without hardware cipher implementation
+cf17acfd2,exclude,"no-implementation: circuit obfuscation using PRESENT SPN, no cipher hardware implementation"
+cf1c43ca5,exclude,out-of-scope-primitive: SNOW-3G and ZUC stream ciphers on FPGA
+cf1cd3f64,include,in-scope: RISC-V ISE hardware acceleration of Ascon with AES-CCM and ChaCha20-Poly1305
+cf1d99e92,include,in-scope (protected): fault-tolerant iterative and pipelined hardware implementations of SIMON
+cf1e9ccc8,include,in-scope (protected): randomness-free second-order masked hardware implementation of Ascon
+cf206d4f3,include,in-scope: 6T-SRAM compute-in-memory ASIC accelerator for all Ascon variants
+cf21f8210,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf24fb0ce,exclude,no-implementation: S-box minimum area optimization without full cipher implementation
+cf287ad02,include,in-scope: design paper for ANU lightweight block cipher with hardware results
+cf29a59d6,exclude,out-of-scope-primitive: VLIW crypto processor evaluated only with BMW hash function
+cf2c1d456,include,in-scope: FPGA and ASIC implementations of Ascon-80pq and Ascon-128
+cf2c47129,exclude,out-of-scope-primitive: non-canonical cipher (new lightweight block cipher FeatherCrypt with 90-nm ASIC results) (A2)
+cf3181c2e,exclude,no-implementation: power analysis attack on GIFT block cipher
+cf31b666d,exclude,no-implementation: RNS secure logic family SCA evaluation without a cipher implementation
+cf33cdd05,exclude,out-of-scope-primitive: non-canonical cipher (FPGA implementation of lightweight block cipher Secure Force (SF-64)) (A2)
+cf363cc63,exclude,no-implementation: survey of lightweight cryptographic algorithms
+cf37cd013,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf39a876b,include,in-scope (protected): masked CPA-resistant Ascon hardware implementation
+cf3a96cc3,include,in-scope: Cyclone FPGA implementation of LED and PHOTON AEAD scheme
+cf3cd7da5,exclude,out-of-scope-primitive: Kyber PQC KEM RISC-V accelerator using Ascon without standalone Ascon hardware benchmark
+cf3dc6333,include,in-scope (no-abstract): VLSI/RTL hardware realization of SPECK block cipher
+cf41314bf,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf41c3a6a,include,in-scope: newly proposed PICO lightweight block cipher with 1877 GE hardware result
+cf44b5875,include,in-scope (protected): masked SKINNY-64/192-based AE hardware implementation with circuit area
+cf4791f6b,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf4c3a3d2,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf4e0cc02,include,in-scope (protected): Sakura-G FPGA implementation of PRESENT with dummy rounds DPA countermeasure
+cf516b8ea,include,in-scope: FPGA implementation of LED lightweight block cipher (with PHOTON)
+cf5650286,exclude,out-of-scope-primitive: non-canonical cipher (PRINTcipher hardware implementations on Xilinx FPGAs) (A2)
+cf577cfd4,include,in-scope: Artix-7 FPGA and OpenLane ASIC implementations of Ascon
+cf58766bc,exclude,out-of-scope-primitive: non-canonical cipher (FPGA evaluation of NIST LWC finalist primitive block ciphers) (A2)
+cf59be3bf,include,in-scope (protected): masked KLEIN lightweight block cipher hardware implementation (2102-4451 GE)
+cf5a29d98,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf5be5545,exclude,"out-of-scope-primitive: chaotic image encryption scheme, not a lightweight block cipher"
+cf5d1ae61,exclude,no-implementation: static power side-channel attack on existing PRESENT-80 TI chip
+cf5d41ae1,exclude,out-of-scope-primitive: AES-only FPGA implementation with partial reconfiguration
+cf5db6096,exclude,no-implementation: survey comparing existing side-channel countermeasure implementations
+cf612e485,exclude,out-of-scope-primitive: chaos-based digital image encryption scheme
+cf640e3fc,exclude,out-of-scope-primitive: RRAM-based FPGA fabric architecture without cryptographic cipher
+cf67654a3,exclude,out-of-scope-primitive: FPGA bitstream reversing and hardware Trojan insertion without cipher
+cf68f166f,exclude,out-of-scope-primitive: generic EDA synthesis framework with no in-scope cipher named
+cf699f710,include,"in-scope: Virtex-7 FPGA implementations of modified Hummingbird, PRESENT, SIMON, PRINCE, RECTANGLE"
+cf6b8bb89,include,in-scope: Virtex-5 FPGA implementation of 128-bit LEA
+cf6be4e33,exclude,out-of-scope-primitive: FV homomorphic encryption FPGA processor benchmarking SIMON evaluation
+cf7165c24,include,in-scope: Zynq 7000 FPGA HLS implementation of PRESENT cipher
+cf72afbfe,exclude,"out-of-scope-primitive: AES S-box design only, no full lightweight cipher"
+cf740b4ec,include,in-scope: RECTANGLE lightweight block cipher design paper with 1467 GE hardware results
+cf7552eda,include,in-scope (no-abstract): hardware implementations of GIFT cipher for image security
+cf759da6c,exclude,out-of-scope-primitive: AES-only FPGA dynamic partial reconfiguration implementation
+cf75cb671,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf77f15d0,exclude,out-of-scope-primitive: non-canonical cipher (newly proposed LiNA lightweight block cipher reporting 1408 GE hardware area) (A2)
+cf7828692,exclude,"out-of-scope-primitive: 3-D die-to-die interconnect PHYs, non-cryptographic"
+cf78b95c8,include,in-scope: FPGA HLS implementation of LED block cipher for image watermarking
+cf7dec6c8,exclude,no-implementation: Speck-Salsa20 hybrid algorithm with NIST statistical simulation only
+cf7ea2d97,exclude,"no-implementation: comparative survey of CLEFIA, Piccolo, and TWINE without new ASIC/FPGA implementation"
+cf8092686,exclude,out-of-scope-primitive: non-canonical cipher (FPGA hardware implementation of modified SLIM lightweight block cipher) (A2)
+cf809e0b7,include,in-scope: area-optimized FPGA hardware architectures for Midori-64 and Midori-128
+cf81228fd,include,in-scope: FPGA implementation of LEA-128/192/256 lightweight block cipher
+cf87ac38a,include,in-scope: 22nm ASIC hardware evaluation of NIST LWC finalists including Ascon
+cf896a64a,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf8c67fbd,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf8d02330,include,in-scope (protected): DPA-protected FPGA implementation of LED and Piccolo ciphers
+cf8d9f8ac,exclude,no-implementation: standalone PRESENT S-box and inverse S-box synthesis without full cipher
+cf8f63fde,include,in-scope: FPGA implementation of Ascon-based code encryption in RISC-V core
+cf8fb04c4,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cf912d963,include,in-scope: 16-bit serial FPGA hardware architecture for PRESENT block cipher
+cf95c1986,exclude,out-of-scope-primitive: image compression (SBPG) quadrotor architecture without in-scope cipher
+cf99e4c65,exclude,out-of-scope-primitive: TEE-based firmware resilience engine with no cipher indicated
+cf9c74a8e,exclude,out-of-scope-primitive: ML-based TRNG entropy assessment without any cipher implementation
+cfa7ae619,exclude,no-implementation: theoretical coprocessor analysis without ASIC/FPGA cipher implementation
+cfa8bc5d2,include,in-scope (no-abstract): VLSI hardware architecture for LEA lightweight block cipher
+cfaa9b32f,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cfaab2eea,include,"in-scope: FPGA RTL, HLS, and custom processor ISA implementations of PRESENT"
+cfab31dbe,exclude,out-of-scope-primitive: hyperchaotic neural audio encryption
+cfad1b2b9,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cfb2f05ea,exclude,no-implementation: standalone CiM S-box design for SLIM without full cipher implementation
+cfb30abb6,exclude,out-of-scope-primitive: non-canonical cipher (proposes QTL ultra-lightweight block cipher) (A2)
+cfb52a810,exclude,not-a-paper: full conference proceedings volume for CHES 2014
+cfb5be329,include,in-scope: hardware synthesis (1650 GE) using SPECK-64/128 for V2V authentication
+cfbe79fd3,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cfbfe0300,include,in-scope (no-abstract): Piccolo lightweight block cipher design paper
+cfc119abd,include,in-scope (protected): DPA-resilient NCFET S-box and SLIM cipher hardware benchmarking
+cfc411f72,exclude,not-english: published in Chinese-language journal Jisuanji gongcheng
+cfc48f103,include,in-scope (protected): threshold-implemented and fault-protected hardware implementation of LED
+cfc9cd18b,exclude,no-implementation: micro-architectural side-channel attack on block ciphers
+cfcfd1ebe,include,"in-scope (protected): second-order masked FPGA implementations of PRINCE, Midori, and SKINNY"
+cfd1c2732,include,in-scope (protected): RISC-V microarchitecture fault protection implementing PRINCE hardware core
+cfd26f6d0,include,in-scope: Artix-7 FPGA RISC-V custom instruction accelerator for Ascon
+cfd50ed63,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cfd8a12be,include,in-scope: new hybrid GRP/PRESENT-S-box lightweight cipher reporting 2125 GE
+cfe4f8b46,exclude,"out-of-scope-primitive: NIST LWC AEAD modes COMET, ESTATE, LOCUS, LOTUS, Oribatida only"
+cfe7b190c,exclude,no-implementation: study of lightweight cryptography algorithms for IoT
+cfe92ca24,include,in-scope (protected): new lightweight block cipher BAKSHEESH with hardware and TI benchmarks
+cfe9896c6,include,"in-scope: FPGA architectures and comparison of Midori, GIFT, and PRESENT"
+cfec7cd30,exclude,out-of-scope-primitive: cloud storage auditing protocol without hardware cipher implementation
+cfedd6557,exclude,out-of-scope-primitive: ASIC implementations of SKINNY-AEAD and SKINNY-Hash only
+cff4018a3,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
+cff4a602b,exclude,no-implementation: ASIC functional testing simulation workflow on PRESENT without hardware implementation metrics
+cff4ba87e,include,in-scope: PRINCE lightweight block cipher integrated with RISC-V SoC on FPGA
+cffc064c3,include,in-scope: Spartan-3 FPGA implementation of reusable datapath for LED and PHOTON
+cfffc4d91,exclude,out-of-scope-primitive: no canonical 24 block cipher or Ascon named (A2)
