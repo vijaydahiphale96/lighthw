@@ -88,9 +88,9 @@ def test_two_budgets_refuse_when_anthropic_credit_would_pass(mock, tmp_path):
     led = tmp_path / "ledger.jsonl"
     budget.ledger_append({"list_cost_usd": 140.0, "upstream_inference_cost": 0}, led)
     with pytest.raises(budget.CapError, match="refused before any call"):
-        budget.check_two(10.01, 0.5, client=client(mock), ledger=led)
+        budget.check_two(10.01, 0.5, client=client(mock), ledger=led, anthropic_cap=150.0)
     assert mock.chat_calls == []
-    assert budget.check_two(10.0, 0.5, client=client(mock), ledger=led).allowed
+    assert budget.check_two(10.0, 0.5, client=client(mock), ledger=led, anthropic_cap=150.0).allowed
 
 
 def test_two_budgets_use_larger_of_ledger_and_key_byok(mock, tmp_path):
@@ -98,10 +98,10 @@ def test_two_budgets_use_larger_of_ledger_and_key_byok(mock, tmp_path):
     budget.ledger_append({"list_cost_usd": 1.0, "upstream_inference_cost": 2.0}, led)
     assert budget.ledger_spent(led) == 2.0
     mock.byok_usage = 100.0
-    d = budget.check_two(0.0, 0.0, client=client(mock), ledger=led)
+    d = budget.check_two(0.0, 0.0, client=client(mock), ledger=led, anthropic_cap=150.0)
     assert d.anthropic_remaining_usd == 50.0 and d.anthropic_spent_key_byok_usd == 100.0
     with pytest.raises(budget.CapError):
-        budget.check_two(50.01, 0.0, client=client(mock), ledger=led)
+        budget.check_two(50.01, 0.0, client=client(mock), ledger=led, anthropic_cap=150.0)
 
 
 def test_two_budgets_refuse_when_openrouter_cap_would_pass(mock, tmp_path):
@@ -113,7 +113,8 @@ def test_baseline_counts_only_spend_above_it(mock, tmp_path):
     b = tmp_path / "base2.json"
     mock.key_limit, mock.key_usage, mock.byok_usage = 250.0, 100.5, 67.0
     b.write_text(json.dumps({"usage": 100.0, "byok_usage": 60.0}))
-    d = budget.check_two(0.0, 0.0, client=client(mock), ledger=tmp_path / "none.jsonl", baseline=b)
+    d = budget.check_two(0.0, 0.0, client=client(mock), ledger=tmp_path / "none.jsonl", baseline=b,
+                         anthropic_cap=150.0)
     assert d.openrouter_remaining_usd == 29.5 and d.anthropic_remaining_usd == 143.0
     with pytest.raises(budget.CapError):
         budget.check_two(0.0, 29.51, client=client(mock), ledger=tmp_path / "none.jsonl", baseline=b)
@@ -125,3 +126,13 @@ def test_baseline_counts_only_spend_above_it(mock, tmp_path):
 def test_missing_baseline_refuses(mock, tmp_path):
     with pytest.raises(budget.CapError, match="baseline"):
         budget.check_two(0.0, 0.0, client=client(mock), baseline=tmp_path / "nope.json")
+
+
+def test_anthropic_cap_is_credit_left_after_pre_paper_c_usage():
+    # G2 (Vijay, Dec 15): the baseline's byok_usage came out of the $150 credit.
+    import json
+    from pathlib import Path
+    from paperc import budget
+    base = json.loads((Path(budget.__file__).resolve().parents[2] / "budget" / "baseline.json").read_text())
+    assert budget.PRE_PAPER_C_BYOK_USD == base["byok_usage"]
+    assert abs(budget.ANTHROPIC_CAP_USD - (150.0 - base["byok_usage"])) < 1e-6

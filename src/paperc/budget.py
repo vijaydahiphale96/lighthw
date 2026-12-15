@@ -111,7 +111,11 @@ def check_batch(worst_case_usd: float, *, label: str = "batch", client: OpenRout
 # - OpenRouter spend = `/key` `usage`, under the $30 cap as before.
 # A batch is refused before any call if its worst case passes either remaining budget.
 
-ANTHROPIC_CAP_USD = 150.0
+ANTHROPIC_CREDIT_USD = 150.0
+# G2 (Vijay, in chat, Dec 15): the $67.15 own-key usage before Paper C (`byok_usage` in
+# budget/baseline.json) came out of the $150 credit, so spend above the baseline may use only the rest.
+PRE_PAPER_C_BYOK_USD = 67.1513485
+ANTHROPIC_CAP_USD = round(ANTHROPIC_CREDIT_USD - PRE_PAPER_C_BYOK_USD, 6)  # $82.85 above the baseline
 BYOK_FEE_RATE = 0.05
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "budget" / "ledger.jsonl"
@@ -206,8 +210,8 @@ def check_two(worst_anthropic_usd: float, worst_openrouter_usd: float, *, label:
             f.write(redact(json.dumps(asdict(d), sort_keys=True), key) + "\n")
     if not allowed:
         raise CapError(f"{label}: worst case ${worst_anthropic_usd:.2f} Anthropic / ${worst_openrouter_usd:.2f} "
-                       f"OpenRouter passes the remaining ${anth_remaining:.2f} of the ${anthropic_cap:.0f} "
-                       f"Anthropic credit or ${or_remaining:.2f} under the ${cap:.0f} OpenRouter cap; "
+                       f"OpenRouter passes the remaining ${anth_remaining:.2f} of the ${anthropic_cap:.2f} "
+                       f"Anthropic credit left above the baseline or ${or_remaining:.2f} under the ${cap:.0f} OpenRouter cap; "
                        "refused before any call")
     return d
 
