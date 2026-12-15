@@ -51,7 +51,27 @@
   "undecided": 0,
   "included": 45
  },
- "full_text": null,
+ "full_text": {
+  "sought_for_retrieval": 616,
+  "not_retrieved_kept": {
+   "secondary-only": 0,
+   "abstract-only": 377,
+   "none": 56
+  },
+  "assessed_for_eligibility": 183,
+  "excluded": {
+   "no-numbers": 8,
+   "out-of-scope-primitive": 9,
+   "no-implementation": 2,
+   "not-a-paper": 1,
+   "software-only": 2,
+   "not-english": 6,
+   "other: system-level results only": 1
+  },
+  "excluded_total": 29,
+  "added_secondary_citation": 0,
+  "included_final": 587
+ },
  "included_total": 616,
  "sought_for_full_text": 616
 }
