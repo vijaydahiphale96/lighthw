@@ -52,7 +52,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
 .PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline \
   fetch-oa fetch-url sources needs-copy coverage pagetext source-hosts fetch-env-check \
   extract-model-check extract-pilot-sample extract-estimate extract-run extract-cross extract-resolve extract-rows \
-  code-links
+  code-links secondary-candidates secondary-screen secondary-sheet secondary-import
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -279,7 +279,7 @@ fetch-env-check: dirs ensure-image
 # FR-1 (edits F1, F3): the free-copy search for every included paper (resumes; papers done are skipped).
 fetch-oa: dirs ensure-image
 	@mkdir -p sources
-	docker run --rm $(NET_FLAGS) $(FETCH_ENV) $(SOURCES_RW) $(IMAGE) python -m paperc.sources fetch-oa $(if $(IDS),--ids $(IDS))
+	docker run --rm $(NET_FLAGS) $(FETCH_ENV) $(SOURCES_RW) $(IMAGE) python -m paperc.sources fetch-oa $(if $(IDS),--ids $(IDS)) $(if $(LIST),--list $(LIST))
 	@$(MAKE) --no-print-directory sources
 
 # Edit F2: one URL accepted by the chat's title web search (logged in sources/web-search.jsonl too).
@@ -344,3 +344,17 @@ extract-rows: dirs ensure-image
 code-links: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.codelinks collect
 	docker run --rm $(NET_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.codelinks check
+
+# FR-2, edit F5: new papers cited in comparison tables (net: OpenAlex only), then the paid screen (Vijay's OK),
+# Vijay's sheet (git-ignored) and its import. Their free copies: `make fetch-oa LIST=screen/secondary-decisions.csv`.
+secondary-candidates: dirs ensure-image
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(FINAL_RW) $(IMAGE) python -m paperc.secondary candidates
+
+secondary-screen: dirs ensure-image
+	docker run --rm $(MODEL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.secondary screen
+
+secondary-sheet: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.secondary sheet
+
+secondary-import: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.secondary import

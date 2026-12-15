@@ -692,6 +692,7 @@ def build(papers: list[dict], calls: Path = CALLS, resolve: Path = RESOLVE, sec_
     cross = latest(calls, "cross", csha)
     res = {e["ref_key"]: e for e in read_jsonl(resolve)}
     secdec = {r["paper_id"]: r for r in read_csv(sec_decisions)}
+    one_round = {k for k, r in secdec.items() if r.get("final") == "include"}   # F5: not chased further
     srcs = srcs if srcs is not None else sources_by_id()
     pids = {p["cand_id"] for p in papers}
     v = schema.validator()
@@ -707,6 +708,9 @@ def build(papers: list[dict], calls: Path = CALLS, resolve: Path = RESOLVE, sec_
             flags = []
             if call.get("mode") == "abstract":
                 flags.append("abstract-only")
+            if r["provenance_type"] == "secondary" and pid in one_round:
+                dropped["one round only (cited in a secondary-citation paper)"] += 1
+                continue
             if r["provenance_type"] == "secondary":
                 flags.append("secondary")
                 ref = ((r.get("_cites") or {}).get("reference") or {}) if isinstance(r.get("_cites"), dict) else {}
@@ -895,6 +899,9 @@ def main(argv=None) -> int:
     sub.add_parser("rows")
     a = ap.parse_args(argv)
     papers = {p["cand_id"]: p for p in read_csv(INCLUDED)}
+    for r in read_csv(SEC_DECISIONS):   # F5: new papers from secondary citations, once included
+        if r.get("final") == "include":
+            papers.setdefault(r["cand_id"], r)
 
     def ids_of(f: Path) -> list[str]:
         txt = f.read_text().split()
@@ -940,13 +947,13 @@ def main(argv=None) -> int:
         print(json.dumps(resolve_all(CALLS, list(papers.values()), lookup=openalex_lookup), indent=1))
         return 0
     if a.cmd == "rows":
-        b = build(list(papers.values()))
+        b = build(read_csv(INCLUDED))
         ROWS.write_text(dumps_rows(b["rows"]))
         sec_new = []   # FR-2/F5: new papers added through secondary citations (after screening and Vijay's sheet)
         for r in read_csv(SEC_DECISIONS):
             if r.get("final") == "include":
                 sec_new.append({k: r.get(k, "") for k in FINAL_COLS})
-        final, excl = final_list(list(papers.values()), b["decisions"], b["rows"], sec_new)
+        final, excl = final_list(read_csv(INCLUDED), b["decisions"], b["rows"], sec_new)
         write_csv(FT_EXCL, excl, ["paper_id", "title", "year", "reason_code", "reason_text"])
         srcs = sources_by_id()
         sec_only = {r["paper_id"] for r in b["rows"] if r["provenance_type"] == "secondary"}

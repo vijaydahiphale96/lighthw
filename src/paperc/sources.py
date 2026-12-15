@@ -953,7 +953,7 @@ def main(argv=None) -> int:
         print(f"{fetch_meta(load_papers())} OpenAlex records fetched -> {META}")
         return 0
     if a.cmd == "fetch-oa":
-        papers = load_papers(a.list)
+        papers = [p for p in load_papers(a.list) if p.get("final", "include") == "include"]
         if a.ids:
             want = set(a.ids.read_text().split())
             papers = [p for p in papers if p["cand_id"] in want]
