@@ -1,0 +1,16 @@
+{
+ "label": "v1-pilot-papers",
+ "kind": "cross",
+ "calls_planned": 10,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 10,
+   "worst_anthropic": 0.0,
+   "worst_openrouter": 0.7405,
+   "anthropic_remaining": 122.832532,
+   "openrouter_remaining": 29.76139
+  }
+ ],
+ "stopped": null
+}
