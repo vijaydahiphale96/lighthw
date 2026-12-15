@@ -215,8 +215,8 @@ def draw(inputs: dict, cfg: dict) -> dict:
         for rid, f in sorted(rnd.sample(pool, min(k, len(pool)))):
             targeted.append({"row_id": rid, "field": f, "stratum": "one-null", "side": side})
 
-    # Papers with no rows.
-    with_rows = set(by_paper) | {r.get("quoted_in") for r in rows if r.get("quoted_in")}
+    # Papers with no rows of their own (edit V3; rows a paper only repeats from others don't count).
+    with_rows = set(by_paper)
     no_rows_open = sorted(f["cand_id"] for f in final if f["access"] == "open" and f["cand_id"] not in with_rows)
     abs_pool = sorted(f["cand_id"] for f in final if f["access"] == "abstract-only" and f["cand_id"] not in with_rows)
     no_rows_abs = sorted(rnd.sample(abs_pool, min(cfg["no_rows"]["abstract_only"], len(abs_pool))))
