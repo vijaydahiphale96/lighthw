@@ -49,7 +49,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline \
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline budget-status \
   fetch-oa fetch-url sources needs-copy coverage pagetext source-hosts fetch-env-check \
   extract-model-check extract-pilot-sample extract-estimate extract-run extract-cross extract-resolve extract-rows \
   code-links secondary-candidates secondary-screen secondary-sheet secondary-import
@@ -262,6 +262,10 @@ prisma: dirs ensure-image
 # Edit P12 (Vijay, in chat, Dec 13): record /key's usage figures once as the spend baseline (no model call).
 budget-baseline: dirs ensure-image
 	@docker run --rm $(MODEL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.budget baseline
+
+# Both budgets now, from /key and the ledger (no model call; PRD-04 AC-5).
+budget-status: dirs ensure-image
+	@docker run --rm $(MODEL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.budget status
 
 # Checks that .env holds OPENALEX_API_KEY, without printing it (search targets need it).
 openalex-key-check: dirs ensure-image
