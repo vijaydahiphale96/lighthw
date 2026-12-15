@@ -714,7 +714,10 @@ def fetch_url(pid: str, url: str, why: str, papers: list[dict], meta: dict[str, 
         if prev:
             pr.best = {"version": prev[-1]["version"], "url": prev[-1]["url"], "sha256": prev[-1]["sha256"],
                        "step": prev[-1]["step"]}
-    v = "preprint" if any(h in host(url) for h in PREPRINT_HOSTS) else "published"
+    # An author, lab or repository copy found by the title search can't be confirmed as the publisher's
+    # version (Dec 15: one was a technical report), so it counts as a preprint unless the search
+    # recorded it as the publisher's own open-access copy.
+    v = "published" if "publisher open access" in (why or "").lower() else "preprint"
     pr.try_url(7, url, v, "pdf" if url.lower().endswith(".pdf") else "landing", f"title web search: {why}")
     with attempts.open("a") as f:
         for x in pr.lines:
