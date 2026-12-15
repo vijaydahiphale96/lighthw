@@ -49,7 +49,8 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   -v "$(CURDIR)":/work:ro -v "$(CURDIR)/build":/work/build -v "$(CURDIR)/runs":/work/runs \
   $(MASK_ENV)
 
-.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline
+.PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline \
+  fetch-oa fetch-url sources needs-copy coverage pagetext source-hosts fetch-env-check
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -76,6 +77,9 @@ help:
 	@echo "make snowball            PRD-03 FR-7: one round of snowballing (P6)"
 	@echo "make screen-sheet / screen-import / included   PRD-03 FR-6, FR-9"
 	@echo "make prisma              PRD-03 FR-8, AC-4: counts, check and flow diagram"
+	@echo "make fetch-oa            PRD-04 FR-1: free copies from every legal source, every attempt logged (net, no OpenRouter key)"
+	@echo "make fetch-url PAPER= URL= WHY=  PRD-04 edit F2: one URL the title web search accepted"
+	@echo "make sources / needs-copy / coverage / pagetext / source-hosts   PRD-04 FR-1, FR-2b, FR-2d, FR-3, AC-3"
 
 dirs:
 	@mkdir -p build runs search screen budget
@@ -257,3 +261,41 @@ budget-baseline: dirs ensure-image
 # Checks that .env holds OPENALEX_API_KEY, without printing it (search targets need it).
 openalex-key-check: dirs ensure-image
 	@docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(IMAGE) python -c 'import os,sys; ok=bool(os.environ.get("OPENALEX_API_KEY","").strip()); print("OPENALEX_API_KEY is set" if ok else "OPENALEX_API_KEY is MISSING"); sys.exit(0 if ok else 1)'
+
+# ---------------------------------------------------------------------------- PRD-04
+SOURCES_RW = -v "$(CURDIR)/sources":/work/sources
+# FR-1: only UNPAYWALL_EMAIL, CORE_API_KEY and OPENALEX_API_KEY from .env, never the OpenRouter key.
+FETCH_ENV = --env-file <(grep -E '^(UNPAYWALL_EMAIL|CORE_API_KEY|OPENALEX_API_KEY)=' .env 2>/dev/null || true)
+
+# Says whether the fetch variables are set, without printing them.
+fetch-env-check: dirs ensure-image
+	@docker run --rm $(NET_FLAGS) $(FETCH_ENV) $(IMAGE) python -c 'import os; [print(k, "is", "set" if os.environ.get(k,"").strip() else "MISSING") for k in ("UNPAYWALL_EMAIL","CORE_API_KEY","OPENALEX_API_KEY")]'
+
+# FR-1 (edits F1, F3): the free-copy search for every included paper (resumes; papers done are skipped).
+fetch-oa: dirs ensure-image
+	@mkdir -p sources
+	docker run --rm $(NET_FLAGS) $(FETCH_ENV) $(SOURCES_RW) $(IMAGE) python -m paperc.sources fetch-oa $(if $(IDS),--ids $(IDS))
+	@$(MAKE) --no-print-directory sources
+
+# Edit F2: one URL accepted by the chat's title web search (logged in sources/web-search.jsonl too).
+fetch-url: dirs ensure-image
+	@test -n "$(PAPER)" -a -n "$(URL)" -a -n "$(WHY)" || { echo 'usage: make fetch-url PAPER=c... URL=https://... WHY="author page"'; exit 2; }
+	docker run --rm $(NET_FLAGS) $(FETCH_ENV) $(SOURCES_RW) $(IMAGE) python -m paperc.sources fetch-url --paper "$(PAPER)" --url "$(URL)" --why "$(WHY)"
+
+# FR-1, edit F11: sources/sources.csv from the attempts, sources/manual.csv and the PDFs on disk (tool mode).
+sources: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SOURCES_RW) $(IMAGE) python -m paperc.sources build
+
+needs-copy: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SOURCES_RW) $(IMAGE) python -m paperc.sources needs-copy
+
+coverage: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SOURCES_RW) $(IMAGE) python -m paperc.sources coverage $(if $(FINAL),--final)
+
+# FR-3: pdftotext -layout per page into sources/text/<paper_id>/<page>.txt (git-ignored).
+pagetext: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SOURCES_RW) $(IMAGE) python -m paperc.sources text
+
+# AC-3: the host of every kept PDF, for Vijay to scan.
+source-hosts: dirs ensure-image
+	@docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.sources hosts
