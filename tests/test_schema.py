@@ -121,3 +121,22 @@ def test_multi_function_and_variant_ascon_row(v):
     r = load("valid/ascon-aead128.json")
     r["function"], r["variant"] = "aead+hash+xof", "Ascon-AEAD128+Ascon-Hash256+Ascon-XOF128"
     assert schema.errors(r, v) == []
+
+
+# Amendment A2 (PRD-04 edit F4): a value stated only in an abstract has page null and from "abstract".
+def _prov(**entry):
+    base = load("valid/asic-present.json")
+    return mutate("valid/asic-present.json", provenance={**base["provenance"], "area_ge": entry})
+
+
+def test_abstract_provenance_allowed(v):
+    assert not schema.errors(_prov(quote="occupies only 1,570 GE", page=None, **{"from": "abstract"}), v)
+
+
+@pytest.mark.parametrize("entry", [
+    {"quote": "x", "page": None},                              # null page without from: abstract
+    {"quote": "x", "page": 3, "from": "abstract"},             # a PDF page and from: abstract
+    {"quote": "x", "page": None, "from": "figure"},            # only "abstract" is allowed
+])
+def test_abstract_provenance_rules(v, entry):
+    assert schema.errors(_prov(**entry), v)

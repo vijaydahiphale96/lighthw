@@ -156,11 +156,17 @@ BOOKKEEPING = {
     "source": {"type": "string", "enum": ["extracted", "contributed"]},
 }
 
+# Amendment A2 (PRD-04 edit F4, Vijay, in chat, Dec 14): a value stated only in the abstract of a
+# paper with no free copy has no PDF page: its provenance is {quote, page: null, from: "abstract"}.
+# A value from the PDF keeps a 1-based page and no `from`.
 PROVENANCE_ENTRY = {
     "type": "object",
     "additionalProperties": False,
     "required": ["quote", "page"],
-    "properties": {"quote": TEXT, "page": POS_INT},
+    "properties": {"quote": TEXT, "page": nullable(POS_INT), "from": {"const": "abstract"}},
+    "if": {"properties": {"page": {"type": "null"}}},
+    "then": {"required": ["from"]},
+    "else": {"not": {"required": ["from"]}},
 }
 
 

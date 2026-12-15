@@ -20,3 +20,15 @@ candidates (fixed seed, 5 design papers) with the `protocol-v1` prompt.
 - Nothing else changes: the inclusion and exclusion rules, reason codes and model are as frozen in
   `protocol-v1`. The 50 pilot candidates are screened again with the `screen-v1` prompt, and only
   `screen-v1` answers count.
+
+## A2 (Dec 14, 2026): provenance for values stated only in an abstract (PRD-04 edit F4)
+
+Approved by the review team in chat (PRD-04 edit F4). PRD-04 FR-2c keeps rows for numbers stated in
+the abstract of a paper with no free copy and no secondary values, but the `protocol-v1` schema
+required every provenance entry to carry a 1-based PDF page, which an abstract does not have.
+
+- **Schema.** A provenance entry may now be `{quote, page: null, from: "abstract"}`. `from` is
+  required when `page` is null and not allowed otherwise, so every PDF value still needs its page.
+- **Checks.** Such a quote is checked against the stored abstract (PRD-04 FR-7), and the row is
+  flagged `abstract-only`.
+- Nothing else changes: fields, units, the zero rule and the quote rule are as frozen in `protocol-v1`.

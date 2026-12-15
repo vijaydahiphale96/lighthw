@@ -24,3 +24,8 @@ search/raw/
 search/abstracts/
 screen/requests/
 screen/check-sheet.csv
+# PRD-04: PDFs and page texts (never committed or released; AGENTS section 4)
+sources/pdf/
+sources/text/
+sources/abstracts/
+sources/raw/
