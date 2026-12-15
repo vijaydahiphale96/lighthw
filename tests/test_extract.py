@@ -370,3 +370,11 @@ def test_ref_titles_skip_venue_lines():
     r2 = ("David Knichel and Amir Moradi. Low-latency hardware private circuits. In Proceedings of the 2022 ACM SIGSAC "
           "Conference on Computer and Communications Security, pages 1799-1812")
     assert X.ref_titles(r2)[0] == "Low-latency hardware private circuits"
+
+
+def test_line_end_hyphen_normalized_but_numbers_untouched():
+    assert checks.on_text("algorithm on Transport-", ["the algorithm on TransportTriggered Architecture"])
+    assert checks.on_text("on Transport- Triggered", ["on TransportTriggered"])
+    assert not checks.on_text("from 10- 20 cycles", ["from 1020 cycles"])
+    assert checks.on_text("Side-Channel Analysis", ["Side-\nChannel Analysis"])
+    assert not checks.on_text("Iter-PreK   Iterative", ["This work (Iter-PreK)   Iterative"])   # dropped ")" stays a failure

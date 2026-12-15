@@ -67,9 +67,14 @@ def normalize(s: str) -> str:
     return " ".join(s.split())
 
 
-def loose(s: str) -> str:
-    """normalize() plus a space-free form (pdftotext -layout can split or join table cells)."""
-    return normalize(s).replace(" ", "")
+def loose(s: str, keep_hyphen: bool = False) -> str:
+    """normalize() in a space-free form (pdftotext -layout can split or join table cells). A hyphen right
+    after a letter and before a break or the end is a line-end hyphenation: dropped with the break
+    ("Transport- Triggered" -> "TransportTriggered", as pdftotext without -layout writes it), or, with
+    keep_hyphen, kept while the break goes ("Side- Channel" -> "Side-Channel"). A hyphen after a digit
+    is never touched, so numbers and ranges stay as written."""
+    s = re.sub(r"(?<=[A-Za-z])-(?:\s+|$)", "-" if keep_hyphen else "", normalize(s))
+    return s.replace(" ", "")
 
 
 @lru_cache(maxsize=4096)
@@ -90,11 +95,12 @@ def pages_of(paper: str, text_dir: str = str(TEXT)) -> list[int]:
 
 
 def on_text(quote: str, texts) -> bool:
-    q, ql = normalize(quote), loose(quote)
-    if not ql:
+    """The quote is in one of the texts, with the same normalization applied to both sides."""
+    q, qa, qb = normalize(quote), loose(quote), loose(quote, True)
+    if not qa:
         return False
     for t in texts:
-        if q in normalize(t) or ql in loose(t):
+        if q in normalize(t) or qa in loose(t) or qb in loose(t, True):
             return True
     return False
 
