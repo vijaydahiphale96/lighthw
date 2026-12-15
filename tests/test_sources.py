@@ -114,3 +114,11 @@ def test_coverage_adds_up():
     md = S.coverage(papers, srcs, {}, "test")
     totals = [int(x) for x in re.findall(r"\| \*\*(\d+)\*\* \| \*\*\d+%\*\* \|$", md, re.M)]
     assert totals == [5, 5, 5]             # every table's total is the paper count
+
+
+def test_thesis_must_name_the_paper_before_its_references():
+    title = "A compact PRESENT core for RFID tags"
+    good = "List of publications\n1. A compact PRESENT core for RFID tags, 2015.\nChapter 3\n...\nReferences\n[1] x"
+    cites_only = "Chapter 1 Elliptic curves\n...\nBibliography\n[4] A compact PRESENT core for RFID tags. 2015."
+    assert S.thesis_reports(good, title)
+    assert not S.thesis_reports(cites_only, title)

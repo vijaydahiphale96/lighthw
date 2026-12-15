@@ -155,8 +155,12 @@ class Fetched:
 
     def bot_check(self) -> bool:
         """A bot-detection challenge (e.g. Cloudflare on eprint.iacr.org). Never bypassed."""
-        return self.status in (403, 429, 503) and (
-            self.headers.get("cf-mitigated", "").lower() == "challenge" or b"challenges.cloudflare.com" in self.body[:20000])
+        if self.status not in (202, 403, 418, 429, 503):
+            return False
+        head = self.body[:20000].lower()
+        return self.headers.get("cf-mitigated", "").lower() == "challenge" or any(
+            s in head for s in (b"challenges.cloudflare.com", b"captcha", b"anubis", b"not a robot",
+                                b"are you a robot", b"verify you are human", b"making sure you"))
 
     def text(self) -> str:
         return self.body.decode("utf-8", "replace")
@@ -306,6 +310,18 @@ def title_on(text: str, title: str) -> bool:
     return bool(words) and sum(w in have for w in words) / len(words) >= 0.9
 
 
+REFS_HEAD = re.compile(r"^\s*(?:\d+\s*)?(references|bibliography|literature cited|works cited)\s*$", re.I | re.M)
+
+
+def thesis_reports(text: str, title: str) -> bool:
+    """A thesis stands in for the paper only if it names the paper's title outside its reference list
+    (a list of the author's publications, or a chapter that says it is based on the paper). A title
+    found only after the last References or Bibliography heading is a citation, not the same results."""
+    heads = [m.start() for m in REFS_HEAD.finditer(text)]
+    body = text[:heads[-1]] if heads else text
+    return title_on(body, title) if heads else False
+
+
 def citation_pdf_url(page: str, base: str) -> str | None:
     for m in re.finditer(r"<meta\s+[^>]*>", page, re.I):
         tag = m.group(0)
@@ -411,9 +427,9 @@ class PaperRun:
                 if not thesis:   # a scanned copy: keep it, marked; the title can't be checked mechanically
                     ok, why = True, "no-text-layer"
             else:
-                ok = title_on(text, self.title)
-                why = "title found" if ok else ("paper title not in the thesis" if thesis else
-                                               "title not on the first 3 pages")
+                ok = thesis_reports(text, self.title) if thesis else title_on(text, self.title)
+                why = "title found" if ok else ("paper title not named before the thesis's reference list"
+                                               if thesis else "title not on the first 3 pages")
             if not ok:
                 self.log(step, "failed", reason=why, url=url, final_url=r.url, sha256=sha256(body), evidence=evidence)
                 return
@@ -947,6 +963,7 @@ def main(argv=None) -> int:
     c.add_argument("--final", action="store_true")
     sub.add_parser("text")
     sub.add_parser("hosts")
+    sub.add_parser("recheck-theses")
     a = ap.parse_args(argv)
 
     if a.cmd == "meta":
@@ -993,6 +1010,29 @@ def main(argv=None) -> int:
         info = extract_text(read_csv(SOURCES_CSV))
         write_csv(TEXTINFO, info, ["paper_id", "sha256", "pages", "chars", "text_layer"])
         print(f"{len(info)} PDFs -> {TEXT}; text layer {dict(Counter(i['text_layer'] for i in info))}")
+        return 0
+    if a.cmd == "recheck-theses":
+        # The rule for theses was tightened during the first run (Dec 14): recheck the kept ones offline.
+        n = Counter()
+        papers = {p["cand_id"]: p for p in load_papers()}
+        kept = {}
+        for e in read_jsonl(ATTEMPTS):
+            if e.get("status") == "found" and e.get("kept"):
+                kept[e["paper_id"]] = e
+        with ATTEMPTS.open("a") as f:
+            for pid, e in sorted(kept.items()):
+                if e.get("version") != "thesis":
+                    continue
+                pdf = PDF / f"{pid}.pdf"
+                ok = pdf.exists() and thesis_reports(pdf_text(pdf), papers[pid]["title"])
+                n["kept" if ok else "dropped"] += 1
+                if not ok:
+                    pdf.unlink(missing_ok=True)
+                    f.write(json.dumps({"paper_id": pid, "step": 8, "source": "thesis", "status": "failed",
+                                        "date": now(), "url": e["url"], "sha256": e.get("sha256"),
+                                        "reason": "recheck: paper title not named before the thesis's reference list; "
+                                                  "the copy kept earlier is dropped"}, sort_keys=True) + "\n")
+        print(json.dumps(dict(n)))
         return 0
     if a.cmd == "hosts":
         srcs = read_csv(SOURCES_CSV)

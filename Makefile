@@ -358,3 +358,8 @@ secondary-sheet: dirs ensure-image
 
 secondary-import: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(SCREEN_RW) $(IMAGE) python -m paperc.secondary import
+
+# Dec 14: the thesis rule was tightened mid-run; recheck the theses kept so far (tool mode, no network).
+recheck-theses: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(SOURCES_RW) $(IMAGE) python -m paperc.sources recheck-theses
+	@$(MAKE) --no-print-directory sources
