@@ -68,7 +68,7 @@ PROVIDER_TAG = "anthropic"
 CROSS_MODEL = "deepseek/deepseek-v4-pro-0813"  # edit F6: dated slug
 CROSS_PROVIDER = "deepinfra/fp8"               # edit F6: one provider; confirmed at the pilot
 TEMPERATURE = 0
-MAX_TOKENS = 32000
+MAX_TOKENS = 64000        # pilot (Dec 15): one reply was cut at 32,000; the endpoint allows 128,000
 CROSS_MAX_TOKENS = 16000
 MAX_PAGES = 60            # edit F9
 MAX_INPUT_TOKENS = 150_000
@@ -466,7 +466,8 @@ def cross_items(ids: list[str], papers: dict[str, dict], calls: Path = CALLS, te
         if not rows:
             continue
         pg = pages(pid, text_dir)
-        listing = "\n".join(json.dumps({"row_id": r["row_id"], **{k: r.get(k) for k in ID_FIELDS}}, sort_keys=True)
+        listing = "\n".join(json.dumps({"row_id": r["row_id"], "label": r.get("_label"),
+                                         **{k: r.get(k) for k in ID_FIELDS}}, sort_keys=True)
                             for r in rows)
         user = fill(template, {"paper_id": pid, "title": papers[pid]["title"], "rows": listing,
                                "text": render(pg, e["pages_sent"])})
@@ -486,6 +487,7 @@ def paper_rows(pid: str, call: dict) -> list[dict]:
     for i, raw in enumerate(parsed.get("rows") or [], 1):
         r = dict(raw)
         cites = r.pop("cites", None)
+        label = r.pop("label", None)   # A3: identifies the row for the cross-check; not stored
         row = {k: None for k in EXTRACTED}
         row.update({"table_or_figure": None, "page": None, "provenance": {}, "provenance_type": "primary",
                     "secondary_of": None, "quoted_in": None})
@@ -496,6 +498,7 @@ def paper_rows(pid: str, call: dict) -> list[dict]:
             if isinstance(row.get("provenance"), dict):
                 row["provenance"] = {k: ({"quote": v.get("quote"), "page": None, "from": "abstract"}
                                          if isinstance(v, dict) else v) for k, v in row["provenance"].items()}
+        row["_label"] = label
         if row.get("provenance_type") == "secondary":
             row["quoted_in"] = pid
             row["_cites"] = cites
@@ -806,6 +809,7 @@ def build(papers: list[dict], calls: Path = CALLS, resolve: Path = RESOLVE, sec_
     for r in kept:
         extra = r.pop("_extra_flags", [])
         r.pop("_cites", None)
+        r.pop("_label", None)
         final_rows.append(checks.apply(r, extra, v, text_dir, abstracts))
     final_rows.sort(key=lambda r: r["row_id"])
     return {"rows": final_rows, "decisions": decisions, "pending": pending, "dropped": dict(dropped),
