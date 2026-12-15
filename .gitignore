@@ -29,3 +29,5 @@ sources/pdf/
 sources/text/
 sources/abstracts/
 sources/raw/
+# PRD-04: model request bodies hold page text (AGENTS section 4)
+extract/requests/

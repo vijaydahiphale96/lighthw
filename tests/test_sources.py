@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -111,4 +112,5 @@ def test_coverage_adds_up():
             {"paper_id": "p4", "access": "abstract-only", "version": ""},
             {"paper_id": "p5", "access": "none", "version": ""}]
     md = S.coverage(papers, srcs, {}, "test")
-    assert md.count("| **5** |") == 3      # every table's total is the paper count
+    totals = [int(x) for x in re.findall(r"\| \*\*(\d+)\*\* \| \*\*\d+%\*\* \|$", md, re.M)]
+    assert totals == [5, 5, 5]             # every table's total is the paper count

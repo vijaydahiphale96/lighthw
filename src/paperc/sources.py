@@ -918,6 +918,8 @@ def extract_text(srcs: list[dict], out: Path = TEXT) -> list[dict]:
         for i in range(1, n + 1):
             t = pdf_text(pdf, i, i, layout=True)
             (d / f"{i}.txt").write_text(t)
+            # without -layout too: keeps two-column sentences together for the quote check (FR-7)
+            (d / f"{i}.plain.txt").write_text(pdf_text(pdf, i, i))
             chars += len(t.strip())
         info.append({"paper_id": s["paper_id"], "sha256": s["sha256"], "pages": n, "chars": chars,
                      "text_layer": "yes" if n and chars >= 200 * n else ("partial" if chars else "no")})

@@ -50,7 +50,9 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   $(MASK_ENV)
 
 .PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline \
-  fetch-oa fetch-url sources needs-copy coverage pagetext source-hosts fetch-env-check
+  fetch-oa fetch-url sources needs-copy coverage pagetext source-hosts fetch-env-check \
+  extract-model-check extract-pilot-sample extract-estimate extract-run extract-cross extract-resolve extract-rows \
+  code-links
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -80,6 +82,9 @@ help:
 	@echo "make fetch-oa            PRD-04 FR-1: free copies from every legal source, every attempt logged (net, no OpenRouter key)"
 	@echo "make fetch-url PAPER= URL= WHY=  PRD-04 edit F2: one URL the title web search accepted"
 	@echo "make sources / needs-copy / coverage / pagetext / source-hosts   PRD-04 FR-1, FR-2b, FR-2d, FR-3, AC-3"
+	@echo "make extract-model-check / extract-pilot-sample / extract-estimate IDS=   PRD-04 FR-5, FR-6 (no key)"
+	@echo "make extract-run IDS= LABEL= / extract-cross IDS= LABEL=   PRD-04 FR-6, FR-6b: PAID; only with Vijay's OK in chat"
+	@echo "make extract-resolve / extract-rows / code-links   PRD-04 FR-2, FR-10 (AC-4), FR-9"
 
 dirs:
 	@mkdir -p build runs search screen budget
@@ -299,3 +304,43 @@ pagetext: dirs ensure-image
 # AC-3: the host of every kept PDF, for Vijay to scan.
 source-hosts: dirs ensure-image
 	@docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.sources hosts
+
+EXTRACT_RW = -v "$(CURDIR)/extract":/work/extract -v "$(CURDIR)/budget":/work/budget
+FINAL_RW = $(EXTRACT_RW) $(SOURCES_RW) -v "$(CURDIR)/screen":/work/screen -v "$(CURDIR)/search":/work/search
+
+# FR-6, FR-6b: both pinned slugs, their providers and list prices, from the public catalog (no key).
+extract-model-check: dirs ensure-image
+	@mkdir -p extract
+	docker run --rm $(NET_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.extract model-check
+
+# Edit F9: the 10 pilot papers (fixed seed; at least 2 Ascon and 2 with a comparison table).
+extract-pilot-sample: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(EXTRACT_RW) $(SOURCES_RW) $(IMAGE) python -m paperc.extract pilot-sample
+
+extract-estimate: dirs ensure-image
+	@test -n "$(IDS)" || { echo "usage: make extract-estimate IDS=extract/pilot-ids.txt"; exit 2; }
+	@docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.extract estimate --ids $(IDS)
+
+# PAID. Never run without Vijay's OK in chat for this batch (PRD-04 FR-5, execution guide).
+extract-run: dirs ensure-image
+	@test -n "$(IDS)" -a -n "$(LABEL)" || { echo "usage: make extract-run IDS=extract/pilot-ids.txt LABEL=pilot"; exit 2; }
+	docker run --rm $(MODEL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.extract run --ids $(IDS) --label $(LABEL)
+
+# PAID (OpenRouter credit, the $30 cap). Never run without Vijay's OK in chat.
+extract-cross: dirs ensure-image
+	@test -n "$(IDS)" -a -n "$(LABEL)" || { echo "usage: make extract-cross IDS=extract/pilot-ids.txt LABEL=pilot"; exit 2; }
+	docker run --rm $(MODEL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.extract cross --ids $(IDS) --label $(LABEL)
+
+# FR-2, edit F5: match secondary rows' references (OpenAlex search, OPENALEX_API_KEY only).
+extract-resolve: dirs ensure-image
+	docker run --rm $(NET_FLAGS) $(OPENALEX_ENV) $(EXTRACT_RW) $(IMAGE) python -m paperc.extract resolve
+
+# FR-4, FR-10, AC-4: rows, final list, exclusions, PRISMA full-text stage, sources.csv, coverage (tool mode).
+extract-rows: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(FINAL_RW) $(IMAGE) python -m paperc.extract rows
+	docker run --rm $(TOOL_FLAGS) $(SOURCES_RW) $(IMAGE) python -m paperc.sources coverage --final
+
+# FR-9: collect every code link (tool), then check each once (net, keyless GitHub/GitLab APIs).
+code-links: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.codelinks collect
+	docker run --rm $(NET_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.codelinks check
