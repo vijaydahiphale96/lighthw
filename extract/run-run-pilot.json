@@ -1,0 +1,17 @@
+{
+ "label": "pilot",
+ "kind": "extract",
+ "calls_planned": 10,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 10,
+   "worst_anthropic": 7.4315,
+   "worst_openrouter": 2.7899,
+   "anthropic_remaining": 128.979904,
+   "openrouter_remaining": 30.0
+  }
+ ],
+ "stopped": null,
+ "skipped": {}
+}
