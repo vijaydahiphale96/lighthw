@@ -800,6 +800,9 @@ def build(papers: list[dict], calls: Path = CALLS, resolve: Path = RESOLVE, sec_
     for r in rows:
         if r["provenance_type"] == "secondary":
             orig = r["secondary_of"]
+            if (decisions.get(orig) or {}).get("decision") == "exclude":
+                dropped["cited paper excluded at full text"] += 1
+                continue
             has_copy = (srcs.get(orig) or {}).get("access") == "open" and orig in ext
             match = next((p for p in prim_by.get(orig, []) if same_impl(r, p)), None)
             if match:
@@ -997,7 +1000,11 @@ def main(argv=None) -> int:
         print(json.dumps(resolve_all(CALLS, list(papers.values()), lookup=openalex_lookup), indent=1))
         return 0
     if a.cmd == "rows":
-        b = build(read_csv(INCLUDED))
+        # The access of each paper comes from the fetch logs, never from the sources.csv this command
+        # rewrites below, so a rebuild reads the same inputs every time (AC-4).
+        from paperc import sources as S
+        fetched = {s["paper_id"]: s for s in S.build_sources(list(papers.values()))}
+        b = build(read_csv(INCLUDED), srcs=fetched)
         ROWS.write_text(dumps_rows(b["rows"]))
         sec_new = []   # FR-2/F5: new papers added through secondary citations (after screening and Vijay's sheet)
         for r in read_csv(SEC_DECISIONS):
@@ -1005,7 +1012,7 @@ def main(argv=None) -> int:
                 sec_new.append({k: r.get(k, "") for k in FINAL_COLS})
         final, excl = final_list(read_csv(INCLUDED), b["decisions"], b["rows"], sec_new)
         write_csv(FT_EXCL, excl, ["paper_id", "title", "year", "reason_code", "reason_text"])
-        srcs = sources_by_id()
+        srcs = fetched
         sec_only = {r["paper_id"] for r in b["rows"] if r["provenance_type"] == "secondary"}
         for q in final:
             s = srcs.get(q["cand_id"]) or {}
@@ -1014,7 +1021,6 @@ def main(argv=None) -> int:
                 q["access"] = "secondary-only"
         write_csv(FINAL, final, FINAL_COLS)
         # FR-2/F8: sources.csv follows the final list (secondary-citation papers, secondary-only access)
-        from paperc import sources as S
         srows = S.build_sources(final, secondary=sec_only)
         S.write_csv(SOURCES_CSV, srows, S.SRC_COLS)
         with (EX / "crosscheck.jsonl").open("w") as f:

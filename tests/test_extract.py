@@ -221,6 +221,16 @@ def test_secondary_row_without_reference_is_dropped_not_pending(world):
     assert all(r["provenance_type"] == "primary" for r in b["rows"])
 
 
+def test_secondary_row_for_paper_excluded_at_full_text_is_dropped(world):
+    calls = [json.loads(x) for x in world["calls"].read_text().splitlines()]
+    calls[1]["parsed"]["fulltext_decision"]["decision"] = "exclude"
+    world["calls"].write_text("".join(json.dumps(c, sort_keys=True) + "\n" for c in calls))
+    for srcs in ({"cX": {"access": "open"}, "cY": {"access": "open"}}, {"cX": {"access": "open"}}):
+        b = build(world, srcs)   # whatever sources.csv says about Y, its exclusion wins
+        assert [r["row_id"] for r in b["rows"]] == ["cX-r01"]
+        assert b["dropped"]["cited paper excluded at full text"] == 1
+
+
 def test_ac4_rows_rebuild_byte_for_byte(world):
     srcs = {"cX": {"access": "open"}, "cY": {"access": "open"}}
     a = X.dumps_rows(build(world, srcs)["rows"])
