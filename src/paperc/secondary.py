@@ -143,7 +143,7 @@ def import_sheet(rows: list[dict]) -> list[dict]:
         ab = SC.abstract_of(cid, ABSTRACTS)
         out.append({**r, "paper_id": cid, "ai_decision": ai, "my_decision": m,
                     "my_reason": (mine.get(cid) or {}).get("my_reason", ""), "final": final,
-                    "stage1_decision_by": "vijay" if m else ("ai" if ai else "prior"),
+                    "stage1_decision_by": "vijay" if m else ("ai" if ai else ("prior" if r.get("prior_cand_id") else "auto-filter")),
                     "primitive_type": primitive_type(r["title"] + " " + ab, qs)})
     return out
 
