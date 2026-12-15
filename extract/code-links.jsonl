@@ -72,3 +72,4 @@
 {"date": "2026-12-15T09:49:11Z", "error": null, "exists": true, "hdl_files": 0, "http_status": 200, "kind": "gitlab.com", "licence": "gpl-2.0+", "repo": "cryptsetup/cryptsetup", "url": "https://gitlab.com/cryptsetup/cryptsetup/"}
 {"date": "2026-12-15T09:49:12Z", "error": null, "exists": true, "hdl_files": null, "http_status": 200, "kind": "other", "licence": null, "url": "https://gitlab.fel.cvut.cz/canbus/ctucanfd_ip_core"}
 {"date": "2026-12-15T09:49:21Z", "error": null, "exists": false, "hdl_files": null, "http_status": 404, "kind": "other", "licence": null, "url": "https://www.dmgordon.org/cover/"}
+{"date": "2026-12-15T10:08:35Z", "error": "UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol.", "exists": true, "hdl_files": 62, "http_status": null, "kind": "github.com", "licence": "none declared", "repo": "UzunerH/MasterThesisCode", "tree_truncated": false, "url": "//github.com/UzunerH/MasterThesisCode"}

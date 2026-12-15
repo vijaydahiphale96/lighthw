@@ -1,0 +1,20 @@
+{
+ "label": "web2",
+ "kind": "extract",
+ "calls_planned": 4,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 4,
+   "worst_anthropic": 2.674,
+   "worst_openrouter": 2.1536,
+   "anthropic_remaining": 31.273874,
+   "openrouter_remaining": 25.631889
+  }
+ ],
+ "stopped": null,
+ "skipped": {
+  "done": 557,
+  "no text and no abstract": 55
+ }
+}

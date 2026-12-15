@@ -1,5 +1,6 @@
 url,found_in
-http://homes.esat.kuleuven.be/~byang/rectangle/,cf740b4ec:reply
+//github.com/UzunerH/MasterThesisCode,c7ae6e0a9:code_url
+http://homes.esat.kuleuven.be/~byang/rectangle/,cf740b4ec:code_url;cf740b4ec:reply
 https://colab.research.google.com/drive/1BoJSX7zgiBcbYsC-1Jv1u83RM7ExbEY2?usp=sharing,c028847dd:reply
 https://cryptography.gmu.edu/athena/,c060f6d19:reply
 https://cryptography.gmu.edu/athena/index.php?id=CAESAR,c060f6d19:reply
@@ -7,7 +8,7 @@ https://cryptography.gmu.edu/athena/index.php?id=CAESAR_source_codes,c060f6d19:r
 https://cryptography.gmu.edu/fobos/,c060f6d19:reply;c10258a37:reply
 https://extgit.iaik.tugraz.at/sesys/self-synchronized-masking,c20988552:reply
 https://github.com/ANSSI-FR/ASCAD,cc1ae60d7:text
-https://github.com/AlexGuseinov/Dipper-lightweight-cipher,ccb1de29a:reply;ccb1de29a:text
+https://github.com/AlexGuseinov/Dipper-lightweight-cipher,ccb1de29a:code_url;ccb1de29a:reply;ccb1de29a:text
 https://github.com/Chair-for-Security-Engineering/SPEEDY,cd75c570a:reply;cd75c570a:text
 https://github.com/Chair-for-Security-Engineering/agema,c1bdc841d:reply
 https://github.com/ChairImpSec/TSMp-OTSM,c50ae82a2:reply;c50ae82a2:text
@@ -15,10 +16,10 @@ https://github.com/IAIK/memsec,c49203b54:reply
 https://github.com/IEEEYorkU/lascon-ip,c4651f39a:reply
 https://github.com/KULeuven-COSIC/MultiStage_Uniformity,c0a12f64c:reply;c0a12f64c:text
 https://github.com/KULeuven-COSIC/TIs_with_Non-Uniform_Inputs,ca37f593e:reply;ca37f593e:text
-https://github.com/KULeuven-COSIC/TSM,c50ae82a2:reply;c50ae82a2:text;c5138341d:reply;c5138341d:text
+https://github.com/KULeuven-COSIC/TSM,c50ae82a2:reply;c50ae82a2:text;c5138341d:code_url;c5138341d:reply;c5138341d:text
 https://github.com/KashifInayat/ascon-lightweight,c7601dc4a:reply;c7601dc4a:text
 https://github.com/OP-TEE/optee_os/security/advisories/GHSA-6q85-,c68decc61:text
-https://github.com/SYSlab1/CRISA-X,cbc4f1949:reply;cbc4f1949:text
+https://github.com/SYSlab1/CRISA-X,cbc4f1949:code_url;cbc4f1949:reply;cbc4f1949:text
 https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/,c028847dd:text;cc1ae60d7:text
 https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/nangate45,c028847dd:reply
 https://github.com/UzunerH/MasterThesisCode,c7ae6e0a9:reply;c7ae6e0a9:text
@@ -39,7 +40,7 @@ https://github.com/embench/embench-iot,cf8f63fde:reply;cf8f63fde:text;cfd1c2732:
 https://github.com/emsec/ImpeccableCircuits,c653ed6b8:reply;c653ed6b8:text
 https://github.com/enjoy-digital/litex,c08b87e22:text
 https://github.com/germancq/ELUKS,c96b431e2:reply;c96b431e2:text
-https://github.com/germancq/IPCores,cc7fc3b4b:reply;cc7fc3b4b:text
+https://github.com/germancq/IPCores,cc7fc3b4b:code_url;cc7fc3b4b:reply;cc7fc3b4b:text
 https://github.com/grahamedgecombe/icicle,c7ae6e0a9:reply;c7ae6e0a9:text
 https://github.com/guidobertoni/caesar_gmu_vhdl,c060f6d19:reply;c060f6d19:text
 https://github.com/hgrosz/ascon_dom,cb9d1480e:reply;cb9d1480e:text
@@ -60,7 +61,7 @@ https://github.com/riscv/riscv-bitmanip/tree/main-history,c7ae6e0a9:text
 https://github.com/riscv/riscv-i,c7ae6e0a9:text
 https://github.com/riusupov/rebecca,cb9d1480e:reply
 https://github.com/rprimas/ascon-verilog,c4651f39a:reply
-https://github.com/samvartaka/simon_vhdl,c7833409f:reply;c7833409f:text
+https://github.com/samvartaka/simon_vhdl,c7833409f:code_url;c7833409f:reply;c7833409f:text
 https://github.com/scarv/scarv,c7ae6e0a9:text
 https://github.com/scarv/xdivinsa,c7f454cad:reply;c7f454cad:text
 https://github.com/simple-crypto/scalib,c20988552:reply;c20988552:text
