@@ -140,3 +140,19 @@ def test_abstract_provenance_allowed(v):
 ])
 def test_abstract_provenance_rules(v, entry):
     assert schema.errors(_prov(**entry), v)
+
+
+# Amendment A4 (PRD-05 edit V6): a value set from the audit sheet has from "audit" and no quote.
+def test_audit_provenance_allowed(v):
+    assert not schema.errors(_prov(**{"from": "audit", "sheet_line": "L0001", "page": 3, "line": 12}), v)
+    assert not schema.errors(_prov(**{"from": "audit", "sheet_line": "L0001", "page": None, "line": None}), v)
+
+
+@pytest.mark.parametrize("entry", [
+    {"from": "audit", "page": 3, "line": 12},                                # no sheet line
+    {"from": "audit", "sheet_line": "L1", "page": 3, "line": 1, "quote": "x"},  # audit has no quote
+    {"quote": "x", "page": 3, "from": "audit"},                              # quote entry cannot say audit
+])
+def test_audit_provenance_rules(v, entry):
+    assert schema.errors(_prov(**entry), v)
+

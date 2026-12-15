@@ -160,6 +160,9 @@ def check_quotes(row: dict, text_dir: Path = TEXT, abstracts: Path = ABSTRACTS) 
     paper = row.get("quoted_in") or row["paper_id"]
     out = []
     for field, prov in sorted((row.get("provenance") or {}).items()):
+        if prov.get("from") == "audit":   # amendment A4: set by Vijay from the audit sheet, no quote
+            out.append({"field": field, "ok": True, "reason": "", "detail": "audit"})
+            continue
         quote, page = prov.get("quote") or "", prov.get("page")
         if prov.get("from") == "abstract":
             ab = abstract_text(row["paper_id"], abstracts)

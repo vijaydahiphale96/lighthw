@@ -448,47 +448,84 @@
         ]
       },
       "additionalProperties": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "quote",
-          "page"
-        ],
-        "properties": {
-          "quote": {
-            "type": "string",
-            "minLength": 1
-          },
-          "page": {
-            "type": [
-              "integer",
-              "null"
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quote",
+              "page"
             ],
-            "minimum": 1
+            "properties": {
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "page": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "from": {
+                "const": "abstract"
+              }
+            },
+            "if": {
+              "properties": {
+                "page": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "from"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "from"
+                ]
+              }
+            }
           },
-          "from": {
-            "const": "abstract"
-          }
-        },
-        "if": {
-          "properties": {
-            "page": {
-              "type": "null"
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "sheet_line",
+              "page",
+              "line"
+            ],
+            "properties": {
+              "from": {
+                "const": "audit"
+              },
+              "sheet_line": {
+                "type": "string",
+                "minLength": 1
+              },
+              "page": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "line": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
             }
           }
-        },
-        "then": {
-          "required": [
-            "from"
-          ]
-        },
-        "else": {
-          "not": {
-            "required": [
-              "from"
-            ]
-          }
-        }
+        ]
       }
     },
     "provenance_type": {

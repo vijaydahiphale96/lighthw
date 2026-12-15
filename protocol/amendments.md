@@ -58,3 +58,19 @@ and cross-checked 9 with the second model.
   check before the rest.
 - Nothing else changes: the screening rules, schema (with A2), checks and second model are as before.
   No pilot output is kept in the dataset.
+
+## A4 (Dec 15, 2026): provenance for values set from the blind verification sheet (PRD-05 edit V6)
+
+Approved by the review team in chat (PRD-05 edits V1–V8). PRD-05 FR-6 resolves every disagreement
+found in the blind verification by the human value, but the schema allowed only provenance with a
+verbatim quote (or, after A2, an abstract quote), and a value read by a person has none.
+
+- **Schema.** A provenance entry may now be `{from: "audit", sheet_line, page, line}`: the line of
+  `audit/sheet.csv` the value came from and the locator shown there (`page` null for an abstract
+  row, `line` null when the sheet gave none). It has no `quote`. `ai_value` keeps, per field, the
+  AI's value from before the correction, as frozen in `protocol-v1`; the AI's provenance stays in
+  `extract/rows.jsonl` and in the change log `audit/changes.csv`.
+- **Checks.** Such an entry is not quote-checked (PRD-04 FR-7); every other check runs as before.
+- **Only `audit-apply` writes it**, into `extract/rows-verified.jsonl`; `extract/rows.jsonl` is never
+  edited.
+- Nothing else changes: fields, units and the rules for extracted values are as before.

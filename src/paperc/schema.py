@@ -159,7 +159,7 @@ BOOKKEEPING = {
 # Amendment A2 (PRD-04 edit F4, Vijay, in chat, Dec 14): a value stated only in the abstract of a
 # paper with no free copy has no PDF page: its provenance is {quote, page: null, from: "abstract"}.
 # A value from the PDF keeps a 1-based page and no `from`.
-PROVENANCE_ENTRY = {
+QUOTED_ENTRY = {
     "type": "object",
     "additionalProperties": False,
     "required": ["quote", "page"],
@@ -168,6 +168,21 @@ PROVENANCE_ENTRY = {
     "then": {"required": ["from"]},
     "else": {"not": {"required": ["from"]}},
 }
+
+# Amendment A4 (PRD-05 edit V6, Vijay, in chat, Dec 15): a value set from Vijay's blind verification
+# sheet by `audit-apply` has no verbatim quote. Its provenance is {from: "audit", sheet_line, page,
+# line}: the sheet line it came from and the locator shown there (page null for an abstract row,
+# line null when the sheet gave none). The AI's value is kept in `ai_value` (field -> value, as
+# frozen in protocol-v1); its provenance stays in rows.jsonl and audit/changes.csv.
+AUDIT_ENTRY = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["from", "sheet_line", "page", "line"],
+    "properties": {"from": {"const": "audit"}, "sheet_line": TEXT,
+                   "page": nullable(POS_INT), "line": nullable(POS_INT)},
+}
+
+PROVENANCE_ENTRY = {"oneOf": [QUOTED_ENTRY, AUDIT_ENTRY]}
 
 
 def quote_rule(field: str) -> dict:
