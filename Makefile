@@ -52,7 +52,8 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
 .PHONY: help dirs image lock ensure-image toolchain check-env test shell check-reproducible venue venue-check check-secrets schema queries search-count search-count-retry cipher-sources design-papers design-seed resynth-candidates search candidates search-rerun screen-model-check screen-key-check screen-pilot-sample screen-run screen-decisions screen-sheet screen-import included snowball prisma budget-baseline budget-status \
   fetch-oa fetch-url sources needs-copy coverage pagetext source-hosts fetch-env-check \
   extract-model-check extract-pilot-sample extract-estimate extract-run extract-cross extract-resolve extract-rows \
-  code-links secondary-candidates secondary-screen secondary-sheet secondary-import
+  code-links secondary-candidates secondary-screen secondary-sheet secondary-import \
+  audit-sheet audit-check audit-score audit-apply audit-apply-check
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -85,6 +86,8 @@ help:
 	@echo "make extract-model-check / extract-pilot-sample / extract-estimate IDS=   PRD-04 FR-5, FR-6 (no key)"
 	@echo "make extract-run IDS= LABEL= / extract-cross IDS= LABEL=   PRD-04 FR-6, FR-6b: PAID; only with Vijay's OK in chat"
 	@echo "make extract-resolve / extract-rows / code-links   PRD-04 FR-2, FR-10 (AC-4), FR-9"
+	@echo "make audit-sheet / audit-check                     PRD-05 FR-1, FR-2, AC-1 (blind sheet; key never shown)"
+	@echo "make audit-score / audit-apply / audit-apply-check  PRD-05 FR-5, FR-6, AC-3 (refuse before C3)"
 
 dirs:
 	@mkdir -p build runs search screen budget
@@ -373,3 +376,24 @@ web-ingest: dirs ensure-image
 	@test -n "$(FILES)" || { echo "usage: make web-ingest FILES='build/web/result-01.jsonl ...'"; exit 2; }
 	docker run --rm $(NET_FLAGS) $(FETCH_ENV) $(SOURCES_RW) $(IMAGE) python -m paperc.sources web-ingest $(FILES)
 	@$(MAKE) --no-print-directory sources
+
+# PRD-05: blind verification (tool mode, no network). The sheet, plan and key go to audit/; the key
+# (AI values) is git-ignored and never printed. Scoring and apply read the README gate checklist
+# (mounted read-only) and refuse until C3 is ticked (FR-3).
+AUDIT_RW = -v "$(CURDIR)/audit":/work/audit
+README_RO = -v "$(CURDIR)/../README.md":/paperc/README.md:ro -e PAPERC_README=/paperc/README.md
+
+audit-sheet: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(AUDIT_RW) $(IMAGE) python -m paperc.audit sheet
+
+audit-check: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.audit check
+
+audit-score: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(AUDIT_RW) $(README_RO) $(IMAGE) python -m paperc.audit score
+
+audit-apply: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(AUDIT_RW) $(EXTRACT_RW) $(README_RO) $(IMAGE) python -m paperc.audit apply
+
+audit-apply-check: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(README_RO) $(IMAGE) python -m paperc.audit apply --check

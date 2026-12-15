@@ -36,7 +36,9 @@ ROOT = Path(__file__).resolve().parents[2]
 TEXT = ROOT / "sources" / "text"
 ABSTRACTS = ROOT / "search" / "abstracts"
 
-INFO_FLAGS = {"secondary", "abstract-only", "duplicate", "no-text-layer"}
+INFO_FLAGS = {"secondary", "abstract-only", "duplicate", "no-text-layer", "audit-corrected"}
+# PRD-05 FR-6 (edit V6): `audit-checked:<field>` records a value Vijay checked; informational too.
+INFO_PREFIXES = ("audit-checked:",)
 
 NUMERIC = {k for k, v in {**schema.DESIGN, **schema.PLATFORM, **schema.RESULTS}.items()
            if v.get("type") in ("number", "integer")}
@@ -230,7 +232,7 @@ def apply(row: dict, extra_flags=(), v=None, text_dir: Path = TEXT, abstracts: P
     flags = list(dict.fromkeys(flags))
     if any(f.startswith("quote-fail:") for f in flags):
         status = "quote-fail"
-    elif any(f not in INFO_FLAGS for f in flags):
+    elif any(f not in INFO_FLAGS and not f.startswith(INFO_PREFIXES) for f in flags):
         status = "flagged"
     else:
         status = "ok"
