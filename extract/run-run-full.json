@@ -1,0 +1,236 @@
+{
+ "label": "full",
+ "kind": "extract",
+ "calls_planned": 550,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 20,
+   "worst_anthropic": 13.2706,
+   "worst_openrouter": 2.8118,
+   "anthropic_remaining": 55.682532,
+   "openrouter_remaining": 29.740084
+  },
+  {
+   "batch": 2,
+   "n": 20,
+   "worst_anthropic": 13.0806,
+   "worst_openrouter": 2.7157,
+   "anthropic_remaining": 54.689356,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 3,
+   "n": 20,
+   "worst_anthropic": 13.1842,
+   "worst_openrouter": 2.7526,
+   "anthropic_remaining": 54.105042,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 4,
+   "n": 20,
+   "worst_anthropic": 13.2572,
+   "worst_openrouter": 2.7735,
+   "anthropic_remaining": 53.126084,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 5,
+   "n": 20,
+   "worst_anthropic": 13.1412,
+   "worst_openrouter": 2.7262,
+   "anthropic_remaining": 52.17645,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 6,
+   "n": 20,
+   "worst_anthropic": 13.2373,
+   "worst_openrouter": 2.7866,
+   "anthropic_remaining": 51.549278,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 7,
+   "n": 20,
+   "worst_anthropic": 13.3044,
+   "worst_openrouter": 2.8696,
+   "anthropic_remaining": 50.584702,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 8,
+   "n": 20,
+   "worst_anthropic": 13.1614,
+   "worst_openrouter": 2.7521,
+   "anthropic_remaining": 49.600322,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 9,
+   "n": 20,
+   "worst_anthropic": 13.2006,
+   "worst_openrouter": 2.7698,
+   "anthropic_remaining": 48.911708,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 10,
+   "n": 20,
+   "worst_anthropic": 13.093,
+   "worst_openrouter": 2.7232,
+   "anthropic_remaining": 48.131218,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 11,
+   "n": 20,
+   "worst_anthropic": 13.2504,
+   "worst_openrouter": 2.7927,
+   "anthropic_remaining": 47.59597,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 12,
+   "n": 20,
+   "worst_anthropic": 13.2999,
+   "worst_openrouter": 2.9118,
+   "anthropic_remaining": 46.646916,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 13,
+   "n": 20,
+   "worst_anthropic": 13.2339,
+   "worst_openrouter": 2.7899,
+   "anthropic_remaining": 45.668026,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 14,
+   "n": 20,
+   "worst_anthropic": 13.1197,
+   "worst_openrouter": 2.751,
+   "anthropic_remaining": 44.215134,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 15,
+   "n": 20,
+   "worst_anthropic": 13.2037,
+   "worst_openrouter": 2.825,
+   "anthropic_remaining": 43.578414,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 16,
+   "n": 20,
+   "worst_anthropic": 13.0671,
+   "worst_openrouter": 2.6765,
+   "anthropic_remaining": 42.76616,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 17,
+   "n": 20,
+   "worst_anthropic": 13.033,
+   "worst_openrouter": 2.6775,
+   "anthropic_remaining": 42.11778,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 18,
+   "n": 20,
+   "worst_anthropic": 13.1223,
+   "worst_openrouter": 2.717,
+   "anthropic_remaining": 41.687822,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 19,
+   "n": 20,
+   "worst_anthropic": 13.1229,
+   "worst_openrouter": 2.7439,
+   "anthropic_remaining": 40.529338,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 20,
+   "n": 20,
+   "worst_anthropic": 13.1467,
+   "worst_openrouter": 2.7672,
+   "anthropic_remaining": 39.922416,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 21,
+   "n": 20,
+   "worst_anthropic": 13.1204,
+   "worst_openrouter": 2.7354,
+   "anthropic_remaining": 38.97744,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 22,
+   "n": 20,
+   "worst_anthropic": 13.4483,
+   "worst_openrouter": 2.9592,
+   "anthropic_remaining": 38.318574,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 23,
+   "n": 20,
+   "worst_anthropic": 13.2379,
+   "worst_openrouter": 2.7871,
+   "anthropic_remaining": 36.786014,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 24,
+   "n": 20,
+   "worst_anthropic": 13.0309,
+   "worst_openrouter": 2.6882,
+   "anthropic_remaining": 35.506456,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 25,
+   "n": 20,
+   "worst_anthropic": 13.2933,
+   "worst_openrouter": 2.8874,
+   "anthropic_remaining": 35.08693,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 26,
+   "n": 20,
+   "worst_anthropic": 13.2208,
+   "worst_openrouter": 2.805,
+   "anthropic_remaining": 33.794284,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 27,
+   "n": 20,
+   "worst_anthropic": 13.1835,
+   "worst_openrouter": 2.742,
+   "anthropic_remaining": 32.720774,
+   "openrouter_remaining": 29.698347
+  },
+  {
+   "batch": 28,
+   "n": 10,
+   "worst_anthropic": 6.7748,
+   "worst_openrouter": 2.533,
+   "anthropic_remaining": 31.896428,
+   "openrouter_remaining": 29.698347
+  }
+ ],
+ "stopped": null,
+ "skipped": {
+  "no text and no abstract": 56,
+  "done": 10
+ }
+}
