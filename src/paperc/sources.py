@@ -718,6 +718,25 @@ def accepted_reason(rec: dict) -> str:
     return (hit or {}).get("reason") or ""
 
 
+def search_trail_lines(attempts: Path = ATTEMPTS, websearch: Path = WEBSEARCH) -> list[dict]:
+    """Step 7's outcome in the attempt trail (AC-3): one `no-copy` line for each paper the title web search
+    looked at without an accepted URL, unless the trail has it already. Idempotent."""
+    have = {e["paper_id"] for e in read_jsonl(attempts) if e.get("step") == 7 and e.get("check") == "title web search"}
+    last: dict[str, dict] = {}
+    for rec in read_jsonl(websearch):
+        last[rec["paper_id"]] = rec
+    out = []
+    for pid, rec in sorted(last.items()):
+        if pid in have or rec.get("accepted_url"):
+            continue
+        refused = sum(1 for c in rec.get("considered") or [] if c.get("verdict") == "refuse")
+        out.append({"paper_id": pid, "step": 7, "source": STEPS[7], "status": "no-copy", "check": "title web search",
+                    "date": rec.get("logged_utc") or now(), "queries": len(rec.get("queries") or []),
+                    "reason": f"title web search ({rec.get('date')}): no allowed copy; {refused} result(s) refused, "
+                              f"reasons in sources/web-search.jsonl"})
+    return out
+
+
 def fetch_url(pid: str, url: str, why: str, papers: list[dict], meta: dict[str, dict],
               attempts: Path = ATTEMPTS) -> dict:
     """Edit F2: download one URL the chat's title web search accepted, with the same checks."""
@@ -1058,6 +1077,11 @@ def main(argv=None) -> int:
                 e = fetch_url(pid, url, why or "accepted by the title search", papers, meta)
                 n[e.get("status")] += 1
                 print(f"{pid}: {e.get('status')} {e.get('reason') or e.get('host') or ''}", flush=True)
+        trail = search_trail_lines()
+        with ATTEMPTS.open("a") as f:
+            for x in trail:
+                f.write(json.dumps(x, sort_keys=True) + "\n")
+        n["no-copy lines logged"] = len(trail)
         print(json.dumps(dict(n)))
         return 0
     if a.cmd == "recheck-theses":

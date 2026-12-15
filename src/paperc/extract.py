@@ -890,7 +890,9 @@ def summary_md(b: dict, final: list, excl: list) -> str:
 def update_prisma(final: list, excl: list, srcs: dict[str, dict], path: Path = PRISMA) -> dict:
     """FR-4, edit F8: the full-text stage of the PRISMA counts."""
     p = json.loads(path.read_text())
-    acc = Counter((srcs.get(x["cand_id"]) or {}).get("access", "none") for x in final if x["source"] != "secondary-citation")
+    # the final list's own access (secondary-only is set there, after extraction), else the fetch result
+    acc = Counter(x.get("access") or (srcs.get(x["cand_id"]) or {}).get("access", "none")
+                  for x in final if x["source"] != "secondary-citation")
     retrieved = acc["open"] + sum(1 for x in excl)
     p["full_text"] = {
         "sought_for_retrieval": p.get("sought_for_full_text"),

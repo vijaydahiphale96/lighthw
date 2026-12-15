@@ -131,3 +131,19 @@ def test_accepted_reason_ignores_www_and_scheme():
                            "reason": "publisher open access (CC BY)"}]}
     assert S.accepted_reason(rec) == "publisher open access (CC BY)"
     assert S.same_url("http://www.a.org/p/", "https://a.org/p") and not S.same_url("a.org/p", "a.org/q")
+
+
+def test_search_trail_lines_log_no_copy_once(tmp_path):
+    att, ws = tmp_path / "a.jsonl", tmp_path / "w.jsonl"
+    att.write_text(json.dumps({"paper_id": "p1", "step": 7, "status": "pending"}) + "\n")
+    ws.write_text("".join(json.dumps(r) + "\n" for r in [
+        {"paper_id": "p1", "date": "2026-12-15", "queries": ["q"], "accepted_url": None,
+         "considered": [{"url": "u", "verdict": "refuse", "reason": "researchgate"}]},
+        {"paper_id": "p2", "date": "2026-12-15", "queries": ["q"], "accepted_url": "https://x.org/a.pdf",
+         "considered": []}]))
+    lines = S.search_trail_lines(att, ws)
+    assert [(x["paper_id"], x["status"], x["step"]) for x in lines] == [("p1", "no-copy", 7)]
+    assert "1 result(s) refused" in lines[0]["reason"]
+    with att.open("a") as f:
+        f.write(json.dumps(lines[0]) + "\n")
+    assert S.search_trail_lines(att, ws) == []
