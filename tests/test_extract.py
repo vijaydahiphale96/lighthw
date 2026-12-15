@@ -212,6 +212,15 @@ def test_ac7_secondary_row_linked_and_primary_wins(world):
     assert not schema.errors(sec)
 
 
+def test_secondary_row_without_reference_is_dropped_not_pending(world):
+    calls = [json.loads(x) for x in world["calls"].read_text().splitlines()]
+    del calls[0]["parsed"]["rows"][1]["cites"]
+    world["calls"].write_text("".join(json.dumps(c, sort_keys=True) + "\n" for c in calls))
+    b = build(world, {"cX": {"access": "open"}, "cY": {"access": "abstract-only"}})
+    assert not b["pending"] and b["dropped"]["no cited reference given"] == 1
+    assert all(r["provenance_type"] == "primary" for r in b["rows"])
+
+
 def test_ac4_rows_rebuild_byte_for_byte(world):
     srcs = {"cX": {"access": "open"}, "cY": {"access": "open"}}
     a = X.dumps_rows(build(world, srcs)["rows"])

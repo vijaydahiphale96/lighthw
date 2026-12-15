@@ -757,6 +757,9 @@ def build(papers: list[dict], calls: Path = CALLS, resolve: Path = RESOLVE, sec_
                 rt = checks.page_text(pid, rp, str(text_dir)) if isinstance(rp, int) else None
                 if not (rt and checks.on_text(ref.get("quote") or "", rt)):
                     flags.append("quote-fail:reference:" + ("no-page-text" if not rt else "quote-not-in-text"))
+                if ref_key(r.get("_cites")) is None:
+                    dropped["no cited reference given"] += 1
+                    continue
                 rec = res.get(ref_key(r.get("_cites")))
                 if rec is None:
                     pending.append({"row_id": r["row_id"], "why": "reference not resolved yet (make extract-resolve)"})
