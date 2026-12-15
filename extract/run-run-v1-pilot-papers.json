@@ -1,0 +1,17 @@
+{
+ "label": "v1-pilot-papers",
+ "kind": "extract",
+ "calls_planned": 10,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 10,
+   "worst_anthropic": 6.9242,
+   "worst_openrouter": 2.5179,
+   "anthropic_remaining": 57.699256,
+   "openrouter_remaining": 29.76139
+  }
+ ],
+ "stopped": null,
+ "skipped": {}
+}
