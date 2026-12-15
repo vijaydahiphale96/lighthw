@@ -164,3 +164,10 @@ def test_sheet_hides_ai_decision_and_samples_excludes(tmp_path):
     assert agree["maybes_resolved_include"] == 20 and agree["maybes_resolved_exclude"] == 30
     assert len(inc) == 120 and all(c["stage1_decision_by"] == "ai" for c in inc[:100])
     assert len(stage) == 700
+
+
+def test_my_code_groups_vijay_reasons_by_leading_code():
+    assert SC.my_code("software-only: ANU-II reports MCU Flash only") == "software-only"
+    assert SC.my_code("Not-A-Paper") == "not-a-paper"
+    assert SC.my_code("looks like a poster") == "vijay-check"
+    assert SC.my_code("") == "vijay-check"

@@ -477,6 +477,13 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return ((c - h) / d, (c + h) / d)
 
 
+def my_code(reason: str) -> str:
+    """The exclusion code Vijay's free-text reason starts with ("software-only: MCU only" -> "software-only"),
+    so PRISMA groups exclusions by code; the full text stays in stage1.csv's my_reason."""
+    code = (reason or "").split(":", 1)[0].strip().lower()
+    return code if code in CODES["exclude"] else "vijay-check"
+
+
 def included(cands: dict[str, dict], decs: list[dict], mine: list[dict], manifest: dict) -> tuple[list, list, dict]:
     ai = {d["cand_id"]: d for d in decs}
     me = {m["cand_id"]: m for m in mine}
@@ -492,7 +499,7 @@ def included(cands: dict[str, dict], decs: list[dict], mine: list[dict], manifes
         by = "ai" if (not m or (a["decision"] == m["my_decision"])) else "vijay"
         if a["decision"] == "maybe":
             by = "vijay"
-        reason = (a["reason_code"] if by == "ai" else (m["my_reason"] or "vijay-check"))
+        reason = a["reason_code"] if by == "ai" else my_code(m["my_reason"])
         if final == "include":
             reason = "in-scope"
         stage.append({"cand_id": cid, "ai_decision": a["decision"], "ai_reason_code": a["reason_code"],
@@ -506,7 +513,7 @@ def included(cands: dict[str, dict], decs: list[dict], mine: list[dict], manifes
     inc_ai = [c for c, a in ai.items() if a["decision"] == "include"]
     agree = {"excludes_sampled": len(samp), "excludes_vijay_would_include": len(flips),
              "miss_estimate": round(len(flips) / len(samp), 4) if samp else None,
-             "miss_estimate_95ci_wilson": [round(lo, 4), round(hi, 4)],
+             "miss_estimate_95ci_wilson": [max(0.0, round(lo, 4)), min(1.0, round(hi, 4))],
              "ai_includes": len(inc_ai),
              "ai_includes_vijay_excluded": sum(1 for c in inc_ai if me[c]["my_decision"] == "exclude"),
              "maybes_resolved_include": sum(1 for c, a in ai.items() if a["decision"] == "maybe" and me[c]["my_decision"] == "include"),
