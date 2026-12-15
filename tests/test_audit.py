@@ -268,3 +268,13 @@ def test_apply_sets_vijays_values_and_logs(world):
     assert audit.apply_problems(verified, sheet, key, [c for c in changes if c["action"] != "corrected"], 0.01)
     # rows.jsonl input is untouched
     assert next(r for r in rows if r["row_id"] == target_rid)["fmax_mhz"] == ai_fmax
+
+
+def test_reference_line_scored_by_title_never_applied():
+    k = k_row("reference", {"secondary_of": "Y", "title": "A Lightweight Block Cipher for Tiny Devices"},
+              "targeted", stratum="quote-fail")
+    u = audit.units_for("L0001", k, "A lightweight block cipher for tiny devices.", 0.01)
+    assert u[0]["match"] is True
+    assert audit.units_for("L0001", k, "Something else entirely", 0.01)[0]["match"] is False
+    cors, _, _ = audit.corrections(sheet_of({"L0001": "Something else entirely"}), {"L0001": k}, 0.01)
+    assert cors == [("L0001", "X-r01", "reference", ("REF", False, "Something else entirely"))]

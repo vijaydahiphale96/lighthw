@@ -43,6 +43,7 @@ from pathlib import Path
 import yaml
 
 from paperc import checks, metrics, schema
+from paperc.refs import sim
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "audit.yaml"
@@ -98,6 +99,8 @@ LABELS = {
     "power_type": "Power: total or dynamic", "power_freq_mhz": "Clock frequency the power is given at, with its unit",
     "energy_per_bit_pj": "Energy per bit, with its unit", "lwc_api_compliant": "NIST LWC API compliant: yes or no",
     "variant": "Ascon variant",
+    # A secondary row whose cited-reference quote failed (PRD-04 FR-2): scored by title, never applied.
+    "reference": "Which paper is this result cited from? Its title as in the reference list (NR if none is cited)",
     **{f: q for f, q in ROW_LINES}, **{f: q for f, q in PAPER_LINES},
 }
 AREA_FIELDS = ["area_ge", "luts", "ffs", "slices", "les", "alms", "brams"]
@@ -329,6 +332,8 @@ def build(inputs: dict, cfg: dict, text_dir: Path = checks.TEXT, abstracts: Path
             ai["platform"] = r.get("platform")
         if field == "cipher":
             ai["primitive_type"] = r.get("primitive_type")
+        if field == "reference":
+            ai = {"secondary_of": r.get("secondary_of"), "title": titles.get(r.get("secondary_of") or "")}
         sec = second_values(rid, cross)
         line = {"paper_id": open_paper, "title": titles.get(open_paper, ""), "page": "" if page is None else page,
                 "table": table_label(r.get("table_or_figure")), "text_line": tl, "item": item_of(rid),
@@ -645,6 +650,11 @@ def units_for(lid: str, k: dict, answer: str, tol: float) -> list[dict]:
         if hv and hf is None:
             hf = hv
         return [{"field": "device_family", "ai": af, "human": hf, "match": canon(af) == canon(hf)}]
+    if f == "reference":
+        h = None if is_nr(answer) else answer.strip()
+        a = ai.get("title") or None
+        return [{"field": "reference", "ai": a, "human": h,
+                 "match": (a is None and h is None) or bool(a and h and sim(a, h) >= 0.9)}]
     if f == "row":
         h = answer.strip()
         if h.upper() != "NOT-A-ROW" and h.lower() not in ("yes", "y"):
@@ -896,7 +906,9 @@ def corrections(sheet: list[dict], key: dict, tol: float) -> tuple[list[tuple], 
     for u in ev["units"]:
         k = u["key"]
         f = u["field"]
-        if k["kind"] == "row" and f != "row":
+        if k["kind"] == "row" and f == "reference":
+            out.append((u["line"], k["row_id"], f, ("REF", u["match"], u["human"])))
+        elif k["kind"] == "row" and f != "row":
             if f == "device_family" and k.get("platform") == "fpga":
                 if u["match"]:
                     continue
@@ -951,6 +963,10 @@ def apply(rows: list[dict], sheet: list[dict], key: dict, plan: dict, tol: float
         for lid, _, f, h in by_row.get(rid, []):
             old = r.get(f)
             prov_old = (r.get("provenance") or {}).get(f)
+            if isinstance(h, tuple) and h[0] == "REF":
+                changes.append(_change(lid, rid, f, r.get("secondary_of"), h[2],
+                                       "reference-match" if h[1] else "reference-mismatch: not applied", None))
+                continue
             if isinstance(h, tuple) and h[0] == "SEVERAL":
                 vals = h[1]
                 if old is not None and canon(str(old)) in {canon(x) for x in vals}:
@@ -1016,7 +1032,7 @@ def apply_problems(verified: list[dict], sheet: list[dict], key: dict, changes: 
     notapplied = {(c["sheet_line"], c["row_id"], c["field"]) for c in changes if c["action"].startswith("not-applied")}
     probs = []
     for lid, rid, f, h in cors:
-        if (lid, rid, f) in notapplied:
+        if (lid, rid, f) in notapplied or f == "reference":
             continue
         r = by_id[rid]
         if isinstance(h, tuple):
