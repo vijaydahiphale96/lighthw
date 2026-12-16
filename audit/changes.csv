@@ -1,0 +1,1057 @@
+sheet_line,row_id,field,ai_value,new_value,action,ai_provenance
+L0561,c00fdd9d7-r07,latency_cycles,48,48.0,confirmed,"{""page"": 5, ""quote"": ""is 32, 25, 48 and 48 for PRESENT, Piccolo, PRINTcipher""}"
+L0562,c01f09ad4-r11,rounds_per_cycle,null,1.0,corrected,
+L0563,c01f09ad4-r17,datapath_bits,null,64,corrected,
+L0564,c01f09ad4-r19,message_bytes,null,null,confirmed,
+L0565,c0561cea7-r01,block_bits,64,64,confirmed-requoted,"{""page"": 1, ""quote"": ""The process is designed for 64-bit data input and 64-bit key inputs.""}"
+L0566,c0561cea7-r01,key_bits,64,64,confirmed-requoted,"{""page"": 1, ""quote"": ""The process is designed for 64-bit data input and 64-bit key inputs.""}"
+L0567,c0561cea7-r02,luts,878,878,confirmed,"{""page"": 5, ""quote"": ""Proposed Work   10   878   127   XC7Z020""}"
+L0568,c0561cea7-r02,power_uw,127000,127000.0,confirmed,"{""page"": 5, ""quote"": ""Proposed Work   10   878   127   XC7Z020""}"
+L0002,c06f6804f-r01,tool,null,null,confirmed,
+L0003,c06f6804f-r01,tool_version,null,null,confirmed,
+L0004,c06f6804f-r01,speed_grade_reported,null,true,corrected,
+L0005,c06f6804f-r01,constraints_reported,null,false,confirmed-filled,
+L0006,c06f6804f-r01,result_stage,null,null,confirmed,
+L0007,c06f6804f-r01,test_vectors_reported,null,true,corrected,
+L0008,c06f6804f-r01,code_url,null,null,confirmed,
+L0009,c06f6804f-r01,variant,"""Ascon-Hash256+Ascon-XOF128""","""Ascon-Hash256+Ascon-XOF128""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""targeting ASCON-Hash256 and ASCON-XOF128 on resource-constrained FPGA platforms""}"
+L0010,c06f6804f-r01,architecture,null,"""round-based""",corrected,
+L0011,c06f6804f-r01,datapath_bits,null,null,confirmed,
+L0012,c06f6804f-r01,platform,"""fpga""","""fpga""",confirmed,
+L0013,c06f6804f-r01,device_or_node,"""xc7a35tfgg484-2""","""Xilinx xc7a35tfgg484-2""",corrected,"{""from"": ""abstract"", ""page"": null, ""quote"": ""on-board testing is conducted on a Xilinx FPGA with xc7a35tfgg484-2""}"
+L0013,c06f6804f-r01,device_family,null,"""Xilinx xc7a35tfgg484-2""",corrected,
+L0014,c06f6804f-r01,luts,2133,2133,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""the core consumes only 2133 LUTs, 1593 registers, and 4 Block RAMs""}"
+L0014,c06f6804f-r01,ffs,1593,1593,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""the core consumes only 2133 LUTs, 1593 registers, and 4 Block RAMs""}"
+L0014,c06f6804f-r01,brams,4,4.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""the core consumes only 2133 LUTs, 1593 registers, and 4 Block RAMs""}"
+L0015,c06f6804f-r01,fmax_mhz,null,null,confirmed,
+L0016,c06f6804f-r01,latency_cycles,null,null,confirmed,
+L0017,c06f6804f-r01,throughput_mbps,null,null,confirmed,
+L0018,c06f6804f-r01,power_uw,64000,64000.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""with a total power consumption of 0.064 W""}"
+L0019,c06f6804f-r01,protection,"""none""","""none""",confirmed,
+L0570,c088b7cae-r01,device_or_node,"""XC5VFX200T""","""Virtex-5 XC5VFX200T""",corrected,"{""page"": 8, ""quote"": ""FPGA model Virtex-5 XC5VFX200T""}"
+L0571,c088b7cae-r01,function,"""enc""","""enc""",confirmed-requoted,"{""page"": 8, ""quote"": ""Encryption function is done in 15 control steps""}"
+L0572,c088b7cae-r01,message_bytes,8,null,corrected,"{""page"": 2, ""quote"": ""Given a 64-bit plaintext, P(64), and a round key""}"
+L0573,c088b7cae-r01,tool,"""Xilinx ISE""","""Xilinx ISE""",confirmed-requoted,"{""page"": 8, ""quote"": ""We implemented the Twine-80 algorithm using Xilinx ISE development tools""}"
+L0574,c08b87e22-r01,power_uw,54000,54000.0,confirmed-requoted,"{""page"": 16, ""quote"": ""PRINCE on SoC   64   Artix-7 XC7A100T   75 1   149   392   0   0.054 4""}"
+L0578,c08b87e22-r01,latency_cycles,31,32.0,corrected,"{""page"": 17, ""quote"": ""PRINCE   31   35 1   -   -""}"
+L0575,c08b87e22-r02,key_bits,80,80,confirmed-requoted,"{""page"": 10, ""quote"": ""Key Input   0x01\u20130x03   80-bit key input register""}"
+L0576,c08b87e22-r02,power_uw,3000,3000.0,confirmed-requoted,"{""page"": 16, ""quote"": ""PRESENT-80 on SoC   64   Artix-7 XC7A100T   75 1   49   123   0   0.003 4""}"
+L0577,c08b87e22-r03,power_uw,165000,165000.0,confirmed-requoted,"{""page"": 16, ""quote"": ""PRINCE [24]   64   Virtex-4 FF668   31.765   2032   956   -   0.165""}"
+L0579,c09d18952-r01,throughput_mbps,5500,5500.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""can process up to 5.5 Gbit/sec of data (0.75 cycles/byte)""}"
+L0580,c0a12f64c-r06,key_bits,128,128,confirmed,"{""page"": 16, ""quote"": ""a 128-bit key""}"
+L0581,c0bb41768-r03,reference,"""cad068499""","""On the Practicality of Hardware Acceleration for Lightweight Block Ciphers""",reference-match,
+L0582,c0c90efdd-r01,cipher,"""CLEFIA""","""CLEFIA""",confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""CLEFIA encryption/decryption algorithm""}"
+L0583,c10258a37-r01,energy_per_bit_pj,3600,3600.0,confirmed,"{""page"": 5, ""quote"": ""Ascon   232   1808   82   64   26.8   10   28.1   29.0   3.0   7.8   3.60   0.1369""}"
+L0584,c10258a37-r02,energy_per_bit_pj,1550,1550.0,confirmed,"{""page"": 5, ""quote"": ""25   30.3   31.5   4.1   19.5   1.55""}"
+L0585,c10258a37-r03,energy_per_bit_pj,860,860.0,confirmed,"{""page"": 5, ""quote"": ""50   33.6   35.0   4.3   39.0   0.86""}"
+L0586,c10258a37-r03,freq_reported_mhz,null,50.0,corrected,
+L0587,c10ca6250-r02,datapath_bits,64,64,confirmed,"{""page"": 5, ""quote"": ""Therefore, a 64-bit general purpose TTA core is used in this study as a template""}"
+L0589,c1303da83-r02,datapath_bits,null,32,corrected,
+L0021,c1875ef86-r01,tool,null,null,confirmed,
+L0022,c1875ef86-r01,tool_version,null,null,confirmed,
+L0023,c1875ef86-r01,speed_grade_reported,null,false,confirmed-filled,
+L0024,c1875ef86-r01,constraints_reported,null,false,confirmed-filled,
+L0025,c1875ef86-r01,result_stage,null,null,confirmed,
+L0026,c1875ef86-r01,test_vectors_reported,null,false,confirmed-filled,
+L0027,c1875ef86-r01,code_url,null,null,confirmed,
+L0028,c1875ef86-r01,cipher,"""GFLE""","""GFLE""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""In this paper, a low-energy lightweight block cipher named as GFLE is presented.""}"
+L0029,c1875ef86-r01,architecture,null,null,confirmed,
+L0030,c1875ef86-r01,datapath_bits,null,null,confirmed,
+L0031,c1875ef86-r01,platform,"""asic""","""asic""",confirmed,
+L0032,c1875ef86-r01,node_nm,180,180.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""The block cipher GFLE is implemented in ASIC with UMC 0.18 \u03bcm.""}"
+L0033,c1875ef86-r01,area_ge,1596,1596.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""GFLE in ED circuits consumes only 1596 Gate Equivalents (GEs)""}"
+L0034,c1875ef86-r01,fmax_mhz,null,null,confirmed,
+L0035,c1875ef86-r01,latency_cycles,null,null,confirmed,
+L0036,c1875ef86-r01,throughput_mbps,null,null,confirmed,
+L0037,c1875ef86-r01,power_uw,null,null,confirmed,
+L0038,c1875ef86-r01,protection,null,"""none""",corrected,
+L0615,c1bdc841d-r02,node_nm,45,45.0,confirmed,"{""page"": 17, ""quote"": ""Nangate 45nm Open Cell Library to evaluate circuit area.""}"
+L0616,c1bdc841d-r03,latency_cycles,64,64.0,confirmed,"{""page"": 18, ""quote"": ""Skinny64-64   GHPCLL   1,024   65,536   1   64""}"
+L0617,c1cdfd9a7-r07,node_nm,null,null,confirmed,
+L0039,c1cdfd9a7-r11,cipher,"""LBlock""","""LBlock""",confirmed,"{""page"": 19, ""quote"": ""Hasan et al.   Cyclone II (EP2C20)   326 \u2020   N/R   156.3   312.0   0.96 \u2020""}"
+L0040,c1cdfd9a7-r11,architecture,null,"""round-based""",corrected,
+L0041,c1cdfd9a7-r11,datapath_bits,null,null,confirmed,
+L0042,c1cdfd9a7-r11,platform,"""fpga""","""fpga""",confirmed,
+L0043,c1cdfd9a7-r11,device_or_node,"""EP2C20""","""Cyclone II (EP2C20)""",corrected,"{""page"": 19, ""quote"": ""Cyclone II (EP2C20)""}"
+L0043,c1cdfd9a7-r11,device_family,"""Cyclone II""","""Cyclone II (EP2C20)""",corrected,"{""page"": 18, ""quote"": ""Altera Cyclone II (90 nm)""}"
+L0044,c1cdfd9a7-r11,les,326,326,confirmed,"{""page"": 18, ""quote"": ""required 326 logic elements""}"
+L0045,c1cdfd9a7-r11,fmax_mhz,156.3,156.3,confirmed,"{""page"": 18, ""quote"": ""reached 156.3 MHz""}"
+L0046,c1cdfd9a7-r11,latency_cycles,null,32.0,corrected,
+L0047,c1cdfd9a7-r11,throughput_mbps,312.0,312.0,confirmed,"{""page"": 18, ""quote"": ""sustaining 312 Mbps at 107.6 mW""}"
+L0048,c1cdfd9a7-r11,power_uw,107600,107600.0,confirmed,"{""page"": 18, ""quote"": ""sustaining 312 Mbps at 107.6 mW""}"
+L0049,c1cdfd9a7-r11,protection,null,null,confirmed,
+L0524,c1cdfd9a7-r11,tool,null,null,confirmed,
+L0525,c1cdfd9a7-r11,tool_version,null,null,confirmed,
+L0526,c1cdfd9a7-r11,speed_grade_reported,null,true,corrected,
+L0527,c1cdfd9a7-r11,constraints_reported,null,false,confirmed-filled,
+L0528,c1cdfd9a7-r11,result_stage,null,null,confirmed,
+L0529,c1cdfd9a7-r11,test_vectors_reported,null,false,confirmed-filled,
+L0530,c1cdfd9a7-r11,code_url,null,null,confirmed,
+L0622,c2128977b-r01,architecture,"""round-based""","""round-based""",confirmed-requoted,"{""page"": 165, ""quote"": ""We implemented the LED encryption with our countermeasure following a round-based architecture.""}"
+L0623,c2128977b-r01,cipher,"""LED""","""LED""",confirmed-requoted,"{""page"": 165, ""quote"": ""We implemented the LED encryption with our countermeasure following a round-based architecture.""}"
+L0624,c2128977b-r01,function,"""enc""","""enc""",confirmed-requoted,"{""page"": 165, ""quote"": ""We implemented the LED encryption with our countermeasure following a round-based architecture.""}"
+L0631,c2920e17c-r03,energy_per_bit_pj,106,106.0,confirmed,"{""page"": 10, ""quote"": ""0.106""}"
+L0628,c2920e17c-r05,reference,"""c1b40d1f8""","""Side-channel and fault resistant ASCON implementation: A detailed hardware evaluation""",reference-match,
+L0051,c2920e17c-r06,architecture,null,null,confirmed,
+L0052,c2920e17c-r06,datapath_bits,null,null,confirmed,
+L0053,c2920e17c-r06,platform,"""fpga""","""fpga""",confirmed,
+L0055,c2920e17c-r06,luts,1756,1756,confirmed,"{""page"": 9, ""quote"": ""912 FFs/1756 LUTs""}"
+L0055,c2920e17c-r06,ffs,912,912,confirmed,"{""page"": 9, ""quote"": ""912 FFs/1756 LUTs""}"
+L0056,c2920e17c-r06,fmax_mhz,null,null,confirmed,
+L0057,c2920e17c-r06,latency_cycles,null,null,confirmed,
+L0058,c2920e17c-r06,throughput_mbps,376,376.0,confirmed,"{""page"": 9, ""quote"": ""376""}"
+L0059,c2920e17c-r06,power_uw,222000,222000.0,confirmed,"{""page"": 9, ""quote"": ""222""}"
+L0060,c2920e17c-r06,protection,null,null,confirmed,
+L0245,c2920e17c-r06,tool,null,null,confirmed,
+L0246,c2920e17c-r06,tool_version,null,null,confirmed,
+L0247,c2920e17c-r06,speed_grade_reported,null,false,confirmed-filled,
+L0248,c2920e17c-r06,constraints_reported,null,false,confirmed-filled,
+L0249,c2920e17c-r06,result_stage,null,"""post-place-and-route""",confirmed-filled,
+L0250,c2920e17c-r06,test_vectors_reported,null,false,confirmed-filled,
+L0251,c2920e17c-r06,code_url,null,null,confirmed,
+L0629,c2920e17c-r07,reference,"""cc2be8773""","""ASCON hardware implementations and side-channel evaluation""",reference-match,
+L0632,c2920e17c-r07,energy_per_bit_pj,1,1.0,confirmed,"{""page"": 10, ""quote"": ""0.001""}"
+L0630,c2920e17c-r09,reference,"""c1b40d1f8""","""Side-channel and fault resistant ASCON implementation: A detailed hardware evaluation""",reference-match,
+L0633,c297ae49c-r01,block_bits,128,128,confirmed-requoted,"{""page"": 5, ""quote"": ""composed of: a 128 bit SIMON block""}"
+L0634,c301189b6-r01,throughput_freq_mhz,0.1,0.1,confirmed-requoted,"{""page"": 67, ""quote"": ""is achieved at 100kHz.""}"
+L0635,c3176bf91-r04,block_bits,null,64,corrected,
+L0637,c32fd44b3-r04,key_bits,128,126,corrected,"{""page"": 6, ""quote"": ""the scheme loads the data block of 64-bit length and the key of 128-bit length.""}"
+L0638,c33a5fe9e-r01,energy_per_bit_pj,6500000,6500000.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Encryption and decryption of LECipher require only 1542 GE and 6.50 \u03bcJ/bit on the UMC 0.18 \u03bcm, according to a detailed hardware performance evaluation.""}"
+L0640,c3506c7c7-r01,key_bits,128,128,confirmed,"{""page"": 5, ""quote"": ""PRINCE block size is 64 bits, with a 128-bit key""}"
+L0641,c38033a56-r01,latency_cycles,null,1.0,corrected,
+L0643,c38033a56-r01,node_nm,90,90.0,confirmed,"{""page"": 19, ""quote"": ""Results for the STM 90nm library.""}"
+L0642,c38033a56-r15,energy_per_bit_pj,null,null,confirmed,
+L0644,c3a144182-r01,block_bits,128,128,confirmed-requoted,"{""page"": 6, ""quote"": ""For this""}"
+L0645,c3a144182-r02,block_bits,128,128,confirmed-requoted,"{""page"": 6, ""quote"": ""For this""}"
+L0646,c3a144182-r03,block_bits,128,128,confirmed-requoted,"{""page"": 6, ""quote"": ""For this""}"
+L0062,c423fd3b8-r01,tool,"""Vivado""","""Vivado""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0063,c423fd3b8-r01,tool_version,"""2020.2""","""2020.2""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0064,c423fd3b8-r01,speed_grade_reported,null,true,corrected,
+L0065,c423fd3b8-r01,constraints_reported,null,false,confirmed-filled,
+L0066,c423fd3b8-r01,result_stage,null,"""synthesis""",confirmed-filled,
+L0067,c423fd3b8-r01,test_vectors_reported,null,true,corrected,
+L0068,c423fd3b8-r01,code_url,null,null,confirmed,
+L0069,c423fd3b8-r01,variant,"""Ascon-Xof""","""Ascon-Xof""",confirmed,"{""page"": 13, ""quote"": ""Figures 8(a) and 8(b) show the architecture benchmark using Ascon-Xof.""}"
+L0070,c423fd3b8-r01,architecture,"""other""","""round-based""",corrected,
+L0071,c423fd3b8-r01,datapath_bits,null,320,corrected,
+L0072,c423fd3b8-r01,platform,"""fpga""","""fpga""",confirmed,
+L0073,c423fd3b8-r01,device_or_node,"""xczu9eg-ffvb1156-2""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0073,c423fd3b8-r01,device_family,"""Zynq UltraScale+""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0074,c423fd3b8-r01,luts,1803,1803,confirmed,"{""page"": 8, ""quote"": ""loosely coupled + SRAM +8,516 (+59.4%) +2,477 (+28.4%)   +1,803 (+12.6%) +1,159 (+13.3%)""}"
+L0074,c423fd3b8-r01,ffs,1159,1159,confirmed,"{""page"": 8, ""quote"": ""loosely coupled + SRAM +8,516 (+59.4%) +2,477 (+28.4%)   +1,803 (+12.6%) +1,159 (+13.3%)""}"
+L0075,c423fd3b8-r01,fmax_mhz,150,150.0,confirmed,"{""page"": 8, ""quote"": ""Maximum frequency of 150 MHz is not affected by accelerators.""}"
+L0076,c423fd3b8-r01,latency_cycles,null,null,confirmed,
+L0077,c423fd3b8-r01,throughput_mbps,null,null,confirmed,
+L0078,c423fd3b8-r01,power_uw,null,null,confirmed,
+L0079,c423fd3b8-r01,protection,"""none""","""none""",confirmed,
+L0062,c423fd3b8-r02,tool,"""Vivado""","""Vivado""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0063,c423fd3b8-r02,tool_version,"""2020.2""","""2020.2""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0064,c423fd3b8-r02,speed_grade_reported,null,true,corrected,
+L0065,c423fd3b8-r02,constraints_reported,null,false,confirmed-filled,
+L0066,c423fd3b8-r02,result_stage,null,"""synthesis""",confirmed-filled,
+L0067,c423fd3b8-r02,test_vectors_reported,null,true,corrected,
+L0068,c423fd3b8-r02,code_url,null,null,confirmed,
+L0080,c423fd3b8-r02,variant,"""Ascon-Xof""","""Ascon-Xof""",confirmed,"{""page"": 13, ""quote"": ""Figures 8(a) and 8(b) show the architecture benchmark using Ascon-Xof.""}"
+L0081,c423fd3b8-r02,architecture,"""other""","""round-based""",corrected,
+L0082,c423fd3b8-r02,datapath_bits,null,320,corrected,
+L0083,c423fd3b8-r02,platform,"""fpga""","""fpga""",confirmed,
+L0084,c423fd3b8-r02,device_or_node,"""xczu9eg-ffvb1156-2""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0084,c423fd3b8-r02,device_family,"""Zynq UltraScale+""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0085,c423fd3b8-r02,luts,1777,1777,confirmed,"{""page"": 8, ""quote"": ""loosely coupled + FIFOs +8,760 (+61.1%) +2,438 (+28.0%)   +1,777 (+12.4%) +1,130 (+13.0%)""}"
+L0085,c423fd3b8-r02,ffs,1130,1130,confirmed,"{""page"": 8, ""quote"": ""loosely coupled + FIFOs +8,760 (+61.1%) +2,438 (+28.0%)   +1,777 (+12.4%) +1,130 (+13.0%)""}"
+L0086,c423fd3b8-r02,fmax_mhz,150,150.0,confirmed,"{""page"": 8, ""quote"": ""Maximum frequency of 150 MHz is not affected by accelerators.""}"
+L0087,c423fd3b8-r02,latency_cycles,null,null,confirmed,
+L0088,c423fd3b8-r02,throughput_mbps,null,null,confirmed,
+L0089,c423fd3b8-r02,power_uw,null,null,confirmed,
+L0090,c423fd3b8-r02,protection,"""none""","""none""",confirmed,
+L0062,c423fd3b8-r03,tool,"""Vivado""","""Vivado""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0063,c423fd3b8-r03,tool_version,"""2020.2""","""2020.2""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0064,c423fd3b8-r03,speed_grade_reported,null,true,corrected,
+L0065,c423fd3b8-r03,constraints_reported,null,false,confirmed-filled,
+L0066,c423fd3b8-r03,result_stage,null,"""synthesis""",confirmed-filled,
+L0067,c423fd3b8-r03,test_vectors_reported,null,true,corrected,
+L0068,c423fd3b8-r03,code_url,null,null,confirmed,
+L0091,c423fd3b8-r03,variant,"""Ascon-Xof""","""Ascon-Xof""",confirmed,"{""page"": 13, ""quote"": ""Figures 8(a) and 8(b) show the architecture benchmark using Ascon-Xof.""}"
+L0092,c423fd3b8-r03,architecture,"""other""","""round-based""",corrected,
+L0093,c423fd3b8-r03,datapath_bits,null,320,corrected,
+L0094,c423fd3b8-r03,platform,"""fpga""","""fpga""",confirmed,
+L0095,c423fd3b8-r03,device_or_node,"""xczu9eg-ffvb1156-2""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0095,c423fd3b8-r03,device_family,"""Zynq UltraScale+""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0096,c423fd3b8-r03,luts,960,960,confirmed,"{""page"": 8, ""quote"": ""LSU coupled   +8,154 (+56.9%) +1,881 (+21.6%)   +960 (+6.70%)  +523 (+6.01%)""}"
+L0096,c423fd3b8-r03,ffs,523,523,confirmed,"{""page"": 8, ""quote"": ""LSU coupled   +8,154 (+56.9%) +1,881 (+21.6%)   +960 (+6.70%)  +523 (+6.01%)""}"
+L0097,c423fd3b8-r03,fmax_mhz,150,150.0,confirmed,"{""page"": 8, ""quote"": ""Maximum frequency of 150 MHz is not affected by accelerators.""}"
+L0098,c423fd3b8-r03,latency_cycles,null,null,confirmed,
+L0099,c423fd3b8-r03,throughput_mbps,null,null,confirmed,
+L0100,c423fd3b8-r03,power_uw,null,null,confirmed,
+L0101,c423fd3b8-r03,protection,"""none""","""none""",confirmed,
+L0062,c423fd3b8-r04,tool,"""Vivado""","""Vivado""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0063,c423fd3b8-r04,tool_version,"""2020.2""","""2020.2""",confirmed,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0064,c423fd3b8-r04,speed_grade_reported,null,true,corrected,
+L0065,c423fd3b8-r04,constraints_reported,null,false,confirmed-filled,
+L0066,c423fd3b8-r04,result_stage,null,"""synthesis""",confirmed-filled,
+L0067,c423fd3b8-r04,test_vectors_reported,null,true,corrected,
+L0068,c423fd3b8-r04,code_url,null,null,confirmed,
+L0102,c423fd3b8-r04,variant,"""Ascon-Xof""","""Ascon-Xof""",confirmed,"{""page"": 13, ""quote"": ""Figures 8(a) and 8(b) show the architecture benchmark using Ascon-Xof.""}"
+L0103,c423fd3b8-r04,architecture,"""other""","""round-based""",corrected,
+L0104,c423fd3b8-r04,datapath_bits,null,320,corrected,
+L0105,c423fd3b8-r04,platform,"""fpga""","""fpga""",confirmed,
+L0106,c423fd3b8-r04,device_or_node,"""xczu9eg-ffvb1156-2""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0106,c423fd3b8-r04,device_family,"""Zynq UltraScale+""","""Zynq UltraScale+ xczu9eg-ffvb1156-2""",corrected,"{""page"": 4, ""quote"": ""We evaluate our experiments on a Zynq UltraScale+ FPGA (xczu9eg-ffvb1156-2) using Vivado 2020.2""}"
+L0107,c423fd3b8-r04,luts,662,662,confirmed,"{""page"": 8, ""quote"": ""tightly coupled   +4,597 (+32.1%) +1,061 (+12.3%)   +662 (+4.62%)   +19 (+0.22%)""}"
+L0107,c423fd3b8-r04,ffs,19,19,confirmed,"{""page"": 8, ""quote"": ""tightly coupled   +4,597 (+32.1%) +1,061 (+12.3%)   +662 (+4.62%)   +19 (+0.22%)""}"
+L0108,c423fd3b8-r04,fmax_mhz,150,150.0,confirmed,"{""page"": 8, ""quote"": ""Maximum frequency of 150 MHz is not affected by accelerators.""}"
+L0109,c423fd3b8-r04,latency_cycles,null,null,confirmed,
+L0110,c423fd3b8-r04,throughput_mbps,null,null,confirmed,
+L0111,c423fd3b8-r04,power_uw,null,null,confirmed,
+L0112,c423fd3b8-r04,protection,"""none""","""none""",confirmed,
+L0062,c423fd3b8-r05,tool,"""Cadence Genus""","""Cadence Genus""",confirmed,"{""page"": 18, ""quote"": ""All results were obtained using Cadence Genus 21.17 and Low Threshold Voltage cells from Synopsys for the given""}"
+L0063,c423fd3b8-r05,tool_version,"""21.17""","""21.17""",confirmed,"{""page"": 18, ""quote"": ""All results were obtained using Cadence Genus 21.17 and Low Threshold Voltage cells from Synopsys for the given""}"
+L0064,c423fd3b8-r05,speed_grade_reported,null,true,corrected,
+L0065,c423fd3b8-r05,constraints_reported,null,false,confirmed-filled,
+L0066,c423fd3b8-r05,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 19, ""quote"": ""Table 13 shows the area results of the designs on a post-synthesis basis""}"
+L0067,c423fd3b8-r05,test_vectors_reported,null,true,corrected,
+L0068,c423fd3b8-r05,code_url,null,null,confirmed,
+L0113,c423fd3b8-r05,variant,"""Ascon-Xof""","""Ascon-Xof""",confirmed,"{""page"": 13, ""quote"": ""Figures 8(a) and 8(b) show the architecture benchmark using Ascon-Xof.""}"
+L0114,c423fd3b8-r05,architecture,"""other""","""round-based""",corrected,
+L0115,c423fd3b8-r05,datapath_bits,null,320,corrected,
+L0116,c423fd3b8-r05,platform,"""asic""","""asic""",confirmed,
+L0117,c423fd3b8-r05,node_nm,22,22.0,confirmed-requoted,"{""page"": 18, ""quote"": ""Table 13. Resource Overhead for Globalfoundries 22FDSOI Technology at a""}"
+L0118,c423fd3b8-r05,area_ge,2960,2960.0,confirmed,"{""page"": 19, ""quote"": ""LSU coupled   +19,060 (+3.5%) +13.6 (+3.5%)   +4,157 (+0.76%) +2.96 (+0.76%)""}"
+L0119,c423fd3b8-r05,fmax_mhz,null,800.0,corrected,
+L0120,c423fd3b8-r05,latency_cycles,null,null,confirmed,
+L0121,c423fd3b8-r05,throughput_mbps,null,null,confirmed,
+L0122,c423fd3b8-r05,power_uw,null,null,confirmed,
+L0123,c423fd3b8-r05,protection,"""none""","""none""",confirmed,
+L0062,c423fd3b8-r06,tool,"""Cadence Genus""","""Cadence Genus""",confirmed,"{""page"": 18, ""quote"": ""All results were obtained using Cadence Genus 21.17 and Low Threshold Voltage cells from Synopsys for the given""}"
+L0063,c423fd3b8-r06,tool_version,"""21.17""","""21.17""",confirmed,"{""page"": 18, ""quote"": ""All results were obtained using Cadence Genus 21.17 and Low Threshold Voltage cells from Synopsys for the given""}"
+L0064,c423fd3b8-r06,speed_grade_reported,null,true,corrected,
+L0065,c423fd3b8-r06,constraints_reported,null,false,confirmed-filled,
+L0066,c423fd3b8-r06,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 19, ""quote"": ""Table 13 shows the area results of the designs on a post-synthesis basis""}"
+L0067,c423fd3b8-r06,test_vectors_reported,null,true,corrected,
+L0068,c423fd3b8-r06,code_url,null,null,confirmed,
+L0124,c423fd3b8-r06,variant,"""Ascon-Xof""","""Ascon-Xof""",confirmed,"{""page"": 13, ""quote"": ""Figures 8(a) and 8(b) show the architecture benchmark using Ascon-Xof.""}"
+L0125,c423fd3b8-r06,architecture,"""other""","""round-based""",corrected,
+L0126,c423fd3b8-r06,datapath_bits,null,320,corrected,
+L0127,c423fd3b8-r06,platform,"""asic""","""asic""",confirmed,
+L0128,c423fd3b8-r06,node_nm,22,22.0,confirmed-requoted,"{""page"": 18, ""quote"": ""Table 13. Resource Overhead for Globalfoundries 22FDSOI Technology at a""}"
+L0129,c423fd3b8-r06,area_ge,1740,1740.0,confirmed,"{""page"": 19, ""quote"": ""tightly coupled +14,058 (+2.6%) +10.0 (+2.6%)   +2,451 (+0.45%) +1.74 (+0.45%)""}"
+L0130,c423fd3b8-r06,fmax_mhz,null,800.0,corrected,
+L0131,c423fd3b8-r06,latency_cycles,null,null,confirmed,
+L0132,c423fd3b8-r06,throughput_mbps,null,null,confirmed,
+L0133,c423fd3b8-r06,power_uw,null,null,confirmed,
+L0134,c423fd3b8-r06,protection,"""none""","""none""",confirmed,
+L0647,c431d78ff-r01,cipher,"""LEA""","""LEA""",confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Low Cost Hardware Implementation of LEA-128 Encryption using Bit-Serial Technique""}"
+L0648,c431d78ff-r01,key_bits,128,128,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Low Cost Hardware Implementation of LEA-128 Encryption using Bit-Serial Technique""}"
+L0649,c4651f39a-r01,variant,"""Ascon-AEAD128""","""Ascon-AEAD128""",confirmed-requoted,"{""page"": 3, ""quote"": ""Ascon-AEAD128 uses a 128-bit key K and a 128-bit nonce N""}"
+L0650,c4651f39a-r01,key_bits,128,128,confirmed-requoted,"{""page"": 3, ""quote"": ""Ascon-AEAD128 uses a 128-bit key K and a 128-bit nonce N""}"
+L0651,c4651f39a-r01,variant,"""Ascon-AEAD128""","""Ascon-AEAD128""",confirmed-requoted,"{""page"": 3, ""quote"": ""Ascon-AEAD128 uses a 128-bit key K and a 128-bit nonce N""}"
+L0652,c4651f39a-r02,variant,"""Ascon-AEAD128""","""Ascon-AEAD128""",confirmed-requoted,"{""page"": 3, ""quote"": ""Ascon-AEAD128 uses a 128-bit key K and a 128-bit nonce N""}"
+L0653,c4651f39a-r02,variant,"""Ascon-AEAD128""","""Ascon-AEAD128""",confirmed-requoted,"{""page"": 3, ""quote"": ""Ascon-AEAD128 uses a 128-bit key K and a 128-bit nonce N""}"
+L0654,c4651f39a-r02,freq_reported_mhz,100,100.0,confirmed,"{""page"": 13, ""quote"": ""Table 4: Post-route utilization by block (XC7A35T, 100 MHz, STRIDE = 1024).""}"
+L0136,c4651f39a-r04,architecture,null,null,confirmed,
+L0137,c4651f39a-r04,datapath_bits,null,null,confirmed,
+L0138,c4651f39a-r04,platform,"""fpga""","""fpga""",confirmed,
+L0140,c4651f39a-r04,luts,1756,1756,confirmed,"{""page"": 13, ""quote"": ""and Alharbi et al.\u2019s [10] 1756.""}"
+L0141,c4651f39a-r04,fmax_mhz,null,null,confirmed,
+L0142,c4651f39a-r04,latency_cycles,null,null,confirmed,
+L0143,c4651f39a-r04,throughput_mbps,null,null,confirmed,
+L0144,c4651f39a-r04,power_uw,null,null,confirmed,
+L0145,c4651f39a-r04,protection,null,null,confirmed,
+L0245,c4651f39a-r04,tool,null,null,confirmed,
+L0246,c4651f39a-r04,tool_version,null,null,confirmed,
+L0247,c4651f39a-r04,speed_grade_reported,null,false,confirmed-filled,
+L0248,c4651f39a-r04,constraints_reported,null,false,confirmed-filled,
+L0249,c4651f39a-r04,result_stage,null,"""post-place-and-route""",confirmed-filled,
+L0250,c4651f39a-r04,test_vectors_reported,null,false,confirmed-filled,
+L0251,c4651f39a-r04,code_url,null,null,confirmed,
+L0655,c48e6a715-r01,rounds_per_cycle,1,1.0,confirmed-requoted,"{""page"": 10, ""quote"": ""Architecture 2 (single-round iterative)""}"
+L0656,c48e6a715-r03,rounds_per_cycle,1,1.0,confirmed-requoted,"{""page"": 10, ""quote"": ""Architecture 2 (single-round iterative)""}"
+,c49203b54-r01,row,true,false,rejected,
+,c49203b54-r02,row,true,false,rejected,
+,c49203b54-r03,row,true,false,rejected,
+,c49203b54-r04,row,true,false,rejected,
+L0661,c4f76afc9-r01,tool,"""Synopsys Design Compiler""","""Synopsys Design Compiler; Cadence Innovus""",corrected,"{""page"": 4, ""quote"": ""Synopsys Design Compiler""}"
+L0662,c50ae82a2-r01,block_bits,64,64,confirmed,"{""page"": 13, ""quote"": ""64-bit plaintext/ciphertext blocks""}"
+L0663,c5138341d-r01,architecture,"""round-based""","""round-based""",confirmed-requoted,"{""page"": 13, ""quote"": ""we chose to implement a first-order secure version of the unprotected architecture presented by Moradi et al. [MS16]""}"
+L0664,c5138341d-r02,architecture,"""round-based""","""round-based""",confirmed-requoted,"{""page"": 13, ""quote"": ""we chose to implement a first-order secure version of the unprotected architecture presented by Moradi et al. [MS16]""}"
+L0665,c513b0c97-r04,key_bits,80,80,confirmed,"{""page"": 11, ""quote"": ""The developed PRESENT architecture supports the 80-bit key value for 64-bit input.""}"
+L0666,c513b0c97-r04,luts,102,102,confirmed,"{""page"": 17, ""quote"": ""LUT   215   201   170   45   215   194   190   102""}"
+L0667,c557eee2a-r01,cipher,"""LED""","""LED""",confirmed-requoted,"{""page"": 2, ""quote"": ""The light encryption device (LED) block cipher was used as an encryption algorithm for V2V communication.""}"
+L0668,c557eee2a-r01,power_uw,17962000,17962000.0,confirmed-requoted,"{""page"": 11, ""quote"": ""This process has a static power of 1.04 watts and a dynamic power of 17.962 watts.""}"
+L0671,c557eee2a-r01,slices,106,106,confirmed,"{""page"": 11, ""quote"": ""Top-level   365   210   106   365   140   29   1""}"
+L0669,c557eee2a-r02,cipher,"""LED""","""LED""",confirmed-requoted,"{""page"": 2, ""quote"": ""The light encryption device (LED) block cipher was used as an encryption algorithm for V2V communication.""}"
+L0672,c557eee2a-r02,slices,104,104,confirmed,"{""page"": 11, ""quote"": ""Top-level   364   210   104   364   138   29   1""}"
+L0670,c557eee2a-r03,cipher,"""LED""","""LED""",confirmed-requoted,"{""page"": 2, ""quote"": ""The light encryption device (LED) block cipher was used as an encryption algorithm for V2V communication.""}"
+L0673,c557eee2a-r03,slices,162,162,confirmed,"{""page"": 11, ""quote"": ""Top-level   608   214   162   608   212   30   1""}"
+L0674,c5b8814db-r01,power_uw,118000,118000.0,confirmed-requoted,"{""page"": 14, ""quote"": ""Iter-PreK and Unrollx2""}"
+L0675,c5b8814db-r02,power_uw,75000,75000.0,confirmed-requoted,"{""page"": 14, ""quote"": ""Iter-OTFK consumes the lowest total on-""}"
+L0676,c5b8814db-r03,power_uw,120000,120000.0,confirmed-requoted,"{""page"": 14, ""quote"": ""Iter-PreK and Unrollx2""}"
+L0677,c5e52c7df-r02,power_uw,25000,25000.0,confirmed-requoted,"{""page"": 5, ""quote"": ""LiCi-2cipher consumes only 25mW of dynamic""}"
+L0678,c623ab0b0-r01,area_ge,3700,3700.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""an 8.4\u00d7 reduction in gate count (3.7kGE)""}"
+L0679,c623ab0b0-r01,variant,"""Ascon-Hash""","""Ascon-Hash""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""NIST-standardized ASCON-Hash""}"
+L0680,c623ab0b0-r02,area_ge,31200,31200.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""occupying 31.2kGE""}"
+L0681,c623ab0b0-r02,variant,"""Ascon-Hash""","""Ascon-Hash""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""NIST-standardized ASCON-Hash""}"
+L0682,c6366efe7-r01,area_ge,40800,40800.0,confirmed,"{""page"": 14, ""quote"": ""This work   2   3   1088   40.8   2.94   32   170.0""}"
+L0683,c6366efe7-r02,area_ge,25500,25500.0,confirmed,"{""page"": 14, ""quote"": ""This work   2   3   1424   25.5   2.24   64   111.6""}"
+L0684,c6366efe7-r03,area_ge,62300,62300.0,confirmed,"{""page"": 14, ""quote"": ""This work   2   3   984   62.3   4.85   24   137.5""}"
+,c663d895c-r01,row,true,false,rejected,
+L0687,c6781f946-r01,block_bits,64,64,confirmed,"{""page"": 2, ""quote"": ""It accepts a 64-bit plaintext""}"
+L0688,c68decc61-r01,message_bytes,4,4,confirmed-requoted,"{""page"": 7, ""quote"": ""four-byte payload""}"
+L0689,c68decc61-r02,message_bytes,4,4,confirmed-requoted,"{""page"": 7, ""quote"": ""four-byte payload""}"
+L0690,c6ab3c0d0-r03,freq_reported_mhz,null,100.0,corrected,
+L0691,c6fc6b832-r04,key_bits,80,80,confirmed,"{""page"": 13, ""quote"": ""TW   80/163   Virtex-5   1663   5016   319958 147   2176.58   Flexible design""}"
+L0692,c705f2409-r03,key_bits,128,128,confirmed,"{""page"": 2, ""quote"": ""128a uses a 320-bit state and a 128-bit key, nonce, and tag.""}"
+L0693,c705f2409-r06,key_bits,128,128,confirmed,"{""page"": 2, ""quote"": ""128a uses a 320-bit state and a 128-bit key, nonce, and tag.""}"
+L0694,c713a4d30-r01,area_ge,196120,196120.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""the design occupies 196,120 gate equivalents""}"
+L0695,c72834150-r01,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0696,c72834150-r01,fmax_mhz,66.2,66.2,confirmed-requoted,"{""page"": 13, ""quote"": ""S1   66. 2   210   1.68   2947""}"
+L0697,c72834150-r01,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0698,c72834150-r02,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0699,c72834150-r02,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0700,c72834150-r03,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0701,c72834150-r03,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0720,c72834150-r03,energy_per_bit_pj,null,null,confirmed,
+L0721,c72834150-r03,block_bits,32,32,confirmed,"{""page"": 7, ""quote"": ""Block size (2n): 32;""}"
+L0702,c72834150-r04,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0703,c72834150-r04,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0704,c72834150-r05,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0705,c72834150-r05,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0706,c72834150-r06,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0707,c72834150-r06,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0708,c72834150-r07,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0709,c72834150-r07,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0710,c72834150-r08,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0711,c72834150-r08,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0722,c72834150-r08,key_bits,64,64,confirmed,"{""page"": 7, ""quote"": ""Key size (mn): 64;""}"
+L0712,c72834150-r09,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0713,c72834150-r09,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0714,c72834150-r10,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0715,c72834150-r10,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0716,c72834150-r11,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0717,c72834150-r11,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0718,c72834150-r12,constraints_reported,true,true,confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0719,c72834150-r12,tool,"""Quartus-II""","""Quartus-II""",confirmed-requoted,"{""page"": 5, ""quote"": ""For Quartus-II synthesis, timing constraints were used during the compiling process.""}"
+L0723,c7601dc4a-r23,luts,680,680,confirmed-requoted,"{""page"": 4, ""quote"": ""[14]   Spartan-6   0.68 k   216.0   60.1   0.260""}"
+L0724,c7601dc4a-r24,luts,1640,1640,confirmed-requoted,"{""page"": 4, ""quote"": ""[15]   Spartan-6   1.64 k   146.1   114.0   0.070""}"
+L0147,c7601dc4a-r25,architecture,null,"""round-based""",corrected,
+L0148,c7601dc4a-r25,datapath_bits,null,64,corrected,
+L0149,c7601dc4a-r25,platform,"""fpga""","""fpga""",confirmed,
+L0151,c7601dc4a-r25,luts,1910,1910,confirmed-requoted,"{""page"": 4, ""quote"": ""[16]   Spartan-6   1.91 k   174.4   1116.4   0.584""}"
+L0152,c7601dc4a-r25,fmax_mhz,174.4,174.4,confirmed,"{""page"": 4, ""quote"": ""[16]   Spartan-6   1.91 k   174.4   1116.4   0.584""}"
+L0153,c7601dc4a-r25,latency_cycles,null,null,confirmed,
+L0154,c7601dc4a-r25,throughput_mbps,1116.4,1116.4,confirmed,"{""page"": 4, ""quote"": ""[16]   Spartan-6   1.91 k   174.4   1116.4   0.584""}"
+L0155,c7601dc4a-r25,power_uw,null,null,confirmed,
+L0156,c7601dc4a-r25,protection,null,null,confirmed,
+L0177,c7601dc4a-r25,tool,null,null,confirmed,
+L0178,c7601dc4a-r25,tool_version,null,null,confirmed,
+L0179,c7601dc4a-r25,speed_grade_reported,null,false,confirmed-filled,
+L0180,c7601dc4a-r25,constraints_reported,null,false,confirmed-filled,
+L0181,c7601dc4a-r25,result_stage,null,null,confirmed,
+L0182,c7601dc4a-r25,test_vectors_reported,null,false,confirmed-filled,
+L0183,c7601dc4a-r25,code_url,null,null,confirmed,
+L0725,c7601dc4a-r26,luts,2060,2060,confirmed-requoted,"{""page"": 4, ""quote"": ""[18]   Spartan-6   2.06 k   206.2   315.2   0.153""}"
+L0726,c77547d06-r01,freq_reported_mhz,0.1,0.1,confirmed-requoted,"{""page"": 44, ""quote"": ""(kHz)(GE)""}"
+L0739,c77547d06-r01,power_uw,37.09,37.09,confirmed,"{""page"": 44, ""quote"": ""37.09""}"
+L0740,c77547d06-r02,power_uw,2.18,2.18,confirmed,"{""page"": 44, ""quote"": ""2.18""}"
+L0741,c77547d06-r03,power_uw,2.34,2.34,confirmed,"{""page"": 44, ""quote"": ""2.34""}"
+L0742,c77547d06-r04,power_uw,2.5,2.5,confirmed,"{""page"": 44, ""quote"": ""2.50""}"
+L0743,c77547d06-r05,power_uw,1.14,1.14,confirmed,"{""page"": 44, ""quote"": ""1.14""}"
+L0744,c77547d06-r06,power_uw,0.43,0.43,confirmed,"{""page"": 44, ""quote"": ""0.43""}"
+L0745,c77547d06-r07,power_uw,0.49,0.49,confirmed,"{""page"": 44, ""quote"": ""0.49""}"
+L0746,c77547d06-r08,power_uw,0.56,0.56,confirmed,"{""page"": 44, ""quote"": ""0.56""}"
+L0747,c77547d06-r32,block_bits,null,64,corrected,
+L0748,c77547d06-r44,block_bits,null,64,corrected,
+L0749,c77547d06-r46,block_bits,null,64,corrected,
+L0750,c77547d06-r56,key_bits,null,128,corrected,
+L0158,c77772029-r01,tool,null,null,confirmed,
+L0159,c77772029-r01,tool_version,null,null,confirmed,
+L0160,c77772029-r01,speed_grade_reported,null,false,confirmed-filled,
+L0161,c77772029-r01,constraints_reported,null,false,confirmed-filled,
+L0162,c77772029-r01,result_stage,null,"""synthesis""",corrected,
+L0163,c77772029-r01,test_vectors_reported,null,false,confirmed-filled,
+L0164,c77772029-r01,code_url,null,null,confirmed,
+L0165,c77772029-r01,cipher,"""HIGHT""","""HIGHT""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Cryptography Array Processor of ECC, AES, ARIA, and HIGHT indicates high performance at 40Kbps, 1,085 Mbps, 746 Mbps and 175 Mbps respectively.""}"
+L0166,c77772029-r01,architecture,null,"""other""",corrected,
+L0167,c77772029-r01,datapath_bits,null,null,confirmed,
+L0168,c77772029-r01,platform,"""asic""","""asic""",confirmed,
+L0169,c77772029-r01,node_nm,null,180.0,corrected,
+L0171,c77772029-r01,fmax_mhz,null,null,confirmed,
+L0172,c77772029-r01,latency_cycles,null,null,confirmed,
+L0173,c77772029-r01,throughput_mbps,175,175.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Cryptography Array Processor of ECC, AES, ARIA, and HIGHT indicates high performance at 40Kbps, 1,085 Mbps, 746 Mbps and 175 Mbps respectively.""}"
+L0174,c77772029-r01,power_uw,null,null,confirmed,
+L0175,c77772029-r01,protection,null,"""none""",corrected,
+L0751,c7833409f-r06,key_bits,128,128,confirmed,"{""page"": 2, ""quote"": ""Key size: 128""}"
+L0752,c79baea87-r19,throughput_freq_mhz,100,100.0,confirmed-requoted,"{""page"": 17, ""quote"": ""The maximum target frequency was""}"
+L0753,c79baea87-r28,throughput_mbps,0.0251,0.0251,confirmed,"{""page"": 18, ""quote"": ""KATAN [4]   80   64   255   25.1   0.13   1,054   0.023814""}"
+L0754,c79baea87-r29,throughput_mbps,0.1882,0.1882,confirmed,"{""page"": 18, ""quote"": ""HIGHT [2]   128   64   34   188.2   0.25   3,048   0.061745""}"
+L0755,c79baea87-r30,throughput_mbps,0.2,0.2,confirmed,"{""page"": 18, ""quote"": ""PRESENT [3]   128   64   32   200.0   0.18   1,570   0.127389""}"
+L0756,c79baea87-r32,throughput_mbps,0.0034,0.0034,confirmed,"{""page"": 18, ""quote"": ""LED [6]   128   64   1,872   3.4   0.18   1,265   0.002688""}"
+L0757,c79ee85ce-r02,brams,null,0.0,corrected,
+,c7ae6e0a9-r01,row,true,false,rejected,
+L0759,c7ae6e0a9-r02,architecture,"""other""","""other""",confirmed-requoted,"{""page"": 10, ""quote"": ""the PRESENT and AES cipher algorithms are depicted in this section""}"
+L0760,c7cc8133f-r02,key_bits,80,80,confirmed,"{""page"": 4, ""quote"": ""serialized PRESENT-80 [BKL+ 07] block cipher implementation depicted in Figure 1.""}"
+L0761,c7f93c8fb-r01,area_ge,1230000,1230000.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""the total area is 1.23M equivalent gate (GE)""}"
+L0762,c840c7e20-r01,latency_cycles,40,40.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""The proposed design uses a 16-bit datapath to generate ciphertext in forty clock cycles.""}"
+L0185,c892fff5b-r01,tool,null,null,confirmed,
+L0186,c892fff5b-r01,tool_version,null,null,confirmed,
+L0187,c892fff5b-r01,speed_grade_reported,null,false,confirmed-filled,
+L0188,c892fff5b-r01,constraints_reported,null,false,confirmed-filled,
+L0189,c892fff5b-r01,result_stage,"""silicon""","""silicon""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Fabricated in 40-nm CMOS""}"
+L0190,c892fff5b-r01,test_vectors_reported,null,false,confirmed-filled,
+L0191,c892fff5b-r01,code_url,null,null,confirmed,
+L0193,c892fff5b-r01,architecture,null,null,confirmed,
+L0194,c892fff5b-r01,datapath_bits,null,null,confirmed,
+L0195,c892fff5b-r01,platform,"""asic""","""asic""",confirmed,
+L0196,c892fff5b-r01,node_nm,40,null,corrected,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Fabricated in 40-nm CMOS""}"
+L0198,c892fff5b-r01,fmax_mhz,null,null,confirmed,
+L0199,c892fff5b-r01,latency_cycles,null,null,confirmed,
+L0200,c892fff5b-r01,throughput_mbps,null,null,confirmed,
+L0201,c892fff5b-r01,power_uw,4800,null,corrected,"{""from"": ""abstract"", ""page"": null, ""quote"": ""The power consumption is 4.8 mW at 50 MHz from a 0.7 V supply.""}"
+L0202,c892fff5b-r01,protection,null,null,confirmed,
+L0203,c8d4724f7-r02,cipher,"""SIMON""","""SIMON""",confirmed,"{""page"": 4, ""quote"": ""SIMON Zynq-7000""}"
+L0204,c8d4724f7-r02,architecture,null,null,confirmed,
+L0205,c8d4724f7-r02,datapath_bits,null,null,confirmed,
+L0206,c8d4724f7-r02,platform,"""fpga""","""fpga""",confirmed,
+L0208,c8d4724f7-r02,luts,73,73,confirmed,"{""page"": 4, ""quote"": ""Area (LUT) 73 73 45""}"
+L0209,c8d4724f7-r02,fmax_mhz,null,null,confirmed,
+L0210,c8d4724f7-r02,latency_cycles,null,null,confirmed,
+L0211,c8d4724f7-r02,throughput_mbps,null,null,confirmed,
+L0213,c8d4724f7-r02,protection,null,null,confirmed,
+L0297,c8d4724f7-r02,tool,null,null,confirmed,
+L0298,c8d4724f7-r02,tool_version,null,null,confirmed,
+L0299,c8d4724f7-r02,speed_grade_reported,null,false,confirmed-filled,
+L0300,c8d4724f7-r02,constraints_reported,null,false,confirmed-filled,
+L0301,c8d4724f7-r02,result_stage,null,null,confirmed,
+L0302,c8d4724f7-r02,test_vectors_reported,null,false,confirmed-filled,
+L0303,c8d4724f7-r02,code_url,null,null,confirmed,
+L0214,c8d4724f7-r03,cipher,"""SIMON""","""SIMON""",confirmed,"{""page"": 4, ""quote"": ""SIMON Virtex-7""}"
+L0215,c8d4724f7-r03,architecture,null,null,confirmed,
+L0216,c8d4724f7-r03,datapath_bits,null,null,confirmed,
+L0217,c8d4724f7-r03,platform,"""fpga""","""fpga""",confirmed,
+L0219,c8d4724f7-r03,luts,73,73,confirmed,"{""page"": 4, ""quote"": ""Area (LUT) 73 73 45""}"
+L0220,c8d4724f7-r03,fmax_mhz,null,null,confirmed,
+L0221,c8d4724f7-r03,latency_cycles,null,null,confirmed,
+L0222,c8d4724f7-r03,throughput_mbps,null,null,confirmed,
+L0224,c8d4724f7-r03,protection,null,null,confirmed,
+L0297,c8d4724f7-r03,tool,null,null,confirmed,
+L0298,c8d4724f7-r03,tool_version,null,null,confirmed,
+L0299,c8d4724f7-r03,speed_grade_reported,null,false,confirmed-filled,
+L0300,c8d4724f7-r03,constraints_reported,null,false,confirmed-filled,
+L0301,c8d4724f7-r03,result_stage,null,null,confirmed,
+L0302,c8d4724f7-r03,test_vectors_reported,null,false,confirmed-filled,
+L0303,c8d4724f7-r03,code_url,null,null,confirmed,
+L0766,c8e70fc8f-r04,slices,null,null,confirmed,
+L0767,c8f4a3a9b-r04,latency_cycles,2,2.0,confirmed-requoted,"{""page"": 4, ""quote"": ""0.086""}"
+L0782,c960314a9-r01,power_uw,30000,30000.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""The power consumption is achieved 30mW.""}"
+L0783,c9669582b-r01,power_uw,30000,30000.0,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""It also consumes only 30mW""}"
+L0784,ca6415121-r09,block_bits,null,48,corrected,
+L0785,ca6415121-r40,block_bits,null,64,corrected,
+L0786,ca6415121-r45,block_bits,null,128,corrected,
+L0787,ca6415121-r58,node_nm,90,90.0,confirmed,"{""page"": 55, ""quote"": ""TSMC 90 nm cell library.""}"
+L0226,ca9550308-r01,tool,null,null,confirmed,
+L0227,ca9550308-r01,tool_version,null,null,confirmed,
+L0228,ca9550308-r01,speed_grade_reported,null,false,confirmed-filled,
+L0229,ca9550308-r01,constraints_reported,null,false,confirmed-filled,
+L0230,ca9550308-r01,result_stage,null,null,confirmed,
+L0231,ca9550308-r01,test_vectors_reported,null,false,confirmed-filled,
+L0232,ca9550308-r01,code_url,null,null,confirmed,
+,ca9550308-r01,row,true,false,rejected,
+L0791,cab2bceae-r01,throughput_freq_mhz,0.1,0.1,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""a throughput of 156Kbps at 100KHz""}"
+L0792,cab2bceae-r01,throughput_mbps,0.156,0.156,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""a throughput of 156Kbps at 100KHz""}"
+L0794,caecee175-r05,reference,"""c7112029f""","""Area-oriented comparison of lightweight block ciphers implemented in hardware for the activation mechanism in the anti-counterfeiting schemes""",reference-match,
+L0796,caecee175-r05,freq_reported_mhz,null,116.0,corrected,
+L0795,caecee175-r06,reference,"""c7112029f""","""Area-oriented comparison of lightweight block ciphers implemented in hardware for the activation mechanism in the anti-counterfeiting schemes""",reference-match,
+L0245,cb2eb43b9-r01,tool,null,null,confirmed,
+L0246,cb2eb43b9-r01,tool_version,null,null,confirmed,
+L0247,cb2eb43b9-r01,speed_grade_reported,null,false,confirmed-filled,
+L0248,cb2eb43b9-r01,constraints_reported,null,false,confirmed-filled,
+L0249,cb2eb43b9-r01,result_stage,"""post-place-and-route""","""post-place-and-route""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""up to the post-place and route level""}"
+L0250,cb2eb43b9-r01,test_vectors_reported,null,false,confirmed-filled,
+L0251,cb2eb43b9-r01,code_url,null,null,confirmed,
+L0253,cb2eb43b9-r01,architecture,null,"""round-based""",corrected,
+L0254,cb2eb43b9-r01,datapath_bits,null,null,confirmed,
+L0255,cb2eb43b9-r01,platform,"""fpga""","""fpga""",confirmed,
+L0259,cb2eb43b9-r01,latency_cycles,null,null,confirmed,
+L0260,cb2eb43b9-r01,throughput_mbps,null,null,confirmed,
+L0262,cb2eb43b9-r01,protection,null,"""none""",corrected,
+L0245,cb2eb43b9-r02,tool,null,null,confirmed,
+L0246,cb2eb43b9-r02,tool_version,null,null,confirmed,
+L0247,cb2eb43b9-r02,speed_grade_reported,null,false,confirmed-filled,
+L0248,cb2eb43b9-r02,constraints_reported,null,false,confirmed-filled,
+L0249,cb2eb43b9-r02,result_stage,"""post-place-and-route""","""post-place-and-route""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""up to the post-place and route level""}"
+L0250,cb2eb43b9-r02,test_vectors_reported,null,false,confirmed-filled,
+L0251,cb2eb43b9-r02,code_url,null,null,confirmed,
+L0264,cb2eb43b9-r02,architecture,null,"""round-based""",corrected,
+L0265,cb2eb43b9-r02,datapath_bits,null,null,confirmed,
+L0266,cb2eb43b9-r02,platform,"""fpga""","""fpga""",confirmed,
+L0270,cb2eb43b9-r02,latency_cycles,null,null,confirmed,
+L0271,cb2eb43b9-r02,throughput_mbps,null,null,confirmed,
+L0273,cb2eb43b9-r02,protection,null,"""none""",corrected,
+L0245,cb2eb43b9-r03,tool,null,null,confirmed,
+L0246,cb2eb43b9-r03,tool_version,null,null,confirmed,
+L0247,cb2eb43b9-r03,speed_grade_reported,null,false,confirmed-filled,
+L0248,cb2eb43b9-r03,constraints_reported,null,false,confirmed-filled,
+L0249,cb2eb43b9-r03,result_stage,"""post-place-and-route""","""post-place-and-route""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""up to the post-place and route level""}"
+L0250,cb2eb43b9-r03,test_vectors_reported,null,false,confirmed-filled,
+L0251,cb2eb43b9-r03,code_url,null,null,confirmed,
+L0275,cb2eb43b9-r03,architecture,null,"""round-based""",corrected,
+L0276,cb2eb43b9-r03,datapath_bits,null,null,confirmed,
+L0277,cb2eb43b9-r03,platform,"""fpga""","""fpga""",confirmed,
+L0281,cb2eb43b9-r03,latency_cycles,null,null,confirmed,
+L0282,cb2eb43b9-r03,throughput_mbps,null,null,confirmed,
+L0284,cb2eb43b9-r03,protection,null,"""none""",corrected,
+L0245,cb2eb43b9-r04,tool,null,null,confirmed,
+L0246,cb2eb43b9-r04,tool_version,null,null,confirmed,
+L0247,cb2eb43b9-r04,speed_grade_reported,null,false,confirmed-filled,
+L0248,cb2eb43b9-r04,constraints_reported,null,false,confirmed-filled,
+L0249,cb2eb43b9-r04,result_stage,"""post-place-and-route""","""post-place-and-route""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""up to the post-place and route level""}"
+L0250,cb2eb43b9-r04,test_vectors_reported,null,false,confirmed-filled,
+L0251,cb2eb43b9-r04,code_url,null,null,confirmed,
+L0286,cb2eb43b9-r04,architecture,null,"""round-based""",corrected,
+L0287,cb2eb43b9-r04,datapath_bits,null,null,confirmed,
+L0288,cb2eb43b9-r04,platform,"""fpga""","""fpga""",confirmed,
+L0292,cb2eb43b9-r04,latency_cycles,null,null,confirmed,
+L0293,cb2eb43b9-r04,throughput_mbps,null,null,confirmed,
+L0295,cb2eb43b9-r04,protection,null,"""none""",corrected,
+L0797,cb5b577b0-r11,reference,"""ce073a88a""","""Hardware architectures for PRESENT block cipher and their FPGA implementations""",reference-match,
+L0798,cb5b577b0-r12,reference,"""ce073a88a""","""Hardware architectures for PRESENT block cipher and their FPGA implementations""",reference-match,
+,cb97f778f-r01,row,true,false,rejected,
+L0305,cb9cbfd64-r01,tool,"""Genus""","""Cadence Genus""",corrected,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0306,cb9cbfd64-r01,tool_version,null,null,confirmed,
+L0307,cb9cbfd64-r01,speed_grade_reported,null,false,confirmed-filled,
+L0308,cb9cbfd64-r01,constraints_reported,null,true,corrected,
+L0309,cb9cbfd64-r01,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0310,cb9cbfd64-r01,test_vectors_reported,null,true,corrected,
+L0311,cb9cbfd64-r01,code_url,null,null,confirmed,
+,cb9cbfd64-r01,row,true,false,rejected,
+L0305,cb9cbfd64-r02,tool,"""Genus""","""Cadence Genus""",corrected,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0306,cb9cbfd64-r02,tool_version,null,null,confirmed,
+L0307,cb9cbfd64-r02,speed_grade_reported,null,false,confirmed-filled,
+L0308,cb9cbfd64-r02,constraints_reported,null,true,corrected,
+L0309,cb9cbfd64-r02,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0310,cb9cbfd64-r02,test_vectors_reported,null,true,corrected,
+L0311,cb9cbfd64-r02,code_url,null,null,confirmed,
+,cb9cbfd64-r02,row,true,false,rejected,
+L0305,cb9cbfd64-r03,tool,"""Genus""","""Cadence Genus""",corrected,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0306,cb9cbfd64-r03,tool_version,null,null,confirmed,
+L0307,cb9cbfd64-r03,speed_grade_reported,null,false,confirmed-filled,
+L0308,cb9cbfd64-r03,constraints_reported,null,true,corrected,
+L0309,cb9cbfd64-r03,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0310,cb9cbfd64-r03,test_vectors_reported,null,true,corrected,
+L0311,cb9cbfd64-r03,code_url,null,null,confirmed,
+,cb9cbfd64-r03,row,true,false,rejected,
+L0305,cb9cbfd64-r04,tool,"""Genus""","""Cadence Genus""",corrected,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0306,cb9cbfd64-r04,tool_version,null,null,confirmed,
+L0307,cb9cbfd64-r04,speed_grade_reported,null,false,confirmed-filled,
+L0308,cb9cbfd64-r04,constraints_reported,null,true,corrected,
+L0309,cb9cbfd64-r04,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 6, ""quote"": ""The architecture is synthesised in 90nm CMOS technology using a Genus synthesis solution by Cadence Design Systems, Inc.""}"
+L0310,cb9cbfd64-r04,test_vectors_reported,null,true,corrected,
+L0311,cb9cbfd64-r04,code_url,null,null,confirmed,
+,cb9cbfd64-r04,row,true,false,rejected,
+L0804,cc16fd1c4-r01,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0805,cc16fd1c4-r02,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0806,cc16fd1c4-r03,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0807,cc16fd1c4-r04,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0808,cc16fd1c4-r05,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0809,cc16fd1c4-r06,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0810,cc16fd1c4-r07,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0811,cc16fd1c4-r08,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0812,cc16fd1c4-r09,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0813,cc16fd1c4-r10,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0814,cc16fd1c4-r11,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+L0815,cc16fd1c4-r12,freq_reported_mhz,2800,2800.0,confirmed-requoted,"{""page"": 14, ""quote"": ""frequency is 2.8GHz""}"
+,cc1964059-r01,row,true,false,rejected,
+L0817,cc1964059-r02,node_nm,180,180.0,confirmed,"{""page"": 21, ""quote"": ""LED [12,27]   64   128   48   0.18   1265   1872   3.4   2.68   2.12   0.50""}"
+L0818,cc1964059-r04,node_nm,180,180.0,confirmed,"{""page"": 21, ""quote"": ""PRESENT [25]   64   128   31   0.18   1886   32   200   106.04   56.23   0.75""}"
+L0819,cc50ae34e-r01,throughput_mbps,0.00259,0.00259,confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""The system operates with a throughput of 2.59kbps""}"
+L0820,cc716eeff-r01,cipher,"""KLEIN""","""KLEIN""",confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Efficient Hardware Implementation of KLEIN Cipher""}"
+L0821,cc732fe9f-r01,power_uw,89000,89000.0,confirmed-requoted,"{""page"": 6, ""quote"": ""Proposed mCrypton   64   Spartan-III   302   646   375   1.7   89""}"
+L0822,cc732fe9f-r02,power_uw,165000,165000.0,confirmed-requoted,"{""page"": 6, ""quote"": ""[17]   64   Virtex- 4FF668   31.765   2032   956   2.126   165""}"
+L0823,cc7fc3b4b-r01,code_url,"""https://github.com/germancq/IPCores""","""https://github.com/germancq/IPCores""",confirmed-requoted,"{""page"": 11, ""quote"": ""[27] GitHub\u2014Germancq/IPCores. Accessed: Feb. 2021. [Online]. Available: https://github.com/germancq/IPCores""}"
+L0824,cca8c4e84-r05,reference,"""cc04677eb""","""Face-off between the CAESAR Lightweight Finalists: ACORN vs. Ascon""",reference-match,
+L0825,ccc185708-r18,rounds_per_cycle,null,1.0,corrected,
+L0826,ccdb8280d-r01,area_ge,41195,null,corrected,"{""from"": ""abstract"", ""page"": null, ""quote"": ""minimum area of 41.195\u2010kilogate equivalent""}"
+L0827,cce3c6e54-r01,key_bits,80,80,confirmed-requoted,"{""page"": 3, ""quote"": ""In this work we are concentrating on 80 bit key size.""}"
+L0828,cce3c6e54-r01,result_stage,"""synthesis""","[""synthesis""]",confirmed-requoted,"{""page"": 6, ""quote"": ""Genus (TM) Synthesis Solution 17.22-s017_1 were obtained as shown in Table 3""}"
+L0829,cce3c6e54-r01,tool,"""Cadence Genus""","""Genus (TM) Synthesis Solution; Cadence Innovus""",corrected,"{""page"": 6, ""quote"": ""Genus (TM) Synthesis Solution 17.22-s017_1 were obtained as shown in Table 3""}"
+L0830,cce3c6e54-r01,tool_version,"""17.22-s017_1""","""17.22-s017_1""",confirmed-requoted,"{""page"": 6, ""quote"": ""Genus (TM) Synthesis Solution 17.22-s017_1 were obtained as shown in Table 3""}"
+L0357,ccf7aa423-r01,tool,null,null,confirmed,
+L0358,ccf7aa423-r01,tool_version,null,null,confirmed,
+L0359,ccf7aa423-r01,speed_grade_reported,null,false,confirmed-filled,
+L0360,ccf7aa423-r01,constraints_reported,null,false,confirmed-filled,
+L0361,ccf7aa423-r01,result_stage,null,null,confirmed,
+L0362,ccf7aa423-r01,test_vectors_reported,null,false,confirmed-filled,
+L0363,ccf7aa423-r01,code_url,null,null,confirmed,
+L0364,ccf7aa423-r01,cipher,"""PRESENT""","""PRESENT""",confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Efficient Hardware Implementation of PRESENT Lightweight Cipher""}"
+L0365,ccf7aa423-r01,architecture,null,"""serialized""",corrected,
+L0366,ccf7aa423-r01,datapath_bits,null,null,confirmed,
+L0367,ccf7aa423-r01,platform,"""fpga""","""fpga""",confirmed,
+L0369,ccf7aa423-r01,slices,51,51,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""with the least S-box occupying 51 Slices in Virtex FPGA""}"
+L0370,ccf7aa423-r01,fmax_mhz,null,null,confirmed,
+L0371,ccf7aa423-r01,latency_cycles,null,null,confirmed,
+L0372,ccf7aa423-r01,throughput_mbps,null,null,confirmed,
+L0373,ccf7aa423-r01,power_uw,null,null,confirmed,
+L0374,ccf7aa423-r01,protection,null,"""none""",corrected,
+L0357,ccf7aa423-r02,tool,null,null,confirmed,
+L0358,ccf7aa423-r02,tool_version,null,null,confirmed,
+L0359,ccf7aa423-r02,speed_grade_reported,null,false,confirmed-filled,
+L0360,ccf7aa423-r02,constraints_reported,null,false,confirmed-filled,
+L0361,ccf7aa423-r02,result_stage,null,null,confirmed,
+L0362,ccf7aa423-r02,test_vectors_reported,null,false,confirmed-filled,
+L0363,ccf7aa423-r02,code_url,null,null,confirmed,
+L0375,ccf7aa423-r02,cipher,"""PRESENT""","""PRESENT""",confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""Efficient Hardware Implementation of PRESENT Lightweight Cipher""}"
+L0376,ccf7aa423-r02,architecture,null,"""serialized""",corrected,
+L0377,ccf7aa423-r02,datapath_bits,null,null,confirmed,
+L0378,ccf7aa423-r02,platform,"""asic""","""asic""",confirmed,
+L0379,ccf7aa423-r02,node_nm,null,null,confirmed,
+L0380,ccf7aa423-r02,area_ge,1098,1098.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""only 1098 GE area in ASIC""}"
+L0381,ccf7aa423-r02,fmax_mhz,null,null,confirmed,
+L0382,ccf7aa423-r02,latency_cycles,null,null,confirmed,
+L0383,ccf7aa423-r02,throughput_mbps,null,null,confirmed,
+L0384,ccf7aa423-r02,power_uw,null,null,confirmed,
+L0385,ccf7aa423-r02,protection,null,"""none""",corrected,
+L0831,cd3a7b1d3-r04,block_bits,64,64,confirmed,"{""page"": 2, ""quote"": ""block length of 64 bits with varying key size 128 or 80""}"
+L0896,cd463f081-r06,energy_per_bit_pj,null,null,confirmed,
+L0387,cd6bd22cb-r01,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r01,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r01,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r01,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r01,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r01,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r01,code_url,null,null,confirmed,
+L0394,cd6bd22cb-r01,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0395,cd6bd22cb-r01,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0396,cd6bd22cb-r01,datapath_bits,null,64,corrected,
+L0397,cd6bd22cb-r01,platform,"""asic""","""asic""",confirmed,
+L0398,cd6bd22cb-r01,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0399,cd6bd22cb-r01,area_ge,5005,5005.0,confirmed,"{""page"": 18, ""quote"": ""Unprotected   5005   89   5696   No Need""}"
+L0400,cd6bd22cb-r01,fmax_mhz,null,89.0,corrected,
+L0401,cd6bd22cb-r01,latency_cycles,null,1.0,corrected,
+L0402,cd6bd22cb-r01,throughput_mbps,5696,5696.0,confirmed,"{""page"": 18, ""quote"": ""Unprotected   5005   89   5696   No Need""}"
+L0403,cd6bd22cb-r01,power_uw,null,null,confirmed,
+L0404,cd6bd22cb-r01,protection,null,"""none""",corrected,
+L0387,cd6bd22cb-r02,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r02,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r02,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r02,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r02,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r02,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r02,code_url,null,null,confirmed,
+L0405,cd6bd22cb-r02,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0406,cd6bd22cb-r02,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0407,cd6bd22cb-r02,datapath_bits,null,64,corrected,
+L0408,cd6bd22cb-r02,platform,"""asic""","""asic""",confirmed,
+L0409,cd6bd22cb-r02,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0410,cd6bd22cb-r02,area_ge,20223,20223.0,confirmed,"{""page"": 18, ""quote"": ""round 1   20223   87.6   5606   Need, 192 bits""}"
+L0411,cd6bd22cb-r02,fmax_mhz,null,87.6,corrected,
+L0412,cd6bd22cb-r02,latency_cycles,null,null,confirmed,
+L0413,cd6bd22cb-r02,throughput_mbps,5606,5606.0,confirmed,"{""page"": 18, ""quote"": ""round 1   20223   87.6   5606   Need, 192 bits""}"
+L0414,cd6bd22cb-r02,power_uw,null,null,confirmed,
+L0415,cd6bd22cb-r02,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0387,cd6bd22cb-r03,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r03,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r03,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r03,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r03,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r03,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r03,code_url,null,null,confirmed,
+L0416,cd6bd22cb-r03,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0417,cd6bd22cb-r03,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0418,cd6bd22cb-r03,datapath_bits,null,64,corrected,
+L0419,cd6bd22cb-r03,platform,"""asic""","""asic""",confirmed,
+L0420,cd6bd22cb-r03,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0421,cd6bd22cb-r03,area_ge,28344,28344.0,confirmed,"{""page"": 18, ""quote"": ""round 2   28,344   87.6   2803.2   Need, 2 \u00d7 192 bits""}"
+L0422,cd6bd22cb-r03,fmax_mhz,null,87.6,corrected,
+L0423,cd6bd22cb-r03,latency_cycles,null,null,confirmed,
+L0424,cd6bd22cb-r03,throughput_mbps,2803.2,2803.2,confirmed,"{""page"": 18, ""quote"": ""round 2   28,344   87.6   2803.2   Need, 2 \u00d7 192 bits""}"
+L0425,cd6bd22cb-r03,power_uw,null,null,confirmed,
+L0426,cd6bd22cb-r03,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0387,cd6bd22cb-r04,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r04,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r04,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r04,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r04,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r04,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r04,code_url,null,null,confirmed,
+L0427,cd6bd22cb-r04,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0428,cd6bd22cb-r04,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0429,cd6bd22cb-r04,datapath_bits,null,64,corrected,
+L0430,cd6bd22cb-r04,platform,"""asic""","""asic""",confirmed,
+L0431,cd6bd22cb-r04,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0432,cd6bd22cb-r04,area_ge,40906,40906.0,confirmed,"{""page"": 18, ""quote"": ""round 3   40,906   100.8   2150.4   Need, 3 \u00d7 192 bits""}"
+L0433,cd6bd22cb-r04,fmax_mhz,null,100.8,corrected,
+L0434,cd6bd22cb-r04,latency_cycles,null,null,confirmed,
+L0435,cd6bd22cb-r04,throughput_mbps,2150.4,2150.4,confirmed,"{""page"": 18, ""quote"": ""round 3   40,906   100.8   2150.4   Need, 3 \u00d7 192 bits""}"
+L0436,cd6bd22cb-r04,power_uw,null,null,confirmed,
+L0437,cd6bd22cb-r04,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0387,cd6bd22cb-r05,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r05,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r05,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r05,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r05,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r05,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r05,code_url,null,null,confirmed,
+L0438,cd6bd22cb-r05,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0439,cd6bd22cb-r05,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0440,cd6bd22cb-r05,datapath_bits,null,64,corrected,
+L0441,cd6bd22cb-r05,platform,"""asic""","""asic""",confirmed,
+L0442,cd6bd22cb-r05,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0443,cd6bd22cb-r05,area_ge,49224,49224.0,confirmed,"{""page"": 18, ""quote"": ""round 4   49,224   101.1   1617.6   Need, 4 \u00d7 192 bits""}"
+L0444,cd6bd22cb-r05,fmax_mhz,null,101.1,corrected,
+L0445,cd6bd22cb-r05,latency_cycles,null,null,confirmed,
+L0446,cd6bd22cb-r05,throughput_mbps,1617.6,1617.6,confirmed,"{""page"": 18, ""quote"": ""round 4   49,224   101.1   1617.6   Need, 4 \u00d7 192 bits""}"
+L0447,cd6bd22cb-r05,power_uw,null,null,confirmed,
+L0448,cd6bd22cb-r05,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0387,cd6bd22cb-r06,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r06,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r06,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r06,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r06,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r06,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r06,code_url,null,null,confirmed,
+L0449,cd6bd22cb-r06,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0450,cd6bd22cb-r06,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0451,cd6bd22cb-r06,datapath_bits,null,64,corrected,
+L0452,cd6bd22cb-r06,platform,"""asic""","""asic""",confirmed,
+L0453,cd6bd22cb-r06,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0454,cd6bd22cb-r06,area_ge,9445,9445.0,confirmed,"{""page"": 18, ""quote"": ""round 1   9445   84.1   1794.1   No need""}"
+L0455,cd6bd22cb-r06,fmax_mhz,null,84.1,corrected,
+L0456,cd6bd22cb-r06,latency_cycles,null,null,confirmed,
+L0457,cd6bd22cb-r06,throughput_mbps,1794.1,1794.1,confirmed,"{""page"": 18, ""quote"": ""round 1   9445   84.1   1794.1   No need""}"
+L0458,cd6bd22cb-r06,power_uw,null,null,confirmed,
+L0459,cd6bd22cb-r06,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0387,cd6bd22cb-r07,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r07,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r07,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r07,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r07,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r07,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r07,code_url,null,null,confirmed,
+L0460,cd6bd22cb-r07,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0461,cd6bd22cb-r07,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0462,cd6bd22cb-r07,datapath_bits,null,64,corrected,
+L0463,cd6bd22cb-r07,platform,"""asic""","""asic""",confirmed,
+L0464,cd6bd22cb-r07,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0465,cd6bd22cb-r07,area_ge,13589,13589.0,confirmed,"{""page"": 18, ""quote"": ""round 2   13,589   100   1066.7   No need""}"
+L0466,cd6bd22cb-r07,fmax_mhz,null,100.0,corrected,
+L0467,cd6bd22cb-r07,latency_cycles,null,null,confirmed,
+L0468,cd6bd22cb-r07,throughput_mbps,1066.7,1066.7,confirmed,"{""page"": 18, ""quote"": ""round 2   13,589   100   1066.7   No need""}"
+L0469,cd6bd22cb-r07,power_uw,null,null,confirmed,
+L0470,cd6bd22cb-r07,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0387,cd6bd22cb-r08,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r08,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r08,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r08,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r08,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r08,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r08,code_url,null,null,confirmed,
+L0471,cd6bd22cb-r08,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0472,cd6bd22cb-r08,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0473,cd6bd22cb-r08,datapath_bits,null,64,corrected,
+L0474,cd6bd22cb-r08,platform,"""asic""","""asic""",confirmed,
+L0475,cd6bd22cb-r08,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0476,cd6bd22cb-r08,area_ge,16981,16981.0,confirmed,"{""page"": 18, ""quote"": ""round 3   16,981   101   718.2   No need""}"
+L0477,cd6bd22cb-r08,fmax_mhz,null,101.0,corrected,
+L0478,cd6bd22cb-r08,latency_cycles,null,null,confirmed,
+L0479,cd6bd22cb-r08,throughput_mbps,718.2,718.2,confirmed,"{""page"": 18, ""quote"": ""round 3   16,981   101   718.2   No need""}"
+L0480,cd6bd22cb-r08,power_uw,null,null,confirmed,
+L0481,cd6bd22cb-r08,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0387,cd6bd22cb-r09,tool,null,"""Design Compiler""",corrected,
+L0388,cd6bd22cb-r09,tool_version,null,"""vL-2016.03-SP1""",corrected,
+L0389,cd6bd22cb-r09,speed_grade_reported,null,false,confirmed-filled,
+L0390,cd6bd22cb-r09,constraints_reported,null,false,confirmed-filled,
+L0391,cd6bd22cb-r09,result_stage,"""synthesis""","""synthesis""",confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0392,cd6bd22cb-r09,test_vectors_reported,null,false,confirmed-filled,
+L0393,cd6bd22cb-r09,code_url,null,null,confirmed,
+L0482,cd6bd22cb-r09,cipher,"""PRINCE""","""PRINCE""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0483,cd6bd22cb-r09,architecture,"""unrolled""","""unrolled""",confirmed,"{""page"": 14, ""quote"": ""Figure 10. Five implementations of PRINCE in unrolled architecture.""}"
+L0484,cd6bd22cb-r09,datapath_bits,null,64,corrected,
+L0485,cd6bd22cb-r09,platform,"""asic""","""asic""",confirmed,
+L0486,cd6bd22cb-r09,node_nm,55,55.0,confirmed,"{""page"": 13, ""quote"": ""Technologies of synthesis   SMIC 55 nm""}"
+L0487,cd6bd22cb-r09,area_ge,20446,20446.0,confirmed,"{""page"": 18, ""quote"": ""round 4   20,446   101   538.7   No need""}"
+L0488,cd6bd22cb-r09,fmax_mhz,null,101.0,corrected,
+L0489,cd6bd22cb-r09,latency_cycles,null,null,confirmed,
+L0490,cd6bd22cb-r09,throughput_mbps,538.7,538.7,confirmed,"{""page"": 18, ""quote"": ""round 4   20,446   101   538.7   No need""}"
+L0491,cd6bd22cb-r09,power_uw,null,null,confirmed,
+L0492,cd6bd22cb-r09,protection,"""threshold""","""threshold""",confirmed,"{""page"": 17, ""quote"": ""We assessed the hardware overhead and performance of two types of TI schemes, as""}"
+L0494,cde213d30-r01,tool,null,null,confirmed,
+L0495,cde213d30-r01,tool_version,null,null,confirmed,
+L0496,cde213d30-r01,speed_grade_reported,null,true,corrected,
+L0497,cde213d30-r01,constraints_reported,null,false,confirmed-filled,
+L0498,cde213d30-r01,result_stage,null,null,confirmed,
+L0499,cde213d30-r01,test_vectors_reported,null,false,confirmed-filled,
+L0500,cde213d30-r01,code_url,null,null,confirmed,
+L0501,cde213d30-r01,cipher,"""KLEIN""","""KLEIN""",confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""High Throughput Architecture for KLEIN Block Cipher in FPGA""}"
+L0502,cde213d30-r01,architecture,null,null,confirmed,
+L0503,cde213d30-r01,datapath_bits,null,null,confirmed,
+L0504,cde213d30-r01,platform,"""fpga""","""fpga""",confirmed,
+L0507,cde213d30-r01,fmax_mhz,null,null,confirmed,
+L0508,cde213d30-r01,latency_cycles,null,null,confirmed,
+L0509,cde213d30-r01,throughput_mbps,2070.39,2070.39,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""parallel processing implementation achieves high throughput of 2070.39 and 1646.12 Mbps on xc5vlx50t-3ff1136""}"
+L0510,cde213d30-r01,power_uw,null,null,confirmed,
+L0511,cde213d30-r01,protection,null,"""none""",corrected,
+L0494,cde213d30-r02,tool,null,null,confirmed,
+L0495,cde213d30-r02,tool_version,null,null,confirmed,
+L0496,cde213d30-r02,speed_grade_reported,null,true,corrected,
+L0497,cde213d30-r02,constraints_reported,null,false,confirmed-filled,
+L0498,cde213d30-r02,result_stage,null,null,confirmed,
+L0499,cde213d30-r02,test_vectors_reported,null,false,confirmed-filled,
+L0500,cde213d30-r02,code_url,null,null,confirmed,
+L0512,cde213d30-r02,cipher,"""KLEIN""","""KLEIN""",confirmed-requoted,"{""from"": ""abstract"", ""page"": null, ""quote"": ""High Throughput Architecture for KLEIN Block Cipher in FPGA""}"
+L0513,cde213d30-r02,architecture,null,null,confirmed,
+L0514,cde213d30-r02,datapath_bits,null,null,confirmed,
+L0515,cde213d30-r02,platform,"""fpga""","""fpga""",confirmed,
+L0518,cde213d30-r02,fmax_mhz,null,null,confirmed,
+L0519,cde213d30-r02,latency_cycles,null,null,confirmed,
+L0520,cde213d30-r02,throughput_mbps,1646.12,1646.12,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""2070.39 and 1646.12 Mbps on xc5vlx50t-3ff1136 and xc4vlx25-12ff668 devices""}"
+L0521,cde213d30-r02,power_uw,null,null,confirmed,
+L0522,cde213d30-r02,protection,null,"""none""",corrected,
+L0901,cdf476361-r02,key_bits,128,128,confirmed,"{""page"": 1, ""quote"": ""design the 128-bit key length of CLEFIA hardware modules""}"
+L0902,ce00b7d22-r01,block_bits,32,32,confirmed,"{""page"": 4, ""quote"": ""KATAN 32   5   2844   673   3626   358.55   2.789   10.11   3.164""}"
+L0903,ce00b7d22-r14,block_bits,48,48,confirmed,"{""page"": 5, ""quote"": ""KATAN 48   0.6008   1.027   0.018   33.38   57.06""}"
+L0904,ce2dd8ed5-r03,architecture,"""round-based""","""round-based""",confirmed-requoted,"{""page"": 21, ""quote"": ""Design architecture of our round-based second-order Midori-64""}"
+L0905,ce2dd8ed5-r03,protection,"""masked""","""masked""",confirmed-requoted,"{""page"": 21, ""quote"": ""Design architecture of our round-based second-order Midori-64""}"
+L0906,ce2dd8ed5-r04,architecture,"""round-based""","""round-based""",confirmed-requoted,"{""page"": 21, ""quote"": ""Design architecture of our round-based second-order Midori-64""}"
+L0907,ce2dd8ed5-r04,protection,"""masked""","""masked""",confirmed-requoted,"{""page"": 21, ""quote"": ""Design architecture of our round-based second-order Midori-64""}"
+L0909,ceb2ba36c-r05,latency_cycles,null,1.0,corrected,
+L0910,ceb2ba36c-r06,latency_cycles,null,1.0,corrected,
+L0911,ceb2ba36c-r07,latency_cycles,null,1.0,corrected,
+L0913,ceb2ba36c-r20,node_nm,7,7.0,confirmed,"{""page"": 29, ""quote"": ""We use a FinFet 7 nm manufacturing process.""}"
+L0912,ceb2ba36c-r41,latency_cycles,null,1.0,corrected,
+L0914,cec1eaf46-r25,key_bits,192,192,confirmed,"{""page"": 56, ""quote"": ""Simon128/192""}"
+L0915,cec1eaf46-r67,key_bits,128,128,confirmed,"{""page"": 59, ""quote"": ""Simon64/128""}"
+L0916,cec1eaf46-r67,node_nm,90,90.0,confirmed,"{""page"": 55, ""quote"": ""TSMC 90 nm cell library""}"
+L0524,cec558efa-r01,tool,null,null,confirmed,
+L0525,cec558efa-r01,tool_version,null,null,confirmed,
+L0526,cec558efa-r01,speed_grade_reported,null,true,corrected,
+L0527,cec558efa-r01,constraints_reported,null,false,confirmed-filled,
+L0528,cec558efa-r01,result_stage,null,null,confirmed,
+L0529,cec558efa-r01,test_vectors_reported,null,false,confirmed-filled,
+L0530,cec558efa-r01,code_url,null,null,confirmed,
+L0531,cec558efa-r01,cipher,"""LBlock""","""LBlock""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""implementation of LBlock, a lightweight encryption algorithm is investigated in Altera DE1 FPGA board""}"
+L0532,cec558efa-r01,architecture,null,"""round-based""",corrected,
+L0533,cec558efa-r01,datapath_bits,null,null,confirmed,
+L0534,cec558efa-r01,platform,"""fpga""","""fpga""",confirmed,
+L0535,cec558efa-r01,device_or_node,"""EP2C20F484C7""","""Cyclone II EP2C20F484C7""",corrected,"{""from"": ""abstract"", ""page"": null, ""quote"": ""326 Logic Elements (LEs) in Cyclone II EP2C20F484C7 platform""}"
+L0535,cec558efa-r01,device_family,"""Cyclone II""","""Cyclone II EP2C20F484C7""",corrected,"{""from"": ""abstract"", ""page"": null, ""quote"": ""326 Logic Elements (LEs) in Cyclone II EP2C20F484C7 platform""}"
+L0536,cec558efa-r01,les,326,326,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""it requires 326 Logic Elements (LEs) in Cyclone II EP2C20F484C7 platform""}"
+L0537,cec558efa-r01,fmax_mhz,156.32,156.32,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""The maximum clock frequency was reported as 156.32 MHz""}"
+L0538,cec558efa-r01,latency_cycles,32,32.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""requires 32 clock cycles to encrypt 64-bit data""}"
+L0539,cec558efa-r01,throughput_mbps,312,312.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""the throughput is found as 312 Mbps""}"
+L0540,cec558efa-r01,power_uw,107620,107620.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""a corresponding power consumption of 107.62 mW""}"
+L0541,cec558efa-r01,protection,null,"""none""",corrected,
+L0543,cf287ad02-r01,tool,null,null,confirmed,
+L0544,cf287ad02-r01,tool_version,null,null,confirmed,
+L0545,cf287ad02-r01,speed_grade_reported,null,false,confirmed-filled,
+L0546,cf287ad02-r01,constraints_reported,null,false,confirmed-filled,
+L0547,cf287ad02-r01,result_stage,null,null,confirmed,
+L0548,cf287ad02-r01,test_vectors_reported,null,false,confirmed-filled,
+L0549,cf287ad02-r01,code_url,null,null,confirmed,
+L0550,cf287ad02-r01,cipher,"""ANU""","""ANU""",confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""This paper proposes an ultra lightweight cipher ANU.""}"
+L0551,cf287ad02-r01,architecture,null,null,confirmed,
+L0552,cf287ad02-r01,datapath_bits,null,null,confirmed,
+L0553,cf287ad02-r01,platform,"""asic""",null,corrected,
+L0554,cf287ad02-r01,node_nm,null,null,confirmed,
+L0555,cf287ad02-r01,area_ge,1015,1015.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""It needs only 1015 gate equivalents for 128 bit key length""}"
+L0556,cf287ad02-r01,fmax_mhz,null,null,confirmed,
+L0557,cf287ad02-r01,latency_cycles,null,null,confirmed,
+L0558,cf287ad02-r01,throughput_mbps,null,null,confirmed,
+L0559,cf287ad02-r01,power_uw,22000,22000.0,confirmed,"{""from"": ""abstract"", ""page"": null, ""quote"": ""It needs only 22 mW of dynamic power""}"
+L0560,cf287ad02-r01,protection,null,"""none""",corrected,
+L0917,cf6b8bb89-r02,latency_cycles,191,191.0,confirmed,"{""page"": 4, ""quote"": ""requires 191 clock cycles during encryption""}"
+L0918,cf6b8bb89-r02,throughput_mbps,128,128.0,confirmed,"{""page"": 4, ""quote"": ""has a throughput of 128 Mbps""}"
+L0919,cf740b4ec-r01,area_ge,1600,1600.0,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0920,cf740b4ec-r01,block_bits,64,64,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0921,cf740b4ec-r01,cipher,"""RECTANGLE""","""RECTANGLE""",confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0922,cf740b4ec-r01,datapath_bits,64,64,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0923,cf740b4ec-r01,energy_per_bit_pj,3.0,3.0,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0924,cf740b4ec-r01,freq_reported_mhz,10,10.0,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0925,cf740b4ec-r01,key_bits,80,80,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0926,cf740b4ec-r01,throughput_freq_mhz,10,10.0,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0927,cf740b4ec-r01,throughput_mbps,24.6,24.6,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   10   1600 24.6M bps   3.0""}"
+L0946,cf740b4ec-r02,throughput_mbps,0.246,0.246,confirmed,"{""page"": 9, ""quote"": ""RECTANGLE-128 128   64   26   0.13 2063.5   246""}"
+L0929,cf740b4ec-r03,block_bits,64,64,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   200   24512 12.8Gbps   0.32""}"
+L0930,cf740b4ec-r03,cipher,"""RECTANGLE""","""RECTANGLE""",confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   200   24512 12.8Gbps   0.32""}"
+L0934,cf740b4ec-r03,key_bits,80,80,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   64   200   24512 12.8Gbps   0.32""}"
+L0938,cf740b4ec-r04,block_bits,64,64,confirmed-requoted,"{""page"": 2, ""quote"": ""our serialized implementation could obtain a throughput of 14.0 Kbits/sec""}"
+L0939,cf740b4ec-r04,cipher,"""RECTANGLE""","""RECTANGLE""",confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   4   0.1   1111 14.0Kbps   32.05""}"
+L0943,cf740b4ec-r04,key_bits,80,80,confirmed-requoted,"{""page"": 9, ""quote"": ""RECTANGLE-80 0.13   4   0.1   1111 14.0Kbps   32.05""}"
+L0947,cf8f63fde-r03,block_bits,32,32,confirmed,"{""page"": 9, ""quote"": ""reduce the rate to match the 32-bit instruction size.""}"
+L0948,cfb5be329-r01,area_ge,820,820.0,confirmed,"{""page"": 6, ""quote"": ""SPECK-64/128 core (820 GE)""}"
+L0949,cfe92ca24-r04,luts,null,252,corrected,
+L0207,c8d4724f7-r02,device,null,null,ambiguous,
+L0212,c8d4724f7-r02,power_uw,null,null,ambiguous,
+L0218,c8d4724f7-r03,device,null,null,ambiguous,
+L0223,c8d4724f7-r03,power_uw,null,null,ambiguous,
+L0252,cb2eb43b9-r01,cipher,null,null,ambiguous,
+L0256,cb2eb43b9-r01,device,null,null,ambiguous,
+L0257,cb2eb43b9-r01,area,null,null,ambiguous,
+L0258,cb2eb43b9-r01,fmax_mhz,null,null,ambiguous,
+L0261,cb2eb43b9-r01,power_uw,null,null,ambiguous,
+L0263,cb2eb43b9-r02,cipher,null,null,ambiguous,
+L0267,cb2eb43b9-r02,device,null,null,ambiguous,
+L0268,cb2eb43b9-r02,area,null,null,ambiguous,
+L0269,cb2eb43b9-r02,fmax_mhz,null,null,ambiguous,
+L0272,cb2eb43b9-r02,power_uw,null,null,ambiguous,
+L0274,cb2eb43b9-r03,cipher,null,null,ambiguous,
+L0278,cb2eb43b9-r03,device,null,null,ambiguous,
+L0279,cb2eb43b9-r03,area,null,null,ambiguous,
+L0280,cb2eb43b9-r03,fmax_mhz,null,null,ambiguous,
+L0283,cb2eb43b9-r03,power_uw,null,null,ambiguous,
+L0285,cb2eb43b9-r04,cipher,null,null,ambiguous,
+L0289,cb2eb43b9-r04,device,null,null,ambiguous,
+L0290,cb2eb43b9-r04,area,null,null,ambiguous,
+L0291,cb2eb43b9-r04,fmax_mhz,null,null,ambiguous,
+L0294,cb2eb43b9-r04,power_uw,null,null,ambiguous,
+L0588,c1303da83-r01,freq_reported_mhz,null,null,ambiguous,
+L0590,c14f8d685-r11,area_ge,null,null,ambiguous,
+L0591,c14f8d685-r12,area_ge,null,null,ambiguous,
+L0592,c14f8d685-r16,area_ge,null,null,ambiguous,
+L0593,c14f8d685-r17,area_ge,null,null,ambiguous,
+L0594,c14f8d685-r18,area_ge,null,null,ambiguous,
+L0595,c14f8d685-r20,area_ge,null,null,ambiguous,
+L0596,c14f8d685-r21,area_ge,null,null,ambiguous,
+L0597,c14f8d685-r24,area_ge,null,null,ambiguous,
+L0598,c14f8d685-r25,area_ge,null,null,ambiguous,
+L0599,c14f8d685-r27,area_ge,null,null,ambiguous,
+L0600,c14f8d685-r28,area_ge,null,null,ambiguous,
+L0601,c14f8d685-r31,area_ge,null,null,ambiguous,
+L0602,c14f8d685-r32,area_ge,null,null,ambiguous,
+L0603,c14f8d685-r34,area_ge,null,null,ambiguous,
+L0604,c14f8d685-r35,area_ge,null,null,ambiguous,
+L0605,c14f8d685-r38,area_ge,null,null,ambiguous,
+L0606,c14f8d685-r39,area_ge,null,null,ambiguous,
+L0607,c14f8d685-r40,area_ge,null,null,ambiguous,
+L0608,c14f8d685-r41,area_ge,null,null,ambiguous,
+L0609,c14f8d685-r42,area_ge,null,null,ambiguous,
+L0610,c1af09d22-r17,device_or_node,null,null,ambiguous,
+L0611,c1af09d22-r18,device_or_node,null,null,ambiguous,
+L0612,c1af09d22-r26,device_or_node,null,null,ambiguous,
+L0613,c1af09d22-r27,device_or_node,null,null,ambiguous,
+L0614,c1af09d22-r28,device_or_node,null,null,ambiguous,
+L0618,c20988552-r03,area_ge,null,null,ambiguous,
+L0619,c20988552-r04,area_ge,null,null,ambiguous,
+L0620,c20988552-r05,area_ge,null,null,ambiguous,
+L0621,c20988552-r06,area_ge,null,null,ambiguous,
+L0625,c2920e17c-r01,freq_reported_mhz,null,null,ambiguous,
+L0626,c2920e17c-r01,power_freq_mhz,null,null,ambiguous,
+L0627,c2920e17c-r01,throughput_freq_mhz,null,null,ambiguous,
+L0636,c319f81cb-r02,slices,null,null,ambiguous,
+L0639,c3506c7c7-r10,area_ge,null,null,ambiguous,
+L0727,c77547d06-r31,area_ge,null,null,ambiguous,
+L0728,c77547d06-r34,area_ge,null,null,ambiguous,
+L0729,c77547d06-r40,area_ge,null,null,ambiguous,
+L0730,c77547d06-r43,area_ge,null,null,ambiguous,
+L0731,c77547d06-r46,area_ge,null,null,ambiguous,
+L0732,c77547d06-r47,area_ge,null,null,ambiguous,
+L0733,c77547d06-r48,area_ge,null,null,ambiguous,
+L0734,c77547d06-r49,area_ge,null,null,ambiguous,
+L0735,c77547d06-r50,area_ge,null,null,ambiguous,
+L0736,c77547d06-r52,area_ge,null,null,ambiguous,
+L0737,c77547d06-r53,area_ge,null,null,ambiguous,
+L0738,c77547d06-r54,area_ge,null,null,ambiguous,
+L0768,c8fc12ccc-r01,ffs,null,null,ambiguous,
+L0769,c8fc12ccc-r01,luts,null,null,ambiguous,
+L0770,c8fc12ccc-r02,ffs,null,null,ambiguous,
+L0771,c8fc12ccc-r02,luts,null,null,ambiguous,
+L0772,c8fc12ccc-r03,ffs,null,null,ambiguous,
+L0773,c8fc12ccc-r03,luts,null,null,ambiguous,
+L0774,c8fc12ccc-r04,ffs,null,null,ambiguous,
+L0775,c8fc12ccc-r04,luts,null,null,ambiguous,
+L0776,c8fc12ccc-r05,ffs,null,null,ambiguous,
+L0777,c8fc12ccc-r05,luts,null,null,ambiguous,
+L0778,c8fc12ccc-r06,ffs,null,null,ambiguous,
+L0779,c8fc12ccc-r06,luts,null,null,ambiguous,
+L0780,c95e35c52-r01,rounds_per_cycle,null,null,ambiguous,
+L0781,c95e35c52-r03,rounds_per_cycle,null,null,ambiguous,
+L0788,ca749af4a-r01,area_ge,null,null,ambiguous,
+L0789,ca749af4a-r03,area_ge,null,null,ambiguous,
+L0790,ca749af4a-r04,area_ge,null,null,ambiguous,
+L0793,cab42e7e2-r11,power_uw,null,null,ambiguous,
+L0800,cb9d1480e-r04,area_ge,null,null,ambiguous,
+L0801,cb9d1480e-r05,area_ge,null,null,ambiguous,
+L0802,cb9d1480e-r06,area_ge,null,null,ambiguous,
+L0803,cbc4f1949-r03,luts,null,null,ambiguous,
+L0832,cd463f081-r32,power_uw,null,null,ambiguous,
+L0833,cd463f081-r01,power_uw,null,null,ambiguous,
+L0834,cd463f081-r01,throughput_freq_mhz,null,null,ambiguous,
+L0835,cd463f081-r02,power_uw,null,null,ambiguous,
+L0836,cd463f081-r02,throughput_freq_mhz,null,null,ambiguous,
+L0837,cd463f081-r03,power_uw,null,null,ambiguous,
+L0838,cd463f081-r03,throughput_freq_mhz,null,null,ambiguous,
+L0839,cd463f081-r04,power_uw,null,null,ambiguous,
+L0840,cd463f081-r04,throughput_freq_mhz,null,null,ambiguous,
+L0841,cd463f081-r05,power_uw,null,null,ambiguous,
+L0842,cd463f081-r05,throughput_freq_mhz,null,null,ambiguous,
+L0843,cd463f081-r06,power_uw,null,null,ambiguous,
+L0844,cd463f081-r06,throughput_freq_mhz,null,null,ambiguous,
+L0845,cd463f081-r07,power_uw,null,null,ambiguous,
+L0846,cd463f081-r07,throughput_freq_mhz,null,null,ambiguous,
+L0847,cd463f081-r08,power_uw,null,null,ambiguous,
+L0848,cd463f081-r08,throughput_freq_mhz,null,null,ambiguous,
+L0849,cd463f081-r09,power_uw,null,null,ambiguous,
+L0850,cd463f081-r09,throughput_freq_mhz,null,null,ambiguous,
+L0851,cd463f081-r10,power_uw,null,null,ambiguous,
+L0852,cd463f081-r10,throughput_freq_mhz,null,null,ambiguous,
+L0853,cd463f081-r11,power_uw,null,null,ambiguous,
+L0854,cd463f081-r11,throughput_freq_mhz,null,null,ambiguous,
+L0855,cd463f081-r12,power_uw,null,null,ambiguous,
+L0856,cd463f081-r12,throughput_freq_mhz,null,null,ambiguous,
+L0857,cd463f081-r13,power_uw,null,null,ambiguous,
+L0858,cd463f081-r13,throughput_freq_mhz,null,null,ambiguous,
+L0859,cd463f081-r14,power_uw,null,null,ambiguous,
+L0860,cd463f081-r14,throughput_freq_mhz,null,null,ambiguous,
+L0861,cd463f081-r15,power_uw,null,null,ambiguous,
+L0862,cd463f081-r15,throughput_freq_mhz,null,null,ambiguous,
+L0863,cd463f081-r16,power_uw,null,null,ambiguous,
+L0864,cd463f081-r16,throughput_freq_mhz,null,null,ambiguous,
+L0865,cd463f081-r17,power_uw,null,null,ambiguous,
+L0866,cd463f081-r17,throughput_freq_mhz,null,null,ambiguous,
+L0867,cd463f081-r18,power_uw,null,null,ambiguous,
+L0868,cd463f081-r18,throughput_freq_mhz,null,null,ambiguous,
+L0869,cd463f081-r19,power_uw,null,null,ambiguous,
+L0870,cd463f081-r19,throughput_freq_mhz,null,null,ambiguous,
+L0871,cd463f081-r20,power_uw,null,null,ambiguous,
+L0872,cd463f081-r20,throughput_freq_mhz,null,null,ambiguous,
+L0873,cd463f081-r21,power_uw,null,null,ambiguous,
+L0874,cd463f081-r21,throughput_freq_mhz,null,null,ambiguous,
+L0875,cd463f081-r22,power_uw,null,null,ambiguous,
+L0876,cd463f081-r22,throughput_freq_mhz,null,null,ambiguous,
+L0877,cd463f081-r23,power_uw,null,null,ambiguous,
+L0878,cd463f081-r23,throughput_freq_mhz,null,null,ambiguous,
+L0879,cd463f081-r24,power_uw,null,null,ambiguous,
+L0880,cd463f081-r24,throughput_freq_mhz,null,null,ambiguous,
+L0881,cd463f081-r25,power_uw,null,null,ambiguous,
+L0882,cd463f081-r25,throughput_freq_mhz,null,null,ambiguous,
+L0883,cd463f081-r26,power_uw,null,null,ambiguous,
+L0884,cd463f081-r26,throughput_freq_mhz,null,null,ambiguous,
+L0885,cd463f081-r27,power_uw,null,null,ambiguous,
+L0886,cd463f081-r27,throughput_freq_mhz,null,null,ambiguous,
+L0887,cd463f081-r28,power_uw,null,null,ambiguous,
+L0888,cd463f081-r28,throughput_freq_mhz,null,null,ambiguous,
+L0889,cd463f081-r29,power_uw,null,null,ambiguous,
+L0890,cd463f081-r29,throughput_freq_mhz,null,null,ambiguous,
+L0891,cd463f081-r30,power_uw,null,null,ambiguous,
+L0892,cd463f081-r30,throughput_freq_mhz,null,null,ambiguous,
+L0893,cd463f081-r31,power_uw,null,null,ambiguous,
+L0894,cd463f081-r31,throughput_freq_mhz,null,null,ambiguous,
+L0895,cd463f081-r32,throughput_freq_mhz,null,null,ambiguous,
+L0897,cd73942e4-r03,area_ge,null,null,ambiguous,
+L0898,cd73942e4-r04,area_ge,null,null,ambiguous,
+L0899,cd75c570a-r12,node_nm,null,null,ambiguous,
+L0900,cd96b6b70-r02,power_uw,null,null,ambiguous,
+L0908,ceb2ba36c-r52,area_ge,null,null,ambiguous,
+L0928,cf740b4ec-r03,area_ge,null,null,ambiguous,
+L0931,cf740b4ec-r03,datapath_bits,null,null,ambiguous,
+L0932,cf740b4ec-r03,energy_per_bit_pj,null,null,ambiguous,
+L0933,cf740b4ec-r03,freq_reported_mhz,null,null,ambiguous,
+L0935,cf740b4ec-r03,throughput_freq_mhz,null,null,ambiguous,
+L0936,cf740b4ec-r03,throughput_mbps,null,null,ambiguous,
+L0937,cf740b4ec-r04,area_ge,null,null,ambiguous,
+L0940,cf740b4ec-r04,datapath_bits,null,null,ambiguous,
+L0941,cf740b4ec-r04,energy_per_bit_pj,null,null,ambiguous,
+L0942,cf740b4ec-r04,freq_reported_mhz,null,null,ambiguous,
+L0944,cf740b4ec-r04,throughput_freq_mhz,null,null,ambiguous,
+L0945,cf740b4ec-r04,throughput_mbps,null,null,ambiguous,
+L0958,,,null,null,ambiguous,
+L0959,,,null,null,ambiguous,
