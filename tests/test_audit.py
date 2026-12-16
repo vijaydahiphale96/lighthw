@@ -240,6 +240,10 @@ def test_blank_answers_restores_drawn_sheet(world):
 
 
 def test_apply_sets_vijays_values_and_logs(world):
+    for r in world["inputs"]["rows"]:   # the AI left these yes/no fields empty ("not reported")
+        for f in ("speed_grade_reported", "constraints_reported"):
+            r[f] = None
+            (r.get("provenance") or {}).pop(f, None)
     lines, key, plan = build(world)
     rows = world["inputs"]["rows"]
     ans = {}
@@ -292,6 +296,19 @@ def test_apply_sets_vijays_values_and_logs(world):
     assert audit.apply_problems(verified, sheet, key, [c for c in changes if c["action"] != "corrected"], 0.01)
     # rows.jsonl input is untouched
     assert next(r for r in rows if r["row_id"] == target_rid)["fmax_mhz"] == ai_fmax
+    # a yes/no field the AI left empty, answered "no": filled in, not a correction (scored as a match)
+    sg_rows = {c["row_id"] for c in changes if c["field"] == "speed_grade_reported"}
+    empty = [r["row_id"] for r in rows if r["row_id"] in sg_rows and r.get("speed_grade_reported") is None]
+    assert empty
+    for rid in empty:
+        assert by[rid]["speed_grade_reported"] is False
+        assert "speed_grade_reported" not in (by[rid].get("ai_value") or {})
+        assert by[rid]["provenance"]["speed_grade_reported"]["from"] == "audit"
+        assert [c["action"] for c in changes if c["row_id"] == rid and c["field"] == "speed_grade_reported"] \
+            == ["confirmed-filled"]
+    # "yes" where the AI left it empty is a real correction
+    assert any(c["action"] == "corrected" and c["field"] == "constraints_reported" and c["ai_value"] == "null"
+               for c in changes)
 
 
 def test_reference_line_scored_by_title_never_applied():

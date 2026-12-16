@@ -996,22 +996,28 @@ def apply(rows: list[dict], sheet: list[dict], key: dict, plan: dict, tol: float
             if f == "variant" and h is not None and new.get("primitive_type") != "ascon":
                 changes.append(_change(lid, rid, f, old, h, "not-applied: variant is for Ascon rows", prov_old))
                 continue
+            # A yes/no RQ3 field the AI left empty means "not reported" (edit V5; scored as no), so
+            # Vijay's "no" agrees with it: the value is filled in, never logged as a correction.
             same = (num_eq(old, h, tol) if f in checks.NUMERIC else
-                    (old == h if f in BOOLS else canon(str(old)) == canon(str(h)) if old is not None and h is not None
+                    (bool(old) == h if f in BOOLS else canon(str(old)) == canon(str(h)) if old is not None and h is not None
                      else old is None and h is None))
+            filled = same and f in BOOLS and old is None
             page, tl = loc[lid]
             m = re.search(r"line (\d+)", tl or "")
             audit_prov = {"from": "audit", "sheet_line": lid, "page": page if isinstance(page, int) else None,
                           "line": int(m.group(1)) if m else None}
-            if same and f not in failing:
+            if same and f not in failing and not filled:
                 changes.append(_change(lid, rid, f, old, h, "confirmed", prov_old))
                 continue
             if not same:
                 new[f] = h
                 ai_value[f] = old
                 corrected = True
+            elif filled:
+                new[f] = h
             new["provenance"][f] = audit_prov
-            changes.append(_change(lid, rid, f, old, h, "corrected" if not same else "confirmed-requoted", prov_old))
+            changes.append(_change(lid, rid, f, old, h, "corrected" if not same else
+                                   "confirmed-filled" if filled else "confirmed-requoted", prov_old))
         keep = [f for f in r["flags"] if not f.startswith(RECOMPUTED)]
         if rid in full:
             new["verified"] = True
