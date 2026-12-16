@@ -953,6 +953,9 @@ def apply(rows: list[dict], sheet: list[dict], key: dict, plan: dict, tol: float
           text_dir: Path = checks.TEXT, abstracts: Path = checks.ABSTRACTS) -> tuple[list[dict], list[dict]]:
     """(rows-verified, change log). Nothing in `rows` is changed in place."""
     cors, rejected, ambiguous = corrections(sheet, key, tol)
+    # Paper-level answers scored as a match: rows of that paper the AI left empty are filled in.
+    paper_matched = {(u["line"], u["field"]) for u in evaluate(sheet, key, tol)["units"]
+                     if u["key"]["kind"] == "paper" and u["match"]}
     loc = {lid: (k.get("page"), k.get("text_line")) for lid, k in key.items()}
     full = set(plan["random_rows"]) | set(plan["outlier_rows"])
     targeted_fields = defaultdict(set)
@@ -996,12 +999,14 @@ def apply(rows: list[dict], sheet: list[dict], key: dict, plan: dict, tol: float
             if f == "variant" and h is not None and new.get("primitive_type") != "ascon":
                 changes.append(_change(lid, rid, f, old, h, "not-applied: variant is for Ascon rows", prov_old))
                 continue
-            # A yes/no RQ3 field the AI left empty means "not reported" (edit V5; scored as no), so
-            # Vijay's "no" agrees with it: the value is filled in, never logged as a correction.
+            # Filled, not corrected: a yes/no RQ3 field the AI left empty means "not reported" (edit
+            # V5; scored as no), so Vijay's "no" agrees with it; and a paper-level answer scored as a
+            # match goes onto that paper's rows the AI left empty. Neither is logged as a correction.
             same = (num_eq(old, h, tol) if f in checks.NUMERIC else
                     (bool(old) == h if f in BOOLS else canon(str(old)) == canon(str(h)) if old is not None and h is not None
                      else old is None and h is None))
-            filled = same and f in BOOLS and old is None
+            filled = old is None and h is not None and ((f in BOOLS and same) or (lid, f) in paper_matched)
+            same = same or filled
             page, tl = loc[lid]
             m = re.search(r"line (\d+)", tl or "")
             audit_prov = {"from": "audit", "sheet_line": lid, "page": page if isinstance(page, int) else None,

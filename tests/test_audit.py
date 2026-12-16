@@ -244,6 +244,9 @@ def test_apply_sets_vijays_values_and_logs(world):
         for f in ("speed_grade_reported", "constraints_reported"):
             r[f] = None
             (r.get("provenance") or {}).pop(f, None)
+        if r["row_id"].endswith("-r01") and r["primitive_type"] != "ascon":   # stage given on r02 only
+            r["result_stage"] = None
+            (r.get("provenance") or {}).pop("result_stage", None)
     lines, key, plan = build(world)
     rows = world["inputs"]["rows"]
     ans = {}
@@ -306,6 +309,11 @@ def test_apply_sets_vijays_values_and_logs(world):
         assert by[rid]["provenance"]["speed_grade_reported"]["from"] == "audit"
         assert [c["action"] for c in changes if c["row_id"] == rid and c["field"] == "speed_grade_reported"] \
             == ["confirmed-filled"]
+    # the paper's stage agrees ("synthesis" on r02): filled onto r01, not a correction
+    r01 = [c for c in changes if c["field"] == "result_stage" and c["row_id"].endswith("-r01") and c["ai_value"] == "null"]
+    assert r01 and all(c["action"] == "confirmed-filled" for c in r01)
+    assert all(by[c["row_id"]]["result_stage"] == "synthesis" and "result_stage" not in (by[c["row_id"]].get("ai_value") or {})
+               for c in r01)
     # "yes" where the AI left it empty is a real correction
     assert any(c["action"] == "corrected" and c["field"] == "constraints_reported" and c["ai_value"] == "null"
                for c in changes)
