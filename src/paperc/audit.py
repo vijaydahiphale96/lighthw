@@ -707,12 +707,20 @@ def label(v) -> str:
 
 
 def c3_ticked(readme: Path = README) -> bool:
+    """C3's row in the README's "Gate checklist" section (the gates table earlier in the
+    README also has a C3 row, with no Approved column); its last cell starts with [x]."""
     if not readme.exists():
         return False
+    in_checklist = False
     for line in readme.read_text().splitlines():
-        cells = [c.strip() for c in line.split("|")]
-        if len(cells) > 2 and cells[1] == "C3":
-            return "[x]" in cells[-2].lower() or "[x]" in line.split("|")[-2].lower()
+        if line.startswith("#"):
+            in_checklist = "gate checklist" in line.lower()
+            continue
+        if not in_checklist:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 4 and cells[0] == "C3":
+            return cells[-1].lower().startswith("[x]")
     return False
 
 
@@ -727,6 +735,14 @@ def require_c3(readme: Path = README):
 
 def read_sheet(text: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(text)))
+
+
+def blank_answers(text: str) -> str:
+    """The sheet with its answer columns emptied, written as sheet_csv writes it."""
+    reader = read_sheet(text)
+    if not reader or list(reader[0].keys()) != SHEET_COLUMNS:
+        return text
+    return sheet_csv([{**l, **{c: "" for c in ANSWER_COLUMNS}} for l in reader])
 
 
 def evaluate(sheet: list[dict], key: dict, tol: float) -> dict:
@@ -1082,14 +1098,19 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "check":
         # AC-1: rebuild in memory and compare bytes (determinism); blind check. Counts only.
+        # Once Vijay has filled the sheet, its answer columns are blanked first: the check then
+        # proves the fixed columns are the drawn ones, unchanged. Counts only, no values printed.
         lines, key, _ = build(load_inputs(), cfg)
         again = sheet_csv(lines)
         on_disk = (AUDIT / "sheet.csv").read_text()
+        filled = sum(1 for l in read_sheet(on_disk) if (l.get("my_value") or "").strip())
+        blank = blank_answers(on_disk)
         key_disk = json.loads((AUDIT / "key.json").read_text())
-        same = again == on_disk and json.dumps(key, sort_keys=True) == json.dumps(key_disk, sort_keys=True)
-        probs = blind_problems(on_disk, key_disk, read_jsonl(ROWS))
+        same = again == blank and json.dumps(key, sort_keys=True) == json.dumps(key_disk, sort_keys=True)
+        probs = blind_problems(blank, key_disk, read_jsonl(ROWS))
         print(f"deterministic (same seed -> same sheet and key): {'yes' if same else 'NO'}")
         print(f"blind check: {len(probs)} problems in {len(key_disk)} lines")
+        print(f"answered lines (my_value not empty): {filled} of {len(key_disk)}")
         for p in probs[:20]:
             print("  " + p)
         return 0 if same and not probs else 1

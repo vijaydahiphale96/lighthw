@@ -209,7 +209,31 @@ def test_gate_c3(tmp_path):
     with pytest.raises(SystemExit):
         audit.require_c3(r)
     r.write_text("| C3 | Vijay has filled the sheet | scoring | [x] Jan 1 |\n")
+    assert not audit.c3_ticked(r)  # only the "Gate checklist" section counts
+    r.write_text("## 10. Gate checklist\n\n| C3 | Vijay has filled the sheet | scoring | [x] Jan 1 |\n")
     assert audit.c3_ticked(r)
+
+
+def test_gate_c3_two_tables(tmp_path):
+    # The real README has a gates table (no Approved column) before the checklist.
+    r = tmp_path / "README.md"
+    gates = "## 4. Gates\n\n| Gate | Opens when | Unlocks |\n|---|---|---|\n| C3 | filled | scoring |\n\n"
+    head = "## 10. Gate checklist\n\n| Gate | Opens when | Unlocks | Approved |\n|---|---|---|---|\n"
+    r.write_text(gates + head + "| C3 | filled | scoring | [ ] |\n| C4 | x | y | [x] |\n")
+    assert not audit.c3_ticked(r)
+    r.write_text(gates + head + "| C3 | filled | scoring | [x] Dec 15 (ticked at Vijay's request) |\n")
+    assert audit.c3_ticked(r)
+    r.write_text(gates + head + "| C3 | filled | scoring | [ ] [x] later |\n")
+    assert not audit.c3_ticked(r)
+
+
+def test_blank_answers_restores_drawn_sheet(world):
+    lines, key, plan = build(world)
+    blank = audit.sheet_csv(lines)
+    filled = audit.sheet_csv([{**l, "my_value": "NR", "minutes": "1", "note": "x, y"} for l in lines])
+    assert filled != blank
+    assert audit.blank_answers(filled) == blank
+    assert audit.blind_problems(audit.blank_answers(filled), key, world["inputs"]["rows"]) == []
 
 
 # ----------------------------------------------------------------------------- AC-3
