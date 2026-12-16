@@ -84,6 +84,7 @@ PAPER_LINES = [
     ("code_url", "Link to the HDL code (several: separate with `;`)"),
 ]
 COUNT_LINE = ("implementations", "How many in-scope implementations does this paper report? (a number)")
+FULL_PARTS = ("random", "outlier")   # rows checked in full
 ROW_EXISTS = ("row", "Does the paper report this implementation here? yes, or NOT-A-ROW")
 
 LABELS = {
@@ -767,7 +768,7 @@ def evaluate(sheet: list[dict], key: dict, tol: float) -> dict:
             continue
         if ans.upper() == "NOT-A-ROW" and k["kind"] == "row":
             res["not_a_row"].add(k["row_id"])
-            if k["field"] in ("row", "cipher"):
+            if k["field"] == "row" or (k["field"] == "cipher" and k["part"] not in FULL_PARTS):
                 res["units"].append({"line": lid, "key": k, "field": "row", "ai": True, "human": False,
                                      "match": False, **({"second": False} if k["field"] == "row" else {})})
             continue
@@ -787,6 +788,13 @@ def evaluate(sheet: list[dict], key: dict, tol: float) -> dict:
                          f"{len(bad)} unreadable (first: {bad[:5]})")
     # rows Vijay rejected: their other units are not scored
     res["units"] = [u for u in res["units"] if not (u["key"].get("row_id") in res["not_a_row"] and u["field"] != "row")]
+    # A row checked in full has no "row" line: one "row" unit each, on its cipher line, a match
+    # unless Vijay marked it NOT-A-ROW (the share of extracted rows that are real implementations).
+    for lid in sorted(key):
+        k = key[lid]
+        if k["kind"] == "row" and k["part"] in FULL_PARTS and k["field"] == "cipher":
+            real = k["row_id"] not in res["not_a_row"]
+            res["units"].append({"line": lid, "key": k, "field": "row", "ai": True, "human": real, "match": real})
     return res
 
 

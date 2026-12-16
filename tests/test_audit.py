@@ -314,6 +314,11 @@ def test_apply_sets_vijays_values_and_logs(world):
     assert r01 and all(c["action"] == "confirmed-filled" for c in r01)
     assert all(by[c["row_id"]]["result_stage"] == "synthesis" and "result_stage" not in (by[c["row_id"]].get("ai_value") or {})
                for c in r01)
+    # the share of fully checked rows that are real: one unit per row, NOT-A-ROW is the miss
+    sc = [x for x in audit.score(sheet, key, plan, 0.01)
+          if x["metric"] == "exact_match" and x["part"] == "random" and x["subset"] == "all" and x["field"] == "row"]
+    n = len(plan["random_rows"])
+    assert len(sc) == 1 and int(sc[0]["n"]) == n and int(sc[0]["k"]) == n - 1
     # "yes" where the AI left it empty is a real correction
     assert any(c["action"] == "corrected" and c["field"] == "constraints_reported" and c["ai_value"] == "null"
                for c in changes)
