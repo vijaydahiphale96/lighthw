@@ -1,0 +1,13 @@
+{
+ "commit": "20381a4b0a720a53555a6de0ab9bf33ae568f1e9",
+ "files": {
+  "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+  "rtl/ascon_core.sv": "4750a491d74d714a93cdf08ddff371c5f23c52b07ac1dce0e2f533e966870045",
+  "rtl/asconp.sv": "aeeac4c883d8eada59f4e4b1072726ae3861400840be69d1eca1e2500f4f7668",
+  "rtl/config.sv": "6bbc1f40125cd608ef6486badb9bb5143cec2b627da5092f9f391e5c15bc4ceb",
+  "rtl/functions.sv": "bc8f661183512f807065800d9ae875e175f44c2a983d0fb11a39480184a65f1e",
+  "rtl/register.sv": "519d611edabc5b00a0afb51fe9b46d1629c7554def9f7072a58e6b4b5c3e1397"
+ },
+ "licence": "CC0-1.0",
+ "url": "https://github.com/rprimas/ascon-verilog"
+}

@@ -421,10 +421,17 @@ resynth: dirs ensure-image
 	@mkdir -p resynth
 	docker run --rm $(TOOL_FLAGS) $(RESYNTH_RW) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python flow/resynth.py run designs/$(DESIGN) --out resynth/$(DESIGN)'
 
+# Designs run in parallel (JOBS at a time); each run is single-threaded with fixed seeds, so the
+# results do not depend on JOBS (AC-3).
+JOBS ?= 4
 resynth-all: dirs ensure-image
 	@mkdir -p resynth
-	@for d in $(DESIGN_IDS); do $(MAKE) --no-print-directory resynth DESIGN=$$d || exit 1; done
+	@$(MAKE) --no-print-directory -j$(JOBS) $(addprefix resynth-one-,$(DESIGN_IDS))
 	@$(MAKE) --no-print-directory resynth-rank
+
+resynth-one-%:
+	@$(MAKE) --no-print-directory resynth DESIGN=$* > build/resynth-$*.log 2>&1 || { tail -5 build/resynth-$*.log; exit 1; }
+	@tail -1 build/resynth-$*.log
 
 resynth-rank: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(RESYNTH_RW) $(IMAGE) python -m paperc.resynth_rank

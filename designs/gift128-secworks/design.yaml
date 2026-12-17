@@ -12,6 +12,7 @@ architecture: round-based
 datapath_bits: 128
 language: verilog
 sources: [src/gift_core.v]
+include: [src]
 top: gift_core
 clock: clk
 adapter: tb_adapter.v
@@ -24,4 +25,4 @@ repo:
   url: https://github.com/secworks/gift
   commit: 9a40b25231375694e687f9a0cfdf29007b7b0dff
   licence: BSD-2-Clause
-  files: [src/rtl/gift_core.v, LICENSE]
+  files: [src/rtl/gift_core.v, src/rtl/gift_round_functions.vh, LICENSE]

@@ -1,0 +1,28 @@
+id: ascon-rprimas-v3
+own: false
+kind: ascon
+primitive_type: ascon
+cipher: ascon
+variant: Ascon-AEAD128
+vectors: ascon-aead128
+rate_bits: 128
+key_bits: 128
+function: aead+hash+xof+cxof
+architecture: round-based
+datapath_bits: 32
+rounds_per_cycle: 4
+lwc_api_compliant: false
+language: systemverilog
+sources: [src/config.sv, src/functions.sv, src/register.sv, src/asconp.sv, src/ascon_core.sv]
+defines: [V3]
+top: ascon_core
+clock: clk
+adapter: tb_adapter.v
+paper_id: null
+published_row_ids: []
+repo:
+  url: https://github.com/rprimas/ascon-verilog
+  commit: 20381a4b0a720a53555a6de0ab9bf33ae568f1e9
+  licence: CC0-1.0
+  files: [rtl/config.sv, rtl/functions.sv, rtl/register.sv, rtl/asconp.sv, rtl/ascon_core.sv, LICENSE]
+note: "variant v3 of the repository (32-bit bus, 4 rounds per cycle), chosen with the define V3; the adapter runs Ascon-AEAD128 encryption only"

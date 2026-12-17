@@ -32,7 +32,8 @@ LIBERTY = os.environ.get("FLOW_LIBERTY", "/opt/paperc/lib/nangate45/NangateOpenC
 NAND2 = "NAND2_X1"
 TARGETS = ("asic-nangate45", "ecp5-25f-ooc", "xc7-synth", "xc6s-synth")
 SEEDS = (1, 2, 3, 4, 5)
-ECP5_FREQ_MHZ = 200          # pinned nextpnr timing target, the same for every design (FR-2)
+ECP5_FREQ_MHZ = 200          # pinned nextpnr timing target, the same for every design (FR-2); the
+                             # achieved Fmax is reported whether or not the target is met
 STABLE_CYCLES = 8            # edit R12
 ABC_SCRIPT = "+strash;dch,-f;map,-B,0.9;topo;stime,-p"
 
@@ -229,7 +230,8 @@ def run_ecp5(read_cmd: str, top: str, work: Path) -> dict:
     for seed in SEEDS:
         rep = t / f"report-{seed}.json"
         q = sh(["nextpnr-ecp5", "--25k", "--package", "CABGA256", "--out-of-context", "--json", "synth.json",
-                "--seed", str(seed), "--threads", "1", "--freq", str(ECP5_FREQ_MHZ), "--report", rep.name,
+                "--seed", str(seed), "--threads", "1", "--freq", str(ECP5_FREQ_MHZ), "--timing-allow-fail",
+                "--report", rep.name,
                 "-q", "--log", f"nextpnr-{seed}.log"], t)
         if q.returncode != 0 or not rep.exists():
             text = q.stderr + q.stdout + ((t / f"nextpnr-{seed}.log").read_text() if (t / f"nextpnr-{seed}.log").exists() else "")
