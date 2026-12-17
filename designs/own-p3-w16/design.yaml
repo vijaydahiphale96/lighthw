@@ -1,0 +1,32 @@
+# PRD-06 FR-8 (edit R9): Vijay's own design, copied byte for byte from his files.
+id: own-p3-w16
+own: true
+kind: block
+primitive_type: block-cipher
+cipher: rectangle
+variant: RECTANGLE-128
+vectors: rectangle-128
+block_bits: 64
+key_bits: 128
+function: enc
+architecture: serialized
+datapath_bits: 16
+language: verilog
+sources: [src/rectangle_w16.v]
+top: ANU_V3_TOP
+clock: clk
+adapter: tb_adapter.v
+# start drives the design's synchronous reset: edge 0 resets, edge 1 loads the inputs.
+load_edge: 1
+has_done: false
+expected_latency: 150   # read from the design's FSM (edit R12 checks it against simulation)
+max_cycles: 300
+paper: P3
+paper_id: c545f27e8
+doi: 10.1007/s11042-019-7587-3
+published_row_ids: []   # edit R10: the paper has no rows in extract/rows-verified.jsonl
+licence: own work of the paper's authors (release decided in PRD-10)
+origin:
+  original_path: "designs/Rectangle/16-bit/Rectangle 16.v"
+  sha256: 81222250c975a3cf6e1c623a32257c597c76c57d55f7199602c5697356fd3ca1
+  copied: 2026-12-16

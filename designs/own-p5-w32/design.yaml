@@ -1,0 +1,32 @@
+# PRD-06 FR-8 (edit R9): Vijay's own design, copied byte for byte from his files.
+id: own-p5-w32
+own: true
+kind: block
+primitive_type: block-cipher
+cipher: anu
+variant: ANU-128
+vectors: anu-128
+block_bits: 64
+key_bits: 128
+function: enc
+architecture: round-based
+datapath_bits: 32
+language: verilog
+sources: [src/anu_w32.v]
+top: ANU_V3_TOP
+clock: clk
+adapter: tb_adapter.v
+# start drives the design's synchronous reset: edge 0 resets, edge 1 loads the inputs.
+load_edge: 1
+has_done: false
+expected_latency: 25   # read from the design's FSM (edit R12 checks it against simulation)
+max_cycles: 100
+paper: P5
+paper_id: ccea79543
+doi: 10.1631/fitee.1800681
+published_row_ids: []   # edit R10: the paper has no rows in extract/rows-verified.jsonl
+licence: own work of the paper's authors (release decided in PRD-10)
+origin:
+  original_path: "designs/ANU All FPGA Codes/32-bit/ANU_Final_V3_Final__Verilog Final best/ANU_V3_TOP.v"
+  sha256: dc9509aaa02972b1f87b4528b25eb9c260b61155107f48009550fe2742393bb0
+  copied: 2026-12-16

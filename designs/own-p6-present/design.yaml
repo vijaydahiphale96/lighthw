@@ -1,0 +1,32 @@
+# PRD-06 FR-8 (edit R9): Vijay's own design, copied byte for byte from his files.
+id: own-p6-present
+own: true
+kind: block
+primitive_type: block-cipher
+cipher: present
+variant: PRESENT-128
+vectors: present-128
+block_bits: 64
+key_bits: 128
+function: enc
+architecture: round-based
+datapath_bits: 64
+language: verilog
+sources: [src/present128.v]
+top: present
+clock: clk
+adapter: tb_adapter.v
+# start drives the design's synchronous reset: edge 0 resets, edge 1 loads the inputs.
+load_edge: 1
+has_done: false
+expected_latency: 32   # read from the design's FSM (edit R12 checks it against simulation)
+max_cycles: 100
+paper: P6
+paper_id: c40783041
+doi: 10.1016/j.csa.2024.100055
+published_row_ids: []   # edit R10: the paper has no rows in extract/rows-verified.jsonl
+licence: own work of the paper's authors (release decided in PRD-10)
+origin:
+  original_path: "designs/Pride and Present/PRESENT 64-bit V1/PRESENT.v"
+  sha256: eba6e7dee4c8bfaf7a2e090f9538a91d4a189c1ff255c95de30568fd07e7e0a4
+  copied: 2026-12-16
