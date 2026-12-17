@@ -57,7 +57,7 @@ def sha256(path: Path) -> str:
 
 def load_design(ddir: Path) -> dict:
     d = yaml.safe_load((ddir / "design.yaml").read_text())
-    d["_dir"] = ddir
+    d["_dir"] = ddir.resolve()
     for k in ("id", "kind", "cipher", "top", "sources", "language"):
         if k not in d:
             raise FlowError(f"design.yaml lacks {k}")
@@ -103,9 +103,23 @@ def prepare_sources(d: dict, work: Path) -> tuple[list[Path], str]:
         if p.returncode != 0 or not net.exists():
             raise FlowError("ghdl-conversion: " + (p.stderr or p.stdout)[-800:])
         return [net], f"read_verilog {net}"
+    inc = " ".join(f"-I{ddir / i}" for i in d.get("include", []))
+    chp = ""
+    if d.get("parameters"):
+        chp = "; chparam " + " ".join(f"-set {k} {v}" for k, v in d["parameters"].items()) + f" {d['top']}"
+    sv = "-sv " if lang == "systemverilog" else ""
+    defs = " ".join(f"-D{x}" for x in d.get("defines", []))
+    read = f"read_verilog {sv}{defs} {inc} " + " ".join(str(s) for s in srcs) + chp
     if lang == "systemverilog":
-        return srcs, "read_verilog -sv " + " ".join(str(s) for s in srcs)
-    return srcs, "read_verilog " + " ".join(str(s) for s in srcs)
+        # Like VHDL (FR-1.1): Icarus does not read every SystemVerilog construct, so Yosys
+        # elaborates the design and writes a Verilog netlist that both simulation and synthesis use.
+        net = work / "sv_netlist.v"
+        p = sh(["yosys", "-q", "-l", str(work / "sv.log"), "-p",
+                f"{read}; hierarchy -top {d['top']}; proc; flatten; opt_clean; write_verilog -noattr {net}"], work)
+        if p.returncode != 0 or not net.exists():
+            raise FlowError("sv-conversion: " + (p.stderr or p.stdout)[-800:])
+        return [net], f"read_verilog {net}"
+    return srcs, read
 
 
 # --------------------------------------------------------------------------- simulation
@@ -126,7 +140,9 @@ def simulate(d: dict, vectors: list[dict], work: Path, hdl: list[Path]) -> dict:
     else:
         raise FlowError(f"unknown kind {kind}")
     gen = "-g2012" if d["language"] == "systemverilog" or d.get("tb_sv") else "-g2012"
-    p = sh(["iverilog", gen, "-o", "sim.vvp", "-s", "tb", "-I", str(ddir)] + [str(x) for x in tb + hdl], work,
+    incs = sum((["-I", str(ddir / i)] for i in d.get("include", [])), ["-I", str(ddir)])
+    incs += [f"-D{x}" for x in d.get("defines", [])]
+    p = sh(["iverilog", gen, "-o", "sim.vvp", "-s", "tb"] + incs + [str(x) for x in tb + hdl], work,
            work / "iverilog.log")
     if p.returncode != 0:
         return {"pass": False, "reason": "compile: " + (p.stderr or p.stdout)[-600:]}
@@ -296,7 +312,14 @@ def run(ddir: Path, out: Path, targets=TARGETS, vectors_dir: Path | None = None)
             report["targets"] = {}
             _write(out, report)
             return report
-        vecs = load_vectors(d, vectors_dir)
+        try:
+            vecs = load_vectors(d, vectors_dir)
+        except FileNotFoundError:
+            report["sim"] = {"pass": False, "reason": f"no official vectors for {d['vectors']} (FR-4, edit R5)"}
+            report["status"] = "left-out"
+            report["targets"] = {}
+            _write(out, report)
+            return report
         sim = simulate(d, vecs, work, hdl)
         report["sim"] = sim
         report["targets"] = {}
@@ -308,6 +331,11 @@ def run(ddir: Path, out: Path, targets=TARGETS, vectors_dir: Path | None = None)
         sread, stop, wnote = synth_top(d, read_cmd, work)
         report["synth_top"] = stop
         report["regwrap_note"] = wnote
+        if stop == "regwrap_top" and sim.get("latency_cycles") is not None and d["kind"] == "block":
+            # The input and output register stages are one block apart: the core's measured
+            # latency plus one cycle is what the synthesized circuit needs per block.
+            sim["core_latency_cycles"] = sim["latency_cycles"]
+            sim["latency_cycles"] = sim["latency_cycles"] + 1
         for tgt in targets:
             if tgt == "asic-nangate45":
                 r = run_asic(sread, stop, work)

@@ -1,0 +1,12 @@
+{
+ "commit": "d4826c0c7892d28a27572a71a61256b5edeb25b1",
+ "files": {
+  "LICENSE": "8af29602ecc21259ebe0997dc56d2e934c2f7e5ce4a641021e5c323f766c12f1",
+  "key_expansion.v": "f5c2ed1fabaeb2f81aaa9f3243624084200f4c64e71605b05fd93549a6fbd3c3",
+  "round.v": "347408aae27a45422f05e5c898737bfc247e4f9ecec928ae9087b702615300da",
+  "simon.v": "70e4b59f611db985cda24e491d6c19373b9b9cabbe83257cfea16a041e9fd7ce",
+  "utility.vh": "75dc91fe5638125d73ecc9b9fa21a61ff926f84f7a7921a8d788bead2c2b5a04"
+ },
+ "licence": "MIT",
+ "url": "https://github.com/HEADS-UNCC/SimonCipherVerilog"
+}

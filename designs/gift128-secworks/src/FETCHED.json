@@ -1,0 +1,9 @@
+{
+ "commit": "9a40b25231375694e687f9a0cfdf29007b7b0dff",
+ "files": {
+  "LICENSE": "62738b87027e75f39c4ce44533a581ed88de24d70fbddf50ef8c8112ca5193f6",
+  "src/rtl/gift_core.v": "83806bff175358c390eb3fb55fea1c731860890a5b066c6cad9bd6b66f4393b8"
+ },
+ "licence": "BSD-2-Clause",
+ "url": "https://github.com/secworks/gift"
+}

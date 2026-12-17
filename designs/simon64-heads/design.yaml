@@ -1,0 +1,30 @@
+id: simon64-heads
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: simon
+variant: SIMON64/128
+vectors: simon-64-128
+block_bits: 64
+key_bits: 128
+function: enc
+architecture: round-based
+datapath_bits: 64
+language: verilog
+sources: [src/simon.v, src/round.v, src/key_expansion.v]
+include: [src]
+top: simon
+parameters: {n: 32, m: 4}
+clock: clk
+adapter: tb_adapter.v
+load_edge: 1
+has_done: true
+max_cycles: 80
+paper_id: null
+published_row_ids: []
+repo:
+  url: https://github.com/HEADS-UNCC/SimonCipherVerilog
+  commit: d4826c0c7892d28a27572a71a61256b5edeb25b1
+  licence: MIT
+  files: [simon.v, round.v, key_expansion.v, utility.vh, LICENSE]
+note: "parameters n = 32, m = 4 select SIMON64/128 (the repository default is SIMON32/64)"

@@ -1,0 +1,28 @@
+id: present80-saiedhk
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: present
+variant: PRESENT-80
+vectors: present-80
+block_bits: 64
+key_bits: 80
+function: enc
+architecture: round-based
+datapath_bits: 64
+language: verilog
+sources: [src/present_encrypt.v, src/present_encrypt_sbox.v, src/present_encrypt_pbox.v]
+top: PRESENT_ENCRYPT
+clock: clk
+adapter: tb_adapter.v
+load_edge: 0
+has_done: true
+max_cycles: 80
+paper_id: null
+published_row_ids: []
+repo:
+  url: https://github.com/saiedhk/PresentCryptoEngine
+  commit: a6676633a04e48719d67fc625fe8fc28888388bd
+  licence: MIT
+  files: [present_encrypt.v, present_encrypt_sbox.v, present_encrypt_pbox.v, LICENSE]
+note: "the core has no done output; the adapter takes done from the core's own round counter (round == 0), as its own testbench does"

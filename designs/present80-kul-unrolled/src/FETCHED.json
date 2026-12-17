@@ -1,0 +1,14 @@
+{
+ "commit": "4a10a75c6b1a4aeda636d18a880e59db7162ad78",
+ "files": {
+  "LICENSE": "a429e3dad22e4ce0ef0b00b12ee95a972cd943a2e888f93fffbd9334dc4b1b64",
+  "present_6480_unrolled/constants.vhd": "0cdf92a0a6cc650b1d96865d154b45ba9ce15a14215edfec9b3c8a42ab6e86e1",
+  "present_6480_unrolled/present.vhd": "ad0cad578a20026e2323af40976736cb03d6af5740983fb8ff91cd33e92e516f",
+  "present_6480_unrolled/present_enc.vhd": "694757ac162201822b66f49f6b8b8174f76d953553674834e3611c17b5b509bc",
+  "present_6480_unrolled/present_key.vhd": "6bb207a14567fb6f30f4e11979cdee9458c778dcddfe9ab540aa516bcd1c585b",
+  "present_6480_unrolled/present_p.vhd": "6296d867d965abd68fbcde44e7a64c63ce97502205601c2989d3d243b5fda603",
+  "present_6480_unrolled/present_sbox.vhd": "ae11170d66900270002a59ba128636dbe9dcb952752c524eec58e916d4d1ab45"
+ },
+ "licence": "MIT",
+ "url": "https://github.com/KULeuven-COSIC/UnrolledBlockCiphers"
+}

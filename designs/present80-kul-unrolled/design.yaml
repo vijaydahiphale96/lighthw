@@ -1,0 +1,29 @@
+id: present80-kul-unrolled
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: present
+variant: PRESENT-80
+vectors: present-80
+block_bits: 64
+key_bits: 80
+function: enc
+architecture: unrolled
+datapath_bits: 64
+language: vhdl
+vhdl_std: "08"
+sources: [src/constants.vhd, src/present_sbox.vhd, src/present_p.vhd, src/present_key.vhd, src/present_enc.vhd, src/present.vhd]
+top: present
+clock: clk
+adapter: tb_adapter.v
+load_edge: 0
+has_done: false
+max_cycles: 12
+paper_id: null
+published_row_ids: []
+repo:
+  url: https://github.com/KULeuven-COSIC/UnrolledBlockCiphers
+  commit: 4a10a75c6b1a4aeda636d18a880e59db7162ad78
+  licence: MIT
+  files: [present_6480_unrolled/constants.vhd, present_6480_unrolled/present_sbox.vhd, present_6480_unrolled/present_p.vhd, present_6480_unrolled/present_key.vhd, present_6480_unrolled/present_enc.vhd, present_6480_unrolled/present.vhd, LICENSE]
+note: "fully combinational (single-cycle) core; synthesized inside flow/shell/regwrap.v (FR-1.3)"

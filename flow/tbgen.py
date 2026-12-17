@@ -62,12 +62,12 @@ endmodule
 
 
 def ascon_vectors_hex(vectors: list[dict], d: dict) -> str:
-    """One line per KAT for the Ascon adapter: key nonce adlen ad msglen msg (hex fields),
-    padded to fixed widths so $readmemh/$fscanf can read them."""
+    """One line per vector for an Ascon adapter: key nonce adlen ad msglen msg long, all hex.
+    An empty field is written as 0 with length 0; `long` is 16 or 32 for the edit R6 messages."""
     out = []
     for v in vectors:
         out.append(" ".join([v["key"], v["nonce"], f"{len(v['ad']) // 2:x}", v["ad"] or "0",
-                             f"{len(v['pt']) // 2:x}", v["pt"] or "0"]))
+                             f"{len(v['pt']) // 2:x}", v["pt"] or "0", f"{v.get('long', 0):x}"]))
     return "\n".join(out) + "\n"
 
 

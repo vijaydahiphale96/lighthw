@@ -78,4 +78,4 @@ def load_vectors(d: dict, vdir: Path | None = None) -> list[dict]:
         pt = "".join(f"{rng.getrandbits(8):02x}" for _ in range(ptl))
         out.append({"count": f"r{i}", "key": k, "nonce": n, "ad": ad, "pt": pt,
                     "ct": ref.aead_encrypt_hex(vf["variant"], k, n, ad, pt), "source": "random"})
-    return out
+    return out + ref.long_vectors(vf["variant"], rng)

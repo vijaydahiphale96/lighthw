@@ -1,0 +1,25 @@
+{
+ "kind": "ascon",
+ "cipher": "ascon",
+ "variant": "Ascon-AEAD128",
+ "ref": "ascon",
+ "kat_file": "ascon-aead128-LWC_AEAD_KAT_128_128.txt",
+ "sources": [
+  {
+   "what": "Ascon-AEAD128 known-answer tests (NIST SP 800-232) from the Ascon designers' C reference, copied unchanged (CC0 1.0)",
+   "url": "https://raw.githubusercontent.com/ascon/ascon-c/446347f21b209f3921c65ece70027c366cbe1693/crypto_aead/asconaead128/LWC_AEAD_KAT_128_128.txt",
+   "repo": "https://github.com/ascon/ascon-c",
+   "commit": "446347f21b209f3921c65ece70027c366cbe1693",
+   "sha256": "bbbc34692fe05e5fda0a3b025585622ab3e3747495e5e3655b29aae8c2a4bd33",
+   "date": "2026-12-17"
+  },
+  {
+   "what": "Ascon designers' Python reference (pyascon), copied unchanged into flow/ref/pyascon.py (CC0 1.0)",
+   "url": "https://github.com/meichlseder/pyascon/blob/ed24e54abf9507d26fa49b46a56091570c7e743e/ascon.py",
+   "repo": "https://github.com/meichlseder/pyascon",
+   "commit": "ed24e54abf9507d26fa49b46a56091570c7e743e",
+   "sha256": "b799653fc09e56fc4eb72c90b3574b967b3ead4c337b2402123148d5b1873eda",
+   "date": "2026-12-17"
+  }
+ ]
+}

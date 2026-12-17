@@ -1,0 +1,11 @@
+{
+ "commit": "a6676633a04e48719d67fc625fe8fc28888388bd",
+ "files": {
+  "LICENSE": "ecace37c98fb12dd52f4becc6fe3aae73e6f4354a1ed85a918290db4a0fd8d06",
+  "present_encrypt.v": "5d6eb77a24860f41d6ae16e4c53543416266a65d63c7224db7055ee3526a66fa",
+  "present_encrypt_pbox.v": "12e87f2bd5f4438425ee3adff9187ed31da48d039bf8ab2aa78a64897e89c2b8",
+  "present_encrypt_sbox.v": "7fc666e14099b841c8157599293e2e4cfae4e024faf1de0fb13100130594b735"
+ },
+ "licence": "MIT",
+ "url": "https://github.com/saiedhk/PresentCryptoEngine"
+}

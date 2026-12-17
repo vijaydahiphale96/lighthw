@@ -414,7 +414,7 @@ flow-fetch: dirs ensure-image
 
 flow-test: dirs ensure-image
 	@mkdir -p resynth
-	@docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m pytest -q -p no:cacheprovider --basetemp=/scratch/pt flow/tests'
+	@docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m pytest -q -p no:cacheprovider --basetemp=/scratch/pt flow/tests tests/test_resynth_rank.py'
 
 resynth: dirs ensure-image
 	@test -n "$(DESIGN)" || { echo "usage: make resynth DESIGN=<id>"; exit 2; }

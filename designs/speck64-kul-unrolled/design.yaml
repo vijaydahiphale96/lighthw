@@ -1,0 +1,29 @@
+id: speck64-kul-unrolled
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: speck
+variant: SPECK64/128
+vectors: speck-64-128
+block_bits: 64
+key_bits: 128
+function: enc
+architecture: unrolled
+datapath_bits: 64
+language: vhdl
+vhdl_std: "08"
+sources: [src/constants.vhd, src/speck_key.vhd, src/speck_enc.vhd, src/speck.vhd]
+top: speck
+clock: clk
+adapter: tb_adapter.v
+load_edge: 0
+has_done: false
+max_cycles: 12
+paper_id: null
+published_row_ids: []
+repo:
+  url: https://github.com/KULeuven-COSIC/UnrolledBlockCiphers
+  commit: 4a10a75c6b1a4aeda636d18a880e59db7162ad78
+  licence: MIT
+  files: [speck_64128_unrolled/constants.vhd, speck_64128_unrolled/speck_key.vhd, speck_64128_unrolled/speck_enc.vhd, speck_64128_unrolled/speck.vhd, LICENSE]
+note: "fully combinational (single-cycle) core; synthesized inside flow/shell/regwrap.v (FR-1.3)"

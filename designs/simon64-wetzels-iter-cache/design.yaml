@@ -1,0 +1,30 @@
+id: simon64-wetzels-iter-cache
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: simon
+variant: SIMON64/128
+vectors: simon-64-128
+block_bits: 64
+key_bits: 128
+function: enc+dec
+architecture: round-based
+datapath_bits: 64
+language: vhdl
+vhdl_std: "93c"   # the code is VHDL-93 (`sequence` is reserved in VHDL-2008)
+sources: [src/round_f.vhd, src/key_schedule.vhd, src/ram.vhd, src/simon.vhd]
+top: simon
+clock: clk
+adapter: tb_adapter.v
+load_edge: 0
+has_done: true
+max_cycles: 80
+paper_id: c7833409f
+published_row_ids: [c7833409f-r02]
+published_match: "Iterative* (integrated pre-expansion, cache-routing), Table 3 of the paper (footnotes on page 15)"
+repo:
+  url: https://github.com/samvartaka/simon_vhdl
+  commit: 5c1280cb09cab8f9b7d6ba6ecbed1812fd9fc47e
+  licence: GPL-2.0
+  files: [ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/round_f.vhd, ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/key_schedule.vhd, ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/ram.vhd, ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/simon.vhd, LICENSE]
+note: "the core has no done output; the adapter takes done from the core's round index reaching 0x2B (its last round), as the paper's own testbench waits for it"
