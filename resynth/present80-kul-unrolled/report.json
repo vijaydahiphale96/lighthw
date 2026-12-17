@@ -1,0 +1,212 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "unrolled",
+  "block_bits": 64,
+  "cipher": "present",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "function": "enc",
+  "has_done": false,
+  "id": "present80-kul-unrolled",
+  "key_bits": 80,
+  "kind": "block",
+  "language": "vhdl",
+  "load_edge": 0,
+  "max_cycles": 12,
+  "note": "fully combinational (single-cycle) core; synthesized inside flow/shell/regwrap.v (FR-1.3)",
+  "own": false,
+  "paper_id": null,
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "repo": {
+   "commit": "4a10a75c6b1a4aeda636d18a880e59db7162ad78",
+   "files": [
+    "present_6480_unrolled/constants.vhd",
+    "present_6480_unrolled/present_sbox.vhd",
+    "present_6480_unrolled/present_p.vhd",
+    "present_6480_unrolled/present_key.vhd",
+    "present_6480_unrolled/present_enc.vhd",
+    "present_6480_unrolled/present.vhd",
+    "LICENSE"
+   ],
+   "licence": "MIT",
+   "url": "https://github.com/KULeuven-COSIC/UnrolledBlockCiphers"
+  },
+  "sources": [
+   "src/constants.vhd",
+   "src/present_sbox.vhd",
+   "src/present_p.vhd",
+   "src/present_key.vhd",
+   "src/present_enc.vhd",
+   "src/present.vhd"
+  ],
+  "top": "present",
+  "variant": "PRESENT-80",
+  "vectors": "present-80",
+  "vhdl_std": "08"
+ },
+ "id": "present80-kul-unrolled",
+ "regwrap_note": "input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)",
+ "sim": {
+  "core_latency_cycles": 0,
+  "fails": [],
+  "latency_cycles": 1,
+  "latency_rule": "stable-8",
+  "note": "",
+  "official": 4,
+  "pass": true,
+  "passed": 104,
+  "vectors": 104
+ },
+ "sources_sha256": {
+  "src/constants.vhd": "0cdf92a0a6cc650b1d96865d154b45ba9ce15a14215edfec9b3c8a42ab6e86e1",
+  "src/present.vhd": "ad0cad578a20026e2323af40976736cb03d6af5740983fb8ff91cd33e92e516f",
+  "src/present_enc.vhd": "694757ac162201822b66f49f6b8b8174f76d953553674834e3611c17b5b509bc",
+  "src/present_key.vhd": "6bb207a14567fb6f30f4e11979cdee9458c778dcddfe9ab540aa516bcd1c585b",
+  "src/present_p.vhd": "6296d867d965abd68fbcde44e7a64c63ce97502205601c2989d3d243b5fda603",
+  "src/present_sbox.vhd": "ae11170d66900270002a59ba128636dbe9dcb952752c524eec58e916d4d1ab45"
+ },
+ "status": "ok",
+ "synth_top": "regwrap_top",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 4737.25,
+   "area_um2": 21945.0,
+   "area_unit": "kGE",
+   "cells": {
+    "$scopeinfo": 4,
+    "AND2_X1": 43,
+    "AND3_X1": 2,
+    "AOI211_X1": 9,
+    "AOI21_X1": 207,
+    "AOI22_X1": 8,
+    "DFF_X1": 208,
+    "INV_X1": 2952,
+    "NAND2_X1": 13717,
+    "NAND3_X1": 4426,
+    "NAND4_X1": 160,
+    "NOR2_X1": 1024,
+    "NOR3_X1": 16,
+    "OAI211_X1": 110,
+    "OAI21_X1": 634,
+    "OAI22_X1": 9,
+    "OR2_X1": 88,
+    "OR3_X1": 3,
+    "XNOR2_X1": 928,
+    "XOR2_X1": 18
+   },
+   "ffs": 208,
+   "fmax_mhz": 211.093,
+   "fmax_source": "abc-estimate",
+   "ge": 27500.0,
+   "latency_cycles": 1,
+   "logic_depth": 99,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 13509.952,
+   "tput_per_area": 491.271
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 208,
+   "fmax_mhz": 15.24,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 1,
+   "luts": 7593,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 15.337424278259277,
+     "luts": 7593,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 15.358859062194824,
+     "luts": 7593,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 15.107565879821777,
+     "luts": 7593,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 15.239953994750977,
+     "luts": 7593,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 15.177040100097656,
+     "luts": 7593,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 975.36,
+   "tput_per_area": 0.12846
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 4,
+    "FDRE": 208,
+    "LUT2": 164,
+    "LUT3": 47,
+    "LUT4": 288,
+    "LUT5": 1522,
+    "LUT6": 427
+   },
+   "ffs": 208,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 1,
+   "luts": 2448,
+   "luts_logic": 2448,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 4,
+    "FDRE": 208,
+    "LUT2": 164,
+    "LUT3": 47,
+    "LUT4": 288,
+    "LUT5": 1522,
+    "LUT6": 427
+   },
+   "ffs": 208,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 1,
+   "luts": 2448,
+   "luts_logic": 2448,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
+}

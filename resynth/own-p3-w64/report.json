@@ -1,0 +1,47 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "rectangle",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "doi": "10.1007/s11042-019-7587-3",
+  "expected_latency": 25,
+  "function": "enc",
+  "has_done": false,
+  "id": "own-p3-w64",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "licence": "own work of the paper's authors (release decided in PRD-10)",
+  "load_edge": 1,
+  "max_cycles": 100,
+  "origin": {
+   "copied": "2026-12-16",
+   "original_path": "designs/Rectangle/64-bit V2 best/Rectangle 64.v",
+   "sha256": "b5441f9b1cf496a51aa02968a451cb8870a101f0afc514d5d769e57c172aaa05"
+  },
+  "own": true,
+  "paper": "P3",
+  "paper_id": "c545f27e8",
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "sources": [
+   "src/rectangle_w64.v"
+  ],
+  "top": "ANU_V3_TOP",
+  "variant": "RECTANGLE-128",
+  "vectors": "rectangle-128"
+ },
+ "id": "own-p3-w64",
+ "sim": {
+  "pass": false,
+  "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
+ },
+ "sources_sha256": {
+  "src/rectangle_w64.v": "b5441f9b1cf496a51aa02968a451cb8870a101f0afc514d5d769e57c172aaa05"
+ },
+ "status": "left-out",
+ "targets": {}
+}

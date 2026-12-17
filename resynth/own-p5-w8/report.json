@@ -1,0 +1,47 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "serialized",
+  "block_bits": 64,
+  "cipher": "anu",
+  "clock": "clk",
+  "datapath_bits": 8,
+  "doi": "10.1631/fitee.1800681",
+  "expected_latency": 125,
+  "function": "enc",
+  "has_done": false,
+  "id": "own-p5-w8",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "licence": "own work of the paper's authors (release decided in PRD-10)",
+  "load_edge": 1,
+  "max_cycles": 300,
+  "origin": {
+   "copied": "2026-12-16",
+   "original_path": "designs/ANU All FPGA Codes/8-bit/ANU_Final_V3_Final__Verilog Final best/ANU_V3_TOP.v",
+   "sha256": "2566ae9b9f56caaf4a49bea06d08535129fecc0f9522429693a83aa5b11d9502"
+  },
+  "own": true,
+  "paper": "P5",
+  "paper_id": "ccea79543",
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "sources": [
+   "src/anu_w8.v"
+  ],
+  "top": "ANU_V3_TOP",
+  "variant": "ANU-128",
+  "vectors": "anu-128"
+ },
+ "id": "own-p5-w8",
+ "sim": {
+  "pass": false,
+  "reason": "no official vectors for anu-128 (FR-4, edit R5)"
+ },
+ "sources_sha256": {
+  "src/anu_w8.v": "2566ae9b9f56caaf4a49bea06d08535129fecc0f9522429693a83aa5b11d9502"
+ },
+ "status": "left-out",
+ "targets": {}
+}

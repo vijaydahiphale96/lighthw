@@ -1,0 +1,47 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "present",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "doi": "10.1016/j.csa.2024.100055",
+  "expected_latency": 32,
+  "function": "enc",
+  "has_done": false,
+  "id": "own-p6-present",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "licence": "own work of the paper's authors (release decided in PRD-10)",
+  "load_edge": 1,
+  "max_cycles": 100,
+  "origin": {
+   "copied": "2026-12-16",
+   "original_path": "designs/Pride and Present/PRESENT 64-bit V1/PRESENT.v",
+   "sha256": "eba6e7dee4c8bfaf7a2e090f9538a91d4a189c1ff255c95de30568fd07e7e0a4"
+  },
+  "own": true,
+  "paper": "P6",
+  "paper_id": "c40783041",
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "sources": [
+   "src/present128.v"
+  ],
+  "top": "present",
+  "variant": "PRESENT-128",
+  "vectors": "present-128"
+ },
+ "id": "own-p6-present",
+ "sim": {
+  "pass": false,
+  "reason": "no official vectors for present-128 (FR-4, edit R5)"
+ },
+ "sources_sha256": {
+  "src/present128.v": "eba6e7dee4c8bfaf7a2e090f9538a91d4a189c1ff255c95de30568fd07e7e0a4"
+ },
+ "status": "left-out",
+ "targets": {}
+}

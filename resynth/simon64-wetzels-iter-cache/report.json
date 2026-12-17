@@ -1,0 +1,91 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "simon",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "function": "enc+dec",
+  "has_done": true,
+  "id": "simon64-wetzels-iter-cache",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "vhdl",
+  "load_edge": 0,
+  "max_cycles": 80,
+  "note": "the core has no done output; the adapter takes done from the core's round index reaching 0x2B (its last round), as the paper's own testbench waits for it",
+  "own": false,
+  "paper_id": "c7833409f",
+  "primitive_type": "block-cipher",
+  "published_match": "Iterative* (integrated pre-expansion, cache-routing), Table 3 of the paper (footnotes on page 15)",
+  "published_row_ids": [
+   "c7833409f-r02"
+  ],
+  "repo": {
+   "commit": "5c1280cb09cab8f9b7d6ba6ecbed1812fd9fc47e",
+   "files": [
+    "ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/round_f.vhd",
+    "ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/key_schedule.vhd",
+    "ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/ram.vhd",
+    "ITERATIVE/ITERATIVE_INTEGRATED_CACHEROUTE/simon.vhd",
+    "LICENSE"
+   ],
+   "licence": "GPL-2.0",
+   "url": "https://github.com/samvartaka/simon_vhdl"
+  },
+  "sources": [
+   "src/round_f.vhd",
+   "src/key_schedule.vhd",
+   "src/ram.vhd",
+   "src/simon.vhd"
+  ],
+  "top": "simon",
+  "variant": "SIMON64/128",
+  "vectors": "simon-64-128",
+  "vhdl_std": "93c"
+ },
+ "id": "simon64-wetzels-iter-cache",
+ "sim": {
+  "fails": [
+   {
+    "reason": "done never rose",
+    "source": "official",
+    "vector": 0
+   },
+   {
+    "reason": "done never rose",
+    "source": "random",
+    "vector": 1
+   },
+   {
+    "reason": "done never rose",
+    "source": "random",
+    "vector": 2
+   },
+   {
+    "reason": "done never rose",
+    "source": "random",
+    "vector": 3
+   },
+   {
+    "reason": "done never rose",
+    "source": "random",
+    "vector": 4
+   }
+  ],
+  "official": 1,
+  "pass": false,
+  "passed": 0,
+  "reason": "101 of 101 vectors fail",
+  "vectors": 101
+ },
+ "sources_sha256": {
+  "src/key_schedule.vhd": "eb973bd177113779c2c917375560bf502bb32a1ee0c7e6c2e8b5c2bd7444aec6",
+  "src/ram.vhd": "7cdf4072ec4bf8df66e6e13f537ba4e500ec2a34636de77821d2d39b3cf68e0e",
+  "src/round_f.vhd": "0c631a3dbfce715c71066f6c879db816ac4f3f830d382a9a685f55279414696a",
+  "src/simon.vhd": "0aa9bed105517f93be7b79e0483d0efde876706d1d6b237666bd861c7bac8bcb"
+ },
+ "status": "sim-fail",
+ "targets": {}
+}

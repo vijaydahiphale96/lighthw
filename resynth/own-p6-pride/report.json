@@ -1,0 +1,47 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "pride",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "doi": "10.1016/j.csa.2024.100055",
+  "expected_latency": 21,
+  "function": "enc",
+  "has_done": false,
+  "id": "own-p6-pride",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "licence": "own work of the paper's authors (release decided in PRD-10)",
+  "load_edge": 1,
+  "max_cycles": 100,
+  "origin": {
+   "copied": "2026-12-16",
+   "original_path": "designs/Pride and Present/PRIDE 64-bit V1/Pride",
+   "sha256": "540f394ed4c8617231cb286b0df3b712d5e3ddb21750704b3656fce1ce4da1b9"
+  },
+  "own": true,
+  "paper": "P6",
+  "paper_id": "c40783041",
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "sources": [
+   "src/pride.v"
+  ],
+  "top": "ANU_V3_TOP",
+  "variant": "PRIDE",
+  "vectors": "pride"
+ },
+ "id": "own-p6-pride",
+ "sim": {
+  "pass": false,
+  "reason": "no official vectors for pride (FR-4, edit R5)"
+ },
+ "sources_sha256": {
+  "src/pride.v": "540f394ed4c8617231cb286b0df3b712d5e3ddb21750704b3656fce1ce4da1b9"
+ },
+ "status": "left-out",
+ "targets": {}
+}

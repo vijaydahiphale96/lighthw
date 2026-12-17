@@ -1,0 +1,159 @@
+{
+ "area_ratios": [],
+ "bootstrap": {
+  "interval": "percentile 95%",
+  "n": 10000,
+  "seed": 20261216
+ },
+ "failed": [
+  {
+   "design_id": "simon64-wetzels-iter-cache",
+   "reason": "101 of 101 vectors fail",
+   "status": "sim-fail"
+  },
+  {
+   "design_id": "simon64-wetzels-iter-ram",
+   "reason": "101 of 101 vectors fail",
+   "status": "sim-fail"
+  }
+ ],
+ "flow_only": [
+  {
+   "primitive_type": "block-cipher",
+   "rank": {
+    "gift128-secworks": 5,
+    "present80-kul-unrolled": 2,
+    "present80-saiedhk": 1,
+    "simon64-heads": 6,
+    "simon64-kul-unrolled": 3,
+    "speck64-kul-unrolled": 4
+   },
+   "target": "asic-nangate45",
+   "tput_per_area": {
+    "gift128-secworks": 164.5571,
+    "present80-kul-unrolled": 491.271,
+    "present80-saiedhk": 1918.5277,
+    "simon64-heads": 4.5884,
+    "simon64-kul-unrolled": 356.3386,
+    "speck64-kul-unrolled": 213.8075
+   }
+  },
+  {
+   "primitive_type": "block-cipher",
+   "rank": {
+    "gift128-secworks": 2,
+    "present80-kul-unrolled": 4,
+    "present80-saiedhk": 1,
+    "simon64-heads": 5,
+    "simon64-kul-unrolled": 6,
+    "speck64-kul-unrolled": 3
+   },
+   "target": "ecp5-25f-ooc",
+   "tput_per_area": {
+    "gift128-secworks": 0.49809,
+    "present80-kul-unrolled": 0.12846,
+    "present80-saiedhk": 1.69024,
+    "simon64-heads": 0.07937,
+    "simon64-kul-unrolled": 0.03303,
+    "speck64-kul-unrolled": 0.13534
+   }
+  },
+  {
+   "primitive_type": "ascon",
+   "rank": {
+    "ascon-rprimas-v1": 6,
+    "ascon-rprimas-v2": 3,
+    "ascon-rprimas-v3": 5,
+    "ascon-rprimas-v4": 4,
+    "ascon-rprimas-v5": 1,
+    "ascon-rprimas-v6": 2
+   },
+   "target": "asic-nangate45",
+   "tput_per_area": {
+    "ascon-rprimas-v1": 184.4161,
+    "ascon-rprimas-v2": 255.0724,
+    "ascon-rprimas-v3": 204.7326,
+    "ascon-rprimas-v4": 250.4593,
+    "ascon-rprimas-v5": 276.4159,
+    "ascon-rprimas-v6": 255.9325
+   }
+  },
+  {
+   "primitive_type": "ascon",
+   "rank": {
+    "ascon-rprimas-v1": 4,
+    "ascon-rprimas-v2": 2,
+    "ascon-rprimas-v3": 6,
+    "ascon-rprimas-v4": 3,
+    "ascon-rprimas-v5": 1,
+    "ascon-rprimas-v6": 5
+   },
+   "target": "ecp5-25f-ooc",
+   "tput_per_area": {
+    "ascon-rprimas-v1": 0.21003,
+    "ascon-rprimas-v2": 0.25693,
+    "ascon-rprimas-v3": 0.10667,
+    "ascon-rprimas-v4": 0.25457,
+    "ascon-rprimas-v5": 0.33809,
+    "ascon-rprimas-v6": 0.13919
+   }
+  }
+ ],
+ "groups": [],
+ "left_out": [
+  {
+   "design_id": "own-p6-pride-w16",
+   "reason": "P6's 16-bit PRIDE datapath: source not supplied (FR-8, edit R9)"
+  },
+  {
+   "design_id": "own-p6-pride-w32",
+   "reason": "P6's 32-bit PRIDE datapath: source not supplied (FR-8, edit R9)"
+  },
+  {
+   "design_id": "own-p3-w16",
+   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p3-w16v1",
+   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p3-w32",
+   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p3-w64",
+   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p3-w8",
+   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p5-w16",
+   "reason": "no official vectors for anu-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p5-w32",
+   "reason": "no official vectors for anu-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p5-w4",
+   "reason": "no official vectors for anu-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p5-w8",
+   "reason": "no official vectors for anu-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p6-present",
+   "reason": "no official vectors for present-128 (FR-4, edit R5)"
+  },
+  {
+   "design_id": "own-p6-pride",
+   "reason": "no official vectors for pride (FR-4, edit R5)"
+  }
+ ],
+ "min_designs_for_tau": 4,
+ "problems": []
+}

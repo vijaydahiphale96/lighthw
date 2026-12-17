@@ -1,0 +1,228 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "cipher": "ascon",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "defines": [
+   "V5"
+  ],
+  "function": "aead+hash+xof+cxof",
+  "id": "ascon-rprimas-v5",
+  "key_bits": 128,
+  "kind": "ascon",
+  "language": "systemverilog",
+  "lwc_api_compliant": false,
+  "note": "variant v5 of the repository (64-bit bus, 2 rounds per cycle), chosen with the define V5; the adapter runs Ascon-AEAD128 encryption only",
+  "own": false,
+  "paper_id": null,
+  "primitive_type": "ascon",
+  "published_row_ids": [],
+  "rate_bits": 128,
+  "repo": {
+   "commit": "20381a4b0a720a53555a6de0ab9bf33ae568f1e9",
+   "files": [
+    "rtl/config.sv",
+    "rtl/functions.sv",
+    "rtl/register.sv",
+    "rtl/asconp.sv",
+    "rtl/ascon_core.sv",
+    "LICENSE"
+   ],
+   "licence": "CC0-1.0",
+   "url": "https://github.com/rprimas/ascon-verilog"
+  },
+  "rounds_per_cycle": 2,
+  "sources": [
+   "src/config.sv",
+   "src/functions.sv",
+   "src/register.sv",
+   "src/asconp.sv",
+   "src/ascon_core.sv"
+  ],
+  "top": "ascon_core",
+  "variant": "Ascon-AEAD128",
+  "vectors": "ascon-aead128"
+ },
+ "id": "ascon-rprimas-v5",
+ "regwrap_note": "input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)",
+ "sim": {
+  "cycles_16_blocks": 120,
+  "cycles_32_blocks": 216,
+  "cycles_per_rate_block": 6.0,
+  "fails": [],
+  "latency_cycles": 6.0,
+  "note": "",
+  "official": 1089,
+  "pass": true,
+  "passed": 1191,
+  "vectors": 1191
+ },
+ "sources_sha256": {
+  "src/ascon_core.sv": "4750a491d74d714a93cdf08ddff371c5f23c52b07ac1dce0e2f533e966870045",
+  "src/asconp.sv": "aeeac4c883d8eada59f4e4b1072726ae3861400840be69d1eca1e2500f4f7668",
+  "src/config.sv": "6bbc1f40125cd608ef6486badb9bb5143cec2b627da5092f9f391e5c15bc4ceb",
+  "src/functions.sv": "bc8f661183512f807065800d9ae875e175f44c2a983d0fb11a39480184a65f1e",
+  "src/register.sv": "519d611edabc5b00a0afb51fe9b46d1629c7554def9f7072a58e6b4b5c3e1397"
+ },
+ "status": "ok",
+ "synth_top": "regwrap_top",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 4374.53,
+   "area_um2": 14078.848,
+   "area_unit": "kGE",
+   "cells": {
+    "$scopeinfo": 20,
+    "AND2_X1": 77,
+    "AND3_X1": 6,
+    "AOI211_X1": 6,
+    "AOI21_X1": 835,
+    "AOI22_X1": 106,
+    "DFFR_X1": 485,
+    "DFFS_X1": 1,
+    "DFF_X1": 223,
+    "INV_X1": 1441,
+    "MUX2_X1": 150,
+    "NAND2_X1": 2671,
+    "NAND3_X1": 406,
+    "NAND4_X1": 34,
+    "NOR2_X1": 442,
+    "NOR3_X1": 26,
+    "NOR4_X1": 10,
+    "OAI211_X1": 98,
+    "OAI21_X1": 1239,
+    "OAI221_X1": 3,
+    "OAI22_X1": 101,
+    "OR2_X1": 150,
+    "OR3_X1": 1,
+    "XNOR2_X1": 1971,
+    "XOR2_X1": 260
+   },
+   "ffs": 709,
+   "fmax_mhz": 228.596,
+   "fmax_source": "abc-estimate",
+   "ge": 17642.67,
+   "latency_cycles": 6.0,
+   "logic_depth": 12,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 4876.715,
+   "tput_per_area": 276.4159
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 710,
+   "fmax_mhz": 68.7,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 6.0,
+   "luts": 4335,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 710,
+     "fmax": 73.33528900146484,
+     "luts": 4335,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 710,
+     "fmax": 68.7001953125,
+     "luts": 4335,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 710,
+     "fmax": 72.14486694335938,
+     "luts": 4335,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 710,
+     "fmax": 67.14563751220703,
+     "luts": 4335,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 710,
+     "fmax": 68.6624526977539,
+     "luts": 4335,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 1465.6,
+   "tput_per_area": 0.33809
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 20,
+    "CARRY4": 8,
+    "FDCE": 486,
+    "FDPE": 1,
+    "FDRE": 223,
+    "INV": 6,
+    "LUT2": 249,
+    "LUT3": 699,
+    "LUT4": 613,
+    "LUT5": 1073,
+    "LUT6": 411,
+    "MUXF7": 13,
+    "MUXF8": 5
+   },
+   "ffs": 710,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 6.0,
+   "luts": 3051,
+   "luts_logic": 3051,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 20,
+    "CARRY4": 8,
+    "FDCE": 486,
+    "FDPE": 1,
+    "FDRE": 223,
+    "INV": 6,
+    "LUT2": 249,
+    "LUT3": 699,
+    "LUT4": 613,
+    "LUT5": 1073,
+    "LUT6": 411,
+    "MUXF7": 13,
+    "MUXF8": 5
+   },
+   "ffs": 710,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 6.0,
+   "luts": 3051,
+   "luts_logic": 3051,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
+}

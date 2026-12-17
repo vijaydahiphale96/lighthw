@@ -1,0 +1,204 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "present",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "function": "enc",
+  "has_done": true,
+  "id": "present80-saiedhk",
+  "key_bits": 80,
+  "kind": "block",
+  "language": "verilog",
+  "load_edge": 0,
+  "max_cycles": 80,
+  "note": "the core has no done output; the adapter takes done from the core's own round counter (round == 0), as its own testbench does",
+  "own": false,
+  "paper_id": null,
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "repo": {
+   "commit": "a6676633a04e48719d67fc625fe8fc28888388bd",
+   "files": [
+    "present_encrypt.v",
+    "present_encrypt_sbox.v",
+    "present_encrypt_pbox.v",
+    "LICENSE"
+   ],
+   "licence": "MIT",
+   "url": "https://github.com/saiedhk/PresentCryptoEngine"
+  },
+  "sources": [
+   "src/present_encrypt.v",
+   "src/present_encrypt_sbox.v",
+   "src/present_encrypt_pbox.v"
+  ],
+  "top": "PRESENT_ENCRYPT",
+  "variant": "PRESENT-80",
+  "vectors": "present-80"
+ },
+ "id": "present80-saiedhk",
+ "regwrap_note": "",
+ "sim": {
+  "fails": [],
+  "latency_cycles": 31,
+  "latency_rule": "done",
+  "note": "",
+  "official": 4,
+  "pass": true,
+  "passed": 104,
+  "vectors": 104
+ },
+ "sources_sha256": {
+  "src/present_encrypt.v": "5d6eb77a24860f41d6ae16e4c53543416266a65d63c7224db7055ee3526a66fa",
+  "src/present_encrypt_pbox.v": "12e87f2bd5f4438425ee3adff9187ed31da48d039bf8ab2aa78a64897e89c2b8",
+  "src/present_encrypt_sbox.v": "7fc666e14099b841c8157599293e2e4cfae4e024faf1de0fb13100130594b735"
+ },
+ "status": "ok",
+ "synth_top": "PRESENT_ENCRYPT",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 518.1,
+   "area_um2": 1657.446,
+   "area_unit": "kGE",
+   "cells": {
+    "$print": 1,
+    "$scopeinfo": 18,
+    "AND3_X1": 1,
+    "AOI21_X1": 50,
+    "DFF_X1": 152,
+    "INV_X1": 193,
+    "MUX2_X1": 19,
+    "NAND2_X1": 500,
+    "NAND3_X1": 100,
+    "NOR2_X1": 94,
+    "NOR3_X1": 9,
+    "OAI211_X1": 1,
+    "OAI21_X1": 96,
+    "OR2_X1": 4,
+    "XNOR2_X1": 50
+   },
+   "ffs": 152,
+   "fmax_mhz": 1930.129,
+   "fmax_source": "abc-estimate",
+   "ge": 2077.0,
+   "latency_cycles": 31,
+   "logic_depth": 9,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 3984.782,
+   "tput_per_area": 1918.5277
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 152,
+   "fmax_mhz": 239.063,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 31,
+   "luts": 292,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 152,
+     "fmax": 239.0628662109375,
+     "luts": 292,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 152,
+     "fmax": 246.97457885742188,
+     "luts": 292,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 152,
+     "fmax": 236.1832733154297,
+     "luts": 292,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 152,
+     "fmax": 235.62677001953125,
+     "luts": 292,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 152,
+     "fmax": 240.44241333007812,
+     "luts": 292,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 493.549,
+   "tput_per_area": 1.69024
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$print": 1,
+    "$scopeinfo": 18,
+    "CARRY4": 2,
+    "FDRE": 151,
+    "FDSE": 1,
+    "INV": 1,
+    "LUT2": 64,
+    "LUT3": 75,
+    "LUT4": 12,
+    "LUT5": 1,
+    "LUT6": 64
+   },
+   "ffs": 152,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 31,
+   "luts": 217,
+   "luts_logic": 217,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$print": 1,
+    "$scopeinfo": 18,
+    "CARRY4": 2,
+    "FDRE": 151,
+    "FDSE": 1,
+    "INV": 1,
+    "LUT2": 64,
+    "LUT3": 75,
+    "LUT4": 12,
+    "LUT5": 1,
+    "LUT6": 64
+   },
+   "ffs": 152,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 31,
+   "luts": 217,
+   "luts_logic": 217,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "simon",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "function": "enc",
+  "has_done": true,
+  "id": "simon64-heads",
+  "include": [
+   "src"
+  ],
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "load_edge": 1,
+  "max_cycles": 80,
+  "note": "parameters n = 32, m = 4 select SIMON64/128 (the repository default is SIMON32/64)",
+  "own": false,
+  "paper_id": null,
+  "parameters": {
+   "m": 4,
+   "n": 32
+  },
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "repo": {
+   "commit": "d4826c0c7892d28a27572a71a61256b5edeb25b1",
+   "files": [
+    "simon.v",
+    "round.v",
+    "key_expansion.v",
+    "utility.vh",
+    "LICENSE"
+   ],
+   "licence": "MIT",
+   "url": "https://github.com/HEADS-UNCC/SimonCipherVerilog"
+  },
+  "sources": [
+   "src/simon.v",
+   "src/round.v",
+   "src/key_expansion.v"
+  ],
+  "top": "simon",
+  "variant": "SIMON64/128",
+  "vectors": "simon-64-128"
+ },
+ "id": "simon64-heads",
+ "regwrap_note": "",
+ "sim": {
+  "fails": [],
+  "latency_cycles": 44,
+  "latency_rule": "done",
+  "note": "",
+  "official": 1,
+  "pass": true,
+  "passed": 101,
+  "vectors": 101
+ },
+ "sources_sha256": {
+  "src/key_expansion.v": "f5c2ed1fabaeb2f81aaa9f3243624084200f4c64e71605b05fd93549a6fbd3c3",
+  "src/round.v": "347408aae27a45422f05e5c898737bfc247e4f9ecec928ae9087b702615300da",
+  "src/simon.v": "70e4b59f611db985cda24e491d6c19373b9b9cabbe83257cfea16a041e9fd7ce"
+ },
+ "status": "ok",
+ "synth_top": "simon",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 12621.3,
+   "area_um2": 20042.834,
+   "area_unit": "kGE",
+   "cells": {
+    "$scopeinfo": 2,
+    "AND2_X1": 69,
+    "AND3_X1": 11,
+    "AOI211_X1": 20,
+    "AOI21_X1": 493,
+    "AOI22_X1": 35,
+    "DFF_X1": 1547,
+    "INV_X1": 1275,
+    "MUX2_X1": 205,
+    "NAND2_X1": 5923,
+    "NAND3_X1": 2087,
+    "NAND4_X1": 73,
+    "NOR2_X1": 306,
+    "NOR3_X1": 6,
+    "OAI211_X1": 663,
+    "OAI21_X1": 2380,
+    "OAI221_X1": 26,
+    "OAI22_X1": 74,
+    "OR2_X1": 216,
+    "OR3_X1": 2,
+    "XNOR2_X1": 114,
+    "XOR2_X1": 24
+   },
+   "ffs": 1547,
+   "fmax_mhz": 79.231,
+   "fmax_source": "abc-estimate",
+   "ge": 25116.33,
+   "latency_cycles": 44,
+   "logic_depth": 18,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 115.245,
+   "tput_per_area": 4.5884
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 139,
+   "fmax_mhz": 75.85,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 44,
+   "luts": 1390,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 139,
+     "fmax": 75.84951782226562,
+     "luts": 1390,
+     "ramw": 80,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 139,
+     "fmax": 73.43761444091797,
+     "luts": 1390,
+     "ramw": 80,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 139,
+     "fmax": 77.89375305175781,
+     "luts": 1390,
+     "ramw": 80,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 139,
+     "fmax": 74.74400329589844,
+     "luts": 1390,
+     "ramw": 80,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 139,
+     "fmax": 77.60359954833984,
+     "luts": 1390,
+     "ramw": 80,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 110.327,
+   "tput_per_area": 0.07937
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 2,
+    "CARRY4": 15,
+    "FDRE": 139,
+    "INV": 10,
+    "LUT2": 42,
+    "LUT3": 138,
+    "LUT4": 21,
+    "LUT5": 210,
+    "LUT6": 46,
+    "MUXF7": 1,
+    "RAM64M": 44
+   },
+   "ffs": 139,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 44,
+   "luts": 511,
+   "luts_logic": 467,
+   "luts_memory": 44,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 2,
+    "CARRY4": 15,
+    "FDRE": 139,
+    "INV": 10,
+    "LUT2": 42,
+    "LUT3": 138,
+    "LUT4": 21,
+    "LUT5": 210,
+    "LUT6": 46,
+    "MUXF7": 1,
+    "RAM64M": 44
+   },
+   "ffs": 139,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 44,
+   "luts": 511,
+   "luts_logic": 467,
+   "luts_memory": 44,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
+}
