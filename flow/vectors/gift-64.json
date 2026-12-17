@@ -1,0 +1,54 @@
+{
+ "cipher": "gift",
+ "variant": "GIFT-64-128",
+ "key_bits": 128,
+ "block_bits": 64,
+ "ref": "gift",
+ "ref_fn": "encrypt64",
+ "sources": [
+  {
+   "what": "designers' test vector file GIFT64_test_vector_1.txt (GIFT team, MIT licence)",
+   "url": "https://raw.githubusercontent.com/giftcipher/gift/f43c6b3e214e39c22dc0ae5efcc39297809d9b68/implementations/test%20vectors/GIFT64_test_vector_1.txt",
+   "repo": "https://github.com/giftcipher/gift",
+   "commit": "f43c6b3e214e39c22dc0ae5efcc39297809d9b68",
+   "sha256": "226c9fa1b2a950bb5522b4982d619f5c94492be78758fdaa4f08c5770157b194",
+   "date": "2026-12-17"
+  },
+  {
+   "what": "designers' test vector file GIFT64_test_vector_2.txt (GIFT team, MIT licence)",
+   "url": "https://raw.githubusercontent.com/giftcipher/gift/f43c6b3e214e39c22dc0ae5efcc39297809d9b68/implementations/test%20vectors/GIFT64_test_vector_2.txt",
+   "repo": "https://github.com/giftcipher/gift",
+   "commit": "f43c6b3e214e39c22dc0ae5efcc39297809d9b68",
+   "sha256": "b15ba13b5c1cfd02395da4a00827a3570291dc63e74abab22380b84c102ad363",
+   "date": "2026-12-17"
+  },
+  {
+   "what": "designers' test vector file GIFT64_test_vector_3.txt (GIFT team, MIT licence)",
+   "url": "https://raw.githubusercontent.com/giftcipher/gift/f43c6b3e214e39c22dc0ae5efcc39297809d9b68/implementations/test%20vectors/GIFT64_test_vector_3.txt",
+   "repo": "https://github.com/giftcipher/gift",
+   "commit": "f43c6b3e214e39c22dc0ae5efcc39297809d9b68",
+   "sha256": "0189e97661953bf1c5fda44bc8eb5c1ebb327c35596a66ba1d1dd7c08f639eb0",
+   "date": "2026-12-17"
+  }
+ ],
+ "vectors": [
+  {
+   "key": "00000000000000000000000000000000",
+   "plaintext": "0000000000000000",
+   "ciphertext": "f62bc3ef34f775ac",
+   "source": 0
+  },
+  {
+   "key": "fedcba9876543210fedcba9876543210",
+   "plaintext": "fedcba9876543210",
+   "ciphertext": "c1b71f66160ff587",
+   "source": 1
+  },
+  {
+   "key": "bd91731eb6bc2713a1f9f6ffc75044e7",
+   "plaintext": "c450c7727a9b8a7d",
+   "ciphertext": "e3272885fa94ba8b",
+   "source": 2
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "cipher": "present",
+ "variant": "present-80",
+ "key_bits": 80,
+ "block_bits": 64,
+ "ref": "present",
+ "sources": [
+  {
+   "what": "Appendix I, test vectors for PRESENT with an 80-bit key (Bogdanov et al., CHES 2007, the authors' copy on the Ruhr-Universitaet Bochum crypto group page)",
+   "url": "http://www.crypto.ruhr-uni-bochum.de/imperia/md/content/texte/publications/conferences/present_ches2007.pdf",
+   "fetched_from": "http://web.archive.org/web/20080419023904id_/http://www.crypto.ruhr-uni-bochum.de/imperia/md/content/texte/publications/conferences/present_ches2007.pdf",
+   "sha256": "c0daa8547b24a8cfbd890c8554d0913143af160e975ee4314aaa0769f4292a71",
+   "page": 16,
+   "date": "2026-12-17"
+  }
+ ],
+ "vectors": [
+  {"key": "00000000000000000000", "plaintext": "0000000000000000", "ciphertext": "5579c1387b228445", "source": 0},
+  {"key": "ffffffffffffffffffff", "plaintext": "0000000000000000", "ciphertext": "e72c46c0f5945049", "source": 0},
+  {"key": "00000000000000000000", "plaintext": "ffffffffffffffff", "ciphertext": "a112ffc72f68417b", "source": 0},
+  {"key": "ffffffffffffffffffff", "plaintext": "ffffffffffffffff", "ciphertext": "3333dcd3213210d2", "source": 0}
+ ]
+}

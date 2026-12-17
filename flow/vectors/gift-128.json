@@ -1,0 +1,54 @@
+{
+ "cipher": "gift",
+ "variant": "GIFT-128-128",
+ "key_bits": 128,
+ "block_bits": 128,
+ "ref": "gift",
+ "ref_fn": "encrypt128",
+ "sources": [
+  {
+   "what": "designers' test vector file GIFT128_test_vector_1.txt (GIFT team, MIT licence)",
+   "url": "https://raw.githubusercontent.com/giftcipher/gift/f43c6b3e214e39c22dc0ae5efcc39297809d9b68/implementations/test%20vectors/GIFT128_test_vector_1.txt",
+   "repo": "https://github.com/giftcipher/gift",
+   "commit": "f43c6b3e214e39c22dc0ae5efcc39297809d9b68",
+   "sha256": "a8ebfb300cfa04274df974a1865e7d439be28f4815ff8c8441bedc5784f2b163",
+   "date": "2026-12-17"
+  },
+  {
+   "what": "designers' test vector file GIFT128_test_vector_2.txt (GIFT team, MIT licence)",
+   "url": "https://raw.githubusercontent.com/giftcipher/gift/f43c6b3e214e39c22dc0ae5efcc39297809d9b68/implementations/test%20vectors/GIFT128_test_vector_2.txt",
+   "repo": "https://github.com/giftcipher/gift",
+   "commit": "f43c6b3e214e39c22dc0ae5efcc39297809d9b68",
+   "sha256": "823a32ea131c8f9a562ccac6c5d107a5fa1f1049e3e3a7e7afde6d110f74e7a9",
+   "date": "2026-12-17"
+  },
+  {
+   "what": "designers' test vector file GIFT128_test_vector_3.txt (GIFT team, MIT licence)",
+   "url": "https://raw.githubusercontent.com/giftcipher/gift/f43c6b3e214e39c22dc0ae5efcc39297809d9b68/implementations/test%20vectors/GIFT128_test_vector_3.txt",
+   "repo": "https://github.com/giftcipher/gift",
+   "commit": "f43c6b3e214e39c22dc0ae5efcc39297809d9b68",
+   "sha256": "f35ff2519f3792dd8d9f193d6c10c463aa441a0fd589c20f2436990a81bb91e3",
+   "date": "2026-12-17"
+  }
+ ],
+ "vectors": [
+  {
+   "key": "00000000000000000000000000000000",
+   "plaintext": "00000000000000000000000000000000",
+   "ciphertext": "cd0bd738388ad3f668b15a36ceb6ff92",
+   "source": 0
+  },
+  {
+   "key": "fedcba9876543210fedcba9876543210",
+   "plaintext": "fedcba9876543210fedcba9876543210",
+   "ciphertext": "8422241a6dbf5a9346af468409ee0152",
+   "source": 1
+  },
+  {
+   "key": "d0f5c59a7700d3e799028fa9f90ad837",
+   "plaintext": "e39c141fa57dba43f08a85b6a91f86c1",
+   "ciphertext": "13ede67cbdcc3dbf400a62d6977265ea",
+   "source": 2
+  }
+ ]
+}

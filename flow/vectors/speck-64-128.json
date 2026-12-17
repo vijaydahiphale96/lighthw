@@ -1,0 +1,25 @@
+{
+ "cipher": "speck",
+ "variant": "SPECK64/128",
+ "key_bits": 128,
+ "block_bits": 64,
+ "ref": "simon_speck",
+ "ref_fn": "speck64_128",
+ "sources": [
+  {
+   "what": "SIMON and SPECK Implementation Guide 1.1 (the designers, NSA; nsacyber/simon-speck GitHub Pages)",
+   "url": "https://nsacyber.github.io/simon-speck/implementations/ImplementationGuide1.1.pdf",
+   "sha256": "bd1db5e5feb2a8999131f288e4020e856034b2b6ca5314d43984ba98c6e19ae6",
+   "date": "2026-12-17",
+   "page": 32
+  }
+ ],
+ "vectors": [
+  {
+   "key": "1b1a1918131211100b0a090803020100",
+   "plaintext": "3b7265747475432d",
+   "ciphertext": "8c6fa548454e028b",
+   "source": 0
+  }
+ ]
+}

@@ -53,6 +53,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   fetch-oa fetch-url sources needs-copy coverage pagetext source-hosts fetch-env-check \
   extract-model-check extract-pilot-sample extract-estimate extract-run extract-cross extract-resolve extract-rows \
   code-links secondary-candidates secondary-screen secondary-sheet secondary-import \
+  resynth resynth-all resynth-rank flow-test flow-fetch \
   audit-sheet audit-check audit-score audit-apply audit-apply-check
 
 help:
@@ -88,6 +89,10 @@ help:
 	@echo "make extract-resolve / extract-rows / code-links   PRD-04 FR-2, FR-10 (AC-4), FR-9"
 	@echo "make audit-sheet / audit-check                     PRD-05 FR-1, FR-2, AC-1 (blind sheet; key never shown)"
 	@echo "make audit-score / audit-apply / audit-apply-check  PRD-05 FR-5, FR-6, AC-3 (refuse before C3)"
+	@echo "make flow-fetch           PRD-06 FR-4, FR-7: third-party designs at their pinned commits, vector sources (net, no key)"
+	@echo "make flow-test            PRD-06: flow tests (AC-1, AC-2, AC-4), tool mode"
+	@echo "make resynth DESIGN=<id>  PRD-06 FR-1: simulate and synthesize one design into resynth/<id>/report.json"
+	@echo "make resynth-all          PRD-06 FR-1, FR-9, FR-10: every design, then results.csv and rank.json"
 
 dirs:
 	@mkdir -p build runs search screen budget
@@ -397,3 +402,29 @@ audit-apply: dirs ensure-image
 
 audit-apply-check: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(README_RO) $(IMAGE) python -m paperc.audit apply --check
+
+# PRD-06: re-synthesis flow. Everything Paper B reuses is in flow/ (FR-0). Tool mode writes only
+# to resynth/; net mode (flow-fetch) writes only to designs/ and build/flow-fetch/ (edit R1).
+RESYNTH_RW = -v "$(CURDIR)/resynth":/work/resynth
+DESIGNS_RW = -v "$(CURDIR)/designs":/work/designs
+DESIGN_IDS = $(sort $(patsubst designs/%/design.yaml,%,$(wildcard designs/*/design.yaml)))
+
+flow-fetch: dirs ensure-image
+	docker run --rm $(NET_FLAGS) $(DESIGNS_RW) $(IMAGE) python flow/fetch.py designs
+
+flow-test: dirs ensure-image
+	@mkdir -p resynth
+	@docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m pytest -q -p no:cacheprovider --basetemp=/scratch/pt flow/tests'
+
+resynth: dirs ensure-image
+	@test -n "$(DESIGN)" || { echo "usage: make resynth DESIGN=<id>"; exit 2; }
+	@mkdir -p resynth
+	docker run --rm $(TOOL_FLAGS) $(RESYNTH_RW) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python flow/resynth.py run designs/$(DESIGN) --out resynth/$(DESIGN)'
+
+resynth-all: dirs ensure-image
+	@mkdir -p resynth
+	@for d in $(DESIGN_IDS); do $(MAKE) --no-print-directory resynth DESIGN=$$d || exit 1; done
+	@$(MAKE) --no-print-directory resynth-rank
+
+resynth-rank: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(RESYNTH_RW) $(IMAGE) python -m paperc.resynth_rank
