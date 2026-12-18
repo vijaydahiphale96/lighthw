@@ -471,3 +471,19 @@ def test_n24_screening_macros_and_queries(built):
             d["screen.miss_lo"], d["screen.miss_hi"], d["screen.maybes"]) == ("20", "1", "5.0", "0.9", "23.6", "7")
     assert int(d["queries"]) == len(t["T0-queries"].rows) > 0
     assert t["T0-queries"].rows[0]["id"] == "bc-present"
+
+
+def test_s17_sheets_hold_no_values(built, tmp_path):
+    """PRD-09 S17: the blind sheets name where to look, never a value or the dataset's answer."""
+    from paperc import humancheck as H
+    _, data, _ = built
+    plan = H.sheets(data, tmp_path)
+    best = list(csv.DictReader(open(tmp_path / "best-values.csv")))
+    code = list(csv.DictReader(open(tmp_path / "checklist-coding.csv")))
+    key = json.loads((tmp_path / "key.json").read_text())
+    assert plan["best_lines"] == len(best) == len(key["best"]) > 0
+    assert all(r["my_value"] == "" for r in best) and all(r["my_answer"] == "" for r in code)
+    vals = {str(v["value"]) for v in key["best"].values() if v["value"] is not None}
+    for r in best:
+        assert not ({r[c] for c in ("question", "note")} & vals)
+    assert set(best[0]) == set(H.BEST_COLS) and "value" not in H.BEST_COLS
