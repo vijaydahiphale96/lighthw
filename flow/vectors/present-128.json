@@ -1,0 +1,26 @@
+{
+ "cipher": "present",
+ "variant": "present-128",
+ "key_bits": 128,
+ "block_bits": 64,
+ "ref": "present",
+ "sources": [
+  {
+   "what": "Appendix, 'Testvectors for PRESENT-128': encryption of the all-zero plaintext under the all-zero 128-bit key with all intermediate values (Axel York Poschmann, 'Lightweight Cryptography - Cryptographic Engineering for a Pervasive World', PhD thesis, Ruhr-University Bochum, 2009; Poschmann is a PRESENT designer); header on PDF page 190, final ciphertext on page 191",
+   "url": "https://eprint.iacr.org/2009/516.pdf",
+   "fetched_by": "Vijay, in his browser (ePrint's Cloudflare check blocks automated fetches)",
+   "sha256": "86c91e71b2629e84a27e376ecae91d1bde63705a3e16b3c0f21cd7d880e23d1f",
+   "page": 191,
+   "date": "2026-12-17"
+  }
+ ],
+ "vectors": [
+  {
+   "key": "00000000000000000000000000000000",
+   "plaintext": "0000000000000000",
+   "ciphertext": "96db702a2e6900af",
+   "source": 0
+  }
+ ],
+ "note": "one official vector; the trace's round-31 and final subkeys (4a2cb07b8f87e33a, 97534980aeced6b7) are also reproduced by ref/present.py"
+}
