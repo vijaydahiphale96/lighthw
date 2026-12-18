@@ -282,3 +282,4 @@ def test_html_entities_unescaped():
     """PRD-08: "&amp;" in fetched titles and venues is written as \\& and compared as &."""
     assert refs.bib_escape("Design &amp; characterization") == "Design \\& characterization"
     assert refs.title_text("Design &amp; characterization") == "Design & characterization"
+    assert refs.bib_escape("Automation &amp;amp; Test") == "Automation \\& Test"

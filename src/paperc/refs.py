@@ -642,8 +642,18 @@ JATS_TAG = re.compile(r"</?(?:scp|sc|i|b|em|strong|sub|sup|u|italic|bold|mml:[a-
 TEX_WRAP = re.compile(r"\\(?:textnormal|textsc|textrm|textit|textbf|textsf|texttt|emph|mathrm|mathit|mathsf|mathbf|text)\s*\{([^{}]*)\}")
 
 
+def unescape_all(s: str) -> str:
+    """HTML entities out, also when the publisher encoded them twice ("&amp;amp;")."""
+    for _ in range(3):
+        u = html.unescape(s)
+        if u == s:
+            break
+        s = u
+    return s
+
+
 def title_text(s: str) -> str:
-    s = JATS_TAG.sub("", html.unescape(s or ""))
+    s = JATS_TAG.sub("", unescape_all(s or ""))
     prev = None
     while prev != s:
         prev, s = s, TEX_WRAP.sub(r"\1", s)
@@ -652,7 +662,7 @@ def title_text(s: str) -> str:
 
 
 def bib_escape(s: str) -> str:
-    s = tex_escape(html.unescape(str(s)))   # PRD-08: "&amp;" in fetched titles and venues
+    s = tex_escape(unescape_all(str(s)))   # PRD-08: "&amp;" (even "&amp;amp;") in fetched titles and venues
     for a, b in BIB_PUNCT:
         s = s.replace(a, b)
     return s
