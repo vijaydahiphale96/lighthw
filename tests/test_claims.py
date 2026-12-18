@@ -390,3 +390,15 @@ def test_c_analyze_passes_evidence_and_tables_mode(tmp_path):
     sp.write_text(yaml.safe_dump([e]))
     out = yaml.safe_load(cmacros.claims(c_macros(), sp))
     assert out[0]["status"] == "ok", out[0]["reason"]
+
+
+def test_c_sync_fills_body_abstract_and_sections(tmp_path):
+    """PRD-09 FR-6: claims-sync writes the spec text into body.tex's abstract as well as sections/."""
+    e = entry("C-ABS-01", r"We include \res{num.papers.included} papers.", ["num.papers.included"],
+              rq="design", kind="descriptive")
+    f = entry("C-INT-01", r"Also \res{num.papers.included}.", ["num.papers.included"], rq="design", kind="descriptive")
+    root = c_paper(tmp_path, "\\claim{C-ABS-01}{}", "\\section{Introduction}\n\\claim{C-INT-01}{}\n", [e, f])
+    assert paperclaims.sync(root) == 0
+    assert "\\claim{C-ABS-01}{We include \\res{num.papers.included} papers.}" in (root / "body.tex").read_text()
+    assert "\\claim{C-INT-01}{Also \\res{num.papers.included}.}" in (root / "sections" / "01-introduction.tex").read_text()
+    assert paperclaims.lint(root, "draft") == 0

@@ -225,13 +225,15 @@ def used_claims(root: Path) -> list[tuple[str, str, ClaimUse]]:
 def sync(root: Path) -> int:
     spec = spec_entries(root)
     placed, errors = set(), []
-    for p in sorted((root / "sections").glob("*.tex")):
+    # Paper C: the abstract's claims live in body.tex (PRD-09 FR-6), the rest in sections/.
+    files = sorted((root / "sections").glob("*.tex")) + ([root / BODY] if (root / BODY).is_file() else [])
+    for p in files:
         text = p.read_text()
         uses = find_claims(text)
         new, last = [], 0
         for c in uses:
             if c.cid not in spec:
-                errors.append(f"sections/{p.name}:{line_of(text, c.start)}: \\claim{{{c.cid}}} is not in the spec")
+                errors.append(f"{p.relative_to(root)}:{line_of(text, c.start)}: \\claim{{{c.cid}}} is not in the spec")
                 continue
             placed.add(c.cid)
             new += [text[last:c.body_start], str(spec[c.cid]["text"]).strip()]
@@ -240,12 +242,12 @@ def sync(root: Path) -> int:
         out = "".join(new)
         if out != text:
             p.write_text(out)
-            print(f"claims-sync: updated sections/{p.name}")
+            print(f"claims-sync: updated {p.relative_to(root)}")
     for e in errors:
         print(f"FAIL {e}")
     for cid in spec:
         if cid not in placed:
-            print(f"NOTE {cid} is in the spec but not placed in sections/")
+            print(f"NOTE {cid} is in the spec but not placed in sections/ or {BODY}")
     return 1 if errors else 0
 
 
