@@ -1,0 +1,11 @@
+{
+ "commit": "26d0f05aa771db00e724e9430d91407e01de1f03",
+ "files": {
+  "yosys synthesis/RECTANGLE_verilog/rtl/rectangle_core_128.v": "78eeaac22cf62dbf2eb5e5387cad4d5143e566014f43b3d353ebe44bcee11f42",
+  "yosys synthesis/RECTANGLE_verilog/rtl/rectangle_key_128.v": "1c3adbc74c9bd7055b05e83ed6681b20208befcac3121fb137141c4792bf3755",
+  "yosys synthesis/RECTANGLE_verilog/rtl/rectangle_round.v": "0876c05fe97e47b21ac77b0c651d1a8b283248efbd35184a8af1835e1768b5f3",
+  "yosys synthesis/RECTANGLE_verilog/rtl/rectangle_sbox.v": "f322434799bbb0e37d1e66583da7422d8ab85b896f5799b54b4d42fd5ce2cb18"
+ },
+ "licence": "none declared",
+ "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher"
+}

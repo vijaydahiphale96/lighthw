@@ -1,0 +1,8 @@
+{
+ "commit": "26d0f05aa771db00e724e9430d91407e01de1f03",
+ "files": {
+  "yosys synthesis/SPECK_verilog/rtl/speck64_core.v": "9e80c0fd560f6cfdd3a119d1639aa2eed779853d06f37bb8f861b2812b3e641a"
+ },
+ "licence": "none declared",
+ "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher"
+}

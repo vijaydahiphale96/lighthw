@@ -1,0 +1,12 @@
+{
+ "commit": "26d0f05aa771db00e724e9430d91407e01de1f03",
+ "files": {
+  "yosys synthesis/GIFT_verilog/rtl/gift128_core.v": "07c1eb95be15e2d899107db8df752f68ef60fbee7e015148c2702fe333b602b0",
+  "yosys synthesis/GIFT_verilog/rtl/gift128_perm.v": "4395254bf722154d1de57e2bcd1df85138b598dee0897cffc83c93363a05efba",
+  "yosys synthesis/GIFT_verilog/rtl/gift128_round.v": "602926f496018c3c40c0e31bbc9b089dad9538e275a7395ab1e3afcb9143b5ba",
+  "yosys synthesis/GIFT_verilog/rtl/gift_key_schedule.v": "a721d18ffaf990bf33ec89c0cea1bd707ab2e86f094f9dcab31b418998db8f28",
+  "yosys synthesis/GIFT_verilog/rtl/gift_sbox.v": "6845df1917b898e49441bc7c68de1bf884b05443990a0018599742af6411078d"
+ },
+ "licence": "none declared",
+ "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher"
+}

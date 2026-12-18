@@ -1,0 +1,30 @@
+id: dipper-gift128
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: gift
+variant: GIFT-128-128
+vectors: gift-128
+block_bits: 128
+key_bits: 128
+function: enc
+architecture: round-based
+datapath_bits: 128
+language: verilog
+sources: [src/gift_sbox.v, src/gift128_perm.v, src/gift128_round.v, src/gift_key_schedule.v, src/gift128_core.v]
+top: gift128_core
+clock: clk
+adapter: tb_adapter.v
+load_edge: 1
+has_done: true
+max_cycles: 80
+paper_id: ccb1de29a
+published_row_ids: [ccb1de29a-r08]
+published_match: "GIFT-128/128: Table 4 (Nangate45 GE, 3387); not in Table 8; the paper's own round-based core (section 10.2: the Verilog of Dipper and all reference ciphers is in this repository); edit R19"
+repo:
+  url: https://github.com/AlexGuseinov/Dipper-lightweight-cipher
+  commit: 26d0f05aa771db00e724e9430d91407e01de1f03
+  licence: none declared
+  licence_ok: "Vijay, in chat, Dec 18 (edit R19): used without redistribution; src/ is git-ignored and the release links the repository"
+  files: ["yosys synthesis/GIFT_verilog/rtl/gift_sbox.v", "yosys synthesis/GIFT_verilog/rtl/gift128_perm.v", "yosys synthesis/GIFT_verilog/rtl/gift128_round.v", "yosys synthesis/GIFT_verilog/rtl/gift_key_schedule.v", "yosys synthesis/GIFT_verilog/rtl/gift128_core.v"]
+note: "pinned at the last commit before the paper's Jul 15, 2026 access date (HDL byte-identical at HEAD 3ae6788); the paper counts 42 cycles per block (load, rounds, done); the adapter resets the core on the testbench's start edge and starts it one edge later (load_edge 1), as the designers' testbench resets the core between vectors"

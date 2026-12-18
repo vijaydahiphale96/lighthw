@@ -1,0 +1,30 @@
+id: dipper-speck64
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: speck
+variant: SPECK64/128
+vectors: speck-64-128
+block_bits: 64
+key_bits: 128
+function: enc
+architecture: round-based
+datapath_bits: 64
+language: verilog
+sources: [src/speck64_core.v]
+top: speck64_core
+clock: clk
+adapter: tb_adapter.v
+load_edge: 1
+has_done: true
+max_cycles: 80
+paper_id: ccb1de29a
+published_row_ids: [ccb1de29a-r10, ccb1de29a-r19]
+published_match: "SPECK-64/128: Table 5 (Nangate45 GE, 2691) and Table 8 (ECP5, 327 LUT4); the paper's own round-based core (section 10.2: the Verilog of Dipper and all reference ciphers is in this repository); edit R19"
+repo:
+  url: https://github.com/AlexGuseinov/Dipper-lightweight-cipher
+  commit: 26d0f05aa771db00e724e9430d91407e01de1f03
+  licence: none declared
+  licence_ok: "Vijay, in chat, Dec 18 (edit R19): used without redistribution; src/ is git-ignored and the release links the repository"
+  files: ["yosys synthesis/SPECK_verilog/rtl/speck64_core.v"]
+note: "pinned at the last commit before the paper's Jul 15, 2026 access date (HDL byte-identical at HEAD 3ae6788); the paper counts 29 cycles per block (load, rounds, done); the adapter resets the core on the testbench's start edge and starts it one edge later (load_edge 1), as the designers' testbench resets the core between vectors"

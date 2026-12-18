@@ -1,0 +1,30 @@
+id: dipper-present128
+own: false
+kind: block
+primitive_type: block-cipher
+cipher: present
+variant: PRESENT-128
+vectors: present-128
+block_bits: 64
+key_bits: 128
+function: enc
+architecture: round-based
+datapath_bits: 64
+language: verilog
+sources: [src/present_sbox.v, src/present_perm.v, src/present_round.v, src/present_key_schedule_128.v, src/present_core_128.v]
+top: present_core_128
+clock: clk
+adapter: tb_adapter.v
+load_edge: 1
+has_done: true
+max_cycles: 80
+paper_id: ccb1de29a
+published_row_ids: [ccb1de29a-r06, ccb1de29a-r21]
+published_match: "PRESENT-128: Table 4 (Nangate45 GE, 2963) and Table 8 (ECP5, 447 LUT4); the paper's own round-based core (section 10.2: the Verilog of Dipper and all reference ciphers is in this repository); edit R19"
+repo:
+  url: https://github.com/AlexGuseinov/Dipper-lightweight-cipher
+  commit: 26d0f05aa771db00e724e9430d91407e01de1f03
+  licence: none declared
+  licence_ok: "Vijay, in chat, Dec 18 (edit R19): used without redistribution; src/ is git-ignored and the release links the repository"
+  files: ["yosys synthesis/PRESENT_verilog/rtl/present_sbox.v", "yosys synthesis/PRESENT_verilog/rtl/present_perm.v", "yosys synthesis/PRESENT_verilog/rtl/present_round.v", "yosys synthesis/PRESENT_verilog/rtl/present_key_schedule_128.v", "yosys synthesis/PRESENT_verilog/rtl/present_core_128.v"]
+note: "pinned at the last commit before the paper's Jul 15, 2026 access date (HDL byte-identical at HEAD 3ae6788); the paper counts 34 cycles per block (load, rounds, done); the adapter resets the core on the testbench's start edge and starts it one edge later (load_edge 1), as the designers' testbench resets the core between vectors"
