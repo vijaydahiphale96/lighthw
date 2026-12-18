@@ -192,10 +192,28 @@ def synth_top(d: dict, read_cmd: str, work: Path) -> tuple[str, str, str]:
     return read_cmd, d["top"], ""
 
 
-def run_asic(read_cmd: str, top: str, work: Path) -> dict:
+# Edit R16 (Dec 17): in a design that has a read-only memory (an S-box table, for example), every
+# read-only memory becomes logic before the target's own synthesis, on every target. Yosys's memory
+# mapping ran out of memory on such ROMs with many read ports, and merging registers into ROM read
+# ports added registers the RTL does not have. RAMs are put back unchanged (memory_unpack). A design
+# with no ROM gets exactly the scripts it had before R16.
+ROM_STEP = "proc; memory_collect; memory_map -rom-only; memory_unpack; opt_clean"
+
+
+def has_rom(read_cmd: str, top: str, work: Path) -> bool:
+    """R16: does the design (after proc) have a memory with no write port?"""
+    out = work / "roms.txt"
+    p = sh(["yosys", "-q", "-p", f"{read_cmd}; hierarchy -top {top}; proc; memory_collect; "
+            f"tee -q -o {out} select -list t:$mem_v2 r:WR_PORTS=0 %i"], work)
+    if p.returncode != 0:
+        raise FlowError("ROM check: " + (p.stderr or p.stdout)[-400:])
+    return any(l.strip() for l in out.read_text().splitlines())
+
+
+def run_asic(read_cmd: str, top: str, work: Path, rom: str = "") -> dict:
     t = work / "asic"
     t.mkdir(exist_ok=True)
-    script = (f"{read_cmd}; hierarchy -top {top}; synth -top {top} -flatten; "
+    script = (f"{read_cmd}; hierarchy -top {top}; {rom}synth -top {top} -flatten; "
               f"dfflibmap -liberty {LIBERTY}; abc -liberty {LIBERTY} -script {ABC_SCRIPT}; "
               f"opt_clean; tee -o stat.json stat -json -liberty {LIBERTY}; write_verilog -noattr netlist.v")
     p = sh(["yosys", "-l", "yosys.log", "-q", "-p", script], t)
@@ -218,11 +236,11 @@ def run_asic(read_cmd: str, top: str, work: Path) -> dict:
             "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"}
 
 
-def run_ecp5(read_cmd: str, top: str, work: Path) -> dict:
+def run_ecp5(read_cmd: str, top: str, work: Path, rom: str = "") -> dict:
     t = work / "ecp5"
     t.mkdir(exist_ok=True)
     p = sh(["yosys", "-l", "yosys.log", "-q", "-p",
-            f"{read_cmd}; hierarchy -top {top}; synth_ecp5 -top {top} -json synth.json; "
+            f"{read_cmd}; hierarchy -top {top}; {rom}synth_ecp5 -top {top} -json synth.json; "
             "tee -o stat.json stat -json"], t)
     if p.returncode != 0:
         return {"status": "tool-error", "note": (p.stderr or p.stdout)[-400:]}
@@ -260,11 +278,11 @@ XIL_LUT = re.compile(r"^(LUT[1-6]|INV)$")   # INV is placed as a LUT1
 XIL_FF = re.compile(r"^FD(RE|SE|CE|PE|R|S|C|P|E)?$")
 
 
-def run_xilinx(read_cmd: str, top: str, work: Path, family: str) -> dict:
+def run_xilinx(read_cmd: str, top: str, work: Path, family: str, rom: str = "") -> dict:
     t = work / family
     t.mkdir(exist_ok=True)
     p = sh(["yosys", "-l", "yosys.log", "-q", "-p",
-            f"{read_cmd}; hierarchy -top {top}; synth_xilinx -family {family} -top {top} -noiopad -noclkbuf -flatten; "
+            f"{read_cmd}; hierarchy -top {top}; {rom}synth_xilinx -family {family} -top {top} -noiopad -noclkbuf -flatten; "
             "tee -o stat.json stat -json; write_verilog -noattr netlist.v"], t)
     if p.returncode != 0:
         return {"status": "tool-error", "note": (p.stderr or p.stdout)[-400:]}
@@ -333,6 +351,8 @@ def run(ddir: Path, out: Path, targets=TARGETS, vectors_dir: Path | None = None)
         sread, stop, wnote = synth_top(d, read_cmd, work)
         report["synth_top"] = stop
         report["regwrap_note"] = wnote
+        rom = ROM_STEP + "; " if has_rom(sread, stop, work) else ""
+        report["rom_to_logic"] = bool(rom)  # edit R16
         if stop == "regwrap_top" and sim.get("latency_cycles") is not None and d["kind"] == "block":
             # The input and output register stages are one block apart: the core's measured
             # latency plus one cycle is what the synthesized circuit needs per block.
@@ -340,13 +360,13 @@ def run(ddir: Path, out: Path, targets=TARGETS, vectors_dir: Path | None = None)
             sim["latency_cycles"] = sim["latency_cycles"] + 1
         for tgt in targets:
             if tgt == "asic-nangate45":
-                r = run_asic(sread, stop, work)
+                r = run_asic(sread, stop, work, rom)
             elif tgt == "ecp5-25f-ooc":
-                r = run_ecp5(sread, stop, work)
+                r = run_ecp5(sread, stop, work, rom)
             elif tgt == "xc7-synth":
-                r = run_xilinx(sread, stop, work, "xc7")
+                r = run_xilinx(sread, stop, work, "xc7", rom)
             else:
-                r = run_xilinx(sread, stop, work, "xc6s")
+                r = run_xilinx(sread, stop, work, "xc6s", rom)
             derived(d, sim, tgt, r)
             report["targets"][tgt] = r
             logdir = out / "logs" / tgt
