@@ -147,6 +147,42 @@ def build(data: Data, tables) -> tuple[bytes, dict[str, dict[str, str]]]:
     return ("\n".join(lines) + "\n").encode(), keys.d
 
 
+def body_cells(tex: str) -> list[str]:
+    """The body cells of a generated table: rows between \\midrule and \\bottomrule (tabular), or
+    after \\endfoot (longtable)."""
+    lines = tex.splitlines()
+    if "\\endfoot" in lines:
+        start = lines.index("\\endfoot") + 1
+        end = next(i for i, x in enumerate(lines) if x.startswith("\\end{longtable}"))
+    else:
+        start = lines.index("\\midrule") + 1
+        end = lines.index("\\bottomrule")
+    cells = []
+    for x in lines[start:end]:
+        x = x.rstrip()
+        if x.endswith("\\\\"):
+            x = x[:-2].rstrip()
+        cells += [c.strip() for c in re.split(r"(?<!\\)&", x)]
+    return cells
+
+
+def check_tables(files: dict[str, bytes], values: dict[str, dict[str, str]]) -> list[str]:
+    """AC-6: every non-empty body cell of every tables/*.tex is the text of a macro from the same
+    table's CSV (the paper prints numbers only through macros)."""
+    fmts: dict[str, set[str]] = {}
+    for v in values.values():
+        fmts.setdefault(v["src"], set()).add(v["fmt"])
+    bad = []
+    for name, b in sorted(files.items()):
+        if not (name.startswith("tables/") and name.endswith(".tex")) or name == "tables/checklist.tex":
+            continue
+        src = name[:-4] + ".csv"
+        for cell in body_cells(b.decode()):
+            if cell and cell not in fmts.get(src, set()):
+                bad.append(f"{name}: cell {cell!r} has no macro")
+    return bad
+
+
 def read_macros(path: Path) -> dict[str, dict[str, str]]:
     """key -> {raw, fmt, src}, for paperc.claims."""
     out = {}

@@ -371,6 +371,9 @@ def run(base: Path, out: Path, spec: Path | None, onepage: bool = True) -> dict[
     if onepage:
         files["checklist-onepage.pdf"] = CL.onepage_pdf(data, tables, out.parent / "build" / "checklist")
     macros_tex, values = M.build(data, tables)
+    bad = M.check_tables(files, values)
+    if bad:
+        raise AnalyzeError("AC-6: table cells without a macro:\n  " + "\n  ".join(bad[:20]))
     files["macros.tex"] = macros_tex
     files["claims.yaml"] = M.claims(values, spec)
     return files
