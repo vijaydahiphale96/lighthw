@@ -1,0 +1,313 @@
+"""PRD-07 AC-1, AC-3, AC-5 (and the AC-6 check) on a small fixture dataset built here.
+
+Every expected value below was worked out by hand from the fixture rows, not by the code under test.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from paperc import analyze as A
+from paperc import analysis_c_tables as T
+from paperc import compare as C
+from paperc import macros as M
+
+REPO = Path(__file__).resolve().parents[1]
+
+PAPERS = [  # cand_id, year, access, primitive_type
+    ("P1", 2014, "open", "block-cipher"), ("P2", 2018, "open", "block-cipher"), ("P3", 2023, "open", "ascon"),
+    ("P4", 2010, "open", "block-cipher"), ("P5", 2019, "abstract-only", "block-cipher"),
+    ("P6", 2020, "open", "block-cipher")]
+
+
+def row(rid, paper, cipher, platform, **kw):
+    r = {"row_id": rid, "paper_id": paper, "primitive_type": "block-cipher", "cipher": cipher, "variant": None,
+         "platform": platform, "protection": "none", "provenance_type": "primary", "flags": [], "verified": False,
+         "architecture": None, "provenance": {}}
+    r.update(kw)
+    return r
+
+
+ROWS = [
+    # ASIC, 65 nm: PRESENT cell (3 rows, one secondary), GIFT cell (2 rows -> n<3)
+    row("a1", "P1", "PRESENT", "asic", node_nm=65, area_ge=1000, fmax_mhz=100, throughput_mbps=200,
+        throughput_freq_mhz=100, block_bits=64, latency_cycles=32, latency_basis="block", power_uw=100,
+        power_freq_mhz=100, power_type="total", architecture="round-based", tool="DC", tool_version="2019",
+        provenance={"area_ge": {"quote": "1000 GE", "page": 3}}),
+    row("a2", "P2", "PRESENT-80", "asic", node_nm=65, area_ge=2000, fmax_mhz=50, throughput_mbps=100,
+        throughput_freq_mhz=50, architecture="unrolled"),
+    row("a3", "P6", "PRESENT", "asic", node_nm=65, area_ge=4000, provenance_type="secondary", secondary_of="P6",
+        quoted_in="P1"),
+    row("a4", "P2", "GIFT", "asic", node_nm=65, area_ge=1500),
+    row("a5", "P6", "GIFT-64", "asic", node_nm=65, area_ge=2500),
+    row("a6", "P1", "PRESENT", "asic", node_nm=65, area_ge=5000, protection="masked"),
+    row("a7", "P3", "ascon", "asic", primitive_type="ascon", variant="Ascon-128", node_nm=65, area_ge=8000,
+        fmax_mhz=100, throughput_mbps=400, throughput_freq_mhz=100),
+    row("a8", "P2", "PRESENT", "asic", node_nm=65, area_ge=999, flags=["duplicate"]),
+    row("a9", "P5", "QARMA", "asic", node_nm=65, area_ge=3000),
+    row("a10", "P6", "PRESENT", "asic", node_nm=65, area_ge=50, flags=["ge-out-of-range"]),
+    row("d1", "P4", "PRESENT", "asic", node_nm=180, area_ge=1700),
+    # FPGA
+    row("f1", "P2", "PRESENT", "fpga", device_or_node="xc7a100t-1", luts=400, fmax_mhz=200, throughput_mbps=800,
+        throughput_freq_mhz=200, tool="Vivado", tool_version="2018.3", provenance={"luts": {"quote": "400", "page": 5}}),
+    row("f2", "P6", "PRESENT", "fpga", device_family="Xilinx xc7a35tfgg484-2", luts=300),
+    row("f3", "P2", "PRESENT", "fpga", device_or_node="xc6slx16", luts=350),
+    row("f4", "P1", "SIMON", "fpga", device_or_node="xc7a100t", luts=500),
+    row("f5", "P6", "PRESENT", "fpga", device_or_node="xc7a50t", luts=900, protection="masked"),
+    row("f6", "P6", "PRESENT", "fpga", device_or_node="xc7a50t", luts=20,
+        flags=["quote-fail:luts:value-not-in-quote", "audit-checked:luts"]),
+]
+SCORES = [
+    ("exact_match", "random", "all", "area_ge", 10, 9, "0.9000", "", "", ""),
+    ("exact_match", "random", "all", "fmax_mhz", 10, 8, "0.8000", "", "", ""),
+    ("kappa", "random", "all", "architecture", 10, "", "0.5000", "", "", ""),
+    ("exact_match", "random", "all", "architecture", 10, 7, "0.7000", "", "", ""),
+    ("exact_match", "random", "all", "row", 10, 9, "0.9000", "", "", ""),
+    ("exact_match", "random", "all", "*all", 100, 90, "0.9000", "", "", ""),
+    ("exact_match", "random", "ascon", "*all", 20, 18, "0.9000", "", "", ""),
+    ("exact_match", "random", "block-cipher", "*all", 80, 72, "0.9000", "", "", ""),
+    ("exact_match", "targeted:one-null", "all", "*all", 10, 6, "0.6000", "", "", ""),
+    ("sided_with", "disagreement", "all", "*all", 10, 7, "0.7", "", "", "first"),
+    ("sided_with", "disagreement", "all", "*all", 10, 2, "0.2", "", "", "second"),
+    ("sided_with", "disagreement", "all", "*all", 10, 1, "0.1", "", "", "neither"),
+    ("missed_implementation_rate", "random", "all", "implementations", 10, 1, "0.1", "", "", ""),
+]
+RANK = {
+    "area_ratios": [{"design_id": "d-gift", "match": "same", "published": 300, "ratio": 0.75, "resynth": 400,
+                     "row_id": "f1", "target": "ecp5-25f-ooc"}],
+    "bootstrap": {"n": 10, "seed": 1, "interval": "percentile 95%"},
+    "failed": [{"design_id": "d-bad", "reason": "1 of 5 vectors fail", "status": "sim-fail"}],
+    "flow_only": [{"primitive_type": "block-cipher", "target": "asic-nangate45",
+                   "rank": {"d1": 1, "d2": 2}, "tput_per_area": {"d1": 9.0, "d2": 3.0}}],
+    # published order d1 > d2 > d3 > d4; re-synthesized d2 > d1 > d3 > d4: one discordant pair of 6
+    "groups": [{"designs": 4, "kendall_tau": 0.6666666666666666, "papers": ["P2"], "primitive_type": "block-cipher",
+                "published_unit": "LUT", "resynth_target": "ecp5-25f-ooc",
+                "published_rank": {"d1": 1, "d2": 2, "d3": 3, "d4": 4},
+                "resynth_rank": {"d1": 2, "d2": 1, "d3": 3, "d4": 4},
+                "published_tput_per_area": {"d1": 4.0, "d2": 3.0, "d3": 2.0, "d4": 1.0},
+                "resynth_tput_per_area": {"d1": 3.0, "d2": 4.0, "d3": 2.0, "d4": 1.0},
+                "tau_ci95": [-0.5, 1.0]}],
+    "left_out": [], "min_designs_for_tau": 4, "problems": []}
+
+
+def write_csv(p: Path, header, rows):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+
+
+def make_base(tmp: Path) -> Path:
+    b = tmp / "base"
+    write_csv(b / "screen/included-final.csv", ["cand_id", "year", "access", "primitive_type", "title"],
+              [(c, y, a, t, f"Title {c}") for c, y, a, t in PAPERS])
+    (b / "extract").mkdir(parents=True)
+    txt = "".join(json.dumps(r, sort_keys=True) + "\n" for r in ROWS)
+    (b / "extract/rows-verified.jsonl").write_text(txt)
+    (b / "extract/rows.jsonl").write_text(txt)
+    (b / "extract/crosscheck.jsonl").write_text(json.dumps(
+        {"row_id": "a1", "disagreements": [{"field": "fmax_mhz", "first": 100, "second": None}]}) + "\n")
+    write_csv(b / "extract/secondary-pairs.csv", ["secondary_row", "primary_row", "fields", "agree"],
+              [("a3", "a1", 3, 2)])
+    write_csv(b / "audit/scores.csv", ["metric", "part", "subset", "field", "n", "k", "value", "ci_lo", "ci_hi", "note"],
+              SCORES)
+    write_csv(b / "audit/changes.csv", ["sheet_line", "row_id", "field", "ai_value", "new_value", "action",
+                                        "ai_provenance"], [("L1", "f6", "luts", "20", "", "ambiguous", "")])
+    (b / "resynth").mkdir()
+    (b / "resynth/rank.json").write_text(json.dumps(RANK))
+    write_csv(b / "resynth/results.csv", ["design_id", "cipher"], [("d-gift", "gift")])
+    (b / "search").mkdir()
+    shutil.copy(REPO / "search/prisma.json", b / "search/prisma.json")
+    (b / "protocol").mkdir()
+    shutil.copy(REPO / "protocol/ciphers.yaml", b / "protocol/ciphers.yaml")
+    (b / "config").mkdir()
+    shutil.copy(REPO / "config/checklist.yaml", b / "config/checklist.yaml")
+    shutil.copy(REPO / "config/dataset.yaml", b / "config/dataset.yaml")
+    write_csv(b / "refs/included-keys.csv", ["cand_id", "key", "id"], [(c, f"key{c}", "doi:x") for c, *_ in PAPERS])
+    (b / "refs/included.bib").write_text("".join(
+        f"@article{{key{c},\n  author = {{Author, A.}},\n  title = {{{{Title {c}}}}},\n  journal = {{J}},\n"
+        f"  year = {{{y}}},\n}}\n\n" for c, y, *_ in PAPERS))
+    return b
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("prd07")
+    base = make_base(tmp)
+    data = A.load(base)
+    tables = T.build_all(data)
+    return base, data, tables
+
+
+def cell(t, **key):
+    rs = [r for r in t.rows if all(r[k] == v for k, v in key.items())]
+    assert len(rs) == 1, (key, t.rows)
+    return rs[0]
+
+
+def hand_wilson(k, n):
+    z = 1.959963984540054
+    p, z2 = k / n, z * z
+    den = 1 + z2 / n
+    c = (p + z2 / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / den
+    return f"{100 * max(0, c - h):.1f}", f"{100 * min(1, c + h):.1f}"
+
+
+# --- AC-1: cells, Wilson intervals, Kendall tau by hand ---------------------------------------
+
+def test_ac1_t2_cell_by_hand(built):
+    _, _, t = built
+    c = cell(t["T2"], cipher="PRESENT", node="65")
+    # a1, a2, a3 (a6 masked, a8 duplicate, a10 area unusable): areas 1.0, 2.0, 4.0 kGE
+    assert (c["n"], c["sec"], c["n_area"], c["area_best"], c["area_med"]) == ("3", "1", "3", "1.00", "2.00")
+    # throughput per kGE at fmax: a1 200/1 = 200, a2 100/2 = 50 -> best 200, median 125
+    assert (c["n_tpa"], c["tpa_best"], c["tpa_med"]) == ("2", "200", "125")
+    # bits per cycle per kGE: a1 64/32/1 = 2.00; energy: a1 100 uW / 200 Mbps = 0.500 pJ/bit
+    assert (c["n_bpc"], c["bpc_best"], c["n_e_total"], c["e_total_best"]) == ("1", "2.00", "1", "0.500")
+    assert c["flags"] == ""
+
+
+def test_ac1_t1_counts(built):
+    _, _, t = built
+    tot = cell(t["T1"], label="Total")
+    assert tot["total"] == str(len(ROWS) - 1)                 # a8 duplicate left out
+    assert cell(t["T1"], label=A.OFF_LIST)["total"] == "1"    # QARMA
+    p = cell(t["T1"], label="PRESENT")
+    # ASIC PRESENT: a1 round-based, a2 unrolled, a3 a6 a10 d1 not reported (a8 duplicate out); a3 secondary
+    assert (p["asic_rb"], p["asic_unr"], p["asic_n/r"], p["sec"]) == ("1", "1", "4", "1")
+
+
+def test_ac1_t4_share_and_wilson(built):
+    _, _, t = built
+    r = cell(t["T4"], item="5")
+    # full-text papers with primary rows: P1, P2, P3, P4, P6; tool and version in a1 (P1) and f1 (P2)
+    assert (r["papers_k"], r["papers_n"], r["papers_pct"]) == ("2", "5", "40.0")
+    assert (r["lo"], r["hi"]) == hand_wilson(2, 5) == ("11.8", "76.9")
+    assert r["p0_n"] == "1"                                    # P4 (2010) is its own column
+    assert t["T4"].meta["not_assessable"] == 1                 # P5 abstract-only
+
+
+def test_ac1_t6_wilson_and_expected_error(built):
+    _, data, t = built
+    r = cell(t["T6"], field="area_ge")
+    assert (r["pct"], r["lo"], r["hi"]) == ("90.0", *hand_wilson(9, 10)) == ("90.0", "59.6", "98.2")
+    ee = T.expected_error(data)
+    # fmax unchecked in comparable rows a1 (one-null: 1 - 0.6), a2, a7, f1 (1 - 0.8 each)
+    n, e = ee["per_field"]["fmax_mhz"]
+    assert n == 4 and math.isclose(e, 0.4 + 3 * 0.2)
+
+
+def test_ac1_kendall_tau_by_hand(built):
+    _, _, t = built
+    g = t["T5-rank"].meta["groups"][0]
+    assert math.isclose(g["tau"], (5 - 1) / 6)                 # 5 concordant, 1 discordant pair
+    assert math.isclose(A.kendall_tau_b({"a": 1, "b": 2, "c": 3}, {"a": 3, "b": 2, "c": 1}), -1.0)
+
+
+def test_ac1_tau_mismatch_is_refused(tmp_path):
+    base = make_base(tmp_path)
+    bad = json.loads((base / "resynth/rank.json").read_text())
+    bad["groups"][0]["kendall_tau"] = 1.0
+    (base / "resynth/rank.json").write_text(json.dumps(bad))
+    with pytest.raises(A.AnalyzeError, match="tau"):
+        T.build_all(A.load(base))
+
+
+# --- AC-3: masked and Ascon rows never in T2/T3; n<3 ---------------------------------------
+
+def test_ac3_masked_and_ascon_never_in_t2_t3(built):
+    _, data, t = built
+    for name in ("T2", "T3", "T2-nosec", "T3-nosec", "T2a", "T3a"):
+        ids = {r.row_id for r in T._sel(data, "asic" if name.startswith("T2") else "fpga", "block-cipher", False)}
+        assert not ids & {"a6", "f5", "a7"}, name
+        assert all(r.get("cipher") != "Ascon" for r in t[name].rows)
+    assert cell(t["T2-protected"], cipher="PRESENT", node="65", protection="masked")["n"] == "1"
+    assert cell(t["T7"], variant="Ascon-128", platform="asic", where="65", unit="kGE")["n"] == "1"
+
+
+def test_ac3_two_rows_marked(built):
+    _, _, t = built
+    g = cell(t["T2"], cipher="GIFT", node="65")
+    assert (g["n"], g["flags"]) == ("2", "n<3")
+
+
+def test_n4_rules(built):
+    _, data, t = built
+    by = {r.row_id: r for r in data.rows}
+    assert by["a10"].unusable == {"area_ge": "out-of-range"} and not by["a10"].comparable
+    assert by["f6"].unusable == {"luts": "quote-fail"}        # audit-checked but answered ambiguous
+    assert by["a8"].excluded == "duplicate"
+    assert by["f2"].where == "Artix-7"                         # edit N12 loose family
+
+
+# --- AC-5: compare -------------------------------------------------------------------------
+
+def test_ac5_compare_rows_formats_and_bib(built, tmp_path):
+    _, data, _ = built
+    rs = C.rows(data, {"cipher": "PRESENT", "where": "Artix-7"})
+    # Artix-7 PRESENT rows: f1, f2 (loose family), f5 (masked, shown with its protection); f6's only area
+    # value is unusable so it has no group; f3 is Spartan-6 and f4 is SIMON.
+    assert [r["row_id"] for r in rs] == ["f1", "f2", "f5"]
+    files = C.render(data, rs)
+    csv_rows = list(csv.reader(io.StringIO(files["compare.csv"].decode())))[1:]
+    md_rows = [[c.strip() for c in line.strip("|").split("|")] for line in
+               files["compare.md"].decode().splitlines()[2:2 + len(rs)]]
+    assert csv_rows == md_rows == [[r[c[0]] for c in C.COLUMNS] for r in rs]
+    tex = files["compare.tex"].decode()
+    from paperc.analysis_c_tables import tex as esc
+    for r in rs:
+        line = next(x for x in tex.splitlines() if esc(r["row_id"]) in x)
+        for c in C.COLUMNS:
+            want = rf"\cite{{{r['ref']}}}" if c[0] == "ref" else esc(r[c[0]])
+            assert want in line, (c, line)
+    keys = set(re.findall(r"\\cite\{([^}]+)\}", tex))
+    bibkeys = set(re.findall(r"@\w+\{([^,]+),", files["compare.bib"].decode()))
+    assert keys and keys <= bibkeys
+    assert "DOI: pending" in tex
+    if not shutil.which("latexmk"):
+        pytest.skip("latexmk only in the image (make test)")
+    for name, b in files.items():
+        (tmp_path / name).write_bytes(b)
+    (tmp_path / "doc.tex").write_text("\\documentclass{article}\\usepackage{booktabs,longtable}\\begin{document}\n"
+                                      "\\input{compare}\n\\bibliographystyle{plain}\\bibliography{compare}\\end{document}\n")
+    r = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "doc.tex"], cwd=tmp_path,
+                       capture_output=True, text=True)
+    log = (tmp_path / "doc.log").read_text(errors="replace")
+    assert r.returncode == 0, r.stdout[-2000:]
+    assert not re.search(r"Citation .* undefined", log), "undefined citation in the compare test build"
+    assert "There were undefined references" not in log
+
+
+def test_compare_paper_without_bibtex_entry(built):
+    _, data, _ = built
+    del data.keys["P6"]
+    try:
+        rs = C.rows(data, {"cipher": "PRESENT", "where": "Artix-7"})
+        f2 = next(r for r in rs if r["row_id"] == "f2")
+        assert f2["ref"] == "" and "no BibTeX entry" in f2["source"]
+        assert "\\cite{}" not in C.render(data, rs)["compare.tex"].decode()
+    finally:
+        data.keys["P6"] = "keyP6"
+
+
+# --- AC-6 check is not vacuous ---------------------------------------------------------------
+
+def test_ac6_every_cell_has_a_macro_and_a_bad_cell_fails(built):
+    _, data, tables = built
+    files = {f"tables/{n}.tex": tb.tex_bytes() for n, tb in tables.items()}
+    _, values = M.build(data, tables)
+    assert M.check_tables(files, values) == []
+    t2 = files["tables/T2.tex"].decode().replace("2.00", "2.01", 1)
+    bad = M.check_tables({**files, "tables/T2.tex": t2.encode()}, values)
+    assert bad and "2.01" in bad[0]
