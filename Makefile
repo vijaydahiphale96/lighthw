@@ -55,7 +55,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   code-links secondary-candidates secondary-screen secondary-sheet secondary-import \
   resynth resynth-all resynth-rank flow-test flow-fetch \
   audit-sheet audit-check audit-score audit-apply audit-apply-check \
-  sync-bib analyze compare tables-check analyze-test
+  sync-bib analyze compare tables-check analyze-test lwc-estimate lwc-run lwc-rows
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -440,6 +440,18 @@ resynth-one-%:
 
 resynth-rank: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(RESYNTH_RW) $(IMAGE) python -m paperc.resynth_rank
+
+# PRD-04 amendment A5 (Dec 18): lwc_api_compliant for the Ascon rows (one question per paper).
+lwc-estimate: dirs ensure-image
+	@docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.lwcapi estimate
+
+# PAID (Vijay's own Anthropic key, both budgets checked per batch). Never run without Vijay's OK in chat.
+lwc-run: dirs ensure-image
+	@test -n "$(LABEL)" || { echo "usage: make lwc-run LABEL=full"; exit 2; }
+	docker run --rm $(MODEL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.lwcapi run --label $(LABEL)
+
+lwc-rows: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.lwcapi rows
 
 # PRD-07: analysis (tool mode, no network). The paper repo is mounted read-only only where named.
 REFS_RW = -v "$(CURDIR)/refs":/work/refs

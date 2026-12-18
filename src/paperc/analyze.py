@@ -5,7 +5,7 @@ kept as `papera_analyze` only for the copied Paper A tests.
 
 Reads (FR-1, edit N8), all paths under --base (default: the harness):
   extract/rows-verified.jsonl, extract/rows.jsonl, extract/crosscheck.jsonl, extract/secondary-pairs.csv,
-  audit/scores.csv, audit/changes.csv, resynth/results.csv, resynth/rank.json, search/prisma.json,
+  audit/scores.csv, audit/changes.csv, extract/lwc-api.jsonl and lwc-api-check.csv (PRD-04 A5, when present), resynth/results.csv, resynth/rank.json, search/prisma.json,
   screen/included-final.csv, protocol/ciphers.yaml, config/checklist.yaml, config/dataset.yaml
 and writes results/tables/*.{csv,tex}, results/figures/*.{pdf,png}, results/checklist.{md,tex}
 (checklist.tex also in tables/, edit N9), results/checklist-onepage.pdf, results/macros.tex and
@@ -273,10 +273,36 @@ class Data:
         return [r for r in self.rows if r.comparable]
 
 
+def merge_lwc_api(raw: list[dict], base: Path) -> int:
+    """PRD-04 amendment A5: `lwc_api_compliant` for Ascon rows from extract/lwc-api.jsonl (quote-checked,
+    status ok), minus values Vijay marked `no` in extract/lwc-api-check.csv. The value gets provenance
+    {quote, page, from: "amendment-A5"} and the flag `a5-lwc-api`. Without the file nothing changes."""
+    p = base / "extract/lwc-api.jsonl"
+    if not p.exists():
+        return 0
+    rejected = set()
+    cp = base / "extract/lwc-api-check.csv"
+    if cp.exists():
+        rejected = {r["row_id"] for r in read_csv(cp) if (r.get("confirm") or "").strip().lower() == "no"}
+    vals = {v["row_id"]: v for v in read_jsonl(p) if v.get("status") == "ok" and v["row_id"] not in rejected}
+    n = 0
+    for r in raw:
+        v = vals.get(r["row_id"])
+        if v is None or r.get("lwc_api_compliant") is not None:
+            continue
+        r["lwc_api_compliant"] = v["lwc_api_compliant"]
+        r["provenance"] = {**(r.get("provenance") or {}),
+                           "lwc_api_compliant": {"quote": v["quote"], "page": v["page"], "from": "amendment-A5"}}
+        r["flags"] = list(r.get("flags") or []) + ["a5-lwc-api"]
+        n += 1
+    return n
+
+
 def load(base: Path = REPO) -> Data:
     papers = {p["cand_id"]: p for p in read_csv(base / "screen/included-final.csv")}
     names = CipherNames(read_yaml(base / "protocol/ciphers.yaml"))
     raw = read_jsonl(base / "extract/rows-verified.jsonl")
+    merge_lwc_api(raw, base)
     amb = ambiguous_values(read_csv(base / "audit/changes.csv"))
     rows = [make_row(r, papers, names, amb) for r in raw]
     missing = sorted({r.paper_id for r in rows} - set(papers))

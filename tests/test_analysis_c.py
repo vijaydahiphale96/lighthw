@@ -346,3 +346,40 @@ def test_own_designs_get_neutral_labels(built):
     assert {r["source"] for r in tables["T5b"].rows if r["design"].startswith("XCIPHER")} == {"P2"}
     assert cell(tables["T5-failed"], design="XCIPHER-64 (serialized, 8-bit), version 3")["status"] == "sim-fail"
     assert "source" not in (tables["T5b"].tex_cols or [])
+
+
+# --- PRD-04 amendment A5: lwc_api_compliant ---------------------------------------------------
+
+def test_a5_build_quote_check_and_merge(tmp_path, monkeypatch):
+    from paperc import checks, lwcapi
+    from paperc import extract as X
+    txt = tmp_path / "text" / "P3"
+    txt.mkdir(parents=True)
+    (txt / "4.txt").write_text("Our core is fully compliant with the NIST LWC hardware API v1.1.\n")
+    monkeypatch.setattr(checks, "TEXT", tmp_path / "text")
+    monkeypatch.setattr(checks, "page_text", lambda p, n, text_dir=str(tmp_path / "text"):
+                        ((tmp_path / "text" / p / f"{n}.txt").read_text(),) if (tmp_path / "text" / p / f"{n}.txt").exists() else None)
+    psha = X.load_prompt(lwcapi.PROMPT)[2]
+    calls = tmp_path / "calls.jsonl"
+    reply = {"rows": [{"row_id": "a7", "lwc_api_compliant": True, "quote": "fully compliant with the NIST LWC hardware API", "page": 4},
+                      {"row_id": "a7b", "lwc_api_compliant": False, "quote": "a custom interface", "page": 4},
+                      {"row_id": "zz", "lwc_api_compliant": True, "quote": "x", "page": 4},
+                      {"row_id": "a7c", "lwc_api_compliant": None, "quote": None, "page": None}]}
+    calls.write_text(json.dumps({"kind": "lwc-api", "paper_id": "P3", "prompt_sha256": psha, "mode": "fulltext",
+                                 "row_ids": ["a7", "a7b", "a7c"], "parsed": reply, "response_id": "g1"}) + "\n")
+    out, stats = lwcapi.build(calls)
+    assert [(o["row_id"], o["status"]) for o in out] == [("a7", "ok"), ("a7b", "quote-fail")]
+    assert stats["unknown-row-id"] == 1 and stats["null"] == 1
+    # merge: the ok value reaches the row, with provenance and a flag; T7's API share becomes measured
+    base = make_base(tmp_path)
+    (base / "extract/lwc-api.jsonl").write_text("".join(json.dumps(o) + "\n" for o in out))
+    data = A.load(base)
+    a7 = next(r for r in data.rows if r.row_id == "a7")
+    assert a7.clean["lwc_api_compliant"] is True and "a5-lwc-api" in a7.raw["flags"]
+    assert a7.raw["provenance"]["lwc_api_compliant"]["from"] == "amendment-A5"
+    lw = T.lwc_api(data).rows[0]
+    assert (lw["api_true"], lw["api_false"]) == ("1", "0")
+    # Vijay marks it `no`: the value is dropped
+    (base / "extract/lwc-api-check.csv").write_text("row_id,paper_id,lwc_api_compliant,page,quote,confirm\na7,P3,True,4,q,no\n")
+    a7 = next(r for r in A.load(base).rows if r.row_id == "a7")
+    assert a7.clean.get("lwc_api_compliant") is None
