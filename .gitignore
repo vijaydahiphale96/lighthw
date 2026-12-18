@@ -36,3 +36,4 @@ resynth/*/logs/
 # PRD-06 edit R19: designs from a repository with no licence are fetched, never committed or released
 designs/dipper-*/src/*
 !designs/dipper-*/src/FETCHED.json
+audit/round2/key.json

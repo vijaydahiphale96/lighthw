@@ -1,0 +1,9 @@
+{
+ "best_lines": 120,
+ "coding_lines": 284,
+ "key_sha256": "5d12f2967dd5fc29650a3e1c7e93c7ad88eb9d78badff05a60325a5fdb95a6f8",
+ "population_papers": 153,
+ "rule": "Vijay fills best-values.csv (my_value) and checklist-coding.csv (my_answer); key.json is not opened before both are filled (PRD-09 edit S17).",
+ "sample_papers": 20,
+ "seed": 20261218
+}
