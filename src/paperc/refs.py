@@ -628,6 +628,10 @@ def tex_escape(s: str) -> str:
 # Times font lacks, so pdfTeX/XeTeX dropped it silently ("Missing character"). BibTeX fields write the
 # TeX ligatures instead; the metadata in refs/meta/ is unchanged, and norm() compares both alike.
 BIB_PUNCT = (("\u2013", "--"), ("\u2014", "---"), ("\u2018", "`"), ("\u2019", "'"), ("\u201c", "``"), ("\u201d", "''"))
+# PRD-08 (Dec 17): characters in Paper C's fetched titles that pdfLaTeX's utf8/T1 setup can't typeset
+# (a hard error, found by compiling included.bib): written as TeX; the metadata is unchanged.
+BIB_PUNCT += (("\u2010", "-"), ("\u2011", "-"), ("\u03bc", r"$\mu$"), ("\u00b5", r"$\mu$"), ("\u22c5", r"$\cdot$"),
+              ("\u00b7", r"$\cdot$"), ("\u00d7", r"$\times$"), ("\u2212", r"$-$"), ("\u00a0", "~"), ("\u202f", r"\,"))
 
 
 def bib_escape(s: str) -> str:

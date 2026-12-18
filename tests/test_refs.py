@@ -262,3 +262,8 @@ def test_b2_no_reviewed_manuscripts_check():
     assert not hasattr(refs, "REVIEWED_TITLE")
     with pytest.raises(SystemExit):
         refs.main(["check", "--reviewed", "x"])
+
+
+def test_bib_escape_chars_pdflatex_cannot_typeset():
+    """PRD-08: U+2010 hyphen, mu and the dot operator become TeX; the metadata keeps the original."""
+    assert refs.bib_escape("Low\u2010power 5\u202f\u03bcW AES\u22c5GCM") == "Low-power 5\\,$\\mu$W AES$\\cdot$GCM"
