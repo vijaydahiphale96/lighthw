@@ -37,10 +37,9 @@ BOOT_SEED = 20261216
 SERIES7 = {"Artix-7", "Kintex-7", "Virtex-7", "Spartan-7"}
 NEAREST_6LUT = {"Virtex-5", "Virtex-6", "UltraScale", "UltraScale+"}
 # Not built: designs Vijay's papers describe but whose source was not supplied (FR-8, edit R9).
-MISSING_OWN = [
-    {"design_id": "own-p6-pride-w16", "reason": "P6's 16-bit PRIDE datapath: source not supplied (FR-8, edit R9)"},
-    {"design_id": "own-p6-pride-w32", "reason": "P6's 32-bit PRIDE datapath: source not supplied (FR-8, edit R9)"},
-]
+# Empty since Dec 17: the P6 paper's 16- and 32-bit PRIDE datapaths (Appendix A) have no source,
+# and Vijay removed them from the experiment (in chat, Dec 17).
+MISSING_OWN: list[dict] = []
 
 
 # --------------------------------------------------------------------------- mapping

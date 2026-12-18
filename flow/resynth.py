@@ -125,6 +125,32 @@ def prepare_sources(d: dict, work: Path) -> tuple[list[Path], str]:
 
 # --------------------------------------------------------------------------- simulation
 
+FF_CELL = ("$_DFF_", "$_DFFE_", "$_SDFF_", "$_SDFFE_", "$_SDFFCE_", "$_ALDFF_", "$_ALDFFE_", "$_DFFSR_",
+           "$_DFFSRE_", "$_DLATCH_", "$_SR_")
+
+
+def sim_netlist(d: dict, read_cmd: str, work: Path) -> tuple[Path, int]:
+    """Edit R17 (Dec 17): the netlist Icarus simulates, and the design's RTL register bits.
+
+    Every design is simulated from a Yosys netlist of its RTL in which every register starts at 0
+    (`setundef -zero -init`), as FPGA flip-flops do at power-up; undefined constants also become 0.
+    Synthesis does not read this netlist. The RTL register bits (edit R16, flip-flops before any
+    synthesis) are counted on the same netlist before the start values are set.
+    """
+    net, st = work / "sim_netlist.v", work / "rtl_stat.json"
+    p = sh(["yosys", "-q", "-l", str(work / "simnet.log"), "-p",
+            f"{read_cmd}; hierarchy -top {d['top']}; proc; flatten; opt_clean; "
+            f"design -save pre; simplemap; tee -q -o {st} stat -json; design -load pre; "
+            f"memory_collect; setundef -zero -init; write_verilog -noattr {net}"], work)
+    if p.returncode != 0 or not net.exists():
+        raise FlowError("sim-netlist: " + (p.stderr or p.stdout)[-800:])
+    cells: dict[str, int] = {}
+    for m in json.loads(st.read_text())["modules"].values():
+        for k, v in m.get("num_cells_by_type", {}).items():
+            cells[k] = cells.get(k, 0) + v
+    return net, sum(v for k, v in cells.items() if k.startswith(FF_CELL))
+
+
 def simulate(d: dict, vectors: list[dict], work: Path, hdl: list[Path]) -> dict:
     kind = d["kind"]
     ddir = d["_dir"]
@@ -344,7 +370,17 @@ def run(ddir: Path, out: Path, targets=TARGETS, vectors_dir: Path | None = None)
             report["targets"] = {}
             _write(out, report)
             return report
-        sim = simulate(d, vecs, work, hdl)
+        try:
+            simnet, rtl_ffs = sim_netlist(d, read_cmd, work)
+        except FlowError as e:
+            report["sim"] = {"pass": False, "reason": str(e)}
+            report["status"] = "tool-error"
+            report["targets"] = {}
+            _write(out, report)
+            return report
+        report["rtl_register_bits"] = rtl_ffs  # edit R16 (k): flip-flops in the RTL, before synthesis
+        sim = simulate(d, vecs, work, [simnet])
+        sim["model"] = "Yosys netlist of the RTL, every register starting at 0 (edit R17)"
         report["sim"] = sim
         report["targets"] = {}
         if not sim.get("pass"):
