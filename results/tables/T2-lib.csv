@@ -1,0 +1,32 @@
+cipher,library,node,n,sec,n_area,area_best,area_med,n_tpa,tpa_best,tpa_med,n_bpc,bpc_best,bpc_med,n_e_total,e_total_best,e_total_med,n_e_dyn,e_dyn_best,e_dyn_med,flags
+CLEFIA,SCL 180nm,≥130,1,0,1,3.28,3.28,0,,,0,,,0,,,0,,,n<3
+CRAFT,IBM 130 nm,≥130,4,0,4,0.949,1.14,0,,,0,,,0,,,0,,,
+GIFT,IBM 130 nm,≥130,1,0,1,1.59,1.59,0,,,0,,,0,,,0,,,n<3
+KATAN/KTANTAN,IBM 130 nm,≥130,2,0,2,0.601,0.841,0,,,0,,,0,,,0,,,n<3
+KLEIN,Virtual Silicon (VST),≥130,3,0,3,1.98,2.10,0,,,0,,,0,,,0,,,
+LED,IBM 130 nm,≥130,1,0,1,1.66,1.66,0,,,0,,,0,,,0,,,n<3
+LiCi-2,ARM standard cell library,≥130,1,0,1,1.05,1.05,0,,,0,,,0,,,0,,,n<3
+Midori,IBM 130 nm,≥130,1,0,1,1.37,1.37,0,,,0,,,0,,,0,,,n<3
+PRESENT,IBM 130 nm,≥130,1,0,1,1.77,1.77,0,,,0,,,0,,,0,,,n<3
+PRESENT,TSMC 0.18 µm,≥130,1,0,1,1.49,1.49,0,,,1,1.35,1.35,0,,,0,,,n<3
+Piccolo,IBM 130 nm,≥130,1,0,1,1.46,1.46,0,,,0,,,0,,,0,,,n<3
+RECTANGLE,UMC’s 0.13µm.1P8M Low Leakage Standard cell Library,≥130,2,0,2,1.60,1.83,0,,,2,1.54,1.37,0,,,0,,,n<3
+SIMON,IBM 130 nm,≥130,1,0,1,1.63,1.63,0,,,0,,,0,,,0,,,n<3
+SKINNY,IBM 130 nm,≥130,2,0,2,1.74,1.97,0,,,0,,,0,,,0,,,n<3
+GIFT,STM 90 nm Standard cell library,90,6,0,6,0.930,1.28,0,,,0,,,0,,,0,,,
+SIMON,TSMC 90 nm cell library,90,10,0,10,0.454,0.809,0,,,0,,,0,,,0,,,
+GIFT,TSMC 65nm standard cell library,65,1,0,1,1.98,1.98,0,,,0,,,0,,,0,,,n<3
+SIMON,TSMC 65nm standard cell library,65,2,0,2,2.32,2.51,0,,,0,,,0,,,0,,,n<3
+SKINNY,TSMC 65nm standard cell library,65,3,0,3,2.03,2.68,0,,,0,,,0,,,0,,,
+CRAFT,Nangate45,45/40,1,0,1,3.37,3.37,0,,,0,,,0,,,0,,,n<3
+GIFT,Nangate45,45/40,2,0,2,2.19,2.79,0,,,0,,,0,,,0,,,n<3
+KLEIN,gpdk045,45/40,1,0,1,1.45,1.45,0,,,0,,,0,,,0,,,n<3
+LED,Nangate45,45/40,1,0,1,2.39,2.39,0,,,0,,,0,,,0,,,n<3
+Midori,Nangate45,45/40,1,0,1,2.91,2.91,0,,,0,,,0,,,0,,,n<3
+PRESENT,Nangate45,45/40,2,0,2,2.39,2.67,0,,,0,,,0,,,0,,,n<3
+Piccolo,Nangate45,45/40,1,0,1,3.89,3.89,0,,,0,,,0,,,0,,,n<3
+RECTANGLE,Nangate45,45/40,1,0,1,3.22,3.22,0,,,0,,,0,,,0,,,n<3
+SIMON,Nangate45,45/40,2,0,2,2.34,2.83,0,,,0,,,0,,,0,,,n<3
+SKINNY,Nangate45,45/40,1,0,1,3.04,3.04,0,,,0,,,0,,,0,,,n<3
+SPECK,Nangate45,45/40,1,0,1,2.69,2.69,0,,,0,,,0,,,0,,,n<3
+TWINE,Nangate45,45/40,1,0,1,2.85,2.85,0,,,0,,,0,,,0,,,n<3

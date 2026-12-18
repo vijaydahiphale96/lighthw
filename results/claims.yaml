@@ -762,7 +762,7 @@
   rq: RQ2
   kind: finding
   headline: true
-  rendered: 'Within one cell, the best and the median area can lie far apart: for PRESENT at 45/40 nm the smallest area is 2.39 kGE and the median 51.0 kGE, and on Artix-7 the smallest PRESENT core takes 94.0 LUTs against a median of 462.'
+  rendered: 'Within one cell, the best and the median area can lie far apart: for PRESENT at 45/40 nm the smallest area is 2.39 kGE and the median 51.0 kGE, and on Artix-7 the smallest PRESENT core takes 94.0 LUTs against a median of 487.'
   values:
     T2-main.PRESENT/45-40.area_best:
       value: '2.39'
@@ -774,7 +774,7 @@
       value: '94.0'
       source: tables/T3-main.csv
     T3-main.PRESENT/Artix-7/LUT.area_med:
-      value: '462'
+      value: '487'
       source: tables/T3-main.csv
   holds: true
   test: null
@@ -1138,10 +1138,10 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: 'The variant is often not stated: on Artix-7, 15 of the rows in the largest Ascon cell give no variant.'
+  rendered: 'The variant is often not stated: on Artix-7, 12 of the rows in the largest Ascon cell give no variant.'
   values:
     T7-main.variant-not-stated/fpga/Artix-7/LUT.n:
-      value: '15'
+      value: '12'
       source: tables/T7-main.csv
   holds: n/a
   test: null

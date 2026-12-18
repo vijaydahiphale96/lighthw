@@ -1,0 +1,4 @@
+group,terms
+crypto,cipher OR encryption OR cryptography OR cryptographic
+hardware,FPGA OR ASIC OR hardware OR VLSI OR gate equivalent
+ascon_hardware,FPGA OR ASIC OR hardware OR VLSI OR gate equivalent OR hardware API
