@@ -594,6 +594,63 @@
   reason: null
   pilot: false
   spec_sha256: 75aaefef807e20341267b3076da1d752071cdfd6eecc49c0d6ee66187a942654
+- id: C-MET-16
+  rq: validity
+  kind: descriptive
+  headline: true
+  rendered: 'We checked the screening by hand: of a random sample of 269 excluded records, 0 should have been included (estimated miss rate 0.0%, 95% CI 0.0–1.4%); we also decided all 859 uncertain records and checked all 672 model includes, excluding 141 of them.'
+  values:
+    num.screen.excludes_sampled:
+      value: '269'
+      source: derived (paperc.macros.derived)
+    num.screen.excludes_flipped:
+      value: '0'
+      source: derived (paperc.macros.derived)
+    num.screen.miss_pct:
+      value: '0.0'
+      source: derived (paperc.macros.derived)
+    num.screen.miss_lo:
+      value: '0.0'
+      source: derived (paperc.macros.derived)
+    num.screen.miss_hi:
+      value: '1.4'
+      source: derived (paperc.macros.derived)
+    num.screen.maybes:
+      value: '859'
+      source: derived (paperc.macros.derived)
+    num.screen.ai_includes:
+      value: '672'
+      source: derived (paperc.macros.derived)
+    num.screen.ai_includes_excluded:
+      value: '141'
+      source: derived (paperc.macros.derived)
+  holds: n/a
+  test: null
+  audit:
+  - table: num
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 36af3e8e98064e4951819541a44525369474aafdb020241b7989bda0a3ac0edb
+- id: C-MET-17
+  rq: design
+  kind: descriptive
+  headline: false
+  rendered: The supplement lists all 27 search strings. Scopus and Web of Science need paid access, which we did not use, and Semantic Scholar and DBLP refused keyless requests; OpenAlex covers IEEE, ACM and Springer venues through their DOI metadata, and snowballing reaches papers the queries miss.
+  values:
+    num.queries:
+      value: '27'
+      source: derived (paperc.macros.derived)
+  holds: n/a
+  test: null
+  audit: []
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 43adb553c1965deed96acb27f3af64f0da76a9fec36e216ec9c571f19e762386
 - id: C-RQ1-01
   rq: RQ1
   kind: finding
@@ -812,7 +869,7 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: Leaving out the secondary rows changes the order of a group's cells (sorted by the median of the leading metric) in 2 of the 15 FPGA groups that can be compared both ways.
+  rendered: The main tables leave out secondary rows; adding them back changes the order of a group's cells (sorted by the median of the leading metric) in 2 of the 15 FPGA groups that can be compared both ways.
   values:
     num.T3.sec.changed:
       value: '2'
@@ -827,7 +884,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 0f08dd59ba401508d34d14bc8736656a717b0a0770bf6fa1e77f4ae9623d344c
+  spec_sha256: a070164601bb87d35711288520e85a2af4abbb6cb521f656cb0ad9f103ad7e77
 - id: C-RQ3-01
   rq: RQ3
   kind: finding
@@ -1114,6 +1171,120 @@
   reason: null
   pilot: false
   spec_sha256: 63d00600ba2e02b56f0396bbb7c1cd69598e003631286b84d035e8fef1de72bf
+- id: C-RQ2-08
+  rq: RQ2
+  kind: finding
+  headline: true
+  rendered: 'Most cells pool implementations that differ in more than the design: of the 21 ASIC cells in Table \ref{tab:T2}, 15 hold more than one block and key size and 8 more than one result stage; of the 29 FPGA cells in Table \ref{tab:T3}, 25 and 13.'
+  values:
+    num.T2.main.cells:
+      value: '21'
+      source: derived (paperc.macros.derived)
+    num.T2.main.mix_params:
+      value: '15'
+      source: derived (paperc.macros.derived)
+    num.T2.main.mix_stage:
+      value: '8'
+      source: derived (paperc.macros.derived)
+    num.T3.main.cells:
+      value: '29'
+      source: derived (paperc.macros.derived)
+    num.T3.main.mix_params:
+      value: '25'
+      source: derived (paperc.macros.derived)
+    num.T3.main.mix_stage:
+      value: '13'
+      source: derived (paperc.macros.derived)
+  holds: true
+  test: null
+  audit:
+  - table: T2-ps
+    found: true
+  - table: T3-ps
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 3a69c355f6e29f72f41a9d081aa2adcc5a056a0285211ce8c36a7617b09d4169
+- id: C-RQ2-09
+  rq: RQ2
+  kind: finding
+  headline: false
+  rendered: Only 59 of the ASIC rows behind Table \ref{tab:T2} name their cell library, so the GE comparisons cannot be split by library; the supplement gives those rows by library.
+  values:
+    num.rows.asic.with_library:
+      value: '59'
+      source: derived (paperc.macros.derived)
+  holds: n/a
+  test: null
+  audit:
+  - table: T2-lib
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 97c3afb2da6db62c0223a815f2d800cbae5fc4e171585e621cd3bfa704300ed6
+- id: C-RQ2-10
+  rq: RQ2
+  kind: finding
+  headline: false
+  rendered: Some results appear in more than one paper with the same values (10 ASIC and 12 FPGA value sets, adding 10 and 20 repeated rows); keeping each once leaves 21 of the 21 ASIC and 27 of the 29 FPGA cells with at least three rows.
+  values:
+    num.T2.same_result.groups:
+      value: '10'
+      source: derived (paperc.macros.derived)
+    num.T3.same_result.groups:
+      value: '12'
+      source: derived (paperc.macros.derived)
+    num.T2.same_result.extra_rows:
+      value: '10'
+      source: derived (paperc.macros.derived)
+    num.T3.same_result.extra_rows:
+      value: '20'
+      source: derived (paperc.macros.derived)
+    num.T2.main_dedup.cells:
+      value: '21'
+      source: derived (paperc.macros.derived)
+    num.T2.main.cells_n:
+      value: '21'
+      source: derived (paperc.macros.derived)
+    num.T3.main_dedup.cells:
+      value: '27'
+      source: derived (paperc.macros.derived)
+    num.T3.main.cells_n:
+      value: '29'
+      source: derived (paperc.macros.derived)
+  holds: true
+  test: null
+  audit:
+  - table: T2-main-dedup
+    found: true
+  - table: T3-main-dedup
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 041897daa1bec93c7e1dcd1c9ea06d3d7e1214455976a40b50941fa954e78803
+- id: C-PROT-01
+  rq: RQ2
+  kind: descriptive
+  headline: false
+  rendered: The dataset holds 295 masked, threshold or otherwise protected rows; Tables \ref{tab:T2p} and \ref{tab:T3p} give the block-cipher ones by protection class, never beside the unprotected cells, and most of their cells hold one or two rows.
+  values:
+    num.rows.protected:
+      value: '295'
+      source: derived (paperc.macros.derived)
+  holds: true
+  test: null
+  audit: []
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 07f032c342e5c2b467b15708ec4a6c33bec6e0532ca53fbafa4b102d5b9eb809
 - id: C-ASC-01
   rq: RQ2
   kind: finding
