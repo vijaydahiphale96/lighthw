@@ -6,7 +6,8 @@ name: LIGHTREP
 name_chosen: true  # Vijay, in chat, Dec 18 (edit N6)
 
 # T4's item-to-field map (edit N5). A row reports an item when every listed field is filled
-# (`any:` one of them is enough; booleans must be true). `asic`/`fpga` apply on that platform
+# (`any:` one of them is enough; booleans must be true, except `stated:`, where true and false both
+# count: lwc_api_compliant false means the paper says the design doesn't use the API). `asic`/`fpga` apply on that platform
 # only; `ascon_only` items count Ascon papers and rows only.
 draft_items:
   "1":   {short: "Primitive and parameters", block-cipher: [cipher, block_bits, key_bits, function], ascon: [variant, key_bits, function]}
@@ -23,7 +24,7 @@ draft_items:
   "12a": {short: "Test vectors", all: [test_vectors_reported]}
   "12b": {short: "Code link", all: [code_url]}
   "13":  {short: "Ascon: message length", ascon_only: true, all: [message_bytes]}
-  "14":  {short: "Ascon: NIST LWC hardware API", ascon_only: true, all: [lwc_api_compliant]}
+  "14":  {short: "Ascon: NIST LWC hardware API", ascon_only: true, all: [{stated: lwc_api_compliant}]}
   "15":  {short: "Protection", all: [protection]}
 
 # The final items (about 10, FR-5). `uses` says which analysis needed the item.

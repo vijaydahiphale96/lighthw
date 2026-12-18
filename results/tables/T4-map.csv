@@ -13,5 +13,5 @@ item,short,fields
 12a,Test vectors,test_vectors_reported
 12b,Code link,code_url
 13,Ascon: message length,message_bytes; Ascon rows only
-14,Ascon: NIST LWC hardware API,lwc_api_compliant; Ascon rows only
+14,Ascon: NIST LWC hardware API,lwc_api_compliant (true or false); Ascon rows only
 15,Protection,protection

@@ -287,6 +287,8 @@ def _need(row: dict, spec) -> bool:
         return _filled(row.get(spec))
     if "any" in spec:
         return any(_filled(row.get(f)) for f in spec["any"])
+    if "stated" in spec:                      # true and false both say the paper states it
+        return row.get(spec["stated"]) is not None
     if "if" in spec:
         return (not _filled(row.get(spec["if"]))) or _filled(row.get(spec["then"]))
     raise AnalyzeError(f"checklist: bad field spec {spec!r}")
@@ -310,6 +312,8 @@ def item_fields(item: dict) -> set[str]:
                 out.add(sp)
             elif "any" in sp:
                 out |= set(sp["any"])
+            elif "stated" in sp:
+                out.add(sp["stated"])
     return out
 
 
@@ -317,7 +321,7 @@ def measured(data: Data, item: dict) -> bool:
     """False when the extraction never filled any of the item's fields in any row: a share of 0
     would then describe the extraction, not the papers."""
     fs = item_fields(item)
-    return any(_filled(r.clean.get(f)) for r in data.used() for f in fs)
+    return any(r.clean.get(f) is not None and r.clean.get(f) != "" for r in data.used() for f in fs)
 
 
 def t4_population(data: Data) -> tuple[list[Row], dict[str, list[Row]]]:
@@ -411,6 +415,7 @@ def t4(data: Data) -> tuple[Table, Table]:
                 fs = []
                 for s in it[scope]:
                     fs.append(s if isinstance(s, str) else ("any of " + "/".join(s["any"]) if "any" in s
+                                                            else f"{s['stated']} (true or false)" if "stated" in s
                                                             else f"{s['then']} if {s['if']}"))
                 parts.append(("" if scope == "all" else scope + ": ") + ", ".join(fs))
         if it.get("ascon_only"):

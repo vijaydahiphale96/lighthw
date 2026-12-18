@@ -383,3 +383,20 @@ def test_a5_build_quote_check_and_merge(tmp_path, monkeypatch):
     (base / "extract/lwc-api-check.csv").write_text("row_id,paper_id,lwc_api_compliant,page,quote,confirm\na7,P3,True,4,q,no\n")
     a7 = next(r for r in A.load(base).rows if r.row_id == "a7")
     assert a7.clean.get("lwc_api_compliant") is None
+
+
+def test_t4_stated_rule_counts_false_as_reported(built):
+    """lwc_api_compliant false means the paper says the design doesn't use the API: it is reported;
+    test_vectors_reported false means the paper doesn't say: not reported."""
+    _, data, _ = built
+    items = data.checklist["draft_items"]
+    r = next(x for x in data.rows if x.row_id == "a7")
+    r.clean["lwc_api_compliant"] = False
+    r.clean["test_vectors_reported"] = False
+    try:
+        assert T.reports(r, items["14"]) is True
+        assert T.reports(r, items["12a"]) is False
+        assert T.reports(next(x for x in data.rows if x.row_id == "a1"), items["14"]) is None   # block cipher
+    finally:
+        r.clean.pop("lwc_api_compliant")
+        r.clean.pop("test_vectors_reported")
