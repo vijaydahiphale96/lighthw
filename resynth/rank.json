@@ -7,6 +7,11 @@
  },
  "failed": [
   {
+   "design_id": "own-p6-pride",
+   "reason": "100 of 105 vectors fail",
+   "status": "sim-fail"
+  },
+  {
    "design_id": "simon64-wetzels-iter-cache",
    "reason": "101 of 101 vectors fail",
    "status": "sim-fail"
@@ -21,16 +26,26 @@
   {
    "primitive_type": "block-cipher",
    "rank": {
-    "gift128-secworks": 5,
+    "gift128-secworks": 6,
+    "own-p3-w16": 7,
+    "own-p3-w16v1": 10,
+    "own-p3-w32": 8,
+    "own-p3-w64": 4,
+    "own-p3-w8": 9,
     "present80-kul-unrolled": 2,
     "present80-saiedhk": 1,
-    "simon64-heads": 6,
+    "simon64-heads": 11,
     "simon64-kul-unrolled": 3,
-    "speck64-kul-unrolled": 4
+    "speck64-kul-unrolled": 5
    },
    "target": "asic-nangate45",
    "tput_per_area": {
     "gift128-secworks": 164.5571,
+    "own-p3-w16": 103.6577,
+    "own-p3-w16v1": 43.8355,
+    "own-p3-w32": 100.4315,
+    "own-p3-w64": 287.4165,
+    "own-p3-w8": 52.2199,
     "present80-kul-unrolled": 491.271,
     "present80-saiedhk": 1918.5277,
     "simon64-heads": 4.5884,
@@ -41,16 +56,26 @@
   {
    "primitive_type": "block-cipher",
    "rank": {
-    "gift128-secworks": 2,
-    "present80-kul-unrolled": 4,
+    "gift128-secworks": 3,
+    "own-p3-w16": 5,
+    "own-p3-w16v1": 8,
+    "own-p3-w32": 4,
+    "own-p3-w64": 2,
+    "own-p3-w8": 9,
+    "present80-kul-unrolled": 7,
     "present80-saiedhk": 1,
-    "simon64-heads": 5,
-    "simon64-kul-unrolled": 6,
-    "speck64-kul-unrolled": 3
+    "simon64-heads": 10,
+    "simon64-kul-unrolled": 11,
+    "speck64-kul-unrolled": 6
    },
    "target": "ecp5-25f-ooc",
    "tput_per_area": {
     "gift128-secworks": 0.49809,
+    "own-p3-w16": 0.16653,
+    "own-p3-w16v1": 0.12098,
+    "own-p3-w32": 0.2335,
+    "own-p3-w64": 1.12698,
+    "own-p3-w8": 0.10481,
     "present80-kul-unrolled": 0.12846,
     "present80-saiedhk": 1.69024,
     "simon64-heads": 0.07937,
@@ -110,26 +135,6 @@
    "reason": "P6's 32-bit PRIDE datapath: source not supplied (FR-8, edit R9)"
   },
   {
-   "design_id": "own-p3-w16",
-   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
-  },
-  {
-   "design_id": "own-p3-w16v1",
-   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
-  },
-  {
-   "design_id": "own-p3-w32",
-   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
-  },
-  {
-   "design_id": "own-p3-w64",
-   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
-  },
-  {
-   "design_id": "own-p3-w8",
-   "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
-  },
-  {
    "design_id": "own-p5-w16",
    "reason": "no official vectors for anu-128 (FR-4, edit R5)"
   },
@@ -148,10 +153,6 @@
   {
    "design_id": "own-p6-present",
    "reason": "no official vectors for present-128 (FR-4, edit R5)"
-  },
-  {
-   "design_id": "own-p6-pride",
-   "reason": "no official vectors for pride (FR-4, edit R5)"
   }
  ],
  "min_designs_for_tau": 4,

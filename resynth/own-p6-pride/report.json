@@ -36,12 +36,42 @@
  },
  "id": "own-p6-pride",
  "sim": {
+  "fails": [
+   {
+    "reason": "output never equal to the expected value for the required run",
+    "source": "random",
+    "vector": 5
+   },
+   {
+    "reason": "output never equal to the expected value for the required run",
+    "source": "random",
+    "vector": 6
+   },
+   {
+    "reason": "output never equal to the expected value for the required run",
+    "source": "random",
+    "vector": 7
+   },
+   {
+    "reason": "output never equal to the expected value for the required run",
+    "source": "random",
+    "vector": 8
+   },
+   {
+    "reason": "output never equal to the expected value for the required run",
+    "source": "random",
+    "vector": 9
+   }
+  ],
+  "official": 5,
   "pass": false,
-  "reason": "no official vectors for pride (FR-4, edit R5)"
+  "passed": 5,
+  "reason": "100 of 105 vectors fail",
+  "vectors": 105
  },
  "sources_sha256": {
   "src/pride.v": "540f394ed4c8617231cb286b0df3b712d5e3ddb21750704b3656fce1ce4da1b9"
  },
- "status": "left-out",
+ "status": "sim-fail",
  "targets": {}
 }

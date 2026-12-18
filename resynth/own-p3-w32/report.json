@@ -35,13 +35,146 @@
   "vectors": "rectangle-128"
  },
  "id": "own-p3-w32",
+ "regwrap_note": "",
  "sim": {
-  "pass": false,
-  "reason": "no official vectors for rectangle-128 (FR-4, edit R5)"
+  "fails": [],
+  "latency_cycles": 100,
+  "latency_rule": "stable-8",
+  "note": "",
+  "official": 2,
+  "pass": true,
+  "passed": 102,
+  "vectors": 102
  },
  "sources_sha256": {
   "src/rectangle_w32.v": "c4fe1c045c65a6e781830f99a03c8f0d05133115bbef248cb19545e6372a4691"
  },
- "status": "left-out",
- "targets": {}
+ "status": "ok",
+ "synth_top": "ANU_V3_TOP",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 2020.45,
+   "area_um2": 2516.892,
+   "area_unit": "kGE",
+   "cells": {
+    "AND2_X1": 8,
+    "AND3_X1": 2,
+    "AND4_X1": 4,
+    "AOI211_X1": 2,
+    "AOI21_X1": 213,
+    "AOI22_X1": 47,
+    "DFF_X1": 208,
+    "INV_X1": 253,
+    "MUX2_X1": 2,
+    "NAND2_X1": 553,
+    "NAND3_X1": 126,
+    "NAND4_X1": 17,
+    "NOR2_X1": 88,
+    "NOR3_X1": 1,
+    "OAI211_X1": 23,
+    "OAI21_X1": 201,
+    "OAI22_X1": 8,
+    "OR2_X1": 18,
+    "XNOR2_X1": 94,
+    "XOR2_X1": 22
+   },
+   "ffs": 208,
+   "fmax_mhz": 494.939,
+   "fmax_source": "abc-estimate",
+   "ge": 3154.0,
+   "latency_cycles": 100,
+   "logic_depth": 9,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 316.761,
+   "tput_per_area": 100.4315
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 208,
+   "fmax_mhz": 187.161,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 100,
+   "luts": 513,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 177.27354431152344,
+     "luts": 513,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 201.16676330566406,
+     "luts": 513,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 187.1607666015625,
+     "luts": 513,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 192.12295532226562,
+     "luts": 513,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 208,
+     "fmax": 186.0811309814453,
+     "luts": 513,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 119.783,
+   "tput_per_area": 0.2335
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "latency_cycles": 100,
+   "note": "",
+   "status": "tool-error",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 2,
+    "FDRE": 240,
+    "INV": 1,
+    "LUT2": 70,
+    "LUT3": 18,
+    "LUT4": 149,
+    "LUT5": 132,
+    "LUT6": 51
+   },
+   "ffs": 240,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 100,
+   "luts": 421,
+   "luts_logic": 421,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
 }
