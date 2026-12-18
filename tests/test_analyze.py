@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 from scipy.stats import fisher_exact
 
-from paperc import analyze, stats
+from paperc import papera_analyze as analyze, stats
 
 REPO = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("gen_fixture", REPO / "tests/fixtures/analysis/gen_fixture.py")

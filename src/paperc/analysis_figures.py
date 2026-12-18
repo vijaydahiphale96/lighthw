@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from paperc.analysis_tables import (  # noqa: E402
     ASCON_FLAGS, BOTH_FLAGS, FLAG_ABBR, MLKEM_FLAGS, OPTS, TARGETS, div_counts, flag_matrix, flag_n,
     labels_at, secret_builds)
-from paperc.analyze import ALGOS, LABELS, ZERO_SHOT, Ctx  # noqa: E402
+from paperc.papera_analyze import ALGOS, LABELS, ZERO_SHOT, Ctx  # noqa: E402
 from paperc.stats import wilson  # noqa: E402
 
 RC = {"font.family": "DejaVu Sans", "font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7,

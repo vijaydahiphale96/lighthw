@@ -11,7 +11,7 @@ import csv
 import io
 from dataclasses import dataclass, field
 
-from paperc.analyze import AIMS_OLD, ALGOS, LABELS, SELF_CONSISTENT, ZERO_SHOT, Ctx, Unit
+from paperc.papera_analyze import AIMS_OLD, ALGOS, LABELS, SELF_CONSISTENT, ZERO_SHOT, Ctx, Unit
 from paperc.stats import fisher_two_sided, holm, wilson
 
 # Edit E15 (Dec 6, PRD-19 D4, review C-13): the cell format, stated once per table that uses it.

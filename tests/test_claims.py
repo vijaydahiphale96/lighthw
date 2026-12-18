@@ -14,7 +14,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from paperc import analyze, claims, macros, paperclaims
+from paperc import claims, paperclaims
+from paperc import papera_analyze as analyze, papera_macros as macros
 
 REPO = Path(__file__).resolve().parents[1]
 spec_ = importlib.util.spec_from_file_location("gen_fixture", REPO / "tests/fixtures/analysis/gen_fixture.py")

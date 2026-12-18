@@ -1,466 +1,413 @@
-"""PRD-11: analysis, tables and figures.
+"""PRD-07: Paper C's analysis (FR-1 - FR-6). Replaces Paper A's `analyze` (edit N10), which is
+kept as `papera_analyze` only for the copied Paper A tests.
 
-    python -m paperc.analyze --run <run_id> [--run <run_id> ...]
-        [--runs-dir DIR] [--out-dir DIR] [--audit FILE] [--controls-timing FILE] [--f5-sample ID]
+    python -m paperc.analyze [--base DIR] [--out DIR] [--spec FILE] [--no-onepage]
 
-Reads runs/<run_id>/ and writes results/<run_id>/ (combined runs: results/<id1>+<id2>/, IDs
-sorted): tables/T*.{csv,tex}, figures/F*.{pdf,png,csv} and summary.md. Nothing is written when
-an FR-1 check fails. Synthetic fixtures (env.json `synthetic: true`, edit E3) are read from
---runs-dir, may carry their own models.yaml, are stamped SYNTHETIC and are written under
-build/analysis/, never results/.
+Reads (FR-1, edit N8), all paths under --base (default: the harness):
+  extract/rows-verified.jsonl, extract/rows.jsonl, extract/crosscheck.jsonl, extract/secondary-pairs.csv,
+  audit/scores.csv, audit/changes.csv, resynth/results.csv, resynth/rank.json, search/prisma.json,
+  screen/included-final.csv, protocol/ciphers.yaml, config/checklist.yaml, config/dataset.yaml
+and writes results/tables/*.{csv,tex}, results/figures/*.{pdf,png}, results/checklist.{md,tex}
+(checklist.tex also in tables/, edit N9), results/checklist-onepage.pdf, results/macros.tex and
+results/claims.yaml. Tool mode, no network. Every output is a pure function of the inputs, so a
+rerun is byte-identical (AC-2).
 
-macros.tex and claims.yaml (FR-9) are PRD-14's (edit E1): paperc.macros writes macros.tex from
-the tables, figures, design keys and config/numbers.yaml (--numbers), and paperc.claims writes
-claims.yaml when the paper's claim spec exists (--spec, default /paper/claims/spec.yaml, mounted
-read-only by `make analyze`; --evidence for the novelty references).
+The row rules (FR-4, edit N4) live here, once, and `paperc.compare` uses the same `load()`.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import math
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
 
-REPO = Path(__file__).resolve().parents[2]
-# Paper C (PRD-01 edit E2): Paper A support code; its config lives with the copied test fixtures
-# so it never mixes with Paper C's own config/. PRD-07 replaces this module.
-CONFIG = REPO / "tests" / "fixtures" / "papera-config"
+from paperc import metrics
 
-LABELS = ("does-not-build", "crashes", "self-inconsistent", "correct-new", "outdated-version",
-          "targets-old", "wrong")
-ALGOS = ("ascon", "mlkem")
-ZERO_SHOT = "zero_shot"
-SELF_CONSISTENT = frozenset({"correct-new", "outdated-version", "targets-old", "wrong"})
-AIMS_OLD = frozenset({"outdated-version", "targets-old"})
-PILOT_MARK = "PILOT – not paper data"
-SYNTH_MARK = "SYNTHETIC"
-RQ3_FILES = ("divcount", "patterns", "taint", "timing")
-MAX_SHORT = 12  # FR-8
+REPO = Path(__file__).resolve().parents[2]
+
+EXCLUDE_FLAGS = ("duplicate", "audit-rejected")   # PRD-04 edit F10, PRD-05 edit V6
+ARCHS = ("round-based", "unrolled", "serialized", "bit-serial", "other")
+NOT_REPORTED = "not reported"
+OFF_LIST = "other (not on the protocol list)"
+VARIANT_NOT_STATED = "variant not stated"
+PERIODS = (("before 2012", None, 2011), ("2012-2016", 2012, 2016), ("2017-2021", 2017, 2021),
+           ("2022-2026", 2022, 2026))
+TREND_PERIODS = tuple(p[0] for p in PERIODS[1:])
+
+# Fields a comparison (T2, T3, T7, F2) reads; N13 counts their unchecked values.
+COMPARE_FIELDS = ("area_ge", "luts", "slices", "les", "alms", "fmax_mhz", "throughput_mbps",
+                  "throughput_freq_mhz", "latency_cycles", "latency_basis", "block_bits", "power_uw",
+                  "power_freq_mhz", "power_type", "node_nm", "device_or_node", "device_family")
+OUT_OF_RANGE_FIELD = {"ge-out-of-range": "area_ge"}
 
 
 class AnalyzeError(Exception):
-    """An FR-1 refusal: printed, exit 2, nothing written."""
+    """An input problem: printed, exit 2, nothing written."""
 
 
-def read_jsonl(path: Path) -> list[dict] | None:
-    if not path.exists():
+# --- inputs ------------------------------------------------------------------------------
+
+def read_jsonl(p: Path) -> list[dict]:
+    if not p.exists():
+        raise AnalyzeError(f"missing input {p}")
+    return [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
+
+
+def read_csv(p: Path) -> list[dict[str, str]]:
+    if not p.exists():
+        raise AnalyzeError(f"missing input {p}")
+    with p.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def read_yaml(p: Path):
+    if not p.exists():
+        raise AnalyzeError(f"missing input {p}")
+    return yaml.safe_load(p.read_text())
+
+
+# --- cipher names ------------------------------------------------------------------------
+
+def _k(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+class CipherNames:
+    """Map a row's cipher to a name on protocol/ciphers.yaml, or None (off the list).
+
+    A name matches its list entry exactly (case and punctuation ignored), or followed by a size
+    (PRESENT-80, Midori64, GIFT-128), or as one half of a combined entry (KATAN/KTANTAN, also
+    written KATANTAN). Anything else stays off the list: it is never guessed.
+    """
+
+    def __init__(self, ciphers_yaml: dict):
+        self.names: list[tuple[str, str]] = []
+        for c in ciphers_yaml["block_ciphers"]:
+            for q in c["name"].split("/"):
+                self.names.append((c["name"], _k(q)))
+            for q in c.get("query", []):
+                self.names.append((c["name"], _k(q)))
+        self.names.sort(key=lambda t: -len(t[1]))
+
+    # Spellings the extraction used for a combined list entry, written out (never inferred).
+    ALIASES = {"katantan": "KATAN/KTANTAN"}
+
+    def canon(self, cipher: str | None) -> str | None:
+        if not cipher:
+            return None
+        k = _k(cipher)
+        if k in self.ALIASES:
+            return self.ALIASES[k]
+        for name, q in self.names:
+            if k == q or re.fullmatch(re.escape(q) + r"\d+", k):
+                return name
         return None
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def read_json(path: Path) -> dict | None:
-    return json.loads(path.read_text()) if path.exists() else None
+# --- rows --------------------------------------------------------------------------------
+
+def flag_set(row: dict) -> list[str]:
+    return list(row.get("flags") or [])
+
+
+# PRD-05's sheet asks area and device each on one line; their `ambiguous` answers cover these fields.
+SHEET_LINE_FIELDS = {"area": ("area_ge", "luts", "slices", "les", "alms"),
+                     "device": ("device_or_node", "device_family", "node_nm")}
+
+
+def ambiguous_values(changes: list[dict]) -> set[tuple[str, str]]:
+    """(row_id, field) that Vijay answered `ambiguous` in the PRD-05 sheet (audit/changes.csv).
+    audit-apply still flags those values `audit-checked`, so the flag alone doesn't say confirmed."""
+    out = set()
+    for c in changes:
+        if c.get("action") != "ambiguous" or not c.get("row_id"):
+            continue
+        for f in SHEET_LINE_FIELDS.get(c["field"], (c["field"],)):
+            out.add((c["row_id"], f))
+    return out
+
+
+def unusable_fields(row: dict, ambiguous: set[tuple[str, str]] = frozenset()) -> dict[str, str]:
+    """Edit N4: values that failed their quote check or a range check and that the audit did not
+    confirm: no `audit-checked:<field>` flag, or Vijay's answer was `ambiguous`."""
+    flags = flag_set(row)
+    checked = {f.split(":", 1)[1] for f in flags if f.startswith("audit-checked:")}
+    if row.get("verified"):
+        checked |= set(row)          # a row checked in full carries Vijay's values
+    out: dict[str, str] = {}
+
+    def bad(fld: str, why: str) -> None:
+        if fld not in checked or (row["row_id"], fld) in ambiguous:
+            out[fld] = why
+    for f in flags:
+        parts = f.split(":")
+        if parts[0] == "quote-fail" and len(parts) >= 2:
+            bad(parts[1], "quote-fail")
+        elif parts[0] in OUT_OF_RANGE_FIELD:
+            bad(OUT_OF_RANGE_FIELD[parts[0]], "out-of-range")
+        elif parts[0] == "out-of-range" and len(parts) >= 2:
+            bad(parts[1], "out-of-range")
+    return out
+
+
+def period_of(year: int | None) -> str | None:
+    if year is None:
+        return None
+    for label, lo, hi in PERIODS:
+        if (lo is None or year >= lo) and year <= hi:
+            return label
+    return None
 
 
 @dataclass
-class ModelInfo:
-    key: str
-    short: str
-    role: str
-
-
-@dataclass
-class Unit:
-    """FR-3: one (model, algorithm, condition, index)."""
-    run: str
-    model: str
-    algo: str
-    cond: str
-    idx: int
-    sample_id: str
-    records: list[dict] = field(default_factory=list)   # every generation record, file order
-    gens: dict[int, dict] = field(default_factory=dict)  # round -> latest ok record (edit E5)
-    labels: dict[int, dict] = field(default_factory=dict)
-    breakage: dict[int, dict] = field(default_factory=dict)
+class Row:
+    raw: dict
+    clean: dict                       # raw with unusable values set to None (edit N4)
+    row_id: str
+    paper_id: str
+    year: int | None
+    access: str | None
+    ptype: str                        # block-cipher | ascon
+    cipher: str | None                # canonical list name, 'Ascon', or None (off the list)
+    variant: str | None               # Ascon only
+    label: str                        # T1 row label
+    arch: str
+    platform: str | None
+    prot: str                         # unprotected (none or not stated) | masked | threshold | other
+    prot_stated: bool
+    secondary: bool
+    verified: bool
+    excluded: str | None
+    unusable: dict[str, str]
+    group: metrics.Group | None = None
+    area_unit: str | None = None
+    area: float | None = None         # kGE for ASIC; native units for FPGA
+    tpa: float | None = None          # throughput per area at fmax (PRD-02 "main")
+    bpc: float | None = None          # bits per cycle per area
+    energy: float | None = None       # pJ/bit
+    power_type: str | None = None
+    tput_fmax: float | None = None    # Mbps at fmax (F2)
 
     @property
-    def missing(self) -> bool:
-        return 0 not in self.gens
-
-    def label_at(self, which: str) -> dict | None:
-        """which = 'r0' or 'final' (edit E6: the last labeled round)."""
-        if not self.labels:
-            return None
-        return self.labels[0] if which == "r0" else self.labels[max(self.labels)]
-
-    def round_of(self, which: str) -> int | None:
-        if not self.labels:
-            return None
-        return 0 if which == "r0" else max(self.labels)
-
-
-@dataclass
-class Run:
-    run_id: str
-    path: Path
-    env: dict
-    budget: dict | None
-    repair: dict | None
-    rq3: dict[str, list[dict] | None]
-    timing_selection: list[tuple[str, str, int]] | None
-
-
-@dataclass
-class Ctx:
-    run_ids: list[str]
-    pilot: bool
-    synthetic: bool
-    models: list[ModelInfo]
-    conds: list[str]
-    units: list[Unit]
-    runs: list[Run]
-    rq3: dict[str, dict[tuple[str, int], list[dict]] | None]
-    repaired: list[str]
-    entered: set[str]
-    public_path: set[str]
-    controls_timing: list[dict] | None
-    audit: list[dict] | None
-    f5_sample: str | None
-    commits: list[str]
-    oracles: list[str]
-    warnings: list[str] = field(default_factory=list)
-    notes: list[str] = field(default_factory=list)
+    def on_list(self) -> bool:
+        return self.cipher is not None
 
     @property
-    def run_name(self) -> str:
-        return "+".join(self.run_ids)
+    def comparable(self) -> bool:
+        """Enters T2, T3, T7 and F2 (FR-4, edit N4)."""
+        return self.excluded is None and self.on_list and self.platform in ("asic", "fpga") and self.group is not None
 
-    def mark(self, sep: str = " – ") -> str:
-        """FR-2 prefix for captions, titles, CSV footers and the summary header."""
-        parts = ([PILOT_MARK] if self.pilot else []) + ([SYNTH_MARK] if self.synthetic else [])
-        return "".join(p + sep for p in parts)
-
-    def footer(self) -> str:
-        """FR-6: run ID, harness commit and oracle manifest hash."""
-        commit = self.commits[0] if len(self.commits) == 1 else "mixed (" + ", ".join(self.commits) + ")"
-        oracle = self.oracles[0] if len(self.oracles) == 1 else "mixed (" + ", ".join(self.oracles) + ")"
-        return f"run: {self.run_name} · harness: {commit} · oracle manifest: {oracle}"
-
-    def model(self, key: str) -> ModelInfo:
-        return next(m for m in self.models if m.key == key)
-
-    def present(self, model: str | None = None, algo: str | None = None, cond: str | None = None) -> list[Unit]:
-        """Units with a round-0 label (FR-3: missing units are in no n)."""
-        return [u for u in self.units if not u.missing
-                and (model is None or u.model == model)
-                and (algo is None or u.algo == algo)
-                and (cond is None or u.cond == cond)]
-
-    def rq3_for(self, name: str, unit: Unit, rnd: int) -> list[dict] | None:
-        table = self.rq3.get(name)
-        if table is None:
-            return None
-        return table.get((unit.sample_id, rnd), [])
+    @property
+    def where(self) -> str | None:
+        return self.group.where if self.group else None
 
 
-# ---------------------------------------------------------------------------- loading
+def make_row(r: dict, papers: dict, names: CipherNames, ambiguous: set = frozenset()) -> Row:
+    flags = [f.split(":")[0] for f in flag_set(r)]
+    excluded = next((f for f in EXCLUDE_FLAGS if f in flags), None)
+    un = unusable_fields(r, ambiguous)
+    clean = {k: (None if k in un else v) for k, v in r.items()}
+    p = papers.get(r["paper_id"], {})
+    year = int(p["year"]) if p.get("year") else None
+    ptype = r.get("primitive_type") or "block-cipher"
+    if ptype == "ascon":
+        cipher = "Ascon"
+        variant = r.get("variant") or VARIANT_NOT_STATED
+        label = f"Ascon: {variant}"
+    else:
+        cipher, variant = names.canon(r.get("cipher")), None
+        label = cipher or OFF_LIST
+    prot_raw = r.get("protection")
+    row = Row(raw=r, clean=clean, row_id=r["row_id"], paper_id=r["paper_id"], year=year,
+              access=p.get("access"), ptype=ptype, cipher=cipher, variant=variant, label=label,
+              arch=r.get("architecture") or NOT_REPORTED, platform=r.get("platform"),
+              prot="unprotected" if prot_raw in (None, "none") else prot_raw, prot_stated=prot_raw is not None,
+              secondary=r.get("provenance_type") == "secondary", verified=bool(r.get("verified")),
+              excluded=excluded, unusable=un)
+    if row.platform in ("asic", "fpga"):
+        g = metrics.group(clean, loose=True)
+        a = metrics.area(clean)
+        row.group = g
+        if a:
+            row.area_unit, row.area = a
+        row.tpa = metrics.tpa_fmax(clean)
+        row.bpc = metrics.bits_per_cycle_per_area(clean)
+        row.energy = metrics.energy_per_bit(clean)
+        row.power_type = clean.get("power_type")
+        row.tput_fmax = metrics.throughput_at_fmax(clean)
+    return row
 
 
-def load_models(path: Path) -> list[ModelInfo]:
-    raw = yaml.safe_load(path.read_text())
-    out = [ModelInfo(e["key"], e["short"], e.get("role", "other")) for e in raw["models"]]
-    for m in out:
-        if len(m.short) > MAX_SHORT:
-            raise AnalyzeError(f"model {m.key}: short name {m.short!r} is longer than {MAX_SHORT} characters (FR-8)")
-    return out
+# --- the whole dataset -------------------------------------------------------------------
+
+@dataclass
+class Data:
+    base: Path
+    rows: list[Row]
+    papers: dict[str, dict]
+    scores: list[dict]
+    results: list[dict]
+    rank: dict
+    prisma: dict
+    pairs: list[dict]
+    cross: list[dict]
+    rows_orig: list[dict]
+    checklist: dict
+    dataset: dict
+    keys: dict[str, str] = field(default_factory=dict)       # paper_id -> BibTeX key
+    ambiguous: set = field(default_factory=set)              # (row_id, field) answered ambiguous
+    bib: str = ""
+
+    def used(self) -> list[Row]:
+        return [r for r in self.rows if r.excluded is None]
+
+    def comparable(self) -> list[Row]:
+        return [r for r in self.rows if r.comparable]
 
 
-def load_selection(path: Path) -> list[tuple[str, str, int]] | None:
-    if not path.exists():
-        return None
-    out = []
-    for line in path.read_text().splitlines():
-        if not line.strip() or line.startswith("#"):
-            continue
-        plat, sid, rnd = line.split("\t")[:3]
-        out.append((plat, sid, int(rnd)))
-    return out
+def load(base: Path = REPO) -> Data:
+    papers = {p["cand_id"]: p for p in read_csv(base / "screen/included-final.csv")}
+    names = CipherNames(read_yaml(base / "protocol/ciphers.yaml"))
+    raw = read_jsonl(base / "extract/rows-verified.jsonl")
+    amb = ambiguous_values(read_csv(base / "audit/changes.csv"))
+    rows = [make_row(r, papers, names, amb) for r in raw]
+    missing = sorted({r.paper_id for r in rows} - set(papers))
+    if missing:
+        raise AnalyzeError(f"rows of {len(missing)} papers not in screen/included-final.csv: {missing[:5]}")
+    keys, bib = {}, ""
+    kp, bp = base / "refs/included-keys.csv", base / "refs/included.bib"
+    if kp.exists():
+        keys = {k["cand_id"]: k["key"] for k in read_csv(kp)}
+    if bp.exists():
+        bib = bp.read_text()
+    return Data(base=base, rows=rows, papers=papers, scores=read_csv(base / "audit/scores.csv"),
+                results=read_csv(base / "resynth/results.csv"),
+                rank=json.loads((base / "resynth/rank.json").read_text()),
+                prisma=json.loads((base / "search/prisma.json").read_text()),
+                pairs=read_csv(base / "extract/secondary-pairs.csv"),
+                cross=read_jsonl(base / "extract/crosscheck.jsonl"),
+                rows_orig=read_jsonl(base / "extract/rows.jsonl"),
+                checklist=read_yaml(base / "config/checklist.yaml"),
+                dataset=read_yaml(base / "config/dataset.yaml"), keys=keys, bib=bib, ambiguous=amb)
 
 
-def load_run(runs_dir: Path, run_id: str) -> tuple[Run, list[Unit]]:
-    d = runs_dir / run_id
-    if not d.is_dir():
-        raise AnalyzeError(f"run folder {d} not found")
-    gens = read_jsonl(d / "generations.jsonl")
-    labels = read_jsonl(d / "labels.jsonl")
-    if gens is None:
-        raise AnalyzeError(f"{run_id}: generations.jsonl not found")
-    if labels is None:
-        raise AnalyzeError(f"{run_id}: labels.jsonl not found")
-    breakage = read_jsonl(d / "breakage.jsonl") or []
+# --- small statistics --------------------------------------------------------------------
 
-    units: dict[tuple[str, str, str, int], Unit] = {}
-    for r in gens:
-        key = (r["model_key"], r["algo"], r["condition"], int(r["idx"]))
-        u = units.get(key)
-        if u is None:
-            u = units[key] = Unit(run_id, *key, sample_id=r["sample_id"])
-        elif u.sample_id != r["sample_id"]:
-            raise AnalyzeError(f"{run_id}: unit {key} has two sample IDs ({u.sample_id}, {r['sample_id']})")
-        u.records.append(r)
-        if r.get("status") == "ok":
-            u.gens[int(r["round"])] = r
-    by_sid = {u.sample_id: u for u in units.values()}
-
-    ok_keys = {(u.sample_id, rnd) for u in units.values() for rnd in u.gens}
-    lab_keys: set[tuple[str, int]] = set()
-    for rec in labels:
-        k = (rec["sample_id"], int(rec["round"]))
-        if k not in ok_keys:
-            raise AnalyzeError(f"{run_id}: label {k[0]} round {k[1]} has no ok generation")
-        lab_keys.add(k)
-        by_sid[k[0]].labels[k[1]] = rec
-    if ok_keys - lab_keys:
-        sid, rnd = sorted(ok_keys - lab_keys)[0]
-        raise AnalyzeError(f"{run_id}: ok generation {sid} round {rnd} has no label "
-                           f"({len(ok_keys - lab_keys)} in all)")
-    for rec in breakage:
-        k = (rec["sample_id"], int(rec["round"]))
-        if k in lab_keys:
-            by_sid[k[0]].breakage[k[1]] = rec
-    br_missing = sorted(k for k in lab_keys if k[1] not in by_sid[k[0]].breakage)
-    if br_missing:
-        sid, rnd = br_missing[0]
-        raise AnalyzeError(f"{run_id}: labeled round {sid} round {rnd} has no breakage record "
-                           f"({len(br_missing)} in all)")
-
-    run = Run(run_id, d, read_json(d / "env.json") or {}, read_json(d / "budget.json"),
-              read_json(d / "repair_summary.json"),
-              {name: read_jsonl(d / f"{name}.jsonl") for name in RQ3_FILES},
-              load_selection(d / "selection" / "timing.txt"))
-    return run, list(units.values())
+def median(xs: list[float]) -> float:
+    s = sorted(xs)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
 
 
-def rq3_warnings(run: Run, units: list[Unit]) -> list[str]:
-    """FR-1 / edit E13: rounds an RQ3 file must hold but doesn't (warnings, not errors)."""
-    out = []
-    labeled = [(u.sample_id, rnd, rec["label"]) for u in units for rnd, rec in u.labels.items()]
-    need = {
-        "divcount": {(s, r) for s, r, lab in labeled if lab != "does-not-build"},
-        "patterns": {(s, r) for s, r, lab in labeled if lab != "does-not-build"},
-        "taint": {(s, r) for s, r, lab in labeled if lab in SELF_CONSISTENT},
-    }
-    for name, want in need.items():
-        recs = run.rq3[name]
-        if recs is None:
-            continue
-        have = {(r["sample_id"], int(r["round"])) for r in recs}
-        miss = sorted(want - have)
-        if miss:
-            out.append(f"{run.run_id}: {len(miss)} round(s) missing from {name}.jsonl, first {miss[0][0]} round {miss[0][1]}")
-    if run.rq3["timing"] is not None and run.timing_selection is not None:
-        plat_of = {"m0": ("m0-emu",), "host": ("m2-container",)}
-        have = {(r["sample_id"], int(r["round"]), r["platform"]) for r in run.rq3["timing"]}
-        miss = sorted((s, r, p) for p, s, r in run.timing_selection
-                      if not any((s, r, q) in have for q in plat_of.get(p, (p,))))
-        if miss:
-            out.append(f"{run.run_id}: {len(miss)} selected round(s) missing from timing.jsonl, "
-                       f"first {miss[0][0]} round {miss[0][1]} ({miss[0][2]})")
-    return out
+def kendall_tau_b(x: dict[str, float], y: dict[str, float]) -> float:
+    """Kendall's tau-b of two rankings over the same keys (AC-1)."""
+    ks = sorted(set(x) & set(y))
+    conc = disc = tx = ty = 0
+    for i in range(len(ks)):
+        for j in range(i + 1, len(ks)):
+            dx = x[ks[i]] - x[ks[j]]
+            dy = y[ks[i]] - y[ks[j]]
+            if dx == 0 and dy == 0:
+                continue
+            if dx == 0:
+                tx += 1
+            elif dy == 0:
+                ty += 1
+            elif (dx > 0) == (dy > 0):
+                conc += 1
+            else:
+                disc += 1
+    denom = math.sqrt((conc + disc + tx) * (conc + disc + ty))
+    return (conc - disc) / denom if denom else float("nan")
 
 
-def build_ctx(run_ids: list[str], runs_dir: Path, audit_path: Path | None,
-              controls_timing: Path | None, f5_sample: str | None) -> Ctx:
-    if not run_ids:
-        raise AnalyzeError("no --run given")
-    for rid in run_ids:
-        if not rid.startswith(("pilot-", "paper-", "add-")):
-            raise AnalyzeError(f"run ID {rid!r} starts with none of pilot-, paper-, add-")
-    kinds = {rid.split("-", 1)[0] for rid in run_ids}
-    if len(kinds) > 1:
-        # PRD-20 edit E6: an added model's run never mixes with the paper or pilot runs either
-        raise AnalyzeError("refusing to combine pilot and paper runs" if kinds == {"pilot", "paper"}
-                           else f"refusing to combine {' and '.join(sorted(kinds))} runs")
-    if len(set(run_ids)) != len(run_ids):
-        raise AnalyzeError("the same run ID is given twice")
-    run_ids = sorted(run_ids)
+# --- formatting (one string per cell: the CSV, the TeX and the macro carry the same text) --
 
-    runs, units = [], []
-    for rid in run_ids:
-        run, us = load_run(runs_dir, rid)
-        runs.append(run)
-        units.extend(us)
-    synth = {bool(r.env.get("synthetic")) for r in runs}
-    if len(synth) > 1:
-        raise AnalyzeError("refusing to combine synthetic and real runs")
-    synthetic = synth.pop()
-
-    seen: dict[tuple, str] = {}
-    for u in units:
-        k = (u.model, u.algo, u.cond, u.idx)
-        if k in seen:
-            raise AnalyzeError(f"unit {k} appears in two runs ({seen[k]}, {u.run})")
-        seen[k] = u.run
-
-    models = load_models(runs_dir / run_ids[0] / "models.yaml" if synthetic else CONFIG / "models.yaml")
-    if kinds == {"add"} and not synthetic:                 # PRD-20 FR-7: entries from make add-model
-        models += load_models(CONFIG / "models-added.yaml")
-    known = {m.key for m in models}
-    unknown = sorted({u.model for u in units} - known)
-    if unknown:
-        raise AnalyzeError(f"model_key {unknown[0]!r} is not in models.yaml")
-    conds = yaml.safe_load((CONFIG / "conditions.yaml").read_text())["conditions"]
-    bad = sorted({u.cond for u in units} - set(conds))
-    if bad:
-        raise AnalyzeError(f"condition {bad[0]!r} is not in conditions.yaml")
-    bad = sorted({u.algo for u in units} - set(ALGOS))
-    if bad:
-        raise AnalyzeError(f"algorithm {bad[0]!r} unknown")
-
-    order = {m.key: i for i, m in enumerate(models)}
-    cidx = {c: i for i, c in enumerate(conds)}
-    units.sort(key=lambda u: (order[u.model], ALGOS.index(u.algo), cidx[u.cond], u.idx))
-    models = [m for m in models if any(u.model == m.key for u in units)]
-
-    rq3: dict[str, dict[tuple[str, int], list[dict]] | None] = {}
-    for name in RQ3_FILES:
-        if all(r.rq3[name] is None for r in runs):
-            rq3[name] = None
-            continue
-        table: dict[tuple[str, int], list[dict]] = {}
-        for r in runs:
-            for rec in r.rq3[name] or []:
-                table.setdefault((rec["sample_id"], int(rec["round"])), []).append(rec)
-        rq3[name] = table
-
-    repaired: set[str] = set()
-    entered: set[str] = set()
-    for r in runs:
-        if r.repair:
-            repaired |= set(r.repair.get("models") or [])
-            entered |= {s["sample_id"] for s in r.repair.get("samples", []) if s.get("entered")}
-    for u in units:
-        if any(rnd > 0 for rnd in u.labels):
-            repaired.add(u.model)
-            if not any(r.repair for r in runs):
-                entered.add(u.sample_id)
-    repaired_list = [m.key for m in models if m.key in repaired]
-
-    commits, oracles = set(), set()
-    for u in units:
-        for rec in list(u.labels.values()) + list(u.breakage.values()):
-            if rec.get("harness_commit"):
-                commits.add(rec["harness_commit"])
-        for rec in u.labels.values():
-            if rec.get("oracle_manifest_sha256"):
-                oracles.add(rec["oracle_manifest_sha256"])
-    for table in rq3.values():
-        for recs in (table or {}).values():
-            commits |= {x["harness_commit"] for x in recs if x.get("harness_commit")}
-
-    dv = yaml.safe_load((CONFIG / "divcount.yaml").read_text())
-    ctx = Ctx(run_ids=run_ids, pilot=run_ids[0].startswith("pilot-"), synthetic=synthetic, models=models,
-              conds=conds, units=units, runs=runs, rq3=rq3, repaired=repaired_list, entered=entered,
-              public_path={k.lower() for k in (dv.get("public_path") or {})},
-              controls_timing=read_jsonl(controls_timing) if controls_timing else None,
-              audit=read_jsonl(audit_path) if audit_path else None, f5_sample=f5_sample,
-              commits=sorted(commits) or ["unknown"], oracles=sorted(oracles) or ["unknown"])
-    if len(ctx.commits) > 1:
-        ctx.warnings.append(f"FR-6: the run files come from {len(ctx.commits)} harness commits: "
-                            + ", ".join(ctx.commits))
-    if len(ctx.oracles) > 1:
-        ctx.warnings.append("FR-6: labels use more than one oracle manifest: " + ", ".join(ctx.oracles))
-    for r in runs:
-        ctx.warnings.extend(rq3_warnings(r, [u for u in units if u.run == r.run_id]))
-    return ctx
+def num(x: float | None) -> str:
+    """Integers for |x| >= 100, else 3 significant digits; '' for missing."""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return ""
+    if x == 0:
+        return "0"
+    if abs(x) >= 100:
+        return str(int(round(x)))
+    d = 2 - int(math.floor(math.log10(abs(x))))
+    s = f"{x:.{max(d, 0)}f}"
+    return s
 
 
-# ---------------------------------------------------------------------------- output
+def pct(k: int, n: int) -> str:
+    return f"{100 * k / n:.1f}" if n else ""
 
 
-def render(ctx: Ctx, numbers: Path | None = None, spec: Path | None = None,
-           evidence: Path | None = None) -> dict[str, bytes]:
-    from paperc import analysis_figures, analysis_tables, claims, macros  # noqa: PLC0415 (matplotlib is slow)
+def ci(k: int, n: int) -> tuple[str, str]:
+    from paperc.stats import wilson
+    w = wilson(k, n) if n else None
+    return (f"{100 * w[0]:.1f}", f"{100 * w[1]:.1f}") if w else ("", "")
 
+
+# --- entry point ---------------------------------------------------------------------------
+
+def run(base: Path, out: Path, spec: Path | None, onepage: bool = True) -> dict[str, bytes]:
+    from paperc import analysis_c_figures as F, analysis_c_tables as T, checklist as CL, macros as M  # noqa: PLC0415
+    data = load(base)
+    tables = T.build_all(data)
     files: dict[str, bytes] = {}
-    tables = analysis_tables.all_tables(ctx)
-    for t in tables:
-        files[f"tables/{t.tid}.csv"] = t.csv(ctx).encode()
-        files[f"tables/{t.tid}.tex"] = t.tex(ctx).encode()
-    for name, data in analysis_figures.all_figures(ctx).items():
-        files[f"figures/{name}"] = data
-    files["summary.md"] = analysis_tables.summary(ctx).encode()
-    # PRD-14 FR-1 - FR-7
-    files["macros.tex"], keys = macros.build(ctx, tables, files, numbers)
-    if spec is not None and spec.exists():
-        try:
-            entries = claims.load_spec(spec)
-        except claims.SpecError as e:
-            raise AnalyzeError(f"claim spec: {e}") from e
-        mac = {k: {"raw": r, "fmt": f, "src": s} for k, (r, f, s) in keys.d.items()}
-        files["claims.yaml"] = claims.evaluate(ctx.run_name, mac, entries, claims.load_evidence(evidence),
-                                               mark=ctx.mark(), footer=ctx.footer())
+    for name, tab in tables.items():
+        files[f"tables/{name}.csv"] = tab.csv_bytes()
+        files[f"tables/{name}.tex"] = tab.tex_bytes()
+    files.update(F.build_all(data, tables))
+    cl_md, cl_tex = CL.build(data, tables)
+    files["checklist.md"] = cl_md
+    files["checklist.tex"] = cl_tex
+    files["tables/checklist.tex"] = cl_tex
+    if onepage:
+        files["checklist-onepage.pdf"] = CL.onepage_pdf(data, tables, out.parent / "build" / "checklist")
+    macros_tex, values = M.build(data, tables)
+    files["macros.tex"] = macros_tex
+    files["claims.yaml"] = M.claims(values, spec)
     return files
 
 
 def write(out: Path, files: dict[str, bytes]) -> None:
-    for sub, pats in (("tables", ("T*.csv", "T*.tex")), ("figures", ("F*.pdf", "F*.png", "F*.csv")),
-                      (".", ("macros.tex", "claims.yaml"))):
-        for pat in pats:
-            for old in (out / sub).glob(pat):
-                old.unlink()
+    for sub in ("tables", "figures"):
+        d = out / sub
+        if d.is_dir():
+            for f in sorted(d.iterdir()):
+                if f.is_file():
+                    f.unlink()
     for rel, data in sorted(files.items()):
         p = out / rel
         p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_name(p.name + ".tmp")
-        tmp.write_bytes(data)
-        tmp.replace(p)
-
-
-def analyze(run_ids: list[str], runs_dir: Path | None = None, out_dir: Path | None = None,
-            audit: Path | None = None, controls_timing: Path | None = None,
-            f5_sample: str | None = None, numbers: Path | None = None, spec: Path | None = None,
-            evidence: Path | None = None) -> Path:
-    runs_dir = runs_dir or REPO / "runs"
-    if audit is None:
-        audit = runs_dir.parent / "audit" / "scores.jsonl"
-    if controls_timing is None:
-        controls_timing = runs_dir / "controls" / "timing.jsonl"
-    ctx = build_ctx(run_ids, runs_dir, audit, controls_timing, f5_sample)
-    if out_dir is None:
-        base = REPO / "build" / "analysis" / "results" if ctx.synthetic else REPO / "results"
-        out_dir = base / ctx.run_name
-    if ctx.synthetic and (REPO / "results") in out_dir.resolve().parents:
-        raise AnalyzeError("synthetic runs never write to results/ (edit E3)")
-    from paperc.claims import default_paths  # noqa: PLC0415
-    if numbers is None:
-        numbers = CONFIG / "numbers.yaml"
-    if spec is None:
-        spec, evidence = default_paths()[0], evidence or default_paths()[1]
-    files = render(ctx, numbers, spec, evidence)
-    write(out_dir, files)
-    for w in ctx.warnings:
-        print(f"WARNING {w}", file=sys.stderr)
-    for n in ctx.notes:
-        print(f"NOTE {n}")
-    print(f"analyze: {len(files)} files in {out_dir}")
-    return out_dir
+        p.write_bytes(data)
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="paperc.analyze", description=__doc__.split("\n")[0])
-    ap.add_argument("--run", action="append", default=[], required=True, help="run ID (repeatable)")
-    ap.add_argument("--runs-dir", type=Path)
-    ap.add_argument("--out-dir", type=Path)
-    ap.add_argument("--audit", type=Path, help="audit/scores.jsonl (PRD-18 FR-5) for T9")
-    ap.add_argument("--controls-timing", type=Path, help="runs/controls/timing.jsonl for F5")
-    ap.add_argument("--f5-sample", help="sample_id for F5 (edit E12)")
-    ap.add_argument("--numbers", type=Path, help="PRD-14 FR-3 derived numbers (default config/numbers.yaml)")
-    ap.add_argument("--spec", type=Path, help="PRD-14 FR-6 claim spec (default /paper/claims/spec.yaml)")
-    ap.add_argument("--evidence", type=Path, help="PRD-13 refs/evidence.yaml (default /paper/refs/evidence.yaml)")
+    ap.add_argument("--base", type=Path, default=REPO)
+    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--spec", type=Path, default=Path("/paper/claims/spec.yaml"))
+    ap.add_argument("--no-onepage", action="store_true")
     a = ap.parse_args(argv)
+    out = a.out or a.base / "results"
     try:
-        analyze(a.run, a.runs_dir, a.out_dir, a.audit, a.controls_timing, a.f5_sample, a.numbers, a.spec,
-                a.evidence)
+        files = run(a.base, out, a.spec if a.spec.exists() else None, onepage=not a.no_onepage)
     except AnalyzeError as e:
         print(f"analyze: {e}", file=sys.stderr)
         return 2
+    write(out, files)
+    print(f"analyze: {len(files)} files -> {out}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Run through the package module, so AnalyzeError is the class the table code raises.
+    from paperc.analyze import main as _main
+    sys.exit(_main())
