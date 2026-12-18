@@ -303,7 +303,9 @@ def from_crossref(msg: dict) -> dict:
     if bibtype == "article":
         f["journal"] = cont
     elif bibtype in ("inproceedings", "incollection"):
-        f["booktitle"] = cont
+        f["booktitle"], series = proceedings_title(msg.get("container-title") or [])   # edit B15
+        if series:
+            f["series"] = series
     elif bibtype == "techreport":
         f["institution"] = msg.get("publisher", "")
         num = msg.get("number") or ""
@@ -354,6 +356,27 @@ def from_arxiv(e, aid: str) -> dict:
             "abstract": " ".join(e.findtext("a:summary", "", ns).split())}
 
 
+def eprint_body_abstract(page: str) -> str:
+    """PRD-08 edit B13: the abstract printed on an ePrint page (`<h5>Abstract</h5><p ...>`), when the
+    page carries no description meta tag."""
+    m = re.search(r"Abstract</h5>\s*<p[^>]*>(.*?)</p>", page or "", re.S)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split()) if m else ""
+
+
+SERIES = {"lecture notes in computer science", "communications in computer and information science",
+          "lecture notes in electrical engineering", "advances in intelligent systems and computing",
+          "smart innovation, systems and technologies", "lecture notes in networks and systems"}
+
+
+def proceedings_title(cont: list[str]) -> tuple[str, str]:
+    """PRD-08 edit B15: (booktitle, series) from Crossref's container-title list: a book series such as
+    LNCS is the series, and the proceedings title is the booktitle."""
+    cont = [c for c in (cont or []) if c]
+    if len(cont) > 1 and cont[0].strip().lower() in SERIES:
+        return cont[-1], cont[0]
+    return (cont[0] if cont else ""), ""
+
+
 def from_eprint(page: str, eid: str) -> dict:
     def metas(name):
         return [html.unescape(m) for m in re.findall(
@@ -361,7 +384,7 @@ def from_eprint(page: str, eid: str) -> dict:
     title = (metas("citation_title") or [""])[0]
     authors = [split_name(a) for a in metas("citation_author")]
     date = (metas("citation_publication_date") or metas("citation_date") or [""])[0]
-    abstract = (metas("description") or metas("citation_abstract") or [""])[0]
+    abstract = (metas("description") or metas("citation_abstract") or [""])[0] or eprint_body_abstract(page)
     return {"bibtype": "misc", "title": " ".join(title.split()), "authors": authors,
             "year": int(date[:4]) if date[:4].isdigit() else int(eid[:4]), "eprint_iacr": eid,
             "howpublished": "Cryptology ePrint Archive", "abstract": " ".join(abstract.split()),
@@ -612,7 +635,7 @@ def fetch_record(kind: str, ident: str, *, harness: Path, preprint_ok=False, lis
 
 # ----------------------------------------------------------------------------- BibTeX
 
-BIB_ORDER = ["author", "title", "journal", "booktitle", "institution", "publisher", "howpublished", "volume",
+BIB_ORDER = ["author", "title", "journal", "booktitle", "series", "institution", "publisher", "howpublished", "volume",
              "number", "pages", "year", "doi", "eprint", "archiveprefix", "primaryclass", "url", "note"]
 
 
@@ -674,13 +697,22 @@ def bib_author(a: dict) -> str:
     return f"{bib_escape(a['family'])}, {bib_escape(a['given'])}"
 
 
+def clean_note(n: str) -> str:
+    """PRD-08 edit B15: no internal notes in a printed reference: "version X (tool, harness image)"
+    becomes "version X", and "<pin file> <NAME> at commit C, date" becomes "commit C, date"."""
+    n = re.sub(r"\s*\([^()]*, harness image\)$", "", n)
+    n = re.sub(r"^\S+(?: \S+)? at commit ", "commit ", n)
+    return n
+
+
 def bib_fields(m: dict) -> dict[str, str]:
     f = m["fields"]
     out = {}
     if f.get("authors"):
         out["author"] = " and ".join(bib_author(a) for a in f["authors"])
     out["title"] = "{" + bib_escape(title_text(f["title"])) + "}"
-    for k in ("journal", "booktitle", "institution", "publisher", "howpublished", "volume", "number", "pages"):
+    for k in ("journal", "booktitle", "series", "institution", "publisher", "howpublished", "volume", "number",
+              "pages"):
         if f.get(k):
             if k == "publisher" and f.get("bibtype") not in ("book", "incollection", "inproceedings", "misc"):
                 continue
@@ -699,7 +731,7 @@ def bib_fields(m: dict) -> dict[str, str]:
         out["url"] = f"https://eprint.iacr.org/{f['eprint_iacr']}"
     if f.get("url"):
         out["url"] = f["url"]
-    notes = [n for n in (f.get("note"), m.get("version_note")) if n]
+    notes = [clean_note(n) for n in (f.get("note"), m.get("version_note")) if n]
     if f.get("bibtype") == "misc" and not f.get("year") and m.get("fetched"):
         notes.append(f"Accessed {m['fetched']}")
     if notes:
@@ -796,6 +828,50 @@ def cited_keys(repo: Repo) -> dict[str, list[tuple[str, int]]]:
                     if k.strip():
                         out.setdefault(k.strip(), []).append((str(src.relative_to(repo.root)), i))
     return out
+
+
+def cmd_abstracts(repo: Repo, a) -> int:
+    """PRD-08 edits B13 and B15 (PRD-09 S13, S16), net, OpenAlex key only: for each library entry
+    without an abstract, take it from the stored ePrint page, else from OpenAlex by DOI; and give a
+    series chapter its proceedings title from the stored Crossref record. Logged in
+    refs/abstracts-log.jsonl; a work that still has no abstract is listed, never given one."""
+    log, still = [], []
+    for key, m in sorted(repo.metas().items()):
+        f, raw = m["fields"], m.get("raw") or {}
+        changed = []
+        cr = (raw.get("crossref") or {}).get("message") or {}
+        if f.get("bibtype") in ("inproceedings", "incollection") and cr.get("container-title"):
+            bt, series = proceedings_title(cr["container-title"])
+            if series and (f.get("booktitle"), f.get("series")) != (bt, series):
+                f["booktitle"], f["series"] = bt, series
+                changed.append("booktitle")
+        if not (f.get("abstract") or "").strip():
+            ab, how = "", ""
+            if raw.get("eprint_html"):
+                ab, how = eprint_body_abstract(raw["eprint_html"]), "eprint page (stored)"
+            if not ab and f.get("doi") and not a.offline:
+                w = http(f"https://api.openalex.org/works/doi:{f['doi']}", accept_404=True)
+                ab, how = openalex_abstract(w), "OpenAlex"
+                if w:
+                    raw["openalex"] = w
+            if ab:
+                f["abstract"] = " ".join(ab.split())
+                changed.append(f"abstract from {how}")
+            else:
+                still.append(key)
+        if changed:
+            m["raw"] = raw
+            repo.save_meta(m)
+            log.append({"key": key, "date": today(), "changed": changed})
+    with (repo.refs / "abstracts-log.jsonl").open("a") as fh:
+        for e in log:
+            fh.write(json.dumps(e, sort_keys=True) + "\n")
+    write_library(repo)
+    for e in log:
+        print(f"{e['key']}: {', '.join(e['changed'])}")
+    print(f"abstracts: {len(log)} entries updated; still without an abstract: {len(still)}"
+          + (f" ({', '.join(still)})" if still else ""))
+    return 0
 
 
 def cmd_bib(repo: Repo, a) -> int:
@@ -1425,13 +1501,23 @@ def cmd_check(repo: Repo, a) -> int:
         own = {l.split("#")[0].strip() for l in repo.own.read_text().split("\n")} - {""}
     p = []
     n_own = sorted(k for k in cited if k in own)
+    # PRD-08 edit B14 (PRD-09 S14): a must-cite cipher design paper (FR-5) may be cited as background
+    design = set()
+    if repo.mustcite.is_file():
+        design = {w["key"] for w in (yaml.safe_load(repo.mustcite.read_text()) or [])
+                  if w.get("key") and str(w.get("work", "")).startswith("Design paper:")}
+    n_design = []
     for k in n_own:
         uses = [e.get("use") for e in ev if e.get("key") == k and e.get("sentence_id")]
         if not uses:
             p.append((k, "own paper cited without an evidence entry"))
         elif all(u == "background" for u in uses):
-            p.append((k, "own paper cited only as background filler (FR-10)"))
-    rep.add("self-citations", p, ok=f"{len(n_own)} own papers cited",
+            if k in design:
+                n_design.append(k)
+            else:
+                p.append((k, "own paper cited only as background filler (FR-10)"))
+    rep.add("self-citations", p, ok=f"{len(n_own)} own papers cited"
+            + (f" ({len(n_design)} as must-cite design papers, edit B14)" if n_design else ""),
             warn=f"{len(n_own)} own papers cited (more than three: flag in the G6 request)" if len(n_own) > 3 else None)
 
     # must-cite not yet cited (info, edit E3)
@@ -1604,11 +1690,13 @@ def main(argv=None) -> int:
     sub.add_parser("ledger")
     sub.add_parser("ledger-check")
     sub.add_parser("mustcite-check")
+    s = sub.add_parser("abstracts")
+    s.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
     repo = Repo(Path(a.root).resolve())
     return {"search": cmd_search, "add": cmd_add, "source": cmd_source, "own-papers": cmd_own, "bib": cmd_bib,
             "check": cmd_check, "ledger": cmd_ledger, "ledger-check": cmd_ledger_check,
-            "mustcite-check": cmd_mustcite}[a.cmd](repo, a)
+            "mustcite-check": cmd_mustcite, "abstracts": cmd_abstracts}[a.cmd](repo, a)
 
 
 if __name__ == "__main__":

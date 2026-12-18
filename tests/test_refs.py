@@ -283,3 +283,29 @@ def test_html_entities_unescaped():
     assert refs.bib_escape("Design &amp; characterization") == "Design \\& characterization"
     assert refs.title_text("Design &amp; characterization") == "Design & characterization"
     assert refs.bib_escape("Automation &amp;amp; Test") == "Automation \\& Test"
+
+
+# ---- PRD-08 edits B13-B15 (PRD-09 S13, S14, S16), offline
+
+def test_b13_eprint_body_abstract():
+    from paperc import refs
+    page = ('<html><meta name="citation_title" content="T"><h5 class="mt-3">Abstract</h5>\n'
+            '<p style="white-space: pre-wrap;">In this paper we propose\n two &amp; more <i>families</i>.</p></html>')
+    assert refs.eprint_body_abstract(page) == "In this paper we propose two & more families ."
+    assert refs.from_eprint(page, "2013/404")["abstract"].startswith("In this paper we propose")
+    assert refs.eprint_body_abstract("<p>nothing</p>") == ""
+
+
+def test_b15_proceedings_title_and_notes():
+    from paperc import refs
+    assert refs.proceedings_title(["Lecture Notes in Computer Science", "Cryptographic Hardware and Embedded "
+                                   "Systems - CHES 2007"]) == ("Cryptographic Hardware and Embedded Systems - CHES 2007",
+                                                               "Lecture Notes in Computer Science")
+    assert refs.proceedings_title(["2019 IEEE Conf"]) == ("2019 IEEE Conf", "")
+    assert refs.clean_note("version Yosys 0.71 (yosys, harness image)") == "version Yosys 0.71"
+    assert refs.clean_note("docker/pins.env NANGATE_COMMIT at commit 4106cd30ffc3, 2026-12-13") == \
+        "commit 4106cd30ffc3, 2026-12-13"
+    assert refs.clean_note("designs/d1/design.yaml at commit abc, 2026-12-01") == "commit abc, 2026-12-01"
+    m = {"fields": {"bibtype": "incollection", "title": "PRESENT", "booktitle": "CHES 2007",
+                    "series": "Lecture Notes in Computer Science", "year": 2007}}
+    assert refs.bib_fields(m)["series"] == "Lecture Notes in Computer Science"
