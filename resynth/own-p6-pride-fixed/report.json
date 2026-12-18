@@ -7,7 +7,7 @@
   "clock": "clk",
   "datapath_bits": 64,
   "derived_from": {
-   "change": "k0 permuted like k1 (key_player_i) at pre- and post-whitening; written by Claude at Vijay's request (chat, Dec 17); diff shown to Vijay for review",
+   "change": "k0 permuted like k1 (key_player_i) at pre- and post-whitening; written by Claude at Vijay's request (chat, Dec 17); diff reviewed and confirmed correct by Vijay (chat, Dec 17)",
    "design": "own-p6-pride",
    "sha256_original": "540f394ed4c8617231cb286b0df3b712d5e3ddb21750704b3656fce1ce4da1b9"
   },

@@ -27,6 +27,38 @@ ascon-rprimas-v6,ascon,ascon,Ascon-AEAD128,round-based,asic-nangate45,True,ok,29
 ascon-rprimas-v6,ascon,ascon,Ascon-AEAD128,round-based,ecp5-25f-ooc,True,ok,,10327,709,44.918,nextpnr-median-5-seeds,4,1437.38,0.13919,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 ascon-rprimas-v6,ascon,ascon,Ascon-AEAD128,round-based,xc7-synth,True,ok,,4748,709,,,4,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 ascon-rprimas-v6,ascon,ascon,Ascon-AEAD128,round-based,xc6s-synth,True,ok,,4748,709,,,4,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+dipper-gift128,block-cipher,gift,GIFT-128-128,round-based,asic-nangate45,True,ok,3665.33,,264,386.651,abc-estimate,40,1237.28,337.564,kGE,ccb1de29a-r08,3387,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-gift128,block-cipher,gift,GIFT-128-128,round-based,ecp5-25f-ooc,True,ok,,801,264,237.699,nextpnr-median-5-seeds,40,760.637,0.94961,LUT,,,,,
+dipper-gift128,block-cipher,gift,GIFT-128-128,round-based,xc7-synth,True,ok,,366,264,,,40,,,LUT,,,,,
+dipper-gift128,block-cipher,gift,GIFT-128-128,round-based,xc6s-synth,True,ok,,366,264,,,40,,,LUT,,,,,
+dipper-gift64,block-cipher,gift,GIFT-64-128,round-based,asic-nangate45,True,ok,2506.33,,200,561.41,abc-estimate,28,1283.22,511.993,kGE,ccb1de29a-r01,2191,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-gift64,block-cipher,gift,GIFT-64-128,round-based,ecp5-25f-ooc,True,ok,,481,200,244.858,nextpnr-median-5-seeds,28,559.675,1.16357,LUT,ccb1de29a-r17,266,fpga LFE5U-25F (ECP5),1.75075,
+dipper-gift64,block-cipher,gift,GIFT-64-128,round-based,xc7-synth,True,ok,,238,200,,,28,,,LUT,,,,,
+dipper-gift64,block-cipher,gift,GIFT-64-128,round-based,xc6s-synth,True,ok,,238,200,,,28,,,LUT,,,,,
+dipper-present128,block-cipher,present,PRESENT-128,round-based,asic-nangate45,True,ok,2820,,208,340.376,abc-estimate,32,680.752,241.401,kGE,ccb1de29a-r06,2963,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-present128,block-cipher,present,PRESENT-128,round-based,ecp5-25f-ooc,True,ok,,498,208,180.115,nextpnr-median-5-seeds,32,360.23,0.72335,LUT,ccb1de29a-r21,447,fpga LFE5U-25F (ECP5),0.769799,
+dipper-present128,block-cipher,present,PRESENT-128,round-based,xc7-synth,True,ok,,351,208,,,32,,,LUT,,,,,
+dipper-present128,block-cipher,present,PRESENT-128,round-based,xc6s-synth,True,ok,,351,208,,,32,,,LUT,,,,,
+dipper-present80,block-cipher,present,PRESENT-80,round-based,asic-nangate45,True,ok,2324,,156,449.361,abc-estimate,32,898.722,386.713,kGE,ccb1de29a-r03,2386,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-present80,block-cipher,present,PRESENT-80,round-based,ecp5-25f-ooc,True,ok,,457,156,170.3,nextpnr-median-5-seeds,32,340.6,0.7453,LUT,,,,,
+dipper-present80,block-cipher,present,PRESENT-80,round-based,xc7-synth,True,ok,,295,156,,,32,,,LUT,,,,,
+dipper-present80,block-cipher,present,PRESENT-80,round-based,xc6s-synth,True,ok,,295,156,,,32,,,LUT,,,,,
+dipper-rectangle128,block-cipher,rectangle,RECTANGLE-128,round-based,asic-nangate45,True,ok,3409,,236,140.672,abc-estimate,25,360.12,105.638,kGE,ccb1de29a-r14,3219,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-rectangle128,block-cipher,rectangle,RECTANGLE-128,round-based,ecp5-25f-ooc,True,ok,,488,236,192.864,nextpnr-median-5-seeds,25,493.732,1.01175,LUT,ccb1de29a-r26,727,fpga LFE5U-25F (ECP5),0.703576,
+dipper-rectangle128,block-cipher,rectangle,RECTANGLE-128,round-based,xc7-synth,True,ok,,336,236,,,25,,,LUT,,,,,
+dipper-rectangle128,block-cipher,rectangle,RECTANGLE-128,round-based,xc6s-synth,True,ok,,336,236,,,25,,,LUT,,,,,
+dipper-simon128,block-cipher,simon,SIMON128/128,round-based,asic-nangate45,True,ok,3548.33,,265,198.201,abc-estimate,68,373.084,105.144,kGE,ccb1de29a-r07,3332,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-simon128,block-cipher,simon,SIMON128/128,round-based,ecp5-25f-ooc,True,ok,,486,265,181.719,nextpnr-median-5-seeds,68,342.059,0.70383,LUT,,,,,
+dipper-simon128,block-cipher,simon,SIMON128/128,round-based,xc7-synth,True,ok,,332,265,,,68,,,LUT,,,,,
+dipper-simon128,block-cipher,simon,SIMON128/128,round-based,xc6s-synth,True,ok,,332,265,,,68,,,LUT,,,,,
+dipper-simon64,block-cipher,simon,SIMON64/128,round-based,asic-nangate45,True,ok,2531.67,,201,354.537,abc-estimate,44,515.69,203.696,kGE,ccb1de29a-r02,2336,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-simon64,block-cipher,simon,SIMON64/128,round-based,ecp5-25f-ooc,True,ok,,347,201,181.686,nextpnr-median-5-seeds,44,264.271,0.76159,LUT,ccb1de29a-r18,291,fpga LFE5U-25F (ECP5),0.844674,
+dipper-simon64,block-cipher,simon,SIMON64/128,round-based,xc7-synth,True,ok,,270,201,,,44,,,LUT,,,,,
+dipper-simon64,block-cipher,simon,SIMON64/128,round-based,xc6s-synth,True,ok,,270,201,,,44,,,LUT,,,,,
+dipper-speck64,block-cipher,speck,SPECK64/128,round-based,asic-nangate45,True,ok,2719.67,,199,231.296,abc-estimate,27,548.257,201.589,kGE,ccb1de29a-r10,2691,asic 45nm Nangate45,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+dipper-speck64,block-cipher,speck,SPECK64/128,round-based,ecp5-25f-ooc,True,ok,,318,199,197.863,nextpnr-median-5-seeds,27,469.009,1.47487,LUT,ccb1de29a-r19,327,fpga LFE5U-25F (ECP5),1.23486,
+dipper-speck64,block-cipher,speck,SPECK64/128,round-based,xc7-synth,True,ok,,262,199,,,27,,,LUT,,,,,
+dipper-speck64,block-cipher,speck,SPECK64/128,round-based,xc6s-synth,True,ok,,262,199,,,27,,,LUT,,,,,
 gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,asic-nangate45,True,ok,5060,,272,266.711,abc-estimate,41,832.659,164.557,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
 gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,ecp5-25f-ooc,True,ok,,1162,272,183.621,nextpnr-median-5-seeds,41,573.256,0.49334,LUT,,,,,
 gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,xc7-synth,True,ok,,619,272,,,41,,,LUT,,,,,

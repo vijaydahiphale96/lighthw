@@ -1,6 +1,123 @@
 {
  "area_ratios": [
   {
+   "design_id": "dipper-gift128",
+   "match": "same",
+   "published": 3387,
+   "ratio": 0.9240641361077994,
+   "resynth": 3665.33,
+   "row_id": "ccb1de29a-r08",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-gift64",
+   "match": "same",
+   "published": 2191,
+   "ratio": 0.8741865596310143,
+   "resynth": 2506.33,
+   "row_id": "ccb1de29a-r01",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-gift64",
+   "match": "same",
+   "published": 266,
+   "ratio": 0.553014553014553,
+   "resynth": 481,
+   "row_id": "ccb1de29a-r17",
+   "target": "ecp5-25f-ooc"
+  },
+  {
+   "design_id": "dipper-present128",
+   "match": "same",
+   "published": 2963,
+   "ratio": 1.050709219858156,
+   "resynth": 2820.0,
+   "row_id": "ccb1de29a-r06",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-present128",
+   "match": "same",
+   "published": 447,
+   "ratio": 0.8975903614457831,
+   "resynth": 498,
+   "row_id": "ccb1de29a-r21",
+   "target": "ecp5-25f-ooc"
+  },
+  {
+   "design_id": "dipper-present80",
+   "match": "same",
+   "published": 2386,
+   "ratio": 1.0266781411359724,
+   "resynth": 2324.0,
+   "row_id": "ccb1de29a-r03",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-rectangle128",
+   "match": "same",
+   "published": 3219,
+   "ratio": 0.9442651804048108,
+   "resynth": 3409.0,
+   "row_id": "ccb1de29a-r14",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-rectangle128",
+   "match": "same",
+   "published": 727,
+   "ratio": 1.4897540983606556,
+   "resynth": 488,
+   "row_id": "ccb1de29a-r26",
+   "target": "ecp5-25f-ooc"
+  },
+  {
+   "design_id": "dipper-simon128",
+   "match": "same",
+   "published": 3332,
+   "ratio": 0.9390332917175122,
+   "resynth": 3548.33,
+   "row_id": "ccb1de29a-r07",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-simon64",
+   "match": "same",
+   "published": 2336,
+   "ratio": 0.9227110958379251,
+   "resynth": 2531.67,
+   "row_id": "ccb1de29a-r02",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-simon64",
+   "match": "same",
+   "published": 291,
+   "ratio": 0.8386167146974063,
+   "resynth": 347,
+   "row_id": "ccb1de29a-r18",
+   "target": "ecp5-25f-ooc"
+  },
+  {
+   "design_id": "dipper-speck64",
+   "match": "same",
+   "published": 2691,
+   "ratio": 0.9894582798648365,
+   "resynth": 2719.67,
+   "row_id": "ccb1de29a-r10",
+   "target": "asic-nangate45"
+  },
+  {
+   "design_id": "dipper-speck64",
+   "match": "same",
+   "published": 327,
+   "ratio": 1.028301886792453,
+   "resynth": 318,
+   "row_id": "ccb1de29a-r19",
+   "target": "ecp5-25f-ooc"
+  },
+  {
    "design_id": "simon64-wetzels-iter-cache",
    "match": "same",
    "published": 353,
@@ -35,28 +152,44 @@
   {
    "primitive_type": "block-cipher",
    "rank": {
-    "gift128-secworks": 9,
-    "own-p3-w16": 11,
-    "own-p3-w16v1": 16,
-    "own-p3-w32": 12,
-    "own-p3-w64": 7,
-    "own-p3-w8": 14,
-    "own-p5-w16": 13,
-    "own-p5-w32": 4,
-    "own-p5-w4": 15,
-    "own-p5-w8": 10,
-    "own-p6-present": 5,
+    "dipper-gift128": 9,
+    "dipper-gift64": 3,
+    "dipper-present128": 11,
+    "dipper-present80": 6,
+    "dipper-rectangle128": 17,
+    "dipper-simon128": 18,
+    "dipper-simon64": 13,
+    "dipper-speck64": 14,
+    "gift128-secworks": 15,
+    "own-p3-w16": 19,
+    "own-p3-w16v1": 24,
+    "own-p3-w32": 20,
+    "own-p3-w64": 10,
+    "own-p3-w8": 22,
+    "own-p5-w16": 21,
+    "own-p5-w32": 5,
+    "own-p5-w4": 23,
+    "own-p5-w8": 16,
+    "own-p6-present": 7,
     "own-p6-pride-fixed": 2,
-    "present80-kul-unrolled": 3,
+    "present80-kul-unrolled": 4,
     "present80-saiedhk": 1,
-    "simon64-heads": 19,
-    "simon64-kul-unrolled": 6,
-    "simon64-wetzels-iter-cache": 17,
-    "simon64-wetzels-iter-ram": 18,
-    "speck64-kul-unrolled": 8
+    "simon64-heads": 27,
+    "simon64-kul-unrolled": 8,
+    "simon64-wetzels-iter-cache": 25,
+    "simon64-wetzels-iter-ram": 26,
+    "speck64-kul-unrolled": 12
    },
    "target": "asic-nangate45",
    "tput_per_area": {
+    "dipper-gift128": 337.5639,
+    "dipper-gift64": 511.9928,
+    "dipper-present128": 241.4014,
+    "dipper-present80": 386.7134,
+    "dipper-rectangle128": 105.638,
+    "dipper-simon128": 105.1435,
+    "dipper-simon64": 203.6956,
+    "dipper-speck64": 201.5895,
     "gift128-secworks": 164.5571,
     "own-p3-w16": 103.6577,
     "own-p3-w16v1": 43.8355,
@@ -81,28 +214,44 @@
   {
    "primitive_type": "block-cipher",
    "rank": {
-    "gift128-secworks": 6,
-    "own-p3-w16": 11,
-    "own-p3-w16v1": 16,
-    "own-p3-w32": 7,
-    "own-p3-w64": 3,
-    "own-p3-w8": 17,
-    "own-p5-w16": 8,
-    "own-p5-w32": 2,
-    "own-p5-w4": 15,
-    "own-p5-w8": 9,
-    "own-p6-present": 4,
-    "own-p6-pride-fixed": 5,
-    "present80-kul-unrolled": 14,
+    "dipper-gift128": 7,
+    "dipper-gift64": 4,
+    "dipper-present128": 11,
+    "dipper-present80": 10,
+    "dipper-rectangle128": 6,
+    "dipper-simon128": 12,
+    "dipper-simon64": 9,
+    "dipper-speck64": 2,
+    "gift128-secworks": 14,
+    "own-p3-w16": 19,
+    "own-p3-w16v1": 24,
+    "own-p3-w32": 15,
+    "own-p3-w64": 5,
+    "own-p3-w8": 25,
+    "own-p5-w16": 16,
+    "own-p5-w32": 3,
+    "own-p5-w4": 23,
+    "own-p5-w8": 17,
+    "own-p6-present": 8,
+    "own-p6-pride-fixed": 13,
+    "present80-kul-unrolled": 22,
     "present80-saiedhk": 1,
-    "simon64-heads": 18,
-    "simon64-kul-unrolled": 19,
-    "simon64-wetzels-iter-cache": 10,
-    "simon64-wetzels-iter-ram": 13,
-    "speck64-kul-unrolled": 12
+    "simon64-heads": 26,
+    "simon64-kul-unrolled": 27,
+    "simon64-wetzels-iter-cache": 18,
+    "simon64-wetzels-iter-ram": 21,
+    "speck64-kul-unrolled": 20
    },
    "target": "ecp5-25f-ooc",
    "tput_per_area": {
+    "dipper-gift128": 0.94961,
+    "dipper-gift64": 1.16357,
+    "dipper-present128": 0.72335,
+    "dipper-present80": 0.7453,
+    "dipper-rectangle128": 1.01175,
+    "dipper-simon128": 0.70383,
+    "dipper-simon64": 0.76159,
+    "dipper-speck64": 1.47487,
     "gift128-secworks": 0.49334,
     "own-p3-w16": 0.16428,
     "own-p3-w16v1": 0.12067,
@@ -169,7 +318,50 @@
    }
   }
  ],
- "groups": [],
+ "groups": [
+  {
+   "designs": 5,
+   "kendall_tau": 0.39999999999999997,
+   "papers": [
+    "ccb1de29a"
+   ],
+   "primitive_type": "block-cipher",
+   "published_rank": {
+    "dipper-gift64": 1,
+    "dipper-present128": 4,
+    "dipper-rectangle128": 5,
+    "dipper-simon64": 3,
+    "dipper-speck64": 2
+   },
+   "published_tput_per_area": {
+    "dipper-gift64": 1.750751879699248,
+    "dipper-present128": 0.7697986577181208,
+    "dipper-rectangle128": 0.703576341127923,
+    "dipper-simon64": 0.8446735395189003,
+    "dipper-speck64": 1.2348623853211012
+   },
+   "published_unit": "LUT",
+   "resynth_rank": {
+    "dipper-gift64": 2,
+    "dipper-present128": 5,
+    "dipper-rectangle128": 3,
+    "dipper-simon64": 4,
+    "dipper-speck64": 1
+   },
+   "resynth_target": "ecp5-25f-ooc",
+   "resynth_tput_per_area": {
+    "dipper-gift64": 1.16357,
+    "dipper-present128": 0.72335,
+    "dipper-rectangle128": 1.01175,
+    "dipper-simon64": 0.76159,
+    "dipper-speck64": 1.47487
+   },
+   "tau_ci95": [
+    -1.0,
+    1.0
+   ]
+  }
+ ],
  "left_out": [],
  "min_designs_for_tau": 4,
  "problems": []

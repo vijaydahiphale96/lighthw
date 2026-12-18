@@ -1,0 +1,211 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 128,
+  "cipher": "gift",
+  "clock": "clk",
+  "datapath_bits": 128,
+  "function": "enc",
+  "has_done": true,
+  "id": "dipper-gift128",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "load_edge": 1,
+  "max_cycles": 80,
+  "note": "pinned at the last commit before the paper's Jul 15, 2026 access date (HDL byte-identical at HEAD 3ae6788); the paper counts 42 cycles per block (load, rounds, done); the adapter resets the core on the testbench's start edge and starts it one edge later (load_edge 1), as the designers' testbench resets the core between vectors",
+  "own": false,
+  "paper_id": "ccb1de29a",
+  "primitive_type": "block-cipher",
+  "published_match": "GIFT-128/128: Table 4 (Nangate45 GE, 3387); not in Table 8; the paper's own round-based core (section 10.2: the Verilog of Dipper and all reference ciphers is in this repository); edit R19",
+  "published_row_ids": [
+   "ccb1de29a-r08"
+  ],
+  "repo": {
+   "commit": "26d0f05aa771db00e724e9430d91407e01de1f03",
+   "files": [
+    "yosys synthesis/GIFT_verilog/rtl/gift_sbox.v",
+    "yosys synthesis/GIFT_verilog/rtl/gift128_perm.v",
+    "yosys synthesis/GIFT_verilog/rtl/gift128_round.v",
+    "yosys synthesis/GIFT_verilog/rtl/gift_key_schedule.v",
+    "yosys synthesis/GIFT_verilog/rtl/gift128_core.v"
+   ],
+   "licence": "none declared",
+   "licence_ok": "Vijay, in chat, Dec 18 (edit R19): used without redistribution; src/ is git-ignored and the release links the repository",
+   "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher"
+  },
+  "sources": [
+   "src/gift_sbox.v",
+   "src/gift128_perm.v",
+   "src/gift128_round.v",
+   "src/gift_key_schedule.v",
+   "src/gift128_core.v"
+  ],
+  "top": "gift128_core",
+  "variant": "GIFT-128-128",
+  "vectors": "gift-128"
+ },
+ "id": "dipper-gift128",
+ "regwrap_note": "",
+ "rom_to_logic": false,
+ "rtl_register_bits": 264,
+ "sim": {
+  "fails": [],
+  "latency_cycles": 40,
+  "latency_rule": "done",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
+  "note": "",
+  "official": 3,
+  "pass": true,
+  "passed": 103,
+  "vectors": 103
+ },
+ "sources_sha256": {
+  "src/gift128_core.v": "07c1eb95be15e2d899107db8df752f68ef60fbee7e015148c2702fe333b602b0",
+  "src/gift128_perm.v": "4395254bf722154d1de57e2bcd1df85138b598dee0897cffc83c93363a05efba",
+  "src/gift128_round.v": "602926f496018c3c40c0e31bbc9b089dad9538e275a7395ab1e3afcb9143b5ba",
+  "src/gift_key_schedule.v": "a721d18ffaf990bf33ec89c0cea1bd707ab2e86f094f9dcab31b418998db8f28",
+  "src/gift_sbox.v": "6845df1917b898e49441bc7c68de1bf884b05443990a0018599742af6411078d"
+ },
+ "status": "ok",
+ "synth_top": "gift128_core",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 2586.31,
+   "area_um2": 2924.936,
+   "area_unit": "kGE",
+   "cells": {
+    "$scopeinfo": 35,
+    "AND2_X1": 19,
+    "AOI21_X1": 49,
+    "AOI22_X1": 53,
+    "DFF_X1": 264,
+    "INV_X1": 414,
+    "MUX2_X1": 3,
+    "NAND2_X1": 656,
+    "NAND3_X1": 304,
+    "NAND4_X1": 3,
+    "NOR2_X1": 41,
+    "NOR4_X1": 1,
+    "OAI211_X1": 87,
+    "OAI21_X1": 219,
+    "OAI221_X1": 40,
+    "OR2_X1": 1,
+    "XNOR2_X1": 39,
+    "XOR2_X1": 1
+   },
+   "ffs": 264,
+   "fmax_mhz": 386.651,
+   "fmax_source": "abc-estimate",
+   "ge": 3665.33,
+   "latency_cycles": 40,
+   "logic_depth": 6,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 1237.283,
+   "tput_per_area": 337.5639
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 264,
+   "fmax_mhz": 237.699,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 40,
+   "luts": 801,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 264,
+     "fmax": 239.23446655273438,
+     "luts": 801,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 264,
+     "fmax": 215.9360809326172,
+     "luts": 801,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 264,
+     "fmax": 237.69908142089844,
+     "luts": 801,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 264,
+     "fmax": 222.0248565673828,
+     "luts": 801,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 264,
+     "fmax": 255.10203552246094,
+     "luts": 801,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 760.637,
+   "tput_per_area": 0.94961
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 35,
+    "FDRE": 264,
+    "LUT2": 5,
+    "LUT3": 33,
+    "LUT4": 142,
+    "LUT5": 32,
+    "LUT6": 154
+   },
+   "ffs": 264,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 40,
+   "luts": 366,
+   "luts_logic": 366,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 35,
+    "FDRE": 264,
+    "LUT2": 5,
+    "LUT3": 33,
+    "LUT4": 142,
+    "LUT5": 32,
+    "LUT6": 154
+   },
+   "ffs": 264,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 40,
+   "luts": 366,
+   "luts_logic": 366,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
+}

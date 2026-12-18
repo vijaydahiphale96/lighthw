@@ -1,0 +1,203 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "speck",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "function": "enc",
+  "has_done": true,
+  "id": "dipper-speck64",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "load_edge": 1,
+  "max_cycles": 80,
+  "note": "pinned at the last commit before the paper's Jul 15, 2026 access date (HDL byte-identical at HEAD 3ae6788); the paper counts 29 cycles per block (load, rounds, done); the adapter resets the core on the testbench's start edge and starts it one edge later (load_edge 1), as the designers' testbench resets the core between vectors",
+  "own": false,
+  "paper_id": "ccb1de29a",
+  "primitive_type": "block-cipher",
+  "published_match": "SPECK-64/128: Table 5 (Nangate45 GE, 2691) and Table 8 (ECP5, 327 LUT4); the paper's own round-based core (section 10.2: the Verilog of Dipper and all reference ciphers is in this repository); edit R19",
+  "published_row_ids": [
+   "ccb1de29a-r10",
+   "ccb1de29a-r19"
+  ],
+  "repo": {
+   "commit": "26d0f05aa771db00e724e9430d91407e01de1f03",
+   "files": [
+    "yosys synthesis/SPECK_verilog/rtl/speck64_core.v"
+   ],
+   "licence": "none declared",
+   "licence_ok": "Vijay, in chat, Dec 18 (edit R19): used without redistribution; src/ is git-ignored and the release links the repository",
+   "url": "https://github.com/AlexGuseinov/Dipper-lightweight-cipher"
+  },
+  "sources": [
+   "src/speck64_core.v"
+  ],
+  "top": "speck64_core",
+  "variant": "SPECK64/128",
+  "vectors": "speck-64-128"
+ },
+ "id": "dipper-speck64",
+ "regwrap_note": "",
+ "rom_to_logic": false,
+ "rtl_register_bits": 199,
+ "sim": {
+  "fails": [],
+  "latency_cycles": 27,
+  "latency_rule": "done",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
+  "note": "",
+  "official": 1,
+  "pass": true,
+  "passed": 101,
+  "vectors": 101
+ },
+ "sources_sha256": {
+  "src/speck64_core.v": "9e80c0fd560f6cfdd3a119d1639aa2eed779853d06f37bb8f861b2812b3e641a"
+ },
+ "status": "ok",
+ "synth_top": "speck64_core",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 4323.47,
+   "area_um2": 2170.294,
+   "area_unit": "kGE",
+   "cells": {
+    "AND2_X1": 4,
+    "AND3_X1": 1,
+    "AOI21_X1": 124,
+    "AOI22_X1": 49,
+    "DFF_X1": 199,
+    "INV_X1": 169,
+    "MUX2_X1": 55,
+    "NAND2_X1": 292,
+    "NAND3_X1": 82,
+    "NAND4_X1": 1,
+    "NOR2_X1": 44,
+    "NOR3_X1": 3,
+    "OAI211_X1": 125,
+    "OAI21_X1": 167,
+    "OAI221_X1": 1,
+    "OAI22_X1": 3,
+    "OR2_X1": 27,
+    "XNOR2_X1": 69,
+    "XOR2_X1": 17
+   },
+   "ffs": 199,
+   "fmax_mhz": 231.296,
+   "fmax_source": "abc-estimate",
+   "ge": 2719.67,
+   "latency_cycles": 27,
+   "logic_depth": 6,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 548.257,
+   "tput_per_area": 201.5895
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 199,
+   "fmax_mhz": 197.863,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 27,
+   "luts": 318,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 199,
+     "fmax": 205.3388214111328,
+     "luts": 318,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 199,
+     "fmax": 199.084228515625,
+     "luts": 318,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 199,
+     "fmax": 197.8630828857422,
+     "luts": 318,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 199,
+     "fmax": 194.62826538085938,
+     "luts": 318,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 199,
+     "fmax": 196.0399932861328,
+     "luts": 318,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 469.009,
+   "tput_per_area": 1.47487
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 18,
+    "FDRE": 199,
+    "INV": 1,
+    "LUT2": 66,
+    "LUT3": 2,
+    "LUT4": 64,
+    "LUT5": 38,
+    "LUT6": 91
+   },
+   "ffs": 199,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 27,
+   "luts": 262,
+   "luts_logic": 262,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 18,
+    "FDRE": 199,
+    "INV": 1,
+    "LUT2": 66,
+    "LUT3": 2,
+    "LUT4": 64,
+    "LUT5": 38,
+    "LUT6": 91
+   },
+   "ffs": 199,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 27,
+   "luts": 262,
+   "luts_logic": 262,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
+}
