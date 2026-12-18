@@ -276,3 +276,9 @@ def test_title_markup_out_of_bibtex_title():
     assert refs.title_text("Costs of $50 and $x$ in 2$^{n}$") == "Costs of $50 and x in 2$^{n}$"
     m = {"fields": {"title": "$\\textnormal{\\textsc{TWINE}}$: A Lightweight Block Cipher", "authors": []}}
     assert refs.bib_fields(m)["title"] == "{TWINE: A Lightweight Block Cipher}"
+
+
+def test_html_entities_unescaped():
+    """PRD-08: "&amp;" in fetched titles and venues is written as \\& and compared as &."""
+    assert refs.bib_escape("Design &amp; characterization") == "Design \\& characterization"
+    assert refs.title_text("Design &amp; characterization") == "Design & characterization"

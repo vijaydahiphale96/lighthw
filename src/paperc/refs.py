@@ -643,7 +643,7 @@ TEX_WRAP = re.compile(r"\\(?:textnormal|textsc|textrm|textit|textbf|textsf|textt
 
 
 def title_text(s: str) -> str:
-    s = JATS_TAG.sub("", s or "")
+    s = JATS_TAG.sub("", html.unescape(s or ""))
     prev = None
     while prev != s:
         prev, s = s, TEX_WRAP.sub(r"\1", s)
@@ -652,7 +652,7 @@ def title_text(s: str) -> str:
 
 
 def bib_escape(s: str) -> str:
-    s = tex_escape(s)
+    s = tex_escape(html.unescape(str(s)))   # PRD-08: "&amp;" in fetched titles and venues
     for a, b in BIB_PUNCT:
         s = s.replace(a, b)
     return s
