@@ -19,7 +19,8 @@ def row(**kw):
     ("xc7z020", None, ("xc7-synth", "same")),        # Zynq-7020 fabric is Artix-7
     (None, "Virtex-5", ("xc7-synth", "nearest")),
     (None, "Spartan-3", None),                        # 4-input LUTs: no LUT ratio
-    ("LFE5U-25F", None, None),                        # non-Xilinx: no LUT ratio
+    ("LFE5U-25F", None, ("ecp5-25f-ooc", "same")),    # edit R19: ECP5 against the ECP5 target
+    ("ep4ce22", None, None),                          # other non-Xilinx: no LUT ratio
 ])
 def test_ratio_target(dev, fam, expect):
     assert R.ratio_target(row(device_or_node=dev, device_family=fam, luts=100)) == expect
@@ -79,6 +80,7 @@ def test_build_lines_median_and_tau(tmp_path):
     assert g["published_tput_per_area"]["d0"] == pytest.approx(200.0)
     # published (200 + 10i) / (1 + 0.1i) Mbps/kGE falls with i, as the re-synthesized n - i does
     assert g["kendall_tau"] == pytest.approx(1.0)
+    assert g["papers"] == ["c0", "c1", "c2", "c3"]        # edit R19
     assert len(res["rank"]["area_ratios"]) == 8
     assert R.write_csv(res["lines"]) == R.write_csv(R.build(tmp_path)["lines"])
 

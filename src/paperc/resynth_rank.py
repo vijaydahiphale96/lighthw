@@ -70,7 +70,9 @@ def ratio_target(row: dict) -> tuple[str, str] | None:
         return "xc7-synth", "same"
     if fam in NEAREST_6LUT:
         return "xc7-synth", "nearest"
-    return None          # 4-input-LUT families and non-Xilinx FPGAs: no LUT ratio
+    if fam == "ECP5":
+        return "ecp5-25f-ooc", "same"     # edit R19: ECP5 LUT4 against the ECP5 target
+    return None          # 4-input-LUT families and other non-Xilinx FPGAs: no LUT ratio
 
 
 def rank_target(unit: str) -> str:
@@ -215,7 +217,7 @@ def build(root: Path) -> dict:
     for ptype in ("block-cipher", "ascon"):
         for unit in ("GE", "LUT", "slice"):
             tgt = rank_target(unit)
-            pubv, synv = {}, {}
+            pubv, synv, papers = {}, {}, set()
             for did, rep in ok.items():
                 d = designs[did]
                 if d.get("primitive_type") != ptype:
@@ -227,10 +229,12 @@ def build(root: Path) -> dict:
                 if vals and syn is not None:
                     pubv[did] = statistics.median(vals)          # edit R13
                     synv[did] = syn
+                    papers.update(rows[r]["paper_id"] for r in d.get("published_row_ids") or []
+                                  if r in rows and published_unit(rows[r]) == unit)
             if not pubv:
                 continue
             g = {"primitive_type": ptype, "published_unit": unit, "resynth_target": tgt, "designs": len(pubv),
-                 "published_rank": ranks(pubv), "resynth_rank": ranks(synv),
+                 "papers": sorted(papers), "published_rank": ranks(pubv), "resynth_rank": ranks(synv),
                  "published_tput_per_area": pubv, "resynth_tput_per_area": synv}
             if len(pubv) >= MIN_TAU:
                 ids = sorted(pubv)
@@ -258,7 +262,7 @@ def build(root: Path) -> dict:
                 continue
             tgt, how = rt
             r = rep["targets"].get(tgt, {})
-            res = r.get("ge") if tgt == "asic-nangate45" else r.get("luts")
+            res = r.get("ge") if tgt == "asic-nangate45" else r.get("luts")   # LUTs: Xilinx or ECP5
             pa = published_area(p)
             if res and pa:
                 rank["area_ratios"].append({"design_id": did, "row_id": rid, "target": tgt, "match": how,
