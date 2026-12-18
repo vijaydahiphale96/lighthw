@@ -2,8 +2,8 @@
 # `draft` names the draft items each final item merges; its share in results/checklist.* is the
 # share of full-text papers that report every one of them (T4's rule, edit N5). Vijay picks the
 # name (edit N6); until then it is the placeholder below and AC-7 is pending.
-name: CHECKLIST-NAME
-name_chosen: false
+name: LIGHTREP
+name_chosen: true  # Vijay, in chat, Dec 18 (edit N6)
 
 # T4's item-to-field map (edit N5). A row reports an item when every listed field is filled
 # (`any:` one of them is enough; booleans must be true). `asic`/`fpga` apply on that platform
