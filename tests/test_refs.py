@@ -267,3 +267,12 @@ def test_b2_no_reviewed_manuscripts_check():
 def test_bib_escape_chars_pdflatex_cannot_typeset():
     """PRD-08: U+2010 hyphen, mu and the dot operator become TeX; the metadata keeps the original."""
     assert refs.bib_escape("Low\u2010power 5\u202f\u03bcW AES\u22c5GCM") == "Low-power 5\\,$\\mu$W AES$\\cdot$GCM"
+
+
+def test_title_markup_out_of_bibtex_title():
+    """PRD-08: TeX and JATS markup in fetched titles is not printed literally; words stay exact."""
+    assert refs.title_text("$\\textnormal{\\textsc{TWINE}}$: A Lightweight Block Cipher") == "TWINE: A Lightweight Block Cipher"
+    assert refs.title_text("Evaluating <scp>GPT</scp>-4's efficacy") == "Evaluating GPT-4's efficacy"
+    assert refs.title_text("Costs of $50 and $x$ in 2$^{n}$") == "Costs of $50 and x in 2$^{n}$"
+    m = {"fields": {"title": "$\\textnormal{\\textsc{TWINE}}$: A Lightweight Block Cipher", "authors": []}}
+    assert refs.bib_fields(m)["title"] == "{TWINE: A Lightweight Block Cipher}"

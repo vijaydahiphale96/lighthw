@@ -634,6 +634,23 @@ BIB_PUNCT += (("\u2010", "-"), ("\u2011", "-"), ("\u03bc", r"$\mu$"), ("\u00b5",
               ("\u00b7", r"$\cdot$"), ("\u00d7", r"$\times$"), ("\u2212", r"$-$"), ("\u00a0", "~"), ("\u202f", r"\,"))
 
 
+# PRD-08 (Dec 17): publisher titles can carry markup: JATS tags from Crossref ("<scp>GPT</scp>") and TeX
+# math ("$\\textnormal{\\textsc{TWINE}}$"). Escaped as text they print literally, so the BibTeX title is
+# the title's words without the markup, and refcheck compares the metadata title the same way (the words
+# must still match exactly). The metadata in refs/meta/ is unchanged.
+JATS_TAG = re.compile(r"</?(?:scp|sc|i|b|em|strong|sub|sup|u|italic|bold|mml:[a-z]+)\b[^>]*>", re.I)
+TEX_WRAP = re.compile(r"\\(?:textnormal|textsc|textrm|textit|textbf|textsf|texttt|emph|mathrm|mathit|mathsf|mathbf|text)\s*\{([^{}]*)\}")
+
+
+def title_text(s: str) -> str:
+    s = JATS_TAG.sub("", s or "")
+    prev = None
+    while prev != s:
+        prev, s = s, TEX_WRAP.sub(r"\1", s)
+    s = re.sub(r"\$([^$\\\s^_{}]+)\$", r"\1", s)      # $X$ around one plain word, once no command is left
+    return " ".join(s.split())
+
+
 def bib_escape(s: str) -> str:
     s = tex_escape(s)
     for a, b in BIB_PUNCT:
@@ -652,7 +669,7 @@ def bib_fields(m: dict) -> dict[str, str]:
     out = {}
     if f.get("authors"):
         out["author"] = " and ".join(bib_author(a) for a in f["authors"])
-    out["title"] = "{" + bib_escape(f["title"]) + "}"
+    out["title"] = "{" + bib_escape(title_text(f["title"])) + "}"
     for k in ("journal", "booktitle", "institution", "publisher", "howpublished", "volume", "number", "pages"):
         if f.get(k):
             if k == "publisher" and f.get("bibtype") not in ("book", "incollection", "inproceedings", "misc"):
@@ -1309,7 +1326,7 @@ def cmd_check(repo: Repo, a) -> int:
             continue
         mf = m["fields"]
         fl = e["fields"]
-        if norm(bib_title_plain(fl.get("title", ""))) != norm(mf.get("title", "")):
+        if norm(bib_title_plain(fl.get("title", ""))) != norm(title_text(mf.get("title", ""))):
             p.append((k, f"title {bib_title_plain(fl.get('title', ''))[:60]!r} differs from metadata {mf.get('title', '')[:60]!r}"))
         ma = (mf.get("authors") or [{}])[0].get("family", "") if mf.get("authors") else ""
         ba = bib_first_author_family(fl.get("author", ""))
