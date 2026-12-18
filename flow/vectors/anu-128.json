@@ -1,0 +1,31 @@
+{
+ "cipher": "anu",
+ "variant": "anu-128",
+ "key_bits": 128,
+ "block_bits": 64,
+ "ref": "anu",
+ "sources": [
+  {
+   "what": "Section 6 (Conclusion), 'Test vectors (for 128 bit key)' (Bansod, Patil, Sutar, Pisharoty, 'ANU: an ultra lightweight cipher design for security in IoT', Security and Communication Networks 9(18):5238-5251, 2016); plaintext and key split over several 32-bit lines, read MSB first",
+   "url": "https://doi.org/10.1002/sec.1692",
+   "fetched_by": "Vijay: the publisher's PDF, shared with him by one of the authors (Vijay in chat, Dec 17)",
+   "sha256": "1f368877e19f6bb91f6f8bcf0bd46511af6d683a10ec34367b08a552218cf7ac",
+   "page": 12,
+   "date": "2026-12-17"
+  }
+ ],
+ "vectors": [
+  {
+   "key": "00000000000000000000000000000000",
+   "plaintext": "0000000000000000",
+   "ciphertext": "53b465456af03349",
+   "source": 0
+  },
+  {
+   "key": "ffffffffffffffffffffffffffffffff",
+   "plaintext": "0000000000000000",
+   "ciphertext": "042928570c06c20e",
+   "source": 0
+  }
+ ]
+}
