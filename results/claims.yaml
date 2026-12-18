@@ -1398,7 +1398,7 @@
   rq: validity
   kind: limitation
   headline: false
-  rendered: The audit counts what the extracted rows hold, so it inherits extraction errors, and an item counts as reported only if one row fills every field it needs; item 2 needs the architecture, datapath width and rounds per cycle together, which the rows of 1 of 153 papers give.
+  rendered: The audit counts what the extracted rows hold, so it inherits extraction errors, and an item counts as reported only if one row fills every field it needs; the architecture item needs the architecture, datapath width and rounds per cycle together, which the rows of 1 of 153 papers give.
   values:
     T4.2.papers_k:
       value: '1'
@@ -1415,7 +1415,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 274479f84d3f78e14eee19479a39073b016ac565138b4a167f8058d9bb97cfa5
+  spec_sha256: f023e62b69fea403edecc141e8f552f7d95ef6a8810946f4289d1cf86c72f1bc
 - id: C-DIS-11
   rq: validity
   kind: limitation
