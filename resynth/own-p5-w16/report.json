@@ -36,10 +36,13 @@
  },
  "id": "own-p5-w16",
  "regwrap_note": "",
+ "rom_to_logic": true,
+ "rtl_register_bits": 204,
  "sim": {
   "fails": [],
   "latency_cycles": 75,
   "latency_rule": "stable-8",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
   "note": "",
   "official": 2,
   "pass": true,
@@ -91,62 +94,78 @@
    "area_unit": "LUT",
    "brams": 0,
    "ffs": 228,
-   "fmax_mhz": 186.116,
+   "fmax_mhz": 188.715,
    "fmax_source": "nextpnr-median-5-seeds",
    "latency_cycles": 75,
-   "luts": 712,
+   "luts": 706,
    "note": "",
    "seeds": [
     {
      "dp16kd": 0,
      "ffs": 228,
-     "fmax": 186.11575317382812,
-     "luts": 712,
+     "fmax": 178.9549102783203,
+     "luts": 706,
      "ramw": 0,
      "seed": 1
     },
     {
      "dp16kd": 0,
      "ffs": 228,
-     "fmax": 179.1151580810547,
-     "luts": 712,
+     "fmax": 193.94879150390625,
+     "luts": 706,
      "ramw": 0,
      "seed": 2
     },
     {
      "dp16kd": 0,
      "ffs": 228,
-     "fmax": 176.99114990234375,
-     "luts": 712,
+     "fmax": 188.71485900878906,
+     "luts": 706,
      "ramw": 0,
      "seed": 3
     },
     {
      "dp16kd": 0,
      "ffs": 228,
-     "fmax": 201.32876586914062,
-     "luts": 712,
+     "fmax": 186.28912353515625,
+     "luts": 706,
      "ramw": 0,
      "seed": 4
     },
     {
      "dp16kd": 0,
      "ffs": 228,
-     "fmax": 199.1238555908203,
-     "luts": 712,
+     "fmax": 195.1219482421875,
+     "luts": 706,
      "ramw": 0,
      "seed": 5
     }
    ],
    "status": "ok",
-   "throughput_mbps": 158.819,
-   "tput_per_area": 0.22306
+   "throughput_mbps": 161.037,
+   "tput_per_area": 0.2281
   },
   "xc6s-synth": {
    "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 2,
+    "FDRE": 244,
+    "INV": 1,
+    "LUT2": 10,
+    "LUT3": 6,
+    "LUT4": 92,
+    "LUT5": 81,
+    "LUT6": 120
+   },
+   "ffs": 244,
+   "fmax_mhz": null,
+   "fmax_source": "",
    "latency_cycles": 75,
-   "note": "",
-   "status": "tool-error",
+   "luts": 310,
+   "luts_logic": 310,
+   "luts_memory": 0,
+   "status": "ok",
    "throughput_mbps": null,
    "tput_per_area": null
   },

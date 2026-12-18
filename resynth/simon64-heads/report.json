@@ -49,10 +49,13 @@
  },
  "id": "simon64-heads",
  "regwrap_note": "",
+ "rom_to_logic": false,
+ "rtl_register_bits": 138,
  "sim": {
   "fails": [],
   "latency_cycles": 44,
   "latency_rule": "done",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
   "note": "",
   "official": 1,
   "pass": true,

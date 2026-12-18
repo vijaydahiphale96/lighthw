@@ -36,10 +36,13 @@
  },
  "id": "own-p6-present",
  "regwrap_note": "",
+ "rom_to_logic": true,
+ "rtl_register_bits": 200,
  "sim": {
   "fails": [],
   "latency_cycles": 32,
   "latency_rule": "stable-8",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
   "note": "",
   "official": 1,
   "pass": true,
@@ -90,7 +93,7 @@
    "area_unit": "LUT",
    "brams": 0,
    "ffs": 209,
-   "fmax_mhz": 216.967,
+   "fmax_mhz": 216.92,
    "fmax_source": "nextpnr-median-5-seeds",
    "latency_cycles": 32,
    "luts": 481,
@@ -99,7 +102,7 @@
     {
      "dp16kd": 0,
      "ffs": 209,
-     "fmax": 224.26551818847656,
+     "fmax": 216.91973876953125,
      "luts": 481,
      "ramw": 0,
      "seed": 1
@@ -107,7 +110,7 @@
     {
      "dp16kd": 0,
      "ffs": 209,
-     "fmax": 216.966796875,
+     "fmax": 219.97360229492188,
      "luts": 481,
      "ramw": 0,
      "seed": 2
@@ -115,7 +118,7 @@
     {
      "dp16kd": 0,
      "ffs": 209,
-     "fmax": 210.5263214111328,
+     "fmax": 215.9360809326172,
      "luts": 481,
      "ramw": 0,
      "seed": 3
@@ -123,7 +126,7 @@
     {
      "dp16kd": 0,
      "ffs": 209,
-     "fmax": 223.8638916015625,
+     "fmax": 215.3779754638672,
      "luts": 481,
      "ramw": 0,
      "seed": 4
@@ -131,15 +134,15 @@
     {
      "dp16kd": 0,
      "ffs": 209,
-     "fmax": 216.77867126464844,
+     "fmax": 222.81640625,
      "luts": 481,
      "ramw": 0,
      "seed": 5
     }
    ],
    "status": "ok",
-   "throughput_mbps": 433.934,
-   "tput_per_area": 0.90215
+   "throughput_mbps": 433.84,
+   "tput_per_area": 0.90195
   },
   "xc6s-synth": {
    "area_unit": "LUT",

@@ -1,0 +1,206 @@
+{
+ "design": {
+  "adapter": "tb_adapter.v",
+  "architecture": "round-based",
+  "block_bits": 64,
+  "cipher": "pride",
+  "clock": "clk",
+  "datapath_bits": 64,
+  "derived_from": {
+   "change": "k0 permuted like k1 (key_player_i) at pre- and post-whitening; written by Claude at Vijay's request (chat, Dec 17); diff shown to Vijay for review",
+   "design": "own-p6-pride",
+   "sha256_original": "540f394ed4c8617231cb286b0df3b712d5e3ddb21750704b3656fce1ce4da1b9"
+  },
+  "doi": "10.1016/j.csa.2024.100055",
+  "expected_latency": 21,
+  "function": "enc",
+  "has_done": false,
+  "id": "own-p6-pride-fixed",
+  "key_bits": 128,
+  "kind": "block",
+  "language": "verilog",
+  "licence": "own work of the paper's authors (release decided in PRD-10)",
+  "load_edge": 1,
+  "max_cycles": 100,
+  "origin": {
+   "copied": "2026-12-16",
+   "original_path": "designs/Pride and Present/PRIDE 64-bit V1/Pride",
+   "sha256": "540f394ed4c8617231cb286b0df3b712d5e3ddb21750704b3656fce1ce4da1b9"
+  },
+  "own": true,
+  "paper": "P6",
+  "paper_id": "c40783041",
+  "primitive_type": "block-cipher",
+  "published_row_ids": [],
+  "sources": [
+   "src/pride_fixed.v"
+  ],
+  "top": "ANU_V3_TOP",
+  "variant": "PRIDE",
+  "vectors": "pride"
+ },
+ "id": "own-p6-pride-fixed",
+ "regwrap_note": "",
+ "rom_to_logic": true,
+ "rtl_register_bits": 200,
+ "sim": {
+  "fails": [],
+  "latency_cycles": 21,
+  "latency_rule": "stable-8",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
+  "note": "",
+  "official": 5,
+  "pass": true,
+  "passed": 105,
+  "vectors": 105
+ },
+ "sources_sha256": {
+  "src/pride_fixed.v": "bb8a9a9f94f4f61eb8a5aad77e6a8461b2bc93dbd70eeb1722e78bdeecce4ea5"
+ },
+ "status": "ok",
+ "synth_top": "ANU_V3_TOP",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 1482.0,
+   "area_um2": 2825.984,
+   "area_unit": "kGE",
+   "cells": {
+    "AND2_X1": 7,
+    "AND3_X1": 1,
+    "AOI211_X1": 5,
+    "AOI21_X1": 223,
+    "AOI22_X1": 20,
+    "DFF_X1": 201,
+    "INV_X1": 322,
+    "MUX2_X1": 1,
+    "NAND2_X1": 677,
+    "NAND3_X1": 174,
+    "NAND4_X1": 1,
+    "NOR2_X1": 30,
+    "NOR3_X1": 1,
+    "OAI211_X1": 6,
+    "OAI21_X1": 296,
+    "OAI221_X1": 1,
+    "OAI22_X1": 10,
+    "OR2_X1": 33,
+    "XNOR2_X1": 211,
+    "XOR2_X1": 2
+   },
+   "ffs": 201,
+   "fmax_mhz": 674.764,
+   "fmax_source": "abc-estimate",
+   "ge": 3541.33,
+   "latency_cycles": 21,
+   "logic_depth": 6,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 2056.424,
+   "tput_per_area": 580.6926
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 201,
+   "fmax_mhz": 166.583,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 21,
+   "luts": 983,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 201,
+     "fmax": 168.463623046875,
+     "luts": 983,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 201,
+     "fmax": 166.5833740234375,
+     "luts": 983,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 201,
+     "fmax": 165.28924560546875,
+     "luts": 983,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 201,
+     "fmax": 167.11228942871094,
+     "luts": 983,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 201,
+     "fmax": 158.00283813476562,
+     "luts": 983,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 507.682,
+   "tput_per_area": 0.51646
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 10,
+    "FDRE": 200,
+    "FDSE": 1,
+    "INV": 15,
+    "LUT2": 66,
+    "LUT3": 2,
+    "LUT4": 112,
+    "LUT5": 174,
+    "LUT6": 2
+   },
+   "ffs": 201,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 21,
+   "luts": 371,
+   "luts_logic": 371,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 10,
+    "FDRE": 200,
+    "FDSE": 1,
+    "INV": 15,
+    "LUT2": 66,
+    "LUT3": 2,
+    "LUT4": 112,
+    "LUT5": 174,
+    "LUT6": 2
+   },
+   "ffs": 201,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 21,
+   "luts": 371,
+   "luts_logic": 371,
+   "luts_memory": 0,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
+}

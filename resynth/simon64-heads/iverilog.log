@@ -1,4 +1,2 @@
 
 --- stderr ---
-/work/designs/simon64-heads/src/simon.v:69: warning: Port 2 (i) of module key_expansion expects 7 bit(s), given 8.
-/work/designs/simon64-heads/src/simon.v:69:        : Pruning 1 high bits of the expression.

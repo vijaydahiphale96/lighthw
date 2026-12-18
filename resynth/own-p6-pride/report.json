@@ -35,6 +35,7 @@
   "vectors": "pride"
  },
  "id": "own-p6-pride",
+ "rtl_register_bits": 200,
  "sim": {
   "fails": [
    {
@@ -63,6 +64,7 @@
     "vector": 9
    }
   ],
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
   "official": 5,
   "pass": false,
   "passed": 5,

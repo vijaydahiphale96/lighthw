@@ -46,38 +46,19 @@
   "vhdl_std": "93c"
  },
  "id": "simon64-wetzels-iter-cache",
+ "regwrap_note": "input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)",
+ "rom_to_logic": true,
+ "rtl_register_bits": 233,
  "sim": {
-  "fails": [
-   {
-    "reason": "done never rose",
-    "source": "official",
-    "vector": 0
-   },
-   {
-    "reason": "done never rose",
-    "source": "random",
-    "vector": 1
-   },
-   {
-    "reason": "done never rose",
-    "source": "random",
-    "vector": 2
-   },
-   {
-    "reason": "done never rose",
-    "source": "random",
-    "vector": 3
-   },
-   {
-    "reason": "done never rose",
-    "source": "random",
-    "vector": 4
-   }
-  ],
+  "core_latency_cycles": 43,
+  "fails": [],
+  "latency_cycles": 44,
+  "latency_rule": "done",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
+  "note": "",
   "official": 1,
-  "pass": false,
-  "passed": 0,
-  "reason": "101 of 101 vectors fail",
+  "pass": true,
+  "passed": 101,
   "vectors": 101
  },
  "sources_sha256": {
@@ -86,6 +67,154 @@
   "src/round_f.vhd": "0c631a3dbfce715c71066f6c879db816ac4f3f830d382a9a685f55279414696a",
   "src/simon.vhd": "0aa9bed105517f93be7b79e0483d0efde876706d1d6b237666bd861c7bac8bcb"
  },
- "status": "sim-fail",
- "targets": {}
+ "status": "ok",
+ "synth_top": "regwrap_top",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 2559.92,
+   "area_um2": 14881.902,
+   "area_unit": "kGE",
+   "cells": {
+    "$scopeinfo": 6,
+    "AND2_X1": 49,
+    "AND3_X1": 2,
+    "AOI211_X1": 46,
+    "AOI21_X1": 156,
+    "AOI22_X1": 26,
+    "DFF_X1": 1873,
+    "INV_X1": 274,
+    "MUX2_X1": 92,
+    "NAND2_X1": 1812,
+    "NAND3_X1": 228,
+    "NAND4_X1": 2,
+    "NOR2_X1": 677,
+    "NOR3_X1": 7,
+    "NOR4_X1": 1,
+    "OAI211_X1": 193,
+    "OAI21_X1": 2279,
+    "OAI221_X1": 216,
+    "OAI22_X1": 127,
+    "OR2_X1": 60,
+    "XNOR2_X1": 158,
+    "XOR2_X1": 17
+   },
+   "ffs": 1873,
+   "fmax_mhz": 390.637,
+   "fmax_source": "abc-estimate",
+   "ge": 18649.0,
+   "latency_cycles": 44,
+   "logic_depth": 9,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 568.199,
+   "tput_per_area": 30.4681
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "brams": 1,
+   "ffs": 492,
+   "fmax_mhz": 75.222,
+   "fmax_source": "nextpnr-median-5-seeds",
+   "latency_cycles": 44,
+   "luts": 653,
+   "note": "",
+   "seeds": [
+    {
+     "dp16kd": 1,
+     "ffs": 492,
+     "fmax": 76.02828216552734,
+     "luts": 653,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 1,
+     "ffs": 492,
+     "fmax": 72.73785400390625,
+     "luts": 653,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 1,
+     "ffs": 492,
+     "fmax": 75.22190856933594,
+     "luts": 653,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 1,
+     "ffs": 492,
+     "fmax": 74.82789611816406,
+     "luts": 653,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 1,
+     "ffs": 492,
+     "fmax": 75.89556884765625,
+     "luts": 653,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 109.414,
+   "tput_per_area": 0.16756
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 6,
+    "CARRY4": 11,
+    "FDRE": 465,
+    "INV": 8,
+    "LUT2": 42,
+    "LUT3": 74,
+    "LUT4": 5,
+    "LUT5": 160,
+    "LUT6": 72,
+    "RAM64X1S": 32
+   },
+   "ffs": 465,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 44,
+   "luts": 393,
+   "luts_logic": 361,
+   "luts_memory": 32,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "$scopeinfo": 6,
+    "CARRY4": 11,
+    "FDRE": 465,
+    "INV": 8,
+    "LUT2": 42,
+    "LUT3": 74,
+    "LUT4": 5,
+    "LUT5": 160,
+    "LUT6": 72,
+    "RAM64X1S": 32
+   },
+   "ffs": 465,
+   "fmax_mhz": null,
+   "fmax_source": "",
+   "latency_cycles": 44,
+   "luts": 393,
+   "luts_logic": 361,
+   "luts_memory": 32,
+   "status": "ok",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
 }

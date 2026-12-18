@@ -36,10 +36,13 @@
  },
  "id": "own-p5-w32",
  "regwrap_note": "",
+ "rom_to_logic": true,
+ "rtl_register_bits": 200,
  "sim": {
   "fails": [],
   "latency_cycles": 25,
   "latency_rule": "stable-8",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
   "note": "",
   "official": 2,
   "pass": true,
@@ -86,25 +89,104 @@
   },
   "ecp5-25f-ooc": {
    "area_unit": "LUT",
+   "brams": 0,
+   "ffs": 271,
+   "fmax_mhz": 190.367,
+   "fmax_source": "nextpnr-median-5-seeds",
    "latency_cycles": 25,
+   "luts": 405,
    "note": "",
-   "status": "tool-error",
-   "throughput_mbps": null,
-   "tput_per_area": null
+   "seeds": [
+    {
+     "dp16kd": 0,
+     "ffs": 271,
+     "fmax": 177.904296875,
+     "luts": 405,
+     "ramw": 0,
+     "seed": 1
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 271,
+     "fmax": 191.75454711914062,
+     "luts": 405,
+     "ramw": 0,
+     "seed": 2
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 271,
+     "fmax": 190.36741638183594,
+     "luts": 405,
+     "ramw": 0,
+     "seed": 3
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 271,
+     "fmax": 187.6172637939453,
+     "luts": 405,
+     "ramw": 0,
+     "seed": 4
+    },
+    {
+     "dp16kd": 0,
+     "ffs": 271,
+     "fmax": 194.0617218017578,
+     "luts": 405,
+     "ramw": 0,
+     "seed": 5
+    }
+   ],
+   "status": "ok",
+   "throughput_mbps": 487.34,
+   "tput_per_area": 1.20331
   },
   "xc6s-synth": {
    "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 2,
+    "FDRE": 271,
+    "INV": 1,
+    "LUT2": 5,
+    "LUT3": 13,
+    "LUT4": 103,
+    "LUT5": 155,
+    "LUT6": 37
+   },
+   "ffs": 271,
+   "fmax_mhz": null,
+   "fmax_source": "",
    "latency_cycles": 25,
-   "note": "",
-   "status": "tool-error",
+   "luts": 314,
+   "luts_logic": 314,
+   "luts_memory": 0,
+   "status": "ok",
    "throughput_mbps": null,
    "tput_per_area": null
   },
   "xc7-synth": {
    "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 2,
+    "FDRE": 271,
+    "INV": 1,
+    "LUT2": 5,
+    "LUT3": 13,
+    "LUT4": 103,
+    "LUT5": 155,
+    "LUT6": 37
+   },
+   "ffs": 271,
+   "fmax_mhz": null,
+   "fmax_source": "",
    "latency_cycles": 25,
-   "note": "",
-   "status": "tool-error",
+   "luts": 314,
+   "luts_logic": 314,
+   "luts_memory": 0,
+   "status": "ok",
    "throughput_mbps": null,
    "tput_per_area": null
   }

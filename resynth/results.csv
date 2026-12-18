@@ -1,4 +1,8 @@
 design_id,primitive_type,cipher,variant,architecture,target,pass,status,ge,luts,ffs,fmax_mhz,fmax_source,latency_cycles,throughput_mbps,tput_per_area,area_unit,published_row_id,published_value,published_platform,published_tput_per_area,note
+ascon-lascon,ascon,ascon,Ascon-AEAD128,round-based,asic-nangate45,True,ok,14046.7,,731,189.922,abc-estimate,12,2025.84,144.222,kGE,,,,,"input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3); fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+ascon-lascon,ascon,ascon,Ascon-AEAD128,round-based,ecp5-25f-ooc,True,ok,,3885,731,68.241,nextpnr-median-5-seeds,12,727.904,0.18736,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+ascon-lascon,ascon,ascon,Ascon-AEAD128,round-based,xc7-synth,True,ok,,2083,731,,,12,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+ascon-lascon,ascon,ascon,Ascon-AEAD128,round-based,xc6s-synth,True,ok,,2083,731,,,12,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 ascon-rprimas-v1,ascon,ascon,Ascon-AEAD128,round-based,asic-nangate45,True,ok,12989,,610,224.567,abc-estimate,12,2395.38,184.416,kGE,,,,,"input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3); fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
 ascon-rprimas-v1,ascon,ascon,Ascon-AEAD128,round-based,ecp5-25f-ooc,True,ok,,3700,610,72.854,nextpnr-median-5-seeds,12,777.109,0.21003,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 ascon-rprimas-v1,ascon,ascon,Ascon-AEAD128,round-based,xc7-synth,True,ok,,2281,610,,,12,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
@@ -24,59 +28,63 @@ ascon-rprimas-v6,ascon,ascon,Ascon-AEAD128,round-based,ecp5-25f-ooc,True,ok,,103
 ascon-rprimas-v6,ascon,ascon,Ascon-AEAD128,round-based,xc7-synth,True,ok,,4748,709,,,4,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 ascon-rprimas-v6,ascon,ascon,Ascon-AEAD128,round-based,xc6s-synth,True,ok,,4748,709,,,4,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,asic-nangate45,True,ok,5060,,272,266.711,abc-estimate,41,832.659,164.557,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,ecp5-25f-ooc,True,ok,,1162,272,185.391,nextpnr-median-5-seeds,41,578.782,0.49809,LUT,,,,,
+gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,ecp5-25f-ooc,True,ok,,1162,272,183.621,nextpnr-median-5-seeds,41,573.256,0.49334,LUT,,,,,
 gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,xc7-synth,True,ok,,619,272,,,41,,,LUT,,,,,
 gift128-secworks,block-cipher,gift,GIFT-128-128,round-based,xc6s-synth,True,ok,,619,272,,,41,,,LUT,,,,,
 own-p3-w16,block-cipher,rectangle,RECTANGLE-128,serialized,asic-nangate45,True,ok,3187,,224,774.275,abc-estimate,150,330.357,103.658,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p3-w16,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,487,224,190.078,nextpnr-median-5-seeds,150,81.1,0.16653,LUT,,,,,
+own-p3-w16,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,487,224,187.512,nextpnr-median-5-seeds,150,80.005,0.16428,LUT,,,,,
 own-p3-w16,block-cipher,rectangle,RECTANGLE-128,serialized,xc7-synth,True,ok,,394,240,,,150,,,LUT,,,,,
-own-p3-w16,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,tool-error,,,,,,150,,,LUT,,,,,
+own-p3-w16,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,ok,,394,240,,,150,,,LUT,,,,,
 own-p3-w16v1,block-cipher,rectangle,RECTANGLE-128,serialized,asic-nangate45,True,ok,3633.33,,224,313.56,abc-estimate,126,159.269,43.8355,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p3-w16v1,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,691,224,164.582,nextpnr-median-5-seeds,126,83.597,0.12098,LUT,,,,,
+own-p3-w16v1,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,721,224,171.292,nextpnr-median-5-seeds,126,87.005,0.12067,LUT,,,,,
 own-p3-w16v1,block-cipher,rectangle,RECTANGLE-128,serialized,xc7-synth,True,ok,,526,240,,,126,,,LUT,,,,,
-own-p3-w16v1,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,tool-error,,,,,,126,,,LUT,,,,,
+own-p3-w16v1,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,ok,,526,240,,,126,,,LUT,,,,,
 own-p3-w32,block-cipher,rectangle,RECTANGLE-128,serialized,asic-nangate45,True,ok,3154,,208,494.939,abc-estimate,100,316.761,100.431,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p3-w32,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,513,208,187.161,nextpnr-median-5-seeds,100,119.783,0.2335,LUT,,,,,
+own-p3-w32,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,507,208,185.014,nextpnr-median-5-seeds,100,118.409,0.23355,LUT,,,,,
 own-p3-w32,block-cipher,rectangle,RECTANGLE-128,serialized,xc7-synth,True,ok,,421,240,,,100,,,LUT,,,,,
-own-p3-w32,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,tool-error,,,,,,100,,,LUT,,,,,
+own-p3-w32,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,ok,,421,240,,,100,,,LUT,,,,,
 own-p3-w64,block-cipher,rectangle,RECTANGLE-128,round-based,asic-nangate45,True,ok,3403.67,,236,382.137,abc-estimate,25,978.271,287.416,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p3-w64,block-cipher,rectangle,RECTANGLE-128,round-based,ecp5-25f-ooc,True,ok,,434,236,191.058,nextpnr-median-5-seeds,25,489.108,1.12698,LUT,,,,,
+own-p3-w64,block-cipher,rectangle,RECTANGLE-128,round-based,ecp5-25f-ooc,True,ok,,437,236,187.477,nextpnr-median-5-seeds,25,479.941,1.09826,LUT,,,,,
 own-p3-w64,block-cipher,rectangle,RECTANGLE-128,round-based,xc7-synth,True,ok,,333,236,,,25,,,LUT,,,,,
-own-p3-w64,block-cipher,rectangle,RECTANGLE-128,round-based,xc6s-synth,True,tool-error,,,,,,25,,,LUT,,,,,
+own-p3-w64,block-cipher,rectangle,RECTANGLE-128,round-based,xc6s-synth,True,ok,,333,236,,,25,,,LUT,,,,,
 own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,asic-nangate45,True,ok,3206.67,,234,654.108,abc-estimate,250,167.452,52.2199,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,485,234,198.57,nextpnr-median-5-seeds,250,50.834,0.10481,LUT,,,,,
+own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,490,234,196.889,nextpnr-median-5-seeds,250,50.404,0.10287,LUT,,,,,
 own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,xc7-synth,True,ok,,401,242,,,250,,,LUT,,,,,
-own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,tool-error,,,,,,250,,,LUT,,,,,
+own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,ok,,401,242,,,250,,,LUT,,,,,
 own-p5-w16,block-cipher,anu,ANU-128,serialized,asic-nangate45,True,ok,3140.67,,228,257.839,abc-estimate,75,220.023,70.0561,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p5-w16,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,712,228,186.116,nextpnr-median-5-seeds,75,158.819,0.22306,LUT,,,,,
+own-p5-w16,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,706,228,188.715,nextpnr-median-5-seeds,75,161.037,0.2281,LUT,,,,,
 own-p5-w16,block-cipher,anu,ANU-128,serialized,xc7-synth,True,ok,,310,244,,,75,,,LUT,,,,,
-own-p5-w16,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,tool-error,,,,,,75,,,LUT,,,,,
+own-p5-w16,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,ok,,310,244,,,75,,,LUT,,,,,
 own-p5-w32,block-cipher,anu,ANU-128,round-based,asic-nangate45,True,ok,3475.33,,271,538.967,abc-estimate,25,1379.76,397.014,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p5-w32,block-cipher,anu,ANU-128,round-based,ecp5-25f-ooc,True,tool-error,,,,,,25,,,LUT,,,,,
-own-p5-w32,block-cipher,anu,ANU-128,round-based,xc7-synth,True,tool-error,,,,,,25,,,LUT,,,,,
-own-p5-w32,block-cipher,anu,ANU-128,round-based,xc6s-synth,True,tool-error,,,,,,25,,,LUT,,,,,
+own-p5-w32,block-cipher,anu,ANU-128,round-based,ecp5-25f-ooc,True,ok,,405,271,190.367,nextpnr-median-5-seeds,25,487.34,1.20331,LUT,,,,,
+own-p5-w32,block-cipher,anu,ANU-128,round-based,xc7-synth,True,ok,,314,271,,,25,,,LUT,,,,,
+own-p5-w32,block-cipher,anu,ANU-128,round-based,xc6s-synth,True,ok,,314,271,,,25,,,LUT,,,,,
 own-p5-w4,block-cipher,anu,ANU-128,serialized,asic-nangate45,True,ok,2663,,203,447.63,abc-estimate,225,127.326,47.813,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p5-w4,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,452,203,188.857,nextpnr-median-5-seeds,225,53.719,0.11885,LUT,,,,,
+own-p5-w4,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,452,203,200.803,nextpnr-median-5-seeds,225,57.117,0.12637,LUT,,,,,
 own-p5-w4,block-cipher,anu,ANU-128,serialized,xc7-synth,True,ok,,264,219,,,225,,,LUT,,,,,
 own-p5-w4,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,ok,,264,219,,,225,,,LUT,,,,,
 own-p5-w8,block-cipher,anu,ANU-128,serialized,asic-nangate45,True,ok,2820.33,,212,760.462,abc-estimate,125,389.357,138.054,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p5-w8,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,465,212,172.503,nextpnr-median-5-seeds,125,88.322,0.18994,LUT,,,,,
+own-p5-w8,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,464,212,195.389,nextpnr-median-5-seeds,125,100.039,0.2156,LUT,,,,,
 own-p5-w8,block-cipher,anu,ANU-128,serialized,xc7-synth,True,ok,,279,228,,,125,,,LUT,,,,,
 own-p5-w8,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,ok,,279,228,,,125,,,LUT,,,,,
 own-p6-present,block-cipher,present,PRESENT-128,round-based,asic-nangate45,True,ok,2936,,209,535.553,abc-estimate,32,1071.11,364.818,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-own-p6-present,block-cipher,present,PRESENT-128,round-based,ecp5-25f-ooc,True,ok,,481,209,216.967,nextpnr-median-5-seeds,32,433.934,0.90215,LUT,,,,,
+own-p6-present,block-cipher,present,PRESENT-128,round-based,ecp5-25f-ooc,True,ok,,481,209,216.92,nextpnr-median-5-seeds,32,433.84,0.90195,LUT,,,,,
 own-p6-present,block-cipher,present,PRESENT-128,round-based,xc7-synth,True,ok,,343,209,,,32,,,LUT,,,,,
 own-p6-present,block-cipher,present,PRESENT-128,round-based,xc6s-synth,True,ok,,343,209,,,32,,,LUT,,,,,
 own-p6-pride,block-cipher,pride,PRIDE,round-based,asic-nangate45,False,sim-fail,,,,,,,,,kGE,,,,,100 of 105 vectors fail
 own-p6-pride,block-cipher,pride,PRIDE,round-based,ecp5-25f-ooc,False,sim-fail,,,,,,,,,LUT,,,,,100 of 105 vectors fail
 own-p6-pride,block-cipher,pride,PRIDE,round-based,xc7-synth,False,sim-fail,,,,,,,,,LUT,,,,,100 of 105 vectors fail
 own-p6-pride,block-cipher,pride,PRIDE,round-based,xc6s-synth,False,sim-fail,,,,,,,,,LUT,,,,,100 of 105 vectors fail
+own-p6-pride-fixed,block-cipher,pride,PRIDE,round-based,asic-nangate45,True,ok,3541.33,,201,674.764,abc-estimate,21,2056.42,580.693,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+own-p6-pride-fixed,block-cipher,pride,PRIDE,round-based,ecp5-25f-ooc,True,ok,,983,201,166.583,nextpnr-median-5-seeds,21,507.682,0.51646,LUT,,,,,
+own-p6-pride-fixed,block-cipher,pride,PRIDE,round-based,xc7-synth,True,ok,,371,201,,,21,,,LUT,,,,,
+own-p6-pride-fixed,block-cipher,pride,PRIDE,round-based,xc6s-synth,True,ok,,371,201,,,21,,,LUT,,,,,
 present80-kul-unrolled,block-cipher,present,PRESENT-80,unrolled,asic-nangate45,True,ok,27500,,208,211.093,abc-estimate,1,13510,491.271,kGE,,,,,"input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3); fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
 present80-kul-unrolled,block-cipher,present,PRESENT-80,unrolled,ecp5-25f-ooc,True,ok,,7593,208,15.24,nextpnr-median-5-seeds,1,975.36,0.12846,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 present80-kul-unrolled,block-cipher,present,PRESENT-80,unrolled,xc7-synth,True,ok,,2448,208,,,1,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 present80-kul-unrolled,block-cipher,present,PRESENT-80,unrolled,xc6s-synth,True,ok,,2448,208,,,1,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 present80-saiedhk,block-cipher,present,PRESENT-80,round-based,asic-nangate45,True,ok,2077,,152,1930.13,abc-estimate,31,3984.78,1918.53,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
-present80-saiedhk,block-cipher,present,PRESENT-80,round-based,ecp5-25f-ooc,True,ok,,292,152,239.063,nextpnr-median-5-seeds,31,493.549,1.69024,LUT,,,,,
+present80-saiedhk,block-cipher,present,PRESENT-80,round-based,ecp5-25f-ooc,True,ok,,289,152,247.709,nextpnr-median-5-seeds,31,511.399,1.76955,LUT,,,,,
 present80-saiedhk,block-cipher,present,PRESENT-80,round-based,xc7-synth,True,ok,,217,152,,,31,,,LUT,,,,,
 present80-saiedhk,block-cipher,present,PRESENT-80,round-based,xc6s-synth,True,ok,,217,152,,,31,,,LUT,,,,,
 simon64-heads,block-cipher,simon,SIMON64/128,round-based,asic-nangate45,True,ok,25116.3,,1547,79.231,abc-estimate,44,115.245,4.5884,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
@@ -87,14 +95,14 @@ simon64-kul-unrolled,block-cipher,simon,SIMON64/128,unrolled,asic-nangate45,True
 simon64-kul-unrolled,block-cipher,simon,SIMON64/128,unrolled,ecp5-25f-ooc,True,ok,,23021,256,11.88,nextpnr-median-5-seeds,1,760.32,0.03303,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 simon64-kul-unrolled,block-cipher,simon,SIMON64/128,unrolled,xc7-synth,True,ok,,6515,256,,,1,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 simon64-kul-unrolled,block-cipher,simon,SIMON64/128,unrolled,xc6s-synth,True,ok,,6515,256,,,1,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
-simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,asic-nangate45,False,sim-fail,,,,,,,,,kGE,,,,,101 of 101 vectors fail
-simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,ecp5-25f-ooc,False,sim-fail,,,,,,,,,LUT,c7833409f-r02,353,fpga  (Spartan-6),,101 of 101 vectors fail
-simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,xc7-synth,False,sim-fail,,,,,,,,,LUT,,,,,101 of 101 vectors fail
-simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,xc6s-synth,False,sim-fail,,,,,,,,,LUT,c7833409f-r02,353,fpga  (Spartan-6),,101 of 101 vectors fail
-simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,asic-nangate45,False,sim-fail,,,,,,,,,kGE,,,,,101 of 101 vectors fail
-simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,ecp5-25f-ooc,False,sim-fail,,,,,,,,,LUT,c7833409f-r03,329,fpga  (Spartan-6),,101 of 101 vectors fail
-simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,xc7-synth,False,sim-fail,,,,,,,,,LUT,,,,,101 of 101 vectors fail
-simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,xc6s-synth,False,sim-fail,,,,,,,,,LUT,c7833409f-r03,329,fpga  (Spartan-6),,101 of 101 vectors fail
+simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,asic-nangate45,True,ok,18649,,1873,390.637,abc-estimate,44,568.199,30.4681,kGE,,,,,"input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3); fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,ecp5-25f-ooc,True,ok,,653,492,75.222,nextpnr-median-5-seeds,44,109.414,0.16756,LUT,c7833409f-r02,353,fpga  (Spartan-6),,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,xc7-synth,True,ok,,393,465,,,44,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+simon64-wetzels-iter-cache,block-cipher,simon,SIMON64/128,round-based,xc6s-synth,True,ok,,393,465,,,44,,,LUT,c7833409f-r02,353,fpga  (Spartan-6),,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,asic-nangate45,True,ok,18753.3,,1873,389.099,abc-estimate,45,553.385,29.5086,kGE,,,,,"input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3); fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,ecp5-25f-ooc,True,ok,,568,492,52.064,nextpnr-median-5-seeds,45,74.047,0.13036,LUT,c7833409f-r03,329,fpga  (Spartan-6),,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,xc7-synth,True,ok,,411,465,,,45,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
+simon64-wetzels-iter-ram,block-cipher,simon,SIMON64/128,round-based,xc6s-synth,True,ok,,411,465,,,45,,,LUT,c7833409f-r03,329,fpga  (Spartan-6),,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 speck64-kul-unrolled,block-cipher,speck,SPECK64/128,unrolled,asic-nangate45,True,ok,20572.7,,256,68.728,abc-estimate,1,4398.59,213.808,kGE,,,,,"input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3); fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
 speck64-kul-unrolled,block-cipher,speck,SPECK64/128,unrolled,ecp5-25f-ooc,True,ok,,4532,256,9.584,nextpnr-median-5-seeds,1,613.376,0.13534,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)
 speck64-kul-unrolled,block-cipher,speck,SPECK64/128,unrolled,xc7-synth,True,ok,,3570,256,,,1,,,LUT,,,,,input-to-output path without a register: one input and one output register stage from flow/shell/regwrap.v (FR-1.3)

@@ -36,10 +36,13 @@
  },
  "id": "own-p3-w16",
  "regwrap_note": "",
+ "rom_to_logic": true,
+ "rtl_register_bits": 202,
  "sim": {
   "fails": [],
   "latency_cycles": 150,
   "latency_rule": "stable-8",
+  "model": "Yosys netlist of the RTL, every register starting at 0 (edit R17)",
   "note": "",
   "official": 2,
   "pass": true,
@@ -91,7 +94,7 @@
    "area_unit": "LUT",
    "brams": 0,
    "ffs": 224,
-   "fmax_mhz": 190.078,
+   "fmax_mhz": 187.512,
    "fmax_source": "nextpnr-median-5-seeds",
    "latency_cycles": 150,
    "luts": 487,
@@ -100,7 +103,7 @@
     {
      "dp16kd": 0,
      "ffs": 224,
-     "fmax": 194.85580444335938,
+     "fmax": 181.35655212402344,
      "luts": 487,
      "ramw": 0,
      "seed": 1
@@ -108,7 +111,7 @@
     {
      "dp16kd": 0,
      "ffs": 224,
-     "fmax": 183.1166534423828,
+     "fmax": 196.19383239746094,
      "luts": 487,
      "ramw": 0,
      "seed": 2
@@ -116,7 +119,7 @@
     {
      "dp16kd": 0,
      "ffs": 224,
-     "fmax": 190.0779266357422,
+     "fmax": 187.51171875,
      "luts": 487,
      "ramw": 0,
      "seed": 3
@@ -124,7 +127,7 @@
     {
      "dp16kd": 0,
      "ffs": 224,
-     "fmax": 194.02406311035156,
+     "fmax": 192.2707061767578,
      "luts": 487,
      "ramw": 0,
      "seed": 4
@@ -132,21 +135,37 @@
     {
      "dp16kd": 0,
      "ffs": 224,
-     "fmax": 186.95083618164062,
+     "fmax": 181.9505157470703,
      "luts": 487,
      "ramw": 0,
      "seed": 5
     }
    ],
    "status": "ok",
-   "throughput_mbps": 81.1,
-   "tput_per_area": 0.16653
+   "throughput_mbps": 80.005,
+   "tput_per_area": 0.16428
   },
   "xc6s-synth": {
    "area_unit": "LUT",
+   "brams": 0,
+   "cells": {
+    "CARRY4": 2,
+    "FDRE": 240,
+    "INV": 1,
+    "LUT2": 69,
+    "LUT3": 19,
+    "LUT4": 123,
+    "LUT5": 131,
+    "LUT6": 51
+   },
+   "ffs": 240,
+   "fmax_mhz": null,
+   "fmax_source": "",
    "latency_cycles": 150,
-   "note": "",
-   "status": "tool-error",
+   "luts": 394,
+   "luts_logic": 394,
+   "luts_memory": 0,
+   "status": "ok",
    "throughput_mbps": null,
    "tput_per_area": null
   },
