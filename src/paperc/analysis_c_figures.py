@@ -147,17 +147,18 @@ def f3(data: Data, tables) -> dict[str, bytes]:
     plt = _plt()
     t4 = [r for r in tables["T4"].rows if not r["note"]]
     idx = [i for i, (lab, _, _) in enumerate(PERIODS) if lab in TREND_PERIODS]
-    ncol = 3
+    ncol = 4
     nrow = (len(t4) + ncol - 1) // ncol
-    fig, axes = plt.subplots(nrow, ncol, figsize=(W, 1.6 * nrow + 0.3), sharex=True, sharey=True, squeeze=False)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(W, 1.6 * nrow + 0.35), sharex=True, sharey=True, squeeze=False)
     rows = []
     for ax, r in zip(axes.flat, t4):
         ys = [float(r[f"p{i}_pct"]) if r[f"p{i}_pct"] else float("nan") for i in idx]
         ax.plot(range(len(idx)), ys, marker="o", ms=3, lw=1, color="#1b6ca8")
         # N23: n per period in the title, so small denominators are visible
         ns = "/".join(str(r[f"p{i}_n"] or 0) for i in idx)
-        t = f"{r['item']}. {r['short']}"
-        t = t if len(t) <= 27 else t[:26].rstrip(" ,") + "."
+        import textwrap  # noqa: PLC0415
+        t = textwrap.wrap(f"{r['item']}. {r['short']}", 24)
+        t = "\n".join(t[:2]) + ("." if len(t) > 2 else "")
         ax.set_title(f"{t}\nn = {ns}", fontsize=7)
         ax.set_ylim(0, 100)
         ax.grid(True, lw=0.3, alpha=0.5)
