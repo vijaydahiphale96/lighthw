@@ -92,15 +92,21 @@ def check(p: dict) -> list[str]:
     return errs
 
 
-def figure(p: dict, out: Path) -> None:
+def draw(p: dict, full_text: bool = False):
+    """The flow diagram as a matplotlib figure. `full_text` (PRD-07 FR-3 F1, edit N8) adds the
+    full-text stage below; without it the figure is exactly PRD-03's stage-1 diagram."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, ax = plt.subplots(figsize=(10, 7))
+    fig, ax = plt.subplots(figsize=(10, 7) if not full_text else (10, 11))
     ax.set_axis_off()
+    # Stage 1 keeps PRD-03's layout; with the full-text stage it is squeezed into the top part.
+    top, scale = (0.0, 1.0) if not full_text else (0.36, 0.64)
 
-    def box(x, y, text, w=0.4, h=0.11):
+    def box(x, y, text, w=0.4, h=0.11, raw=False):
+        if not raw:
+            y, h = top + scale * y, scale * h
         ax.add_patch(plt.Rectangle((x, y), w, h, fill=False, lw=1))
         ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7.5, wrap=True)
 
@@ -119,7 +125,28 @@ def figure(p: dict, out: Path) -> None:
         box(x, 0.22, f"Records excluded: {c['excluded_total']}\n{ex}"
             + (f"\nmaybe pending: {c['maybe_pending_total']}" if c["maybe_pending_total"] else ""), h=0.2)
         box(x, 0.03, f"Included after title and abstract: {c['included']}")
-    ax.set_title(f"PRISMA 2020 flow, stage 1 ({p['decisions']})", fontsize=9)
+    if not full_text:
+        ax.set_title(f"PRISMA 2020 flow, stage 1 ({p['decisions']})", fontsize=9)
+        return fig
+    ft = p["full_text"]
+    nr = ft["not_retrieved_kept"]
+    box(0.02, 0.27, f"Reports sought for retrieval: {ft['sought_for_retrieval']}", h=0.05, raw=True)
+    box(0.55, 0.25, f"Reports not retrieved: {sum(nr.values())}\n(kept with abstract or secondary values)\n"
+        + ", ".join(f"{k}: {v}" for k, v in nr.items()), h=0.09, raw=True)
+    box(0.02, 0.17, f"Reports assessed for eligibility (full text): {ft['assessed_for_eligibility']}", h=0.05, raw=True)
+    ex = "\n".join(f"{k}: {v}" for k, v in ft["excluded"].items())
+    box(0.55, 0.08, f"Reports excluded: {ft['excluded_total']}\n{ex}", h=0.15, raw=True)
+    box(0.02, 0.02, f"Studies included in the review: {ft['included_final']}"
+        + (f"\n(added from secondary citations: {ft['added_secondary_citation']})"
+           if ft.get("added_secondary_citation") else ""), h=0.07, raw=True)
+    ax.set_title("PRISMA 2020 flow", fontsize=9)
+    return fig
+
+
+def figure(p: dict, out: Path) -> None:
+    import matplotlib.pyplot as plt
+
+    fig = draw(p)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out.with_suffix(".pdf"))
     fig.savefig(out.with_suffix(".png"), dpi=200)
