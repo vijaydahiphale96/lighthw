@@ -1,0 +1,17 @@
+{
+ "commit": "706dae350604eabe508e1422ebc3a57226009325",
+ "files": {
+  "LICENSE": "1677f6477519449c46086ad72a40c14de753ca2e3dced55967eba4a984363e34",
+  "rtl/aead_fsm.sv": "7828f8e90f21e9e2d0f977ef881bea97af61e5f43ff20776f2bfc5fed2580c1b",
+  "rtl/constant_addition_layer.sv": "593ea087afff646f9e440fc4eab9177e98d267ed20b61042be9215dff1bba25e",
+  "rtl/hash_fsm.sv": "83fc47520ff0a3d0e93d31d93f4d0e181fb289a979159a14aac7ccc597c05a95",
+  "rtl/lascon_core.sv": "2123666d1033a2ffdf8cfac2acaa49ebe8347394ff39c3052ced6524be59e683",
+  "rtl/lascon_padder.sv": "982e5ff8750ce478431fe3396041e59d8a0113703a63b457960c06c3638e9144",
+  "rtl/lascon_pkg.sv": "a3035312e5bec9b9f635d388bb22f6799af900e8d31921aeb29d865249209d3c",
+  "rtl/lascon_top.sv": "39f524c15f78226e4991b06f314b18a182bd4887987b08133983e74ead047207",
+  "rtl/linear_diffusion_layer.sv": "3b38c103089dfb5af9522981e18704385b41c1e386e40859f2b1f9f5feb7139a",
+  "rtl/substitution_layer.sv": "0901efff00166b7633e8fb2b8515abd41ae352b7b9530d84826054d43a668501"
+ },
+ "licence": "MIT",
+ "url": "https://github.com/IEEEYorkU/lascon-ip"
+}

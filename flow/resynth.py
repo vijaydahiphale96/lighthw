@@ -111,6 +111,17 @@ def prepare_sources(d: dict, work: Path) -> tuple[list[Path], str]:
     sv = "-sv " if lang == "systemverilog" else ""
     defs = " ".join(f"-D{x}" for x in d.get("defines", []))
     read = f"read_verilog {sv}{defs} {inc} " + " ".join(str(s) for s in srcs) + chp
+    if lang == "systemverilog" and d.get("sv_frontend") == "slang":
+        # Opt-in per design (Dec 17, ascon-lascon): the slang plugin in the image elaborates
+        # SystemVerilog that Yosys's own reader rejects; the netlist is then used as below.
+        net = work / "sv_netlist.v"
+        files = " ".join(str(s) for s in srcs)
+        p = sh(["yosys", "-m", "slang", "-q", "-l", str(work / "sv.log"), "-p",
+                f"read_slang {defs} --top {d['top']} {files}; hierarchy -top {d['top']}; proc; flatten; "
+                f"bwmuxmap; opt_clean; write_verilog -noattr {net}"], work)
+        if p.returncode != 0 or not net.exists():
+            raise FlowError("sv-conversion (slang): " + (p.stderr or p.stdout)[-800:])
+        return [net], f"read_verilog {net}"
     if lang == "systemverilog":
         # Like VHDL (FR-1.1): Icarus does not read every SystemVerilog construct, so Yosys
         # elaborates the design and writes a Verilog netlist that both simulation and synthesis use.

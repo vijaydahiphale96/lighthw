@@ -1,0 +1,30 @@
+id: ascon-lascon
+own: false
+kind: ascon
+primitive_type: ascon
+cipher: ascon
+variant: Ascon-AEAD128
+vectors: ascon-aead128
+rate_bits: 128
+key_bits: 128
+function: aead+hash+xof+cxof
+architecture: round-based
+datapath_bits: 64
+rounds_per_cycle: 1
+lwc_api_compliant: false
+language: systemverilog
+sv_frontend: slang   # Yosys's built-in SV reader rejects lascon_pkg.sv; the slang plugin in the image reads it
+sources: [src/lascon_pkg.sv, src/substitution_layer.sv, src/linear_diffusion_layer.sv, src/constant_addition_layer.sv,
+          src/lascon_core.sv, src/lascon_padder.sv, src/hash_fsm.sv, src/aead_fsm.sv, src/lascon_top.sv]
+top: lascon_top
+clock: clk
+adapter: tb_adapter.v
+paper_id: null
+published_row_ids: []
+repo:
+  url: https://github.com/IEEEYorkU/lascon-ip
+  commit: 706dae350604eabe508e1422ebc3a57226009325
+  licence: MIT
+  files: [rtl/lascon_pkg.sv, rtl/substitution_layer.sv, rtl/linear_diffusion_layer.sv, rtl/constant_addition_layer.sv,
+          rtl/lascon_core.sv, rtl/lascon_padder.sv, rtl/hash_fsm.sv, rtl/aead_fsm.sv, rtl/lascon_top.sv, LICENSE]
+note: "second Ascon source (Vijay, in chat, Dec 17); LASCON_VARIANT = 0 (one round per clock, 64-bit AXI4-Stream); LASCON_VARIANT is declared but unused at this commit, so there is one design; the adapter runs Ascon-AEAD128 encryption only, as the repository's lascon_nist_kat_tb.sv drives it"
