@@ -40,7 +40,8 @@ def share_text(parts: list[tuple[str, dict]], draft: dict, long: bool) -> str:
         elif long:
             out.append(f"{lab}{r['papers_pct']}% ({r['papers_k']}/{r['papers_n']}; {r['lo']}–{r['hi']})")
         else:
-            out.append(f"{r['papers_pct']}%")
+            # N23 (PRD-09 S16): a merged item labels each share with its T4 item number
+            out.append(f"{d}: {r['papers_pct']}%" if len(parts) > 1 else f"{r['papers_pct']}%")
     return "; ".join(out) if long else " / ".join(out)
 
 

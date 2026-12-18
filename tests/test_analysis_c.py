@@ -132,6 +132,11 @@ def make_base(tmp: Path) -> Path:
     shutil.copy(REPO / "search/prisma.json", b / "search/prisma.json")
     (b / "protocol").mkdir()
     shutil.copy(REPO / "protocol/ciphers.yaml", b / "protocol/ciphers.yaml")
+    shutil.copy(REPO / "protocol/queries.yaml", b / "protocol/queries.yaml")   # N24
+    (b / "screen/agreement.json").write_text(json.dumps(                      # N24, made up for the fixture
+        {"excludes_sampled": 20, "excludes_vijay_would_include": 1, "miss_estimate": 0.05,
+         "miss_estimate_95ci_wilson": [0.0089, 0.2361], "ai_includes": 10, "ai_includes_vijay_excluded": 2,
+         "maybes_resolved_include": 3, "maybes_resolved_exclude": 4, "included": 11}))
     (b / "config").mkdir()
     shutil.copy(REPO / "config/checklist.yaml", b / "config/checklist.yaml")
     shutil.copy(REPO / "config/dataset.yaml", b / "config/dataset.yaml")
@@ -421,14 +426,48 @@ def test_a5_merged_rows_still_validate_against_the_schema():
         assert new - old == set(), (r["row_id"], new - old)
 
 
-def test_n18_main_tables_drop_only_small_cells(built):
-    """PRD-07 amendment N18: T2-main, T3-main and T7-main are T2, T3 and T7 without the n<3 cells,
-    the same rows in the same order, nothing recomputed."""
+def test_n18_n19_main_tables(built):
+    """PRD-07 N18/N19/N23: T2-main, T3-main and T7-main are the -nosec tables without the n<3 cells, in
+    the same order; a metric from one or two rows is blank there and kept in the full table."""
     _, _, t = built
     for n in ("T2", "T3", "T7"):
-        full, main = t[n], t[f"{n}-main"]
-        assert main.rows == [r for r in full.rows if r["flags"] != "n<3"], n
-        assert all(r["flags"] != "n<3" for r in main.rows)
+        full, main = t[f"{n}-nosec"], t[f"{n}-main"]
+        keep = [r for r in full.rows if r["flags"] != "n<3"]
+        assert [{k: r[k] for k in main.key} for r in main.rows] == [{k: r[k] for k in main.key} for r in keep], n
+        for m, f in zip(main.rows, keep):
+            for nk, vals in T.METRIC_N.items():
+                for v in vals:
+                    assert m[v] == ("" if f.get(nk) and int(f[nk]) < 3 else f[v]), (n, nk, v)
         assert main.cols == full.cols and main.tex_cols == full.tex_cols
-    assert cell(t["T2-main"], cipher="PRESENT", node="65")["n"] == "3"
     assert not [r for r in t["T2-main"].rows if (r["cipher"], r["node"]) == ("GIFT", "65")]
+
+
+def test_n22_same_result_and_n20_mix():
+    """N22: a value set reported by rows of two papers is one same result; the earliest row is kept.
+    N20: a cell with three rows of two parameter sets and one stage counts as mixing parameters only."""
+    from types import SimpleNamespace as NS
+
+    def r(rid, pid, year, area, fmax, b=64, k=80, stage="synthesis"):
+        return NS(row_id=rid, paper_id=pid, year=year, area=area, cipher="PRESENT", variant=None, platform="fpga",
+                  where="Spartan-6", area_unit="LUT", ptype="block-cipher",
+                  clean={"fmax_mhz": fmax, "block_bits": b, "key_bits": k, "result_stage": stage})
+    rows = [r("x1", "P1", 2014, 136.0, 172), r("x2", "P2", 2015, 136.0, 172.0), r("x3", "P2", 2015, 136.0, 172),
+            r("x4", "P3", 2016, 200.0, 172, k=128)]
+    groups, kept = T.same_results(rows)
+    assert [[g.row_id for g in grp] for grp in groups] == [["x1", "x2", "x3"]]
+    assert [x.row_id for x in kept] == ["x1", "x4"]
+    assert T.same_results(rows[1:3])[0] == []            # one paper only: not a same result
+    m = T.mix_counts(rows, lambda x: (x.cipher, x.where, x.area_unit))
+    assert m == {"cells": 1, "mix_params": 1, "mix_stage": 0}
+
+
+def test_n24_screening_macros_and_queries(built):
+    """N24: the screening check's numbers come from screen/agreement.json; the query table lists every
+    frozen query."""
+    base, data, t = built
+    from paperc import macros as M
+    d = M.derived(data, t)
+    assert (d["screen.excludes_sampled"], d["screen.excludes_flipped"], d["screen.miss_pct"],
+            d["screen.miss_lo"], d["screen.miss_hi"], d["screen.maybes"]) == ("20", "1", "5.0", "0.9", "23.6", "7")
+    assert int(d["queries"]) == len(t["T0-queries"].rows) > 0
+    assert t["T0-queries"].rows[0]["id"] == "bc-present"

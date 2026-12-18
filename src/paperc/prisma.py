@@ -92,14 +92,20 @@ def check(p: dict) -> list[str]:
     return errs
 
 
-def draw(p: dict, full_text: bool = False):
+def draw(p: dict, full_text: bool = False, print_width: float | None = None):
     """The flow diagram as a matplotlib figure. `full_text` (PRD-07 FR-3 F1, edit N8) adds the
     full-text stage below; without it the figure is exactly PRD-03's stage-1 diagram."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, ax = plt.subplots(figsize=(10, 7) if not full_text else (10, 11))
+    # PRD-07 N23 (PRD-09 S16): `print_width` (inches) draws the figure at the width it is printed, so
+    # its text prints at 7 pt; without it the figure is exactly PRD-03's (unchanged byte for byte).
+    fs = 7.5 if print_width is None else 6.6
+    if print_width is not None:
+        fig, ax = plt.subplots(figsize=(print_width, print_width * (11 / 10) * 1.12))
+    else:
+        fig, ax = plt.subplots(figsize=(10, 7) if not full_text else (10, 11))
     ax.set_axis_off()
     # Stage 1 keeps PRD-03's layout; with the full-text stage it is squeezed into the top part.
     top, scale = (0.0, 1.0) if not full_text else (0.36, 0.64)
@@ -108,7 +114,7 @@ def draw(p: dict, full_text: bool = False):
         if not raw:
             y, h = top + scale * y, scale * h
         ax.add_patch(plt.Rectangle((x, y), w, h, fill=False, lw=1))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7.5, wrap=True)
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, wrap=True)
 
     d, o = p["databases"], p["other_methods"]
     box(0.02, 0.85, "Records identified from databases\n" + ", ".join(f"{k}: {v}" for k, v in d["identified"].items())
@@ -120,7 +126,8 @@ def draw(p: dict, full_text: bool = False):
         f"{sum(o['excluded_by_automation'].values())}\n"
         + ", ".join(f"{k}: {v}" for k, v in o["excluded_by_automation"].items()))
     for x, c in ((0.02, d), (0.55, o)):
-        box(x, 0.47, f"Records screened (title and abstract): {c['screened']}")
+        box(x, 0.47, f"Records screened (title and abstract): {c['screened']}" if print_width is None
+            else f"Records screened\n(title and abstract): {c['screened']}")
         ex = "\n".join(f"{k}: {v}" for k, v in c["excluded"].items())
         box(x, 0.22, f"Records excluded: {c['excluded_total']}\n{ex}"
             + (f"\nmaybe pending: {c['maybe_pending_total']}" if c["maybe_pending_total"] else ""), h=0.2)
@@ -133,7 +140,7 @@ def draw(p: dict, full_text: bool = False):
     box(0.02, 0.27, f"Reports sought for retrieval: {ft['sought_for_retrieval']}", h=0.05, raw=True)
     box(0.55, 0.25, f"Reports not retrieved: {sum(nr.values())}\n(kept with abstract or secondary values)\n"
         + ", ".join(f"{k}: {v}" for k, v in nr.items()), h=0.09, raw=True)
-    box(0.02, 0.17, f"Reports assessed for eligibility (full text): {ft['assessed_for_eligibility']}", h=0.05, raw=True)
+    box(0.02, 0.17, f"Reports assessed for eligibility\n(full text): {ft['assessed_for_eligibility']}", h=0.05, raw=True)
     ex = "\n".join(f"{k}: {v}" for k, v in ft["excluded"].items())
     box(0.55, 0.08, f"Reports excluded: {ft['excluded_total']}\n{ex}", h=0.15, raw=True)
     box(0.02, 0.02, f"Studies included in the review: {ft['included_final']}"

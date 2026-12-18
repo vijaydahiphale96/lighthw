@@ -21,9 +21,16 @@ def _plt():
     import matplotlib  # noqa: PLC0415
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt  # noqa: PLC0415
+    # N23 (PRD-09 S16): TrueType fonts in the PDF (no Type 3), and figures drawn at print width (W,
+    # the iacrj text width) so 7-8 pt text prints at 7-8 pt.
     matplotlib.rcParams.update({"svg.hashsalt": "paperc", "pdf.compression": 6, "font.size": 8,
-                                "figure.dpi": 100, "path.simplify": False})
+                                "figure.dpi": 100, "path.simplify": False, "pdf.fonttype": 42,
+                                "ps.fonttype": 42, "axes.titlesize": 8, "axes.labelsize": 8,
+                                "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7})
     return plt
+
+
+W = 5.3   # inches: the iacrj text width (388 pt); iacrcc's is no narrower than the figures need
 
 
 def save(fig, name: str) -> dict[str, bytes]:
@@ -48,7 +55,7 @@ def f1(data: Data) -> dict[str, bytes]:
     stage added (edit N8)."""
     from paperc import prisma  # noqa: PLC0415
     plt = _plt()
-    fig = prisma.draw(data.prisma, full_text=True)
+    fig = prisma.draw(data.prisma, full_text=True, print_width=W)
     out = save(fig, "F1")
     plt.close(fig)
     p = data.prisma
@@ -71,9 +78,7 @@ def f2(data: Data) -> dict[str, bytes]:
     rows = [r for r in data.comparable() if r.prot == "unprotected"]
     panels = [("FPGA, block ciphers", "fpga", "block-cipher"), ("FPGA, Ascon", "fpga", "ascon"),
               ("ASIC, block ciphers", "asic", "block-cipher"), ("ASIC, Ascon", "asic", "ascon")]
-    fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.6))
-    plotted = []
-    for ax, (title, plat, ptype) in zip(axes.flat, panels):
+    def points(plat, ptype):
         pts = []
         for r in rows:
             if r.platform != plat or r.ptype != ptype:
@@ -87,6 +92,19 @@ def f2(data: Data) -> dict[str, bytes]:
                     continue
                 x, y = r.area, r.bpc * r.area
             pts.append((x, y, r))
+        return pts
+
+    # N23: panels with no row that has both values are left out (their n is in the CSV header row).
+    panels = [(t, pl, pt, points(pl, pt)) for t, pl, pt in panels]
+    empty = [t for t, _, _, pts in panels if not pts]
+    panels = [p for p in panels if p[3]]
+    ncol = 2
+    nrow = (len(panels) + 1) // 2
+    fig, axes = plt.subplots(nrow, ncol, figsize=(W, 2.45 * nrow + 0.6), squeeze=False)
+    for ax in list(axes.flat)[len(panels):]:
+        ax.set_axis_off()
+    plotted = []
+    for ax, (title, plat, ptype, pts) in zip(axes.flat, panels):
         for a in ARCHS + (NOT_REPORTED,):
             sel = [p for p in pts if p[2].arch == a]
             if not sel:
@@ -104,22 +122,19 @@ def f2(data: Data) -> dict[str, bytes]:
         for x, y, r in sorted(pts, key=lambda p: p[2].row_id):
             plotted.append([title, r.row_id, r.arch, r.clean.get("datapath_bits") or "", f"{x:.6g}", f"{y:.6g}"])
         ax.set_title(f"{title} ($n$={len(pts)})", fontsize=8)
-        if pts:
-            ax.set_xscale("log")
-            ax.set_yscale("log")
-        else:
-            ax.text(0.5, 0.5, "no row has both values", ha="center", va="center", transform=ax.transAxes)
-            ax.set_xticks([])
-            ax.set_yticks([])
+        ax.set_xscale("log")
+        ax.set_yscale("log")
         ax.set_xlabel("LUTs" if plat == "fpga" else "Area (kGE)")
         ax.set_ylabel("Throughput at fmax (Mbps)" if plat == "fpga" else "Bits per cycle")
         ax.grid(True, which="major", lw=0.3, alpha=0.5)
     from matplotlib.lines import Line2D  # noqa: PLC0415
     handles = [Line2D([], [], marker="o", ls="", color=ARCH_COLOURS[a], label=a) for a in ARCHS + (NOT_REPORTED,)]
-    fig.legend(handles=handles, loc="lower center", ncol=6, fontsize=7, frameon=False)
-    fig.text(0.5, 0.005, "filled: datapath width stated (marker size grows with it); hollow: not stated",
-             ha="center", fontsize=6)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    note = "filled: datapath width stated (size grows with it); hollow: not stated"
+    if empty:
+        note += "; no row has both values: " + ", ".join(empty)
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7, frameon=False, bbox_to_anchor=(0.5, 0.045))
+    fig.text(0.5, 0.005, note, ha="center", fontsize=7)
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     out = save(fig, "F2")
     plt.close(fig)
     out["figures/F2.csv"] = csv_bytes(["panel", "row_id", "architecture", "datapath_bits", "x", "y"], plotted)
@@ -132,14 +147,17 @@ def f3(data: Data, tables) -> dict[str, bytes]:
     plt = _plt()
     t4 = [r for r in tables["T4"].rows if not r["note"]]
     idx = [i for i, (lab, _, _) in enumerate(PERIODS) if lab in TREND_PERIODS]
-    ncol = 4
+    ncol = 3
     nrow = (len(t4) + ncol - 1) // ncol
-    fig, axes = plt.subplots(nrow, ncol, figsize=(7.0, 1.55 * nrow), sharex=True, sharey=True, squeeze=False)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(W, 1.5 * nrow + 0.3), sharex=True, sharey=True, squeeze=False)
     rows = []
     for ax, r in zip(axes.flat, t4):
         ys = [float(r[f"p{i}_pct"]) if r[f"p{i}_pct"] else float("nan") for i in idx]
         ax.plot(range(len(idx)), ys, marker="o", ms=3, lw=1, color="#1b6ca8")
-        ax.set_title(f"{r['item']}. {r['short']}", fontsize=6)
+        # N23: n per period in the title, so small denominators are visible
+        ns = "/".join(str(r[f"p{i}_n"] or 0) for i in idx)
+        short = r["short"] if len(r["short"]) <= 26 else r["short"][:25] + "."
+        ax.set_title(f"{r['item']}. {short} (n {ns})", fontsize=7)
         ax.set_ylim(0, 100)
         ax.grid(True, lw=0.3, alpha=0.5)
         for i in idx:
@@ -147,9 +165,9 @@ def f3(data: Data, tables) -> dict[str, bytes]:
     for ax in list(axes.flat)[len(t4):]:
         ax.set_axis_off()
     for ax in axes[-1]:
-        ax.set_xticks(range(len(idx)), [PERIODS[i][0] for i in idx], fontsize=6, rotation=30)
+        ax.set_xticks(range(len(idx)), [PERIODS[i][0] for i in idx], fontsize=7, rotation=30)
     for ax in axes[:, 0]:
-        ax.set_ylabel("% papers", fontsize=6)
+        ax.set_ylabel("% papers", fontsize=7)
     fig.tight_layout()
     out = save(fig, "F3")
     plt.close(fig)
@@ -163,15 +181,15 @@ def f4(data: Data) -> dict[str, bytes]:
     lab = design_labels(data)
     groups = data.rank.get("groups", [])
     n = max(len(groups), 1)
-    fig, axes = plt.subplots(1, n, figsize=(3.4 * n, 3.2), squeeze=False)
+    fig, axes = plt.subplots(1, n, figsize=(min(W, 3.9 * n), 3.0), squeeze=False)
     rows = []
     for ax, g in zip(axes.flat, groups):
         k = len(g["published_rank"])
         for d in sorted(g["published_rank"]):
             a, b = g["published_rank"][d], g["resynth_rank"][d]
             ax.plot([0, 1], [a, b], marker="o", ms=3, lw=1)
-            ax.text(-0.04, a, lab.get(d, d), ha="right", va="center", fontsize=6)
-            ax.text(1.04, b, lab.get(d, d), ha="left", va="center", fontsize=6)
+            ax.text(-0.04, a, lab.get(d, d), ha="right", va="center", fontsize=7)
+            ax.text(1.04, b, lab.get(d, d), ha="left", va="center", fontsize=7)
             rows.append([g["primitive_type"], g["published_unit"], g["resynth_target"], lab.get(d, d), a, b])
         ax.set_xlim(-0.9, 1.9)
         ax.set_ylim(k + 0.5, 0.5)
@@ -179,7 +197,7 @@ def f4(data: Data) -> dict[str, bytes]:
         ax.set_yticks(range(1, k + 1))
         ax.set_ylabel("Rank (1 = highest throughput per area)")
         ax.set_title(f"{g['primitive_type']}, {g['published_unit']}: $\\tau$ = {g['kendall_tau']:.2f} "
-                     f"[{g['tau_ci95'][0]:.2f}, {g['tau_ci95'][1]:.2f}]", fontsize=7)
+                     f"[{g['tau_ci95'][0]:.2f}, {g['tau_ci95'][1]:.2f}]", fontsize=8)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
     if not groups:
@@ -219,7 +237,7 @@ def f5(data: Data) -> dict[str, bytes]:
             continue
         for c in cs:
             by_c[c if c in top or c == "Ascon" else "other block ciphers"][int(y)] += 1
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.0, 5.0), sharex=True)
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(W, 5.2), sharex=True)
     rows = []
     for ax, series, title in ((a1, by_type, "Included papers by primitive type"),
                               (a2, by_c, "Papers with rows, by cipher (a paper counts once per cipher)")):
@@ -232,8 +250,8 @@ def f5(data: Data) -> dict[str, bytes]:
             rows += [[title, name, y, v] for y, v in zip(ys, vals)]
         ax.set_title(title, fontsize=8)
         ax.set_ylabel("Papers")
-        ax.legend(fontsize=6, ncol=2, frameon=False, loc="upper left")
-    a2.set_xticks(ys, [str(y) for y in ys], rotation=90)
+        ax.legend(fontsize=7, ncol=2, frameon=False, loc="upper left")
+    a2.set_xticks(ys, [str(y) for y in ys], rotation=90, fontsize=7)
     fig.tight_layout()
     out = save(fig, "F5")
     plt.close(fig)

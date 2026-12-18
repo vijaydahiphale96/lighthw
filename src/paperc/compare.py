@@ -109,7 +109,10 @@ def rows(data: Data, f: dict) -> list[dict[str, str]]:
 def footer(data: Data) -> str:
     ds = data.dataset
     return (f"Data: {ds['name']}, version {ds['version']}, DOI: {ds.get('doi') or 'pending'}. "
-            "Please cite the paper and the source papers. T/A = Mbps per area unit (kGE or the FPGA unit) at fmax.")
+            "Please cite the paper and the source papers. T/A = Mbps per area unit (kGE or the FPGA unit) at fmax. "
+            # N23 (PRD-09 S16): the expected error of unchecked values travels with every table
+            "Values not checked by a human may be wrong (see the paper's extraction-accuracy table); "
+            "the verified column marks the checked rows.")
 
 
 def bib_entries(bib: str) -> dict[str, str]:

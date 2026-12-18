@@ -606,7 +606,7 @@ def t6(data: Data) -> dict[str, Table]:
     ra = score(data, "exact_match", "random", "all", "*all")
     rr = score(data, "exact_match", "random", "all", "row")
     add("random-all", "Random part, all lines", int(ra["k"]), int(ra["n"]))
-    add("random-no-row-line", "Random part, without the is-a-row line (README figure)",
+    add("random-no-row-line", "Random part, without the is-a-row line",
         int(ra["k"]) - int(rr["k"]), int(ra["n"]) - int(rr["n"]))
     for sub in ("ascon", "block-cipher"):
         s = score(data, "exact_match", "random", sub, "*all")
@@ -616,7 +616,7 @@ def t6(data: Data) -> dict[str, Table]:
         s = score(data, "exact_match", f"targeted:{st}", "all", "*all")
         pop = score(data, "population", f"targeted:{st}", "all", "*values")
         if s:
-            add(f"targeted-{st}", f"Targeted: {st}", int(s["k"]), int(s["n"]),
+            add(f"targeted-{st}", f"Targeted: {TARGET_LABEL[st]}", int(s["k"]), int(s["n"]),
                 f"population {pop['n']}" if pop else "")
     for who in ("first", "second", "neither"):
         s = score(data, "sided_with", "disagreement", "all", "*all", note=who)
@@ -633,7 +633,7 @@ def t6(data: Data) -> dict[str, Table]:
     add("secondary-values", "Secondary values equal to the primary value", pk, pn)
     full = sum(1 for p in data.pairs if p["agree"] == p["fields"])
     add("secondary-pairs", "Secondary rows that repeat the primary row exactly", full, len(data.pairs))
-    srow.append({"key": "expected-wrong", "what": "Unchecked values used in T2/T3/T7: expected wrong (edit N13)",
+    srow.append({"key": "expected-wrong", "what": "Unchecked values used in the comparison tables: expected wrong",
                  "k": num(ee["expected_wrong"]), "n": str(ee["unchecked"]), "pct": f"{100 * ee['rate']:.1f}",
                  "lo": "", "hi": "", "note": f"checked {ee['checked']}"})
     ts = Table("T6-summary", [("key", "key", "l"), ("what", "Measure", "l"), ("k", "k", "r"), ("n", "n", "r"),
@@ -647,15 +647,131 @@ def t6(data: Data) -> dict[str, Table]:
 
 # --- all tables -------------------------------------------------------------------------------------
 
+TARGET_LABEL = {"quote-fail": "failed quote check", "out-of-range": "out-of-range value",
+                "both-differ": "the two models give different values", "one-null": "one model gives no value"}
+METRIC_N = {"n_area": ("area_best", "area_med"), "n_tpa": ("tpa_best", "tpa_med"), "n_bpc": ("bpc_best", "bpc_med"),
+            "n_e_total": ("e_total_best", "e_total_med"), "n_e_dyn": ("e_dyn_best", "e_dyn_med")}
+
+
 def main_cut(t: Table, name: str) -> Table:
     """PRD-07 amendment N18 (PRD-09 edit S3): the rows of a comparison table without the n<3 flag,
-    for the paper's main text. Nothing is recomputed; the rows are the same dicts."""
-    note = (t.note + " " if t.note else "") + "Cells with fewer than 3 rows are left out (the full table is in the supplement)."
-    return replace(t, name=name, rows=[r for r in t.rows if r.get("flags") != "n<3"], note=note)
+    for the paper's main text. N23 (S16): a metric value backed by one or two rows is left blank here
+    (the full table keeps it). Nothing is recomputed."""
+    note = (t.note + " " if t.note else "") + ("Cells with fewer than 3 rows are left out, and a metric "
+                                               "from one or two rows is blank (the full table is in the supplement).")
+    rows = []
+    for r in t.rows:
+        if r.get("flags") == "n<3":
+            continue
+        r = dict(r)
+        for nk, vals in METRIC_N.items():
+            if r.get(nk) and int(r[nk]) < 3:
+                for v in vals:
+                    r[v] = ""
+        rows.append(r)
+    return replace(t, name=name, rows=rows, note=note)
+
+
+# --- N20 - N22 (PRD-09 S15): breakdowns and the same-result sensitivity check ------------------------
+
+def params_of(r: Row) -> str:
+    c = r.clean
+    if r.ptype == "ascon":
+        return r.variant or "not stated"
+    b, k = c.get("block_bits"), c.get("key_bits")
+    return f"{b or '?'}/{k or '?'}" if (b or k) else "not stated"
+
+
+def stage_of(r: Row) -> str:
+    return r.clean.get("result_stage") or "not stated"
+
+
+def mix_counts(rows: list[Row], keyf) -> dict:
+    """Over cells with at least 3 rows: how many hold more than one parameter set, or more than one
+    result stage (stated stages only; 'not stated' counts as its own stage)."""
+    cells: dict[tuple, list[Row]] = defaultdict(list)
+    for r in rows:
+        cells[keyf(r)].append(r)
+    big = [v for v in cells.values() if len(v) >= 3]
+    return {"cells": len(big), "mix_params": sum(1 for v in big if len({params_of(r) for r in v}) > 1),
+            "mix_stage": sum(1 for v in big if len({stage_of(r) for r in v}) > 1)}
+
+
+def same_result_key(r: Row):
+    if r.area is None:
+        return None
+    f = r.clean.get("fmax_mhz")
+    return (r.cipher, r.variant, r.platform, r.where, r.area_unit, num(r.area), num(float(f)) if f else "")
+
+
+def same_results(rows: list[Row]) -> tuple[list[list[Row]], list[Row]]:
+    """N22: value sets reported by rows from more than one paper, and the rows kept when each such set
+    keeps only its earliest row (year, then row id). No row leaves the dataset."""
+    by: dict[tuple, list[Row]] = defaultdict(list)
+    for r in rows:
+        k = same_result_key(r)
+        if k is not None:
+            by[k].append(r)
+    groups = [sorted(v, key=lambda r: (r.year or 0, r.row_id)) for v in by.values()
+              if len({r.paper_id for r in v}) > 1]
+    drop = {r.row_id for g in groups for r in g[1:]}
+    return groups, [r for r in rows if r.row_id not in drop]
+
+
+def breakdowns(data: Data, t: dict[str, Table]) -> dict[str, Table]:
+    s2 = lambda k: (BUCKET_ORDER.get(k[-1], 99),) + tuple(k[:-1])  # noqa: E731
+    asic = _sel(data, "asic", "block-cipher", False, secondary=False)
+    fpga = _sel(data, "fpga", "block-cipher", False, secondary=False)
+    kps = [("cipher", "Cipher", "l"), ("params", "Block/key", "l"), ("stage", "Stage", "l")]
+    out = {
+        "T2-ps": comparison("T2-ps", asic, lambda r: (r.cipher, params_of(r), stage_of(r), r.where),
+                            kps + [("node", "Node", "l")], s2, ARCH_STAT_TEX,
+                            "ASIC, block ciphers, no secondary rows: cells by block and key size and result stage (N20)."),
+        "T3-ps": comparison("T3-ps", fpga, lambda r: (r.cipher, params_of(r), stage_of(r), r.where, r.area_unit),
+                            kps + [("family", "Family", "l"), ("unit", "Unit", "l")],
+                            lambda k: (k[3], k[4]) + tuple(k[:3]), ARCH_STAT_TEX,
+                            "FPGA, block ciphers, no secondary rows: cells by block and key size and result stage (N20)."),
+    }
+    lib = [r for r in asic if r.clean.get("cell_library")]
+    out["T2-lib"] = comparison("T2-lib", lib, lambda r: (r.cipher, str(r.clean["cell_library"]), r.where),
+                               [("cipher", "Cipher", "l"), ("library", "Library", "l"), ("node", "Node", "l")], s2,
+                               ARCH_STAT_TEX, "ASIC, block ciphers, no secondary rows, rows that name a cell library (N21).")
+    out["T2-ps"].meta["mix"] = mix_counts(asic, lambda r: (r.cipher, r.where))
+    out["T3-ps"].meta["mix"] = mix_counts(fpga, lambda r: (r.cipher, r.where, r.area_unit))
+    out["T2-lib"].meta["rows"] = len(lib)
+    g2, k2 = same_results(asic)
+    g3, k3 = same_results(fpga)
+    kc2, kc3 = t["T2-nosec"], t["T3-nosec"]
+    d2 = comparison("T2-dedup", k2, lambda r: (r.cipher, r.where), kc2.cols[:2], lambda k: (BUCKET_ORDER.get(k[1], 99), k[0]),
+                    STAT_TEX, "As T2-main, each same result (N22) kept once.")
+    d3 = comparison("T3-dedup", k3, lambda r: (r.cipher, r.where, r.area_unit), kc3.cols[:3],
+                    lambda k: (k[1], k[2], k[0]), STAT_TEX, "As T3-main, each same result (N22) kept once.")
+    out["T2-main-dedup"] = main_cut(d2, "T2-main-dedup")
+    out["T3-main-dedup"] = main_cut(d3, "T3-main-dedup")
+    out["T2-main-dedup"].meta["same"] = {"groups": len(g2), "extra": sum(len(g) - 1 for g in g2)}
+    out["T3-main-dedup"].meta["same"] = {"groups": len(g3), "extra": sum(len(g) - 1 for g in g3)}
+    return out
+
+
+def t0(data: Data) -> dict[str, Table]:
+    """N24 (PRD-09 S18): the frozen search strings (protocol/queries.yaml) as two supplement tables:
+    the named term groups, and each query as an AND of OR-groups (title and abstract, the years)."""
+    import yaml  # noqa: PLC0415
+    doc = yaml.safe_load((data.base / "protocol" / "queries.yaml").read_text())
+    y0, y1 = doc["years"]
+    terms = [{"group": g, "terms": " OR ".join(ts)} for g, ts in doc["term_groups"].items()]
+    qs = [{"id": q["id"], "query": " AND ".join(f"[{g}]" if isinstance(g, str) else "(" + " OR ".join(g) + ")"
+                                                for g in q["groups"])} for q in doc["queries"]]
+    return {"T0-terms": Table("T0-terms", [("group", "Group", "l"), ("terms", "Terms (OR)", "l")], terms, ["group"],
+                              "Named term groups of the frozen search strings.", widths={"terms": "10.5cm"}),
+            "T0-queries": Table("T0-queries", [("id", "Query", "l"), ("query", f"Title and abstract, {y0}--{y1}", "l")],
+                                qs, ["id"], "Search strings: an AND of OR-groups; [name] is a term group.",
+                                widths={"query": "10cm"})}
 
 
 def build_all(data: Data) -> dict[str, Table]:
     t: dict[str, Table] = {"T1": t1(data)}
+    t.update(t0(data))
     t.update(t2_family(data))
     t.update(t3_family(data))
     t4t, t4m = t4(data)
@@ -667,6 +783,8 @@ def build_all(data: Data) -> dict[str, Table]:
     t["T2-sec-effect"] = rank_effect(t["T2"], t["T2-nosec"], "cipher", ["node"])
     t["T3-sec-effect"] = rank_effect(t["T3"], t["T3-nosec"], "cipher", ["family", "unit"])
     t["T7-sec-effect"] = rank_effect(t["T7"], t["T7-nosec"], "variant", ["platform", "where", "unit"])
+    # N19 (PRD-09 S15): the main-text cuts lead with the tables without secondary rows.
     for n in ("T2", "T3", "T7"):
-        t[f"{n}-main"] = main_cut(t[n], f"{n}-main")
+        t[f"{n}-main"] = main_cut(t[f"{n}-nosec"], f"{n}-main")
+    t.update(breakdowns(data, t))
     return dict(sorted(t.items()))

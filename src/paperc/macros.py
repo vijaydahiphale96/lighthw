@@ -98,6 +98,33 @@ def derived(data: Data, tables) -> dict[str, str]:
     d["papers.t4"] = t4["papers"]
     d["rows.t4"] = t4["rows"]
     d["papers.t4.not_assessable"] = t4["not_assessable"]
+    # N24 (PRD-09 S18): PRD-03's screening check (screen/agreement.json, written at C2)
+    import json  # noqa: PLC0415
+    ag = json.loads((data.base / "screen" / "agreement.json").read_text())
+    d["screen.excludes_sampled"] = ag["excludes_sampled"]
+    d["screen.excludes_flipped"] = ag["excludes_vijay_would_include"]
+    d["screen.miss_pct"] = f"{100 * ag['miss_estimate']:.1f}"
+    d["screen.miss_lo"] = f"{100 * ag['miss_estimate_95ci_wilson'][0]:.1f}"
+    d["screen.miss_hi"] = f"{100 * ag['miss_estimate_95ci_wilson'][1]:.1f}"
+    d["screen.ai_includes"] = ag["ai_includes"]
+    d["screen.ai_includes_excluded"] = ag["ai_includes_vijay_excluded"]
+    d["screen.maybes_include"] = ag["maybes_resolved_include"]
+    d["screen.maybes_exclude"] = ag["maybes_resolved_exclude"]
+    d["screen.maybes"] = ag["maybes_resolved_include"] + ag["maybes_resolved_exclude"]
+    d["queries"] = len(tables["T0-queries"].rows)
+    # N20 - N22 (PRD-09 S15)
+    for t, m in (("T2", tables["T2-ps"].meta["mix"]), ("T3", tables["T3-ps"].meta["mix"])):
+        d[f"{t}.main.cells"] = m["cells"]
+        d[f"{t}.main.mix_params"] = m["mix_params"]
+        d[f"{t}.main.mix_stage"] = m["mix_stage"]
+    d["rows.asic.with_library"] = tables["T2-lib"].meta["rows"]
+    for t in ("T2", "T3"):
+        sm = tables[f"{t}-main-dedup"].meta["same"]
+        d[f"{t}.same_result.groups"] = sm["groups"]
+        d[f"{t}.same_result.extra_rows"] = sm["extra"]
+        d[f"{t}.main_dedup.cells"] = len(tables[f"{t}-main-dedup"].rows)
+    d["T2.main.cells_n"] = len(tables["T2-main"].rows)
+    d["T3.main.cells_n"] = len(tables["T3-main"].rows)
     g = tables["T5-rank"].meta["groups"]
     d["rq4.groups"] = len(g)
     d["rq4.area_ratios"] = len(tables["T5"].rows)
