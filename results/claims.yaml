@@ -78,7 +78,7 @@
   rq: RQ4
   kind: finding
   headline: true
-  rendered: Re-synthesizing 34 open designs in one open flow, we find the published Nangate45 areas of the cores that have them (all from one paper) at 0.87 to 1.05 times our re-synthesized areas.
+  rendered: We re-synthesize 34 open designs in one pinned open flow; the published Nangate45 areas of the cores that have them, all from one paper that used an older version of the same open tools, lie at 0.87 to 1.05 times ours, a check of stability across open-tool versions rather than of vendor tools.
   values:
     num.rq4.designs.passing:
       value: '34'
@@ -98,16 +98,19 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: ab469aae4b02baa3f8c3d2e7e62a8b7ca53bc0e159a49180c24205418f17bdd6
+  spec_sha256: 6f7f15c36d51e77701428a7d03bd7972e58f9adddd2e943c377bd939bdd501bc
 - id: C-ABS-05
   rq: validity
   kind: finding
   headline: true
-  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample confirmed 84.1% of the extracted values.
+  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample confirmed 84.1% of the extracted values; we expect 19.6% of the unchecked values used in comparisons to be wrong, and the dataset marks which values were checked.
   values:
     T6-summary.random-all.pct:
       value: '84.1'
       source: tables/T6-summary.csv
+    num.t6.expected_wrong_pct:
+      value: '19.6'
+      source: derived (paperc.macros.derived)
   holds: n/a
   test: null
   audit:
@@ -117,7 +120,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 90a69cb50ae70f904f0618696d07cb27141d0dc6c8a8b08d3bb4a144992e2b38
+  spec_sha256: a8b016848a5cbee7900b8907954cfba17eca2a4cae80bab9749b07e8616b26b8
 - id: C-ABS-06
   rq: contribution
   kind: contribution
@@ -414,7 +417,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: A language model (Claude Sonnet 5.5, through the author's own key) read each paper's text and wrote one row per implementation, with a verbatim quote and page for every value; a script then checked that each quote appears on its page.
+  rendered: A language model (Claude Sonnet 5.5, through our own API key) read each paper's text and wrote one row per implementation, with a verbatim quote and page for every value; a script then checked that each quote appears on its page.
   values: {}
   holds: n/a
   test: null
@@ -423,7 +426,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: ae2d5b7ed495bf48d2a57d64ff8fb2880b107a4813581914ba3667f3a3767969
+  spec_sha256: 409627abd79d4dc9d0c88f48618e6453759c4626199e7690a77594fae07523fe
 - id: C-MET-06
   rq: design
   kind: descriptive
@@ -519,7 +522,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: 'A value whose quote check failed, or that is out of range, is used in a comparison only if the human check confirmed it: 27 and 44 values are left out on these rules.'
+  rendered: A value whose quote check failed, or that is out of range, is used in a comparison only if the human check confirmed it; on these rules we leave out 27 values with a failed quote check and 44 out-of-range values.
   values:
     num.values.unusable.quote-fail:
       value: '27'
@@ -534,7 +537,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 7e2efdff6b54df595bf1fd9e55cbfe7897831272ca0f1f528da2ad0044bb318e
+  spec_sha256: d823ed19bf2d75d058839f4bca8ca82a3bdff3c69301617cddeaab3ef48e6c71
 - id: C-MET-12
   rq: design
   kind: descriptive
@@ -595,7 +598,7 @@
   rq: RQ1
   kind: finding
   headline: false
-  rendered: 'The dataset holds 1343 usable rows: 625 ASIC and 717 FPGA results.'
+  rendered: 'The dataset holds 1343 usable rows: 625 ASIC results, 717 FPGA results and 1 row whose paper names no platform.'
   values:
     T1.Total.total:
       value: '1343'
@@ -606,6 +609,9 @@
     T1.Total.fpga:
       value: '717'
       source: tables/T1.csv
+    num.rows.no_platform:
+      value: '1'
+      source: derived (paperc.macros.derived)
   holds: true
   test: null
   audit: []
@@ -613,7 +619,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: d39e9cdd040334b5b39bd6ab763ae0cd79fd02fd6cae303e9c06e47c9a23e153
+  spec_sha256: b0d93998e74ce1a11701d1626462c49b490395c41a0177e78d4086db6a32fbd6
 - id: C-RQ1-02
   rq: RQ1
   kind: finding
@@ -806,7 +812,7 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: Leaving out the secondary rows changes the order of the cells in 2 of the 15 FPGA groups that can be compared both ways.
+  rendered: Leaving out the secondary rows changes the order of a group's cells (sorted by the median of the leading metric) in 2 of the 15 FPGA groups that can be compared both ways.
   values:
     num.T3.sec.changed:
       value: '2'
@@ -821,7 +827,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 57667c6e6576dc44953790eed89a0172a4bff2b689e502d151f4bef2eb247aaa
+  spec_sha256: 0f08dd59ba401508d34d14bc8736656a717b0a0770bf6fa1e77f4ae9623d344c
 - id: C-RQ3-01
   rq: RQ3
   kind: finding
@@ -905,19 +911,31 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: Reporting of the tool and its version stays at 36.0% of papers from 2012–2016 and 38.7% from 2022–2026, and reporting of test vectors goes from 4.0% to 16.0%; Figure \ref{fig:F3} shows every item over time.
+  rendered: 'The periods hold few papers, so the trend is uncertain: the tool and its version are named by 9 of 25 papers from 2012–2016 and 29 of 75 from 2022–2026, and test vectors by 1 of 25 and 12 of 75; Figure \ref{fig:F3} shows every item over time.'
   values:
-    T4.5.p1_pct:
-      value: '36.0'
+    T4.5.p1_k:
+      value: '9'
       source: tables/T4.csv
-    T4.5.p3_pct:
-      value: '38.7'
+    T4.5.p1_n:
+      value: '25'
       source: tables/T4.csv
-    T4.12a.p1_pct:
-      value: '4.0'
+    T4.5.p3_k:
+      value: '29'
       source: tables/T4.csv
-    T4.12a.p3_pct:
-      value: '16.0'
+    T4.5.p3_n:
+      value: '75'
+      source: tables/T4.csv
+    T4.12a.p1_k:
+      value: '1'
+      source: tables/T4.csv
+    T4.12a.p1_n:
+      value: '25'
+      source: tables/T4.csv
+    T4.12a.p3_k:
+      value: '12'
+      source: tables/T4.csv
+    T4.12a.p3_n:
+      value: '75'
       source: tables/T4.csv
   holds: n/a
   test: null
@@ -928,7 +946,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: f877ca689264cf198ea360248354175e14a663b875cb6674c7f7f6875919d384
+  spec_sha256: 6b96f0644d6ab936abfffd743b67f0a3a909fe5d57b0bfb64c65a91c6c14a489
 - id: C-RQ3-05
   rq: RQ3
   kind: finding
@@ -1065,6 +1083,37 @@
   reason: null
   pilot: false
   spec_sha256: 2a5de9d3cc909f3f2a315b7a2b9a8e065fc67803ff0e052e9e70b2dfa4d7e188
+- id: C-RQ2-07
+  rq: RQ2
+  kind: finding
+  headline: true
+  rendered: 'Comparison tables in later papers often repeat a result inexactly: where we read both the original and a later paper''s copy of the same value, the two are equal in 79 of 137 cases (57.7%, 95% CI 49.3–65.6%).'
+  values:
+    T6-summary.secondary-values.k:
+      value: '79'
+      source: tables/T6-summary.csv
+    T6-summary.secondary-values.n:
+      value: '137'
+      source: tables/T6-summary.csv
+    T6-summary.secondary-values.pct:
+      value: '57.7'
+      source: tables/T6-summary.csv
+    T6-summary.secondary-values.lo:
+      value: '49.3'
+      source: tables/T6-summary.csv
+    T6-summary.secondary-values.hi:
+      value: '65.6'
+      source: tables/T6-summary.csv
+  holds: n/a
+  test: null
+  audit:
+  - table: T6-summary
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 63d00600ba2e02b56f0396bbb7c1cd69598e003631286b84d035e8fef1de72bf
 - id: C-ASC-01
   rq: RQ2
   kind: finding
@@ -1262,10 +1311,13 @@
   rq: validity
   kind: limitation
   headline: false
-  rendered: The weakest fields were the architecture (51.4% exact match) and the datapath width (54.3%), which is one more reason the main tables do not split cells by architecture.
+  rendered: The weakest fields were the architecture (51.4% exact match, Cohen's kappa 0.38) and the datapath width (54.3%), which is one more reason the main tables do not split cells by architecture; the supplement gives every field's agreement and kappa.
   values:
     T6.architecture.pct:
       value: '51.4'
+      source: tables/T6.csv
+    T6.architecture.kappa:
+      value: '0.38'
       source: tables/T6.csv
     T6.datapath_bits.pct:
       value: '54.3'
@@ -1279,7 +1331,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: a00ff79e028486a8b7dbdb8a4ad9bb5f69c6a84a09d7b3dd92e975ff7abc4004
+  spec_sha256: 8101ae3f2c611d356bb1581e073f096d5b52c8e817411f586afe0169ffc3f19c
 - id: C-DIS-06
   rq: validity
   kind: limitation
@@ -1298,7 +1350,7 @@
   rq: validity
   kind: limitation
   headline: false
-  rendered: 'Re-synthesis uses one open flow: GE on Nangate45 is not the GE of a commercial library, ECP5 fmax is out of context, the Xilinx LUT counts come from open-source synthesis with no timing, and iCE40 was left out.'
+  rendered: 'Re-synthesis uses one open flow: GE on Nangate45 is not the GE of a commercial library, ECP5 fmax is out of context, the Xilinx LUT counts come from open-source synthesis with no timing, and iCE40 was left out; vendor tools and commercial libraries are out of scope.'
   values: {}
   holds: n/a
   test: null
@@ -1307,7 +1359,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 0e133862147b5287cc6b713efd1640172fb2eefdc86759254dc62ad6cc886b65
+  spec_sha256: 005c772020612da7543f1882633a7a899cd687248793d6d7ae0d0209b80dd51d
 - id: C-DIS-08
   rq: validity
   kind: limitation
@@ -1342,11 +1394,53 @@
   reason: null
   pilot: false
   spec_sha256: 5069d792ef1024320a05126d8d0129eba0e6e6287bd20b1a672082ee0ef36718
+- id: C-DIS-10
+  rq: validity
+  kind: limitation
+  headline: false
+  rendered: The audit counts what the extracted rows hold, so it inherits extraction errors, and an item counts as reported only if one row fills every field it needs; item 2 needs the architecture, datapath width and rounds per cycle together, which the rows of 1 of 153 papers give.
+  values:
+    T4.2.papers_k:
+      value: '1'
+      source: tables/T4.csv
+    T4.2.papers_n:
+      value: '153'
+      source: tables/T4.csv
+  holds: n/a
+  test: null
+  audit:
+  - table: T4
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 274479f84d3f78e14eee19479a39073b016ac565138b4a167f8058d9bb97cfa5
+- id: C-DIS-11
+  rq: validity
+  kind: limitation
+  headline: false
+  rendered: Papers known only through an abstract or another paper's table (334 and 45) were included on their title and abstract and never screened at full text, and free full texts may favour open-access venues.
+  values:
+    num.papers.access.abstract-only:
+      value: '334'
+      source: derived (paperc.macros.derived)
+    num.papers.access.secondary-only:
+      value: '45'
+      source: derived (paperc.macros.derived)
+  holds: n/a
+  test: null
+  audit: []
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 6eaa04b7a99dd05930fec34abd4a062a9c5c66edd3634ac09d33b7f99a2804c7
 - id: C-RW-01
   rq: design
   kind: descriptive
   headline: false
-  rendered: 'Paper C differs from all of these in what it releases: a normalized dataset of published results with per-value provenance, a tool that writes comparison tables from it, a reproducibility audit and a re-synthesis check.'
+  rendered: 'This SoK differs from all of these in what it releases: a normalized dataset of published results with per-value provenance, a tool that writes comparison tables from it, a reproducibility audit and a re-synthesis check.'
   values: {}
   holds: n/a
   test: null
@@ -1355,7 +1449,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: cdb05843cc1ea6c3a4156d560667b55c4a977e7a231bb55b2cd19281547af1d7
+  spec_sha256: 4ee0b133435c3955980f68ffd5d0f0f809f92e265d7c3998c9278b97bd71a3b7
 - id: C-CON-01
   rq: contribution
   kind: descriptive
