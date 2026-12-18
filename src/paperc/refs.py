@@ -13,8 +13,15 @@ Everything runs with --root <paper repo> (default: cwd). Identifiers accepted by
   10.xxxx/...   DOI (Crossref, else DataCite)          2604.27001   arXiv
   W123...       OpenAlex work (its DOI if it has one)  2024/1049    IACR ePrint
   dblp:<key>    DBLP record                           gh:owner/repo GitHub repository (@misc)
-  pin:<source>  a harness oracles/pins.yaml source     url:<url>     a web page or PDF (@misc)
+  pin:<source>  a pinned harness source (designs/<id>/design.yaml, or docker/pins.env; PRD-08 edit B3)
+  url:<url>     a web page or PDF (@misc)
 No bibliographic field is ever typed: every one comes from the stored response in refs/meta/<key>.json.
+
+Paper C changes (PRD-08, Dec 17): HTTP goes through httpx with paperc.net's OpenAlex key handling
+(edit B3; the image has no `requests`); the reviewed-manuscripts check is gone (decision D1, edit B2);
+`pin:` reads Paper C's pins (edit B3); and the fetched publisher text (each record's abstract and raw API
+responses) is kept out of the tracked refs/meta/<key>.json in the git-ignored refs/abstracts/<key>.json,
+merged back when it is there (edit B9, AGENTS section 4).
 """
 
 from __future__ import annotations
@@ -40,7 +47,6 @@ import yaml
 
 UA = "paperc-refs/1.0 (research tooling)"
 DUP_TITLE = 0.95       # edit E9
-REVIEWED_TITLE = 0.85
 QUOTE_MIN = 0.90       # FR-9
 USE_ORDER = ["absence", "differentiation", "comparison", "method-source", "background"]
 USES = set(USE_ORDER)
@@ -149,36 +155,54 @@ class Offline(Exception):
 HTTP_TRIES = 6
 
 
+class _Resp:
+    """The parts of a response the callers use (PRD-08 edit B3: httpx, OpenAlex key scrubbed)."""
+
+    def __init__(self, r):
+        from paperc import net
+        self.status_code, self.headers, self.content = r.status_code, r.headers, r.content
+        self.url = net.redact(str(r.url))
+        self.text = net.redact(r.text) if not r.content[:5] == b"%PDF-" else ""
+
+    def json(self):
+        return json.loads(self.text)
+
+
 def http(url: str, *, params=None, headers=None, accept_404=False, raw=False, tries=None):
-    import requests
+    import httpx
+    from paperc import net
     tries = tries or HTTP_TRIES
     h = {"User-Agent": UA}
     h.update(headers or {})
+    params = net.with_key(url, params)
     delay = 2.0
-    for attempt in range(tries):
-        try:
-            r = requests.get(url, params=params, headers=h, timeout=60, allow_redirects=True)
-        except requests.exceptions.ConnectionError as e:
-            if attempt == tries - 1:
-                raise Offline(str(e)) from e
-            time.sleep(delay)
-            delay *= 2
-            continue
-        except requests.exceptions.Timeout:
-            if attempt == tries - 1:
-                raise
-            time.sleep(delay)
-            continue
-        if r.status_code in (202, 429, 500, 502, 503, 504):   # dblp answers 202 + HTML when throttling
-            wait = float(r.headers.get("Retry-After") or delay)
-            time.sleep(min(wait, 60))
-            delay *= 2
-            continue
-        if r.status_code == 404 and accept_404:
-            return None
-        r.raise_for_status()
-        return r if raw else (r.json() if "json" in r.headers.get("Content-Type", "") else r.text)
-    raise RuntimeError(f"giving up on {url} after {tries} tries")
+    with httpx.Client(timeout=60, follow_redirects=True) as c:
+        for attempt in range(tries):
+            try:
+                r = c.get(url, params=params, headers=h)
+            except (httpx.ConnectError, httpx.ConnectTimeout) as e:
+                if attempt == tries - 1:
+                    raise Offline(net.redact(str(e))) from None
+                time.sleep(delay)
+                delay *= 2
+                continue
+            except (httpx.ReadTimeout, httpx.RemoteProtocolError, httpx.ReadError) as e:
+                if attempt == tries - 1:
+                    raise RuntimeError(net.redact(f"{type(e).__name__}: {e}")) from None
+                time.sleep(delay)
+                continue
+            if r.status_code in (202, 429, 500, 502, 503, 504):   # dblp answers 202 + HTML when throttling
+                wait = float(r.headers.get("Retry-After") or delay)
+                time.sleep(min(wait, 60))
+                delay *= 2
+                continue
+            if r.status_code == 404 and accept_404:
+                return None
+            if r.status_code >= 400:
+                raise RuntimeError(net.redact(f"HTTP {r.status_code} for {url}: {r.text[:300]}"))
+            rr = _Resp(r)
+            return rr if raw else (rr.json() if "json" in r.headers.get("Content-Type", "") else rr.text)
+    raise RuntimeError(net.redact(f"giving up on {url} after {tries} tries"))
 
 
 # ----------------------------------------------------------------------------- repo layout
@@ -188,6 +212,7 @@ class Repo:
         self.root = root
         self.refs = root / "refs"
         self.meta = self.refs / "meta"
+        self.abstracts = self.refs / "abstracts"   # edit B9: git-ignored publisher text
         self.sources = self.refs / "sources"
         self.library = self.refs / "library.bib"
         self.bib = self.refs / "refs.bib"
@@ -200,11 +225,34 @@ class Repo:
         self.ledger_csv = root / "review" / "refs-ledger.csv"
         self.ledger_md = root / "review" / "refs-ledger.md"
 
+    def load_meta(self, key: str) -> dict:
+        """refs/meta/<key>.json with its git-ignored abstract and raw responses merged back (edit B9)."""
+        m = json.loads((self.meta / f"{key}.json").read_text())
+        a = self.abstracts / f"{key}.json"
+        if a.is_file():
+            pub = json.loads(a.read_text())
+            m["raw"] = pub.get("raw", {})
+            m.setdefault("fields", {})["abstract"] = pub.get("abstract", "")
+        return m
+
+    def save_meta(self, m: dict):
+        """Writes the tracked metadata without publisher text; the abstract and raw responses go to
+        refs/abstracts/<key>.json (git-ignored), with their SHA-256 kept in the metadata (edit B9)."""
+        m = json.loads(json.dumps(m))
+        pub = {"abstract": m.get("fields", {}).pop("abstract", "") or "", "raw": m.pop("raw", {}) or {}}
+        if pub["abstract"] or pub["raw"]:
+            self.abstracts.mkdir(parents=True, exist_ok=True)
+            txt = json.dumps(pub, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
+            (self.abstracts / f"{m['key']}.json").write_text(txt)
+            m["publisher_text_sha256"] = hashlib.sha256(txt.encode()).hexdigest()
+        self.meta.mkdir(parents=True, exist_ok=True)
+        (self.meta / f"{m['key']}.json").write_text(json.dumps(m, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+
     def metas(self) -> dict[str, dict]:
         out = {}
         if self.meta.is_dir():
             for p in sorted(self.meta.glob("*.json")):
-                out[p.stem] = json.loads(p.read_text())
+                out[p.stem] = self.load_meta(p.stem)
         return out
 
     def load_evidence(self) -> list[dict]:
@@ -213,7 +261,8 @@ class Repo:
         return yaml.safe_load(self.evidence.read_text()) or []
 
     def tex_sources(self) -> list[Path]:
-        return [self.root / "main.tex"] + sorted((self.root / "sections").glob("*.tex"))
+        # Paper C (PRD-08 FR-1): main-tches.tex and main-cic.tex (Paper A: main.tex)
+        return sorted(self.root.glob("main*.tex")) + sorted((self.root / "sections").glob("*.tex"))
 
 
 # ----------------------------------------------------------------------------- record building
@@ -410,6 +459,29 @@ def from_listing(page: str, page_url: str, target: str) -> dict:
     raise SystemExit(f"{target} is not linked from a <li> on {page_url}")
 
 
+# PRD-08 edit B3: pinned sources outside designs/ (docker/pins.env name of the commit, GitHub repo)
+ENV_PINS = {"nangate45": ("The-OpenROAD-Project/OpenROAD-flow-scripts", "NANGATE_COMMIT"),
+            "ghdl-yosys-plugin": ("ghdl/ghdl-yosys-plugin", "GHDL_PLUGIN_COMMIT")}
+
+
+def harness_pin(harness: Path, ident: str) -> dict:
+    """{repo, commit, ref} for `pin:<id>`: a third-party design's design.yaml, or a docker/pins.env pin."""
+    d = harness / "designs" / ident / "design.yaml"
+    if d.is_file():
+        y = yaml.safe_load(d.read_text())
+        url = (y.get("repo") or {}).get("url", "")
+        m = re.match(r"https://github\.com/([^/]+/[^/#?]+)", url)
+        if not m or not y["repo"].get("commit"):
+            raise SystemExit(f"pin:{ident}: {d} has no GitHub repo url and commit")
+        return {"repo": m.group(1).removesuffix(".git"), "commit": y["repo"]["commit"], "ref": f"design {ident}"}
+    if ident in ENV_PINS:
+        repo, var = ENV_PINS[ident]
+        env = dict(l.split("=", 1) for l in (harness / "docker" / "pins.env").read_text().splitlines()
+                   if "=" in l and not l.startswith("#"))
+        return {"repo": repo, "commit": env[var].strip(), "ref": f"docker/pins.env {var}"}
+    raise SystemExit(f"pin:{ident}: no designs/{ident}/design.yaml and not one of {sorted(ENV_PINS)}")
+
+
 def fetch_record(kind: str, ident: str, *, harness: Path, preprint_ok=False, listed_on=None) -> tuple[dict, dict]:
     """Returns (fields, raw) where raw holds every response the fields were built from."""
     raw: dict = {}
@@ -499,8 +571,7 @@ def fetch_record(kind: str, ident: str, *, harness: Path, preprint_ok=False, lis
                 "authors": [], "keyname": g["owner"]["login"], "year": None, "url": g["html_url"],
                 "howpublished": "GitHub repository", "abstract": g.get("description") or ""}, raw
     if kind == "pin":
-        pins = yaml.safe_load((harness / "oracles" / "pins.yaml").read_text())
-        src = pins["sources"][ident]
+        src = harness_pin(harness, ident)
         g = http(f"https://api.github.com/repos/{src['repo']}", headers={"Accept": "application/vnd.github+json"})
         c = http(f"https://api.github.com/repos/{src['repo']}/commits/{src['commit']}",
                  headers={"Accept": "application/vnd.github+json"})
@@ -735,8 +806,7 @@ def cmd_add(repo: Repo, a) -> int:
         for part in a.version.strip("/").split("/"):
             node = node[part]
         m["version_note"] = f"version {node} ({a.version.split('/')[-1].split(':')[0]}, harness image)"
-    repo.meta.mkdir(parents=True, exist_ok=True)
-    (repo.meta / f"{key}.json").write_text(json.dumps(m, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    repo.save_meta(m)
     write_library(repo)
     au = f["authors"][0]["family"] if f.get("authors") else f.get("keyname", "")
     print(f"added {key}: {au} ({f.get('year')}) {f['title']!r}")
@@ -770,8 +840,7 @@ def oa_pdf_urls(m: dict) -> list[str]:
 
 
 def cmd_source(repo: Repo, a) -> int:
-    p = repo.meta / f"{a.key}.json"
-    m = json.loads(p.read_text())
+    m = repo.load_meta(a.key)
     urls = [a.url] if a.url else oa_pdf_urls(m)
     errors = []
     for u in urls:
@@ -791,7 +860,7 @@ def cmd_source(repo: Repo, a) -> int:
         out.write_bytes(r.content)
         m["source"] = {"path": str(out.relative_to(repo.root)), "url": u, "final_url": r.url,
                        "sha256": sha256_file(out), "bytes": len(r.content), "fetched": today()}
-        p.write_text(json.dumps(m, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+        repo.save_meta(m)
         print(f"{a.key}: {len(r.content)} bytes from {u}")
         return 0
     print(f"{a.key}: no open-access PDF ({'; '.join(errors) or 'no candidate URL'}); use access: abstract-only")
@@ -1269,20 +1338,7 @@ def cmd_check(repo: Repo, a) -> int:
     rep.add("ids-resolve", resolve)
     rep.add("retractions", retract)
 
-    # reviewed manuscripts
-    p = []
-    rt = Path(a.reviewed)
-    if not rt.is_file():
-        p.append((str(rt), "reviewed-titles file missing (git-ignored; FR-9, edit E9)"))
-    else:
-        titles = [l.strip() for l in rt.read_text().split("\n") if l.strip() and not l.startswith("#")]
-        for k, e in sorted(allent.items()):
-            t = bib_title_plain(e["fields"].get("title", ""))
-            for r in titles:
-                s = sim(t, r)
-                if s >= REVIEWED_TITLE:
-                    p.append((k, f"title matches a reviewed manuscript (similarity {s:.2f}); never cite it"))
-    rep.add("reviewed-manuscripts", p)
+    # reviewed manuscripts: removed (decision D1, Vijay, Dec 13; PRD-08 edit B2)
 
     # sentences and evidence
     sents, sp = sentences(repo)
@@ -1477,7 +1533,7 @@ def cmd_mustcite(repo: Repo, a) -> int:
         k = w.get("key")
         if k:
             m = metas.get(k)
-            ok = m and m.get("added_by") == "paperc.refs add" and m.get("raw")
+            ok = m and m.get("added_by") == "paperc.refs add" and (m.get("raw") or m.get("publisher_text_sha256"))
             print(f"{'OK  ' if ok else 'FAIL'} {w['work'][:60]:60s} -> {k}")
             probs += 0 if ok else 1
         else:
@@ -1514,7 +1570,6 @@ def main(argv=None) -> int:
     sub.add_parser("bib")
     s = sub.add_parser("check")
     s.add_argument("--offline", action="store_true")
-    s.add_argument("--reviewed", default="/reviewed-titles.txt")
     sub.add_parser("ledger")
     sub.add_parser("ledger-check")
     sub.add_parser("mustcite-check")

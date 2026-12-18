@@ -226,3 +226,39 @@ def test_ledger_check_fails_on_indistinguishable_entries(tmp_path):
     refs.cmd_ledger(repo, None)
     _confirm_all(repo)
     assert refs.cmd_ledger_check(repo, None) == 1
+
+
+# ---- PRD-08 (Dec 17): Paper C changes to the copied module
+
+def test_b9_publisher_text_kept_out_of_tracked_meta(tmp_path):
+    """Edit B9: the abstract and raw responses go to the git-ignored refs/abstracts/, merged back on load."""
+    repo = refs.Repo(tmp_path)
+    m = {"key": "doe2020x", "id": "doi:10.1/x", "fields": {"title": "X", "abstract": "Secret abstract text."},
+         "raw": {"crossref": {"message": {"abstract": "Secret abstract text."}}}}
+    repo.save_meta(m)
+    tracked = (tmp_path / "refs" / "meta" / "doe2020x.json").read_text()
+    assert "Secret abstract" not in tracked and "publisher_text_sha256" in tracked
+    back = repo.load_meta("doe2020x")
+    assert back["fields"]["abstract"] == "Secret abstract text." and back["raw"]["crossref"]
+    (tmp_path / "refs" / "abstracts" / "doe2020x.json").unlink()      # a fresh clone
+    assert "abstract" not in repo.load_meta("doe2020x")["fields"]
+
+
+def test_b3_pins_from_paper_c_harness(tmp_path):
+    """Edit B3: `pin:` reads designs/<id>/design.yaml or docker/pins.env, not Paper A's oracles/pins.yaml."""
+    (tmp_path / "designs" / "d1").mkdir(parents=True)
+    (tmp_path / "designs" / "d1" / "design.yaml").write_text(
+        "repo:\n  url: https://github.com/owner/name\n  commit: abc123\n")
+    (tmp_path / "docker").mkdir()
+    (tmp_path / "docker" / "pins.env").write_text("# c\nNANGATE_COMMIT=deadbeef\n")
+    assert refs.harness_pin(tmp_path, "d1") == {"repo": "owner/name", "commit": "abc123", "ref": "design d1"}
+    assert refs.harness_pin(tmp_path, "nangate45")["commit"] == "deadbeef"
+    with pytest.raises(SystemExit):
+        refs.harness_pin(tmp_path, "nope")
+
+
+def test_b2_no_reviewed_manuscripts_check():
+    """Edit B2 (decision D1): no reviewed-titles threshold or option is left."""
+    assert not hasattr(refs, "REVIEWED_TITLE")
+    with pytest.raises(SystemExit):
+        refs.main(["check", "--reviewed", "x"])
