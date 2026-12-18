@@ -1,0 +1,31 @@
+{
+ "cipher": "rectangle",
+ "variant": "rectangle-80",
+ "key_bits": 80,
+ "block_bits": 64,
+ "ref": "rectangle",
+ "sources": [
+  {
+   "what": "Appendix B, Table 10 'Test Vectors of RECTANGLE' (Zhang, Bao, Lin, Rijmen, Yang, Verbauwhede, ePrint 2014/084, latest version, PDF built 2016-01-04); states given as 4 rows of 16 bits, row 0 first, converted to hex as row3||row2||row1||row0 (section 2.1, Fig. 1)",
+   "url": "https://eprint.iacr.org/2014/084.pdf",
+   "fetched_by": "Vijay, in his browser (ePrint's Cloudflare check blocks automated fetches)",
+   "sha256": "4c68bf846131d9ebaf74adc17dca7c3f9717cb0243e3bc248ae5d104cf440803",
+   "page": 19,
+   "date": "2026-12-17"
+  }
+ ],
+ "vectors": [
+  {
+   "key": "00000000000000000000",
+   "plaintext": "0000000000000000",
+   "ciphertext": "0874e8b1e3542d96",
+   "source": 0
+  },
+  {
+   "key": "ffffffffffffffffffff",
+   "plaintext": "ffffffffffffffff",
+   "ciphertext": "0112ae3daa349945",
+   "source": 0
+  }
+ ]
+}

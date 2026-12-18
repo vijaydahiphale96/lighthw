@@ -1,0 +1,49 @@
+{
+ "cipher": "pride",
+ "variant": "pride",
+ "key_bits": 128,
+ "block_bits": 64,
+ "ref": "pride",
+ "sources": [
+  {
+   "what": "Appendix J 'Testvectors for PRIDE' (Albrecht, Driessen, Kavun, Leander, Paar, Yalcin, 'Block Ciphers - Focus On The Linear Layer (feat. PRIDE)', full version, ePrint 2014/453); key = k0 || k1",
+   "url": "https://eprint.iacr.org/2014/453.pdf",
+   "fetched_by": "Vijay, in his browser (ePrint's Cloudflare check blocks automated fetches)",
+   "sha256": "5eb6ce69c37859745167515135c6c45fcb632a6b621d632f1baa8006265f0587",
+   "page": 35,
+   "date": "2026-12-17"
+  }
+ ],
+ "vectors": [
+  {
+   "key": "00000000000000000000000000000000",
+   "plaintext": "0000000000000000",
+   "ciphertext": "82b4109fcc70bd1f",
+   "source": 0
+  },
+  {
+   "key": "00000000000000000000000000000000",
+   "plaintext": "ffffffffffffffff",
+   "ciphertext": "d70e60680a17b956",
+   "source": 0
+  },
+  {
+   "key": "ffffffffffffffff0000000000000000",
+   "plaintext": "0000000000000000",
+   "ciphertext": "28f19f97f5e846a9",
+   "source": 0
+  },
+  {
+   "key": "0000000000000000ffffffffffffffff",
+   "plaintext": "0000000000000000",
+   "ciphertext": "d123ebaf368fce62",
+   "source": 0
+  },
+  {
+   "key": "0000000000000000fedcba9876543210",
+   "plaintext": "0123456789abcdef",
+   "ciphertext": "d1372929712d336e",
+   "source": 0
+  }
+ ]
+}
