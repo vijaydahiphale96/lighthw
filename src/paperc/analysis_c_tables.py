@@ -105,7 +105,8 @@ STAT_TEX = ["n", "sec", "area_best", "area_med", "n_tpa", "tpa_med", "n_bpc", "b
 ARCH_STAT_TEX = ["n", "sec", "area_med", "n_tpa", "tpa_med", "flags"]
 PROT_STAT_TEX = ["n", "sec", "area_best", "area_med", "n_tpa", "tpa_med", "n_e_total", "e_total_med", "flags"]
 
-KEY_WIDTHS = {"cipher": "1.75cm", "variant": "1.9cm", "family": "1.75cm", "where": "1.7cm"}
+KEY_WIDTHS = {"cipher": "1.75cm", "variant": "1.9cm", "family": "1.75cm", "where": "1.7cm", "library": "3.2cm",
+              "stage": "2.2cm"}  # library, stage: N20, N21
 
 BUCKET_ORDER = {b: i for i, (b, _) in enumerate(metrics.NODE_BUCKETS)}
 
