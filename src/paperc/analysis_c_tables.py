@@ -679,7 +679,8 @@ def params_of(r: Row) -> str:
     if r.ptype == "ascon":
         return r.variant or "not stated"
     b, k = c.get("block_bits"), c.get("key_bits")
-    return f"{b or '?'}/{k or '?'}" if (b or k) else "not stated"
+    # "na" for an unstated size: a "?" would vanish from the macro key and merge two cells
+    return f"{b or 'na'}b/{k or 'na'}k" if (b or k) else "not stated"
 
 
 def stage_of(r: Row) -> str:

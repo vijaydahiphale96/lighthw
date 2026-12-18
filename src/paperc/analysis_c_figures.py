@@ -55,7 +55,7 @@ def f1(data: Data) -> dict[str, bytes]:
     stage added (edit N8)."""
     from paperc import prisma  # noqa: PLC0415
     plt = _plt()
-    fig = prisma.draw(data.prisma, full_text=True, print_width=W)
+    fig = prisma.draw_print(data.prisma, W)
     out = save(fig, "F1")
     plt.close(fig)
     p = data.prisma
@@ -149,15 +149,16 @@ def f3(data: Data, tables) -> dict[str, bytes]:
     idx = [i for i, (lab, _, _) in enumerate(PERIODS) if lab in TREND_PERIODS]
     ncol = 3
     nrow = (len(t4) + ncol - 1) // ncol
-    fig, axes = plt.subplots(nrow, ncol, figsize=(W, 1.5 * nrow + 0.3), sharex=True, sharey=True, squeeze=False)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(W, 1.6 * nrow + 0.3), sharex=True, sharey=True, squeeze=False)
     rows = []
     for ax, r in zip(axes.flat, t4):
         ys = [float(r[f"p{i}_pct"]) if r[f"p{i}_pct"] else float("nan") for i in idx]
         ax.plot(range(len(idx)), ys, marker="o", ms=3, lw=1, color="#1b6ca8")
         # N23: n per period in the title, so small denominators are visible
         ns = "/".join(str(r[f"p{i}_n"] or 0) for i in idx)
-        short = r["short"] if len(r["short"]) <= 26 else r["short"][:25] + "."
-        ax.set_title(f"{r['item']}. {short} (n {ns})", fontsize=7)
+        t = f"{r['item']}. {r['short']}"
+        t = t if len(t) <= 27 else t[:26].rstrip(" ,") + "."
+        ax.set_title(f"{t}\nn = {ns}", fontsize=7)
         ax.set_ylim(0, 100)
         ax.grid(True, lw=0.3, alpha=0.5)
         for i in idx:

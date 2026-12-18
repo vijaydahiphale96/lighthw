@@ -150,6 +150,57 @@ def draw(p: dict, full_text: bool = False, print_width: float | None = None):
     return fig
 
 
+def draw_print(p: dict, width: float):
+    """PRD-07 N23 (PRD-09 S16): the full-text flow (F1) laid out for print at `width` inches, so its text
+    prints at 7 pt: one item per line, boxes as tall as their text. PRD-03's `draw` is unchanged."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fs, line = 7.0, 7.0 * 1.35 / 72          # font size (pt) and line height (inches)
+    d, o, ft = p["databases"], p["other_methods"], p["full_text"]
+    kv = lambda m: [f"{k}: {v}" for k, v in m.items()]  # noqa: E731
+    rows = [
+        (["Records identified from databases"] + kv(d["identified"]) + [f"total: {d['identified_total']}"],
+         ["Records identified from other methods"] + kv(o["identified"]) + [f"total: {o['identified_total']}"]),
+        ([f"Duplicates removed: {d['duplicates_removed']}"],
+         [f"Duplicates removed: {o['duplicates_removed']}",
+          f"Excluded by automation tools: {sum(o['excluded_by_automation'].values())}"]
+         + kv(o["excluded_by_automation"])),
+        ([f"Records screened (title, abstract): {d['screened']}"], [f"Records screened (title, abstract): {o['screened']}"]),
+        ([f"Records excluded: {d['excluded_total']}"] + kv(d["excluded"]),
+         [f"Records excluded: {o['excluded_total']}"] + kv(o["excluded"])),
+        ([f"Included after title and abstract: {d['included']}"], [f"Included after title and abstract: {o['included']}"]),
+        ([f"Reports sought for retrieval: {ft['sought_for_retrieval']}"],
+         [f"Reports not retrieved: {sum(ft['not_retrieved_kept'].values())}", "(kept with abstract or secondary values)"]
+         + kv(ft["not_retrieved_kept"])),
+        ([f"Reports assessed for eligibility: {ft['assessed_for_eligibility']}"],
+         [f"Reports excluded: {ft['excluded_total']}"] + kv(ft["excluded"])),
+        ([f"Studies included in the review: {ft['included_final']}"]
+         + ([f"(added from secondary citations: {ft['added_secondary_citation']})"]
+            if ft.get("added_secondary_citation") else []), []),
+    ]
+    gap, pad = 0.12, 0.06
+    heights = [max(len(a), len(b)) * line + 2 * pad for a, b in rows]
+    total = sum(heights) + gap * (len(rows) - 1)
+    fig = plt.figure(figsize=(width, total))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_axis_off()
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, total)
+    w = width * 0.47
+    y = total
+    for (a, b), h in zip(rows, heights):
+        y -= h
+        for x, txt in ((0.0, a), (width - w, b)):
+            if txt:
+                ax.add_patch(plt.Rectangle((x + 0.01, y), w - 0.02, h, fill=False, lw=0.8))
+                ax.text(x + w / 2, y + h / 2, "\n".join(txt), ha="center", va="center", fontsize=fs,
+                        linespacing=1.2)
+        y -= gap
+    return fig
+
+
 def figure(p: dict, out: Path) -> None:
     import matplotlib.pyplot as plt
 
