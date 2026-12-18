@@ -1,0 +1,77 @@
+# PRD-07 FR-5: the reporting checklist, from protocol/checklist-draft.md (PRD-02 FR-12).
+# `draft` names the draft items each final item merges; its share in results/checklist.* is the
+# share of full-text papers that report every one of them (T4's rule, edit N5). Vijay picks the
+# name (edit N6); until then it is the placeholder below and AC-7 is pending.
+name: CHECKLIST-NAME
+name_chosen: false
+
+# T4's item-to-field map (edit N5). A row reports an item when every listed field is filled
+# (`any:` one of them is enough; booleans must be true). `asic`/`fpga` apply on that platform
+# only; `ascon_only` items count Ascon papers and rows only.
+draft_items:
+  "1":   {short: "Primitive and parameters", block-cipher: [cipher, block_bits, key_bits, function], ascon: [variant, key_bits, function]}
+  "2":   {short: "Architecture, datapath, rounds per cycle", all: [architecture, datapath_bits, rounds_per_cycle]}
+  "3":   {short: "Key schedule", all: [key_schedule]}
+  "4":   {short: "Device and speed grade, or node and library", fpga: [device_or_node, speed_grade_reported], asic: [node_nm, cell_library]}
+  "5":   {short: "Tool and version", all: [tool, tool_version]}
+  "6":   {short: "Result stage", all: [result_stage]}
+  "7":   {short: "Timing constraints", all: [constraints_reported]}
+  "8":   {short: "Area in native units", fpga: [{any: [luts, slices, les, alms]}], asic: [area_ge]}
+  "9":   {short: "Fmax and the clock of each value", all: [fmax_mhz, {if: throughput_mbps, then: throughput_freq_mhz}, {if: power_uw, then: power_freq_mhz}]}
+  "10":  {short: "Latency and its basis", all: [latency_cycles, latency_basis]}
+  "11":  {short: "Power: value, type and clock", all: [power_uw, power_type, power_freq_mhz]}
+  "12a": {short: "Test vectors", all: [test_vectors_reported]}
+  "12b": {short: "Code link", all: [code_url]}
+  "13":  {short: "Ascon: message length", ascon_only: true, all: [message_bytes]}
+  "14":  {short: "Ascon: NIST LWC hardware API", ascon_only: true, all: [lwc_api_compliant]}
+  "15":  {short: "Protection", all: [protection]}
+
+# The final items (about 10, FR-5). `uses` says which analysis needed the item.
+items:
+  - {id: 1, title: "Primitive, parameters and architecture", draft: ["1", "2"],
+     text: "Name the primitive and its parameters (block and key size, or the Ascon variant) and the function, and give the architecture, datapath width and rounds per cycle.",
+     reason: "Rows are comparable only for the same primitive, parameters and function; the architecture explains the area-latency trade-off.",
+     uses: "T1, T2a/T3a/T7a, F2"}
+  - {id: 2, title: "Platform: device and speed grade, or node and cell library", draft: ["4"],
+     text: "FPGA: the full part number with speed grade. ASIC: the process node and the cell library.",
+     reason: "Results are compared only within a device family or node bucket.",
+     uses: "T2, T3, T7 groups"}
+  - {id: 3, title: "Tool and version", draft: ["5"],
+     text: "The synthesis and implementation tools with their versions and any options that change results.",
+     reason: "Tool versions shift area and fmax; RQ3 measures it.",
+     uses: "T4, RQ3"}
+  - {id: 4, title: "Result stage", draft: ["6"],
+     text: "Whether each number is post-synthesis, post-place-and-route, or from silicon.",
+     reason: "Post-synthesis numbers are optimistic; RQ3 measures it.",
+     uses: "T4, RQ3"}
+  - {id: 5, title: "Timing constraints", draft: ["7"],
+     text: "The timing constraint (target clock) and whether it was met.",
+     reason: "Fmax depends on the constraint; RQ3 measures it.",
+     uses: "T4, RQ3"}
+  - {id: 6, title: "Area in native units", draft: ["8"],
+     text: "LUTs, FFs, slices and BRAMs on FPGA, or GE with the NAND2 reference on ASIC; say whether I/O and key storage are included.",
+     reason: "Every comparison starts from area (edit N2).",
+     uses: "T2, T3, T7, F2"}
+  - {id: 7, title: "Clock, latency and throughput formula", draft: ["9", "10"],
+     text: "The maximum frequency and the clock each throughput and power value is reported at; latency in cycles per block and the throughput formula.",
+     reason: "Throughput at 100 kHz and at fmax differ by orders of magnitude; latency lets readers recompute throughput.",
+     uses: "T2, T3, T7 (throughput per area, bits per cycle per area)"}
+  - {id: 8, title: "Power and energy", draft: ["11"],
+     text: "Power, total or dynamic, with the clock and the conditions, and energy per bit.",
+     reason: "Energy is comparable only for the same power type and clock.",
+     uses: "T2, T3, T7 (energy per bit)"}
+  - {id: 9, title: "Test vectors and code", draft: ["12a", "12b"],
+     text: "Verification against official test vectors (name the source) and a link to the code.",
+     reason: "Makes the result checkable and reusable; RQ3 and RQ4 depend on it.",
+     uses: "T4, T5 (RQ4)"}
+  - {id: 10, title: "Ascon: message length and interface", draft: ["13", "14"], ascon_only: true,
+     text: "The message and associated-data length each throughput is reported for (or long-message throughput), and whether the NIST LWC hardware API is used.",
+     reason: "Ascon throughput depends on message length; the API adds interface area.",
+     uses: "T7"}
+  - {id: 11, title: "Side-channel protection", draft: ["15"],
+     text: "The protection scheme and its order, or that there is none.",
+     reason: "Protected and unprotected designs are never compared (FR-4).",
+     uses: "T2, T3, T7 (protected tables)"}
+
+dropped:
+  - {draft: "3", reason: "No analysis needed the key schedule: no table or figure groups or filters by it."}
