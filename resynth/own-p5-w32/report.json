@@ -35,13 +35,78 @@
   "vectors": "anu-128"
  },
  "id": "own-p5-w32",
+ "regwrap_note": "",
  "sim": {
-  "pass": false,
-  "reason": "no official vectors for anu-128 (FR-4, edit R5)"
+  "fails": [],
+  "latency_cycles": 25,
+  "latency_rule": "stable-8",
+  "note": "",
+  "official": 2,
+  "pass": true,
+  "passed": 102,
+  "vectors": 102
  },
  "sources_sha256": {
   "src/anu_w32.v": "dc9509aaa02972b1f87b4528b25eb9c260b61155107f48009550fe2742393bb0"
  },
- "status": "left-out",
- "targets": {}
+ "status": "ok",
+ "synth_top": "ANU_V3_TOP",
+ "targets": {
+  "asic-nangate45": {
+   "abc_delay_ps": 1855.4,
+   "area_um2": 2773.316,
+   "area_unit": "kGE",
+   "cells": {
+    "AND2_X1": 3,
+    "AND3_X1": 6,
+    "AOI21_X1": 190,
+    "AOI22_X1": 71,
+    "DFF_X1": 271,
+    "INV_X1": 296,
+    "NAND2_X1": 645,
+    "NAND3_X1": 99,
+    "NOR2_X1": 126,
+    "NOR3_X1": 3,
+    "OAI211_X1": 24,
+    "OAI21_X1": 92,
+    "OAI22_X1": 47,
+    "OR2_X1": 11,
+    "XNOR2_X1": 97
+   },
+   "ffs": 271,
+   "fmax_mhz": 538.967,
+   "fmax_source": "abc-estimate",
+   "ge": 3475.33,
+   "latency_cycles": 25,
+   "logic_depth": 10,
+   "note": "fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)",
+   "status": "ok",
+   "throughput_mbps": 1379.756,
+   "tput_per_area": 397.0144
+  },
+  "ecp5-25f-ooc": {
+   "area_unit": "LUT",
+   "latency_cycles": 25,
+   "note": "",
+   "status": "tool-error",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc6s-synth": {
+   "area_unit": "LUT",
+   "latency_cycles": 25,
+   "note": "",
+   "status": "tool-error",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  },
+  "xc7-synth": {
+   "area_unit": "LUT",
+   "latency_cycles": 25,
+   "note": "",
+   "status": "tool-error",
+   "throughput_mbps": null,
+   "tput_per_area": null
+  }
+ }
 }

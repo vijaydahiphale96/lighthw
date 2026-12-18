@@ -47,6 +47,22 @@ own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,asic-nangate45,True,ok
 own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,ecp5-25f-ooc,True,ok,,485,234,198.57,nextpnr-median-5-seeds,250,50.834,0.10481,LUT,,,,,
 own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,xc7-synth,True,ok,,401,242,,,250,,,LUT,,,,,
 own-p3-w8,block-cipher,rectangle,RECTANGLE-128,serialized,xc6s-synth,True,tool-error,,,,,,250,,,LUT,,,,,
+own-p5-w16,block-cipher,anu,ANU-128,serialized,asic-nangate45,True,ok,3140.67,,228,257.839,abc-estimate,75,220.023,70.0561,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+own-p5-w16,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,712,228,186.116,nextpnr-median-5-seeds,75,158.819,0.22306,LUT,,,,,
+own-p5-w16,block-cipher,anu,ANU-128,serialized,xc7-synth,True,ok,,310,244,,,75,,,LUT,,,,,
+own-p5-w16,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,tool-error,,,,,,75,,,LUT,,,,,
+own-p5-w32,block-cipher,anu,ANU-128,round-based,asic-nangate45,True,ok,3475.33,,271,538.967,abc-estimate,25,1379.76,397.014,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+own-p5-w32,block-cipher,anu,ANU-128,round-based,ecp5-25f-ooc,True,tool-error,,,,,,25,,,LUT,,,,,
+own-p5-w32,block-cipher,anu,ANU-128,round-based,xc7-synth,True,tool-error,,,,,,25,,,LUT,,,,,
+own-p5-w32,block-cipher,anu,ANU-128,round-based,xc6s-synth,True,tool-error,,,,,,25,,,LUT,,,,,
+own-p5-w4,block-cipher,anu,ANU-128,serialized,asic-nangate45,True,ok,2663,,203,447.63,abc-estimate,225,127.326,47.813,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+own-p5-w4,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,452,203,188.857,nextpnr-median-5-seeds,225,53.719,0.11885,LUT,,,,,
+own-p5-w4,block-cipher,anu,ANU-128,serialized,xc7-synth,True,ok,,264,219,,,225,,,LUT,,,,,
+own-p5-w4,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,ok,,264,219,,,225,,,LUT,,,,,
+own-p5-w8,block-cipher,anu,ANU-128,serialized,asic-nangate45,True,ok,2820.33,,212,760.462,abc-estimate,125,389.357,138.054,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+own-p5-w8,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,465,212,172.503,nextpnr-median-5-seeds,125,88.322,0.18994,LUT,,,,,
+own-p5-w8,block-cipher,anu,ANU-128,serialized,xc7-synth,True,ok,,279,228,,,125,,,LUT,,,,,
+own-p5-w8,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,ok,,279,228,,,125,,,LUT,,,,,
 own-p6-pride,block-cipher,pride,PRIDE,round-based,asic-nangate45,False,sim-fail,,,,,,,,,kGE,,,,,100 of 105 vectors fail
 own-p6-pride,block-cipher,pride,PRIDE,round-based,ecp5-25f-ooc,False,sim-fail,,,,,,,,,LUT,,,,,100 of 105 vectors fail
 own-p6-pride,block-cipher,pride,PRIDE,round-based,xc7-synth,False,sim-fail,,,,,,,,,LUT,,,,,100 of 105 vectors fail
