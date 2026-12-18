@@ -1,0 +1,12 @@
+row_id,paper_id,lwc_api_compliant,page,quote,confirm
+c060f6d19-r01,c060f6d19,False,14,"External interface of the authenticated cipher module (AEAD), compliant with the CAESAR Hardware API [9,10], and the internal top-level block diagram of AEAD supported by the Development Package [11].",
+c060f6d19-r02,c060f6d19,False,14,"External interface of the authenticated cipher module (AEAD), compliant with the CAESAR Hardware API [9,10], and the internal top-level block diagram of AEAD supported by the Development Package [11].",
+c06f6804f-r01,c06f6804f,False,,"The design is encapsulated as a portable AXI-based IP core, consisting of a control module with an AXI-Lite interface, a data load module with AXI4-Full interface",
+c10258a37-r01,c10258a37,False,4,All five implementations use the same CAESAR LW Developer’s package [17],
+c10258a37-r02,c10258a37,False,4,All five implementations use the same CAESAR LW Developer’s package [17],
+c10258a37-r03,c10258a37,False,4,All five implementations use the same CAESAR LW Developer’s package [17],
+c1eeca3fd-r01,c1eeca3fd,False,,a Rust-HDL Ascon hash accelerator integrates via AXI-Lite MMIO,
+c38f3fbd5-r01,c38f3fbd5,False,9,"It is exposed as an independent AXI4-Lite peripheral (ascon_axi) on the same interconnect, clock and reset as the accelerator (Figure 5), and is driven command by command",
+c38f3fbd5-r02,c38f3fbd5,False,9,"It is exposed as an independent AXI4-Lite peripheral (ascon_axi) on the same interconnect, clock and reset as the accelerator (Figure 5), and is driven command by command",
+c38f3fbd5-r03,c38f3fbd5,False,9,"It is exposed as an independent AXI4-Lite peripheral (ascon_axi) on the same interconnect, clock and reset as the accelerator (Figure 5), and is driven command by command",
+c38f3fbd5-r04,c38f3fbd5,False,9,"It is exposed as an independent AXI4-Lite peripheral (ascon_axi) on the same interconnect, clock and reset as the accelerator (Figure 5), and is driven command by command",
