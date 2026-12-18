@@ -459,6 +459,10 @@ analyze: dirs ensure-image
 	@mkdir -p results
 	docker run --rm $(TOOL_FLAGS) $(RESULTS_RW) $(PAPER_RO) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.analyze'
 
+# FR-7: comparison table for the filters in ARGS (e.g. ARGS='--cipher PRESENT --where Artix-7').
+compare: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.compare $(ARGS)
+
 # AC-4: every results/tables/*.tex fits the iacrj and iacrcc text width (probes first).
 tables-check: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.tablescheck'
