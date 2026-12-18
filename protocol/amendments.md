@@ -74,3 +74,23 @@ verbatim quote (or, after A2, an abstract quote), and a value read by a person h
 - **Only `audit-apply` writes it**, into `extract/rows-verified.jsonl`; `extract/rows.jsonl` is never
   edited.
 - Nothing else changes: fields, units and the rules for extracted values are as before.
+
+## A5 (Dec 18, 2026): one field, `lwc_api_compliant`, re-asked for the Ascon rows
+
+Approved by the review team in chat (PRD-07 review, option C), with its spend. The frozen extraction
+prompt (`extract-v1`) asked for `lwc_api_compliant` (Ascon only: true, false or left out), but the
+model left it out in every one of the 1,420 rows, so the share of Ascon designs that use the NIST LWC
+hardware API could not be measured.
+
+- **Scope.** Only `lwc_api_compliant`, only for primary Ascon rows (not duplicate or audit-rejected):
+  201 rows in 62 papers (30 full text, 32 abstract only). Secondary Ascon rows stay empty.
+- **Method.** One call per paper with a new one-question prompt, `prompts/lwc-api.md`; the same model,
+  page selection, temperature, provider pinning, budget checks and logging as the extraction (PRD-04
+  FR-6). `true` or `false` only when the text says so, each with a verbatim quote and its page;
+  otherwise null. Calls go to `extract/lwc-api-calls.jsonl`.
+- **Checks.** Every quote must be on its stated page (or in the stored abstract), as PRD-04 FR-7 checks
+  categorical fields; a value that fails is never used. `extract/lwc-api.jsonl` is rebuilt from the log
+  alone; `extract/lwc-api-check.csv` lists every accepted value for a human confirmation (`no` drops it).
+- **Data.** `extract/rows.jsonl` and `extract/rows-verified.jsonl` are not edited. The analysis merges the
+  accepted values, each with provenance `{quote, page, from: "amendment-A5"}` and the flag `a5-lwc-api`.
+  These values were not part of the PRD-05 blind verification.
