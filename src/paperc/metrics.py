@@ -78,21 +78,69 @@ FAMILY_NAMES = {
     "cycloneii": "Cyclone II", "cycloneiii": "Cyclone III", "cycloneiv": "Cyclone IV", "cyclonev": "Cyclone V",
     "stratixiv": "Stratix IV", "stratixv": "Stratix V", "max10": "MAX 10",
 }
+# Edit N12 (Dec 18), loose mode only: Zynq UltraScale+ counted as its fabric family, as the xczu
+# part numbers already are.
+LOOSE_NAMES = {**FAMILY_NAMES, "zynqultrascale+": "UltraScale+"}
 
 
-def fpga_family(device_or_node: str | None = None, device_family: str | None = None) -> str | None:
+def _part_family(text: str) -> str | None:
+    """The family of the first token of `text` that matches the part-number table."""
+    whole = re.sub(r"[\s_]", "", text.lower())
+    for pat, fam in FAMILY_PATTERNS:
+        if re.match(pat, whole):
+            return fam
+    # PRD-07 edit N12 (Dec 18): audit values put family and part in one field
+    # ("Xilinx xc7a35tfgg484-2", "Cyclone II (EP2C20)"); try each token on its own.
+    for tok in re.split(r"[\s(),;/]+", text.lower()):
+        for pat, fam in FAMILY_PATTERNS:
+            if tok and re.match(pat, tok):
+                return fam
+    return None
+
+
+def _name_family(text: str) -> str | None:
+    """A known family name, exactly or as the longest name the field starts with (edit N12)."""
+    key = re.sub(r"[\s\-_]", "", text.lower())
+    if key in LOOSE_NAMES:
+        return LOOSE_NAMES[key]
+    hits = [k for k in LOOSE_NAMES if key.startswith(k)]
+    return LOOSE_NAMES[max(hits, key=len)] if hits else None
+
+
+def fpga_family(device_or_node: str | None = None, device_family: str | None = None,
+                loose: bool = False) -> str | None:
     """Family from the part number if it maps; else the paper's family name, canonicalized.
 
     A Zynq-7000 part maps to its fabric family even when the paper says "Zynq".
+
+    Edit N12 (PRD-07, Dec 18), only with `loose=True` (PRD-07's analysis and `compare`): the
+    part-number table is also tried on each token of either field, and a family name may be
+    followed by more text ("Cyclone IV E", "Zynq UltraScale+ xczu9eg-ffvb1156-2"); an unknown
+    name is still returned as written. The default keeps the frozen behaviour, so PRD-04's flags,
+    PRD-05's scores and PRD-06's ratios rebuild byte for byte.
     """
-    if device_or_node:
-        part = re.sub(r"[\s_]", "", device_or_node.lower())
-        for pat, fam in FAMILY_PATTERNS:
-            if re.match(pat, part):
+    if not loose:
+        if device_or_node:
+            part = re.sub(r"[\s_]", "", device_or_node.lower())
+            for pat, fam in FAMILY_PATTERNS:
+                if re.match(pat, part):
+                    return fam
+        if device_family:
+            key = re.sub(r"[\s\-_]", "", device_family.lower())
+            return FAMILY_NAMES.get(key, device_family.strip())
+        return None
+    for text in (device_or_node, device_family):
+        if text:
+            fam = _part_family(text)
+            if fam:
+                return fam
+    for text in (device_family, device_or_node):
+        if text:
+            fam = _name_family(text)
+            if fam:
                 return fam
     if device_family:
-        key = re.sub(r"[\s\-_]", "", device_family.lower())
-        return FAMILY_NAMES.get(key, device_family.strip())
+        return device_family.strip()
     return None
 
 
@@ -115,14 +163,15 @@ def area(row: dict) -> tuple[str, float] | None:
     return None
 
 
-def group(row: dict) -> Group | None:
+def group(row: dict, loose: bool = False) -> Group | None:
+    """`loose`: PRD-07's family rule (edit N12); the default is the frozen one (PRD-05 outliers)."""
     a = area(row)
     if a is None:
         return None
     if row["platform"] == "asic":
         where = node_bucket(row.get("node_nm"))
     else:
-        where = fpga_family(row.get("device_or_node"), row.get("device_family"))
+        where = fpga_family(row.get("device_or_node"), row.get("device_family"), loose=loose)
     if where is None:
         return None
     return Group(row["primitive_type"], row["platform"], where,

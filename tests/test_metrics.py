@@ -140,3 +140,29 @@ def test_ascon_and_block_ciphers_never_share_a_group():
     rep = m.outliers(rows)
     assert rep.outliers == {}            # 7 block-cipher rows (small) and 1 Ascon row (small)
     assert sorted(rep.small_groups.values()) == [1, 7]
+
+
+@pytest.mark.parametrize("part,family,expect", [
+    # PRD-07 edit N12 (Dec 18): family and part in one audit value; names followed by more text
+    (None, "Xilinx xc7a35tfgg484-2", "Artix-7"),
+    (None, "Zynq UltraScale+ xczu9eg-ffvb1156-2", "UltraScale+"),
+    (None, "Zynq UltraScale+", "UltraScale+"),
+    (None, "Cyclone II (EP2C20)", "Cyclone II"),
+    (None, "Cyclone II EP2C20F484C7", "Cyclone II"),
+    (None, "Cyclone IV E", "Cyclone IV"),
+    (None, "Cyclone III LS", "Cyclone III"),
+    (None, "Spartan-3AN", "Spartan-3A"),
+    ("Xilinx Spartan-6 XC6SLX9", None, "Spartan-6"),
+    (None, "Kintex", "Kintex"),
+])
+def test_fpga_family_loose(part, family, expect):
+    """PRD-07 edit N12: family and part in one field; a family name followed by more text."""
+    assert m.fpga_family(part, family, loose=True) == expect
+
+
+@pytest.mark.parametrize("part,family", [
+    ("Spartan-6", None), ("VIRTEX-403", None), (None, "Zynq UltraScale+"), (None, "Cyclone IV E")])
+def test_fpga_family_default_is_frozen(part, family):
+    """The default keeps PRD-02's rule, so PRD-04's no-device-family flags rebuild unchanged."""
+    expect = None if family is None else family
+    assert m.fpga_family(part, family) == expect
