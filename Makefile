@@ -452,3 +452,13 @@ sync-bib: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(REFS_RW) $(PAPER_RO) \
 	  -e PAPER_COMMIT="$$(git -C $(PAPER) rev-parse HEAD)$$(git -C $(PAPER) diff --quiet HEAD -- refs || echo -dirty)" \
 	  $(IMAGE) python -m paperc.syncbib
+
+# FR-1 - FR-6: every table, figure, the checklist, macros.tex and claims.yaml into results/.
+# paper/ is read-only (only paper/claims/spec.yaml is read, when PRD-09 has written it).
+analyze: dirs ensure-image
+	@mkdir -p results
+	docker run --rm $(TOOL_FLAGS) $(RESULTS_RW) $(PAPER_RO) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.analyze'
+
+# AC-4: every results/tables/*.tex fits the iacrj and iacrcc text width (probes first).
+tables-check: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.tablescheck'
