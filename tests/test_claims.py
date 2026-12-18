@@ -219,13 +219,14 @@ OTHER = entry("C-RQ1-02", r"Model B wrote \res{T1.m-b.all.correct-new.k} correct
 def paper_tree(root: Path, out: Path, spec: list) -> Path:
     (root / "sections").mkdir(parents=True, exist_ok=True)
     (root / "claims").mkdir(exist_ok=True)
-    (root / "generated" / RUN).mkdir(parents=True, exist_ok=True)
-    (root / "main.tex").write_text("\\providecommand{\\runid}{%s}\n\\begin{abstract}\nAbstract.\n\\end{abstract}\n"
-                                   "\\input{sections/04-results}\n" % RUN)
+    (root / "generated").mkdir(parents=True, exist_ok=True)
+    # PRD-09 FR-6: Paper C layout, body.tex with the abstract and the \\input order; no run IDs.
+    (root / "body.tex").write_text("\\begin{abstract}\nAbstract.\n\\end{abstract}\n"
+                                   "\\input{sections/04-results}\n")
     (root / "claims" / "spec.yaml").write_text(yaml.safe_dump(spec))
     (root / "sections" / "04-results.tex").write_text("\\section{Results}\n" + "".join(
         f"\\claim{{{e['id']}}}{{{e['text']}}}\n" for e in spec))
-    shutil.copy(out / "claims.yaml", root / "generated" / RUN / "claims.yaml")
+    shutil.copy(out / "claims.yaml", root / "generated" / "claims.yaml")
     return root
 
 
@@ -258,26 +259,26 @@ def test_ac2_broken_claim_fails_lint_and_reopens_row(tmp_path, capsys):
     spec = [HOLDS, OTHER]
     out = run_fixture(tmp_path, spec=spec)
     root = paper_tree(tmp_path / "paper", out, spec)
-    assert paperclaims.lint(root, None, "draft", None) == 0
-    paperclaims.ledger(root, None)
+    assert paperclaims.lint(root, "draft") == 0
+    paperclaims.ledger(root)
     approve_all(root)
-    assert paperclaims.check(root, None) == 0
+    assert paperclaims.check(root) == 0
 
     out = run_fixture(tmp_path, spec=spec, mutate=flip_one)
     s = {c["id"]: c for c in yaml.safe_load((out / "claims.yaml").read_text())}
     assert s["C-RQ1-01"]["status"] == "broken" and s["C-RQ1-01"]["holds"] is False
     assert s["C-RQ1-02"]["status"] == "ok"
-    shutil.copy(out / "claims.yaml", root / "generated" / RUN / "claims.yaml")
+    shutil.copy(out / "claims.yaml", root / "generated" / "claims.yaml")
     capsys.readouterr()
-    assert paperclaims.lint(root, None, "draft", None) == 1
+    assert paperclaims.lint(root, "draft") == 1
     o = capsys.readouterr().out
     assert "C-RQ1-01: status broken" in o and "C-RQ1-02" not in o
-    paperclaims.ledger(root, None)
+    paperclaims.ledger(root)
     o = capsys.readouterr().out
     assert "REOPENED C-RQ1-01" in o and "C-RQ1-02" not in o
     rows = paperclaims.read_ledger(root / "review" / "claims-ledger.csv")
     assert rows["C-RQ1-01"]["decision"] == "" and rows["C-RQ1-02"]["decision"] == "approve"
-    assert paperclaims.check(root, None) == 1
+    assert paperclaims.check(root) == 1
 
 
 def test_pilot_ledger_watermarked_and_never_passes(tmp_path):
@@ -291,10 +292,101 @@ def test_pilot_ledger_watermarked_and_never_passes(tmp_path):
     assert cy[0]["pilot"] is True and "PILOT" in (out / "claims.yaml").read_text()
     root = tmp_path / "paper"
     paper_tree(root, out, [OTHER])
-    (root / "main.tex").write_text((root / "main.tex").read_text().replace(RUN, "pilot-synth-ac1"))
-    (root / "generated" / "pilot-synth-ac1").mkdir(parents=True)
-    shutil.copy(out / "claims.yaml", root / "generated" / "pilot-synth-ac1" / "claims.yaml")
-    paperclaims.ledger(root, None)
+    paperclaims.ledger(root)
     assert (root / "review" / "claims-ledger.csv").read_text().startswith("# PILOT")
     approve_all(root)
-    assert paperclaims.check(root, None) == 1
+    assert paperclaims.check(root) == 1
+
+
+# ---------------------------------------------------------------- PRD-09 FR-6: Paper C layout
+
+def c_macros():
+    return {"T4.5.papers_k": {"raw": "58", "fmt": "58", "src": "tables/T4.csv"},
+            "T4.5.papers_n": {"raw": "153", "fmt": "153", "src": "tables/T4.csv"},
+            "num.papers.included": {"raw": "587", "fmt": "587", "src": "derived (paperc.macros.derived)"}}
+
+
+def test_c_tables_audit_mode():
+    """Paper C (audit mode "tables"): an audit entry names a results table; a headline claim needs one."""
+    m = c_macros()
+    ok = entry("C-RQ3-01", r"Tool versions: \res{T4.5.papers_k} of \res{T4.5.papers_n} papers.",
+               ["T4.5.papers_k", "T4.5.papers_n"], rq="RQ3", headline=True, audit=["T4"])
+    r = claims.evaluate_one(ok, m, False, [], "tables")
+    assert r["status"] == "ok", r["reason"]
+    assert r["audit"] == [{"table": "T4", "found": True}]
+    gone = dict(ok, audit=["T9"])
+    r = claims.evaluate_one(gone, m, False, [], "tables")
+    assert r["status"] == "invalid" and "audit table T9 is not in the results" in r["reason"]
+    none = dict(ok, audit=[])
+    r = claims.evaluate_one(none, m, False, [], "tables")
+    assert r["status"] == "invalid" and "headline claim with no audit check" in r["reason"]
+    assert "pending-audit" not in (r["reason"] or "")
+
+
+def c_paper(tmp: Path, abstract: str, body: str, spec: list) -> Path:
+    root = tmp / "paper"
+    (root / "sections").mkdir(parents=True)
+    (root / "claims").mkdir()
+    (root / "generated").mkdir()
+    (root / "checks").mkdir()
+    (root / "checks" / "digits-allow.txt").write_text("# test\n\\bRQ[1-4]\\b\n")
+    (root / "body.tex").write_text(f"\\begin{{abstract}}\n{abstract}\n\\end{{abstract}}\n"
+                                   "\\input{sections/01-introduction}\n")
+    (root / "sections" / "01-introduction.tex").write_text(body)
+    (root / "claims" / "spec.yaml").write_text(yaml.safe_dump(spec))
+    (root / "generated" / "claims.yaml").write_bytes(claims.evaluate("paperc", c_macros(), spec, [],
+                                                                     audit_mode="tables"))
+    return root
+
+
+def test_c_lint_reads_body_abstract_and_generated_claims(tmp_path, capsys):
+    e = entry("C-ABS-01", r"We include \res{num.papers.included} papers.", ["num.papers.included"],
+              rq="design", kind="descriptive")
+    root = c_paper(tmp_path, f"\\claim{{C-ABS-01}}{{{e['text']}}} RQ1 to RQ4.",
+                   "\\section{Introduction}\nNo numbers here.\n", [e])
+    assert paperclaims.lint(root, "submit") == 0
+    # a hand-typed number in the abstract (body.tex) and in a section both fail
+    (root / "body.tex").write_text((root / "body.tex").read_text().replace("RQ1 to RQ4.", "about 600 papers."))
+    (root / "sections" / "01-introduction.tex").write_text("\\section{Introduction}\nWe read 153 papers.\n")
+    capsys.readouterr()
+    assert paperclaims.lint(root, "draft") == 1
+    o = capsys.readouterr().out
+    assert "body.tex:2: bare digit" in o and "sections/01-introduction.tex:2: bare digit" in o
+    # a \res outside a claim fails; so does a missing generated/claims.yaml
+    (root / "sections" / "01-introduction.tex").write_text("\\section{Introduction}\n\\res{num.papers.included}\n")
+    (root / "generated" / "claims.yaml").unlink()
+    capsys.readouterr()
+    assert paperclaims.lint(root, "draft") == 1
+    o = capsys.readouterr().out
+    assert "outside a \\claim" in o and "generated/claims.yaml not found" in o
+
+
+def test_c_ledger_names_tables_and_check_needs_approval(tmp_path, capsys):
+    e = entry("C-RQ3-01", r"Tool versions: \res{T4.5.papers_k} of \res{T4.5.papers_n} papers.",
+              ["T4.5.papers_k", "T4.5.papers_n"], rq="RQ3", headline=True, audit=["T4"])
+    root = c_paper(tmp_path, "Abstract.", f"\\section{{Results}}\n\\claim{{C-RQ3-01}}{{{e['text']}}}\n", [e])
+    assert paperclaims.ledger(root) == 0
+    md = (root / "review" / "claims-ledger.md").read_text()
+    assert "Claims ledger (C4)" in md and "- Tables: T4" in md and "T4.5.papers_k = 58 [tables/T4.csv]" in md
+    assert paperclaims.check(root) == 1
+    approve_all(root)
+    capsys.readouterr()
+    assert paperclaims.check(root) == 0
+    assert "claims-check: PASS (1 claims in the paper)" in capsys.readouterr().out
+
+
+def test_c_analyze_passes_evidence_and_tables_mode(tmp_path):
+    """macros.claims (Paper C's make analyze) reads refs/evidence.yaml beside claims/ and uses audit
+    mode "tables", so a contribution claim with a differentiation reference is ok."""
+    from paperc import macros as cmacros  # noqa: PLC0415
+    (tmp_path / "claims").mkdir()
+    (tmp_path / "refs").mkdir()
+    (tmp_path / "refs" / "evidence.yaml").write_text(yaml.safe_dump([{"key": "thakor2021lightweight",
+                                                                      "use": "differentiation"}]))
+    e = entry("C-INT-01", r"A dataset of \res{num.papers.included} papers.", ["num.papers.included"],
+              rq="contribution", kind="contribution", headline=True, audit=["num"],
+              novelty_refs=["thakor2021lightweight"])
+    sp = tmp_path / "claims" / "spec.yaml"
+    sp.write_text(yaml.safe_dump([e]))
+    out = yaml.safe_load(cmacros.claims(c_macros(), sp))
+    assert out[0]["status"] == "ok", out[0]["reason"]

@@ -1,13 +1,16 @@
-"""PRD-14 FR-9 – FR-12: the paper-side claim tools, run from the paper repo (code mounted read-only).
+"""PRD-09 FR-6 (Paper A PRD-14 FR-9 – FR-12): the paper-side claim tools, run from the paper repo
+(code mounted read-only).
 
     python -m paperc.paperclaims --root /paper sync
-    python -m paperc.paperclaims --root /paper lint   [--runid ID] [--mode draft|submit] [--models FILE]
-    python -m paperc.paperclaims --root /paper ledger [--runid ID]
-    python -m paperc.paperclaims --root /paper check  [--runid ID]
+    python -m paperc.paperclaims --root /paper lint   [--mode draft|submit]
+    python -m paperc.paperclaims --root /paper ledger
+    python -m paperc.paperclaims --root /paper check
 
-The claim spec (claims/spec.yaml) is the only place a claim's wording is edited; `sync` copies it
-into the `\\claim{id}{...}` bodies in sections/ (edit E12). `lint` reads generated/<run>/claims.yaml.
-The ledger keeps the author's decisions only while the row hash still matches (edit E13, as PRD-13 E12).
+Paper C layout (PRD-09 FR-6 note, Dec 18): no run IDs; the abstract and the \\input{sections/...}
+order are read from body.tex (shared by main-tches.tex and main-cic.tex); the evaluated claims are
+generated/claims.yaml (PRD-07 FR-6, copied by make sync-results). The claim spec (claims/spec.yaml)
+is the only place a claim's wording is edited; `sync` copies it into the `\\claim{id}{...}` bodies in
+sections/. The ledger keeps the author's decisions only while the row hash still matches.
 """
 
 from __future__ import annotations
@@ -27,7 +30,8 @@ import yaml
 from paperc.claims import RES_RE, RESCI_RE, SpecError, load_spec
 
 PILOT_MARK = "PILOT – not paper data"
-RUNID_RE = re.compile(r"\\providecommand\{\\runid\}\{([^{}]+)\}")
+BODY = "body.tex"
+CLAIMS = Path("generated") / "claims.yaml"
 INPUT_RE = re.compile(r"^[^%]*\\input\{sections/([^}]+)\}", re.M)
 # Edit E11: commands whose arguments the digit scan skips (all their brace and bracket arguments).
 EXEMPT_CMDS = ("res", "resci", "ref", "cref", "Cref", "autoref", "eqref", "pageref", "label", "cite", "citep",
@@ -139,17 +143,14 @@ def blank_exempt_args(text: str) -> str:
     return "".join(chars)
 
 
-def allow_patterns(root: Path, models: Path | None) -> list[re.Pattern]:
+def allow_patterns(root: Path) -> list[re.Pattern]:
+    """Years 2012-2027, plus the patterns (one Python regex per line) in checks/digits-allow.txt."""
     pats = [YEARS]
     f = root / "checks" / "digits-allow.txt"
     if f.exists():
         for ln in f.read_text().splitlines():
             if ln.strip() and not ln.lstrip().startswith("#"):
                 pats.append(ln.strip())
-    if models is not None and models.exists():
-        for e in (yaml.safe_load(models.read_text()) or {}).get("models") or []:
-            names = {str(e.get("short") or ""), str(e.get("key") or ""), str(e.get("slug") or "").split("/")[-1]}
-            pats += [re.escape(n) for n in sorted(names, key=len, reverse=True) if n and re.search(r"\d", n)]
     return [re.compile(p) for p in sorted(set(pats), key=len, reverse=True)]
 
 
@@ -173,37 +174,31 @@ def bare_digits(text: str, allow: list[re.Pattern]) -> list[tuple[int, str]]:
 # ---------------------------------------------------------------------------- paper sources
 
 
-def runid_of(root: Path, override: str | None) -> str:
-    if override:
-        return override
-    m = RUNID_RE.search((root / "main.tex").read_text())
-    if not m:
-        raise LintFail("main.tex has no \\providecommand{\\runid}{...} line")
-    return m.group(1)
-
-
 def sources(root: Path) -> list[tuple[str, str, str]]:
-    """(label, path, text) in paper order: the abstract (main.tex), then sections in \\input order."""
-    main = (root / "main.tex").read_text()
+    """(label, path, text) in paper order: the abstract (body.tex), then sections in \\input order."""
+    p = root / BODY
+    if not p.exists():
+        raise LintFail(f"{BODY} not found")
+    main = p.read_text()
     out = []
     a = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main, re.S)
     if a:
-        pad = re.sub(r"[^\n]", " ", main[:a.start(1)])  # keep main.tex line numbers
-        out.append(("abstract", "main.tex", pad + a.group(1)))
+        pad = re.sub(r"[^\n]", " ", main[:a.start(1)])  # keep body.tex line numbers
+        out.append(("abstract", BODY, pad + a.group(1)))
     seen = set()
     for name in INPUT_RE.findall(main):
-        p = root / "sections" / (name if name.endswith(".tex") else name + ".tex")
-        if p.exists():
-            out.append((p.stem, f"sections/{p.name}", p.read_text()))
-            seen.add(p.name)
-    for p in sorted((root / "sections").glob("*.tex")):
-        if p.name not in seen:
-            out.append((p.stem, f"sections/{p.name}", p.read_text()))
+        sp = root / "sections" / (name if name.endswith(".tex") else name + ".tex")
+        if sp.exists():
+            out.append((sp.stem, f"sections/{sp.name}", sp.read_text()))
+            seen.add(sp.name)
+    for sp in sorted((root / "sections").glob("*.tex")):
+        if sp.name not in seen:
+            out.append((sp.stem, f"sections/{sp.name}", sp.read_text()))
     return out
 
 
-def load_claims_yaml(root: Path, runid: str) -> list[dict] | None:
-    p = root / "generated" / runid / "claims.yaml"
+def load_claims_yaml(root: Path) -> list[dict] | None:
+    p = root / CLAIMS
     if not p.exists():
         return None
     return yaml.safe_load(p.read_text()) or []
@@ -257,12 +252,11 @@ def sync(root: Path) -> int:
 # ---------------------------------------------------------------------------- FR-10 lint
 
 
-def lint(root: Path, runid: str | None, mode: str, models: Path | None) -> int:
-    rid = runid_of(root, runid)
+def lint(root: Path, mode: str) -> int:
     spec = spec_entries(root)
-    cy = load_claims_yaml(root, rid)
+    cy = load_claims_yaml(root)
     by_id = {c["id"]: c for c in cy or []}
-    allow = allow_patterns(root, models)
+    allow = allow_patterns(root)
     fails, warns = [], []
     for label, path, raw in sources(root):
         text = strip_comments(raw)
@@ -279,11 +273,11 @@ def lint(root: Path, runid: str | None, mode: str, models: Path | None) -> int:
             if norm_ws(c.body) != norm_ws(str(spec[c.cid].get("text") or "")):
                 fails.append(f"{where}: text differs from the spec (edit the spec, then make claims-sync)")
             if cy is None:
-                fails.append(f"{where}: generated/{rid}/claims.yaml not found (make analyze, make sync-results)")
+                fails.append(f"{where}: {CLAIMS} not found (harness make analyze, then make sync-results)")
                 continue
             ev = by_id.get(c.cid)
             if ev is None:
-                fails.append(f"{where}: not evaluated in generated/{rid}/claims.yaml (rerun make analyze)")
+                fails.append(f"{where}: not evaluated in {CLAIMS} (rerun harness make analyze, make sync-results)")
                 continue
             from paperc.claims import spec_hash  # noqa: PLC0415
             if ev.get("spec_sha256") != spec_hash(spec[c.cid]):
@@ -302,7 +296,7 @@ def lint(root: Path, runid: str | None, mode: str, models: Path | None) -> int:
         print(f"WARN {w}")
     for f in fails:
         print(f"FAIL {f}")
-    print(f"numbers-lint ({mode}, run {rid}): {'FAIL' if fails else 'PASS'} "
+    print(f"numbers-lint ({mode}): {'FAIL' if fails else 'PASS'} "
           f"({len(fails)} failures, {len(warns)} warnings)")
     return 1 if fails else 0
 
@@ -324,17 +318,17 @@ def read_ledger(path: Path) -> dict[str, dict]:
     return {r["id"]: r for r in csv.DictReader(io.StringIO(text))}
 
 
-def ledger_rows(root: Path, rid: str) -> tuple[list[dict], bool]:
+def ledger_rows(root: Path) -> tuple[list[dict], bool]:
     spec = spec_entries(root)
-    cy = load_claims_yaml(root, rid)
+    cy = load_claims_yaml(root)
     if cy is None:
-        raise LintFail(f"generated/{rid}/claims.yaml not found")
+        raise LintFail(f"{CLAIMS} not found")
     by_id = {c["id"]: c for c in cy}
     order, section = {}, {}
     for i, (label, _path, c) in enumerate(used_claims(root)):
         order.setdefault(c.cid, i)
         section.setdefault(c.cid, label)
-    pilot = any(c.get("pilot") for c in cy) or rid.startswith("pilot-")
+    pilot = any(c.get("pilot") for c in cy)
     rows = []
     for cid, e in spec.items():
         ev = by_id.get(cid) or {"status": "missing-evaluation", "reason": "not in claims.yaml (rerun make analyze)"}
@@ -346,9 +340,7 @@ def ledger_rows(root: Path, rid: str) -> tuple[list[dict], bool]:
             "numbers": "; ".join(f"{k} = {v['value']} [{v['source']}]" for k, v in (ev.get("values") or {}).items()),
             "holds": e.get("holds") or "", "holds_result": str(ev.get("holds", "")).lower(),
             "test": f"{test['key']} = {test['value']:g}" if test else "",
-            "audit": "; ".join(f"{a['check']}: " + (f"{a['precision']:.1f}% ({a['lo']:.1f}–{a['hi']:.1f}%)"
-                                                   if a.get("precision") is not None else "no T9 row")
-                               for a in ev.get("audit") or []),
+            "audit": "; ".join(audit_text(a) for a in ev.get("audit") or []),
             "novelty_refs": ", ".join(e.get("novelty_refs") or []),
             "status": ev.get("status"), "reason": ev.get("reason") or "",
             "hash": row_hash(e, ev),
@@ -361,9 +353,17 @@ def ledger_rows(root: Path, rid: str) -> tuple[list[dict], bool]:
     return rows, pilot
 
 
-def ledger(root: Path, runid: str | None) -> int:
-    rid = runid_of(root, runid)
-    rows, pilot = ledger_rows(root, rid)
+def audit_text(a: dict) -> str:
+    """Paper C: the table behind the claim (claims.py audit mode "tables"); Paper A: T9 precision."""
+    if "table" in a:
+        return f"{a['table']}" + ("" if a.get("found") else " (not in the results)")
+    if a.get("precision") is not None:
+        return f"{a['check']}: {a['precision']:.1f}% ({a['lo']:.1f}–{a['hi']:.1f}%)"
+    return f"{a['check']}: no T9 row"
+
+
+def ledger(root: Path) -> int:
+    rows, pilot = ledger_rows(root)
     out_csv = root / "review" / "claims-ledger.csv"
     old = read_ledger(out_csv)
     reopened = []
@@ -386,9 +386,11 @@ def ledger(root: Path, runid: str | None) -> int:
         w.writerow([r[c] for c in COLS])
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     out_csv.write_text(buf.getvalue())
-    md = [f"# {PILOT_MARK + ' – ' if pilot else ''}Claims ledger (G5), run {rid}", "",
+    md = [f"# {PILOT_MARK + ' – ' if pilot else ''}Claims ledger (C4)", "",
           "Fill `decision` in `claims-ledger.csv` (`approve`, `change: <what>`, `drop`). Any edit to a claim or "
-          "its numbers after approval blanks that row (PRD-14 FR-12). Contributions and headline findings first.",
+          "its numbers after approval blanks that row (PRD-09 FR-6). Contributions and headline findings first. "
+          "`Numbers` names each value's source file in the harness `results/`; `Tables` names the table "
+          "(or audit summary) the claim rests on.",
           ""]
     for r in rows:
         md += [f"## {r['order']}. {r['id']} ({r['section']}, {r['kind']}{', headline' if r['headline'] == 'yes' else ''})",
@@ -396,7 +398,7 @@ def ledger(root: Path, runid: str | None) -> int:
                f"- Numbers: {r['numbers'] or '–'}",
                f"- Condition: {r['holds'] or '–'} → {r['holds_result']}",
                f"- Test: {r['test'] or '–'}",
-               f"- Audit (T9 precision): {r['audit'] or '–'}",
+               f"- Tables: {r['audit'] or '–'}",
                f"- Novelty references: {r['novelty_refs'] or '–'}",
                f"- Status: {r['status']}{' – ' + r['reason'] if r['reason'] else ''}",
                f"- Hash: `{r['hash']}` · Decision: {r['decision'] or '(open)'}", ""]
@@ -408,13 +410,12 @@ def ledger(root: Path, runid: str | None) -> int:
     return 0
 
 
-def check(root: Path, runid: str | None) -> int:
-    rid = runid_of(root, runid)
-    rows, pilot = ledger_rows(root, rid)
+def check(root: Path) -> int:
+    rows, pilot = ledger_rows(root)
     led = read_ledger(root / "review" / "claims-ledger.csv")
     fails = []
     if pilot:
-        fails.append(f"run {rid} is pilot data: pilot results never satisfy a claim for submission")
+        fails.append("claims.yaml is pilot data: pilot results never satisfy a claim for submission")
     for r in rows:
         if not r["_used"]:
             continue
@@ -439,20 +440,18 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync")
     lp = sub.add_parser("lint")
-    lp.add_argument("--runid")
     lp.add_argument("--mode", choices=("draft", "submit"), default="draft")
-    lp.add_argument("--models", type=Path, default=Path("/harness/config/models.yaml"))
     for name in ("ledger", "check"):
-        sub.add_parser(name).add_argument("--runid")
+        sub.add_parser(name)
     a = ap.parse_args(argv)
     try:
         if a.cmd == "sync":
             return sync(a.root)
         if a.cmd == "lint":
-            return lint(a.root, a.runid, a.mode, a.models)
+            return lint(a.root, a.mode)
         if a.cmd == "ledger":
-            return ledger(a.root, a.runid)
-        return check(a.root, a.runid)
+            return ledger(a.root)
+        return check(a.root)
     except LintFail as e:
         print(f"FAIL {e}")
         return 1

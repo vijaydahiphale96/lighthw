@@ -203,4 +203,7 @@ def claims(values: dict[str, dict[str, str]], spec: Path | None) -> bytes:
         sp = C.load_spec(spec)
     except C.SpecError as e:
         raise AnalyzeError(f"claims: {e}") from e
-    return C.evaluate("paperc", values, sp, None)
+    # PRD-09 FR-6: contribution claims need the evidence entries (paper/refs/evidence.yaml, beside the
+    # spec's claims/ folder), and Paper C's audit entries name results tables (audit mode "tables").
+    ev = C.load_evidence(spec.parent.parent / "refs" / "evidence.yaml")
+    return C.evaluate("paperc", values, sp, ev, audit_mode="tables")

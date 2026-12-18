@@ -10,8 +10,8 @@ and `/opt/papera/` → `/opt/paperc/`; nothing else changed unless listed below.
 |---|---|---|---|
 | `refs` | `src/papera/refs.py` | PRD-08 | Logged search, metadata-only bibliography, `refcheck`, references ledger (edit E1: `refbuild` is not copied; in Paper A it builds C controls) |
 | `papera_macros` (was `macros`) | `src/papera/macros.py` | Paper A tests | PRD-07 edit N10 (Dec 18): renamed; Paper C's `macros` is new, same line format so `claims` reads it |
-| `claims` | `src/papera/claims.py` | PRD-07 | `evaluate` used by Paper C's `macros.claims` (PRD-07 FR-6) |
-| `paperclaims` | `src/papera/paperclaims.py` | PRD-07, PRD-09 | |
+| `claims` | `src/papera/claims.py` | PRD-07, PRD-09 | `evaluate` used by Paper C's `macros.claims` (PRD-07 FR-6). PRD-09 FR-6 (Dec 18): audit mode `tables` (an `audit` entry names the results table behind the claim; Paper A's T9 mode kept for its tests); `macros.claims` passes `paper/refs/evidence.yaml` |
+| `paperclaims` | `src/papera/paperclaims.py` | PRD-07, PRD-09 | PRD-09 FR-6 (Dec 18): no run IDs; abstract and `\input` order from `body.tex`; `generated/claims.yaml`; no `models.yaml` allowlist (only `checks/digits-allow.txt`); ledger titled C4 with a Tables line. `test_claims.py`'s two paper-tree tests use the Paper C layout (assertions unchanged), and four Paper C tests are added |
 | `datacard` | `src/papera/datacard.py` | PRD-10 | No Paper A test; import smoke test only (edit E2) |
 | `release` | `src/papera/release.py` | PRD-10 | Purity rules still name Paper A runs; PRD-10 adapts |
 | `papera_tablescheck` (was `tablescheck`) | `src/papera/tablescheck.py` | none | PRD-07 edit N10 (Dec 18): renamed; Paper C's `tablescheck` is new (latexmk, `iacrj` and `iacrcc`, same probe idea) |
