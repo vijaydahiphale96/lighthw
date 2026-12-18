@@ -1,6 +1,7 @@
 # PRD-06 FR-8: corrected copy of own-p6-pride (Vijay, in chat, Dec 17). Only change: the whitening key
 # k0 goes through the same bit permutation as the round keys (two lines in pride_fixed.v). The original
 # stays in the experiment as own-p6-pride and is reported as failing.
+# Edit R18 (Vijay, in chat, Dec 17): this copy counts towards P6 in AC-5 in place of the original.
 id: own-p6-pride-fixed
 own: true
 kind: block
