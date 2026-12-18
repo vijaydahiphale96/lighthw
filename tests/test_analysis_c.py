@@ -311,3 +311,12 @@ def test_ac6_every_cell_has_a_macro_and_a_bad_cell_fails(built):
     t2 = files["tables/T2.tex"].decode().replace("2.00", "2.01", 1)
     bad = M.check_tables({**files, "tables/T2.tex": t2.encode()}, values)
     assert bad and "2.01" in bad[0]
+
+
+def test_outputs_name_no_author(built):
+    """The submission is anonymous (venue.yaml): generated tables and macros never name the author."""
+    _, data, tables = built
+    text = b"".join(t.csv_bytes() + t.tex_bytes() for t in tables.values()) + M.build(data, tables)[0]
+    from paperc import checklist as CL
+    text += b"".join(CL.build(data, tables))
+    assert b"Vijay" not in text and b"Dahiphale" not in text

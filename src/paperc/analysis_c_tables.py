@@ -603,7 +603,7 @@ def t6(data: Data) -> dict[str, Table]:
                 f"population {pop['n']}" if pop else "")
     for who in ("first", "second", "neither"):
         s = score(data, "sided_with", "disagreement", "all", "*all", note=who)
-        add(f"sided-{who}", f"Model disagreements: Vijay sided with {who}", int(s["k"]), int(s["n"]))
+        add(f"sided-{who}", f"Model disagreements: the human checker sided with the {who} model" if who != "neither" else "Model disagreements: the human checker sided with neither model", int(s["k"]), int(s["n"]))
     m = score(data, "missed_implementation_rate", "random", "all", "implementations")
     add("missed", "Implementations missed (random part)", int(m["k"]), int(m["n"]))
     for part in ("no-rows:open", "no-rows:abstract-only"):
