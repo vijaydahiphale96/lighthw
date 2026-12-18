@@ -94,3 +94,4 @@ hardware API could not be measured.
 - **Data.** `extract/rows.jsonl` and `extract/rows-verified.jsonl` are not edited. The analysis merges the
   accepted values, each with provenance `{quote, page, from: "amendment-A5"}` and the flag `a5-lwc-api`.
   These values were not part of the PRD-05 blind verification.
+- **Confirmation (Dec 18, 2026).** All 11 accepted values (every one `false`) were confirmed by the review team; none was dropped.
