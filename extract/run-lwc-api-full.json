@@ -1,0 +1,41 @@
+{
+ "label": "a5-full",
+ "kind": "lwc-api",
+ "calls_planned": 62,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 20,
+   "worst_anthropic": 2.2074,
+   "worst_openrouter": 0.5716,
+   "anthropic_remaining": 30.869272,
+   "openrouter_remaining": 25.578201
+  },
+  {
+   "batch": 2,
+   "n": 20,
+   "worst_anthropic": 2.2116,
+   "worst_openrouter": 0.6016,
+   "anthropic_remaining": 30.103086,
+   "openrouter_remaining": 25.578201
+  },
+  {
+   "batch": 3,
+   "n": 20,
+   "worst_anthropic": 1.9495,
+   "worst_openrouter": 0.5459,
+   "anthropic_remaining": 29.35071,
+   "openrouter_remaining": 25.578201
+  },
+  {
+   "batch": 4,
+   "n": 2,
+   "worst_anthropic": 0.2094,
+   "worst_openrouter": 0.2198,
+   "anthropic_remaining": 28.916928,
+   "openrouter_remaining": 25.578201
+  }
+ ],
+ "stopped": null,
+ "skipped": {}
+}
