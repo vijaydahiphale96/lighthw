@@ -54,7 +54,8 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   extract-model-check extract-pilot-sample extract-estimate extract-run extract-cross extract-resolve extract-rows \
   code-links secondary-candidates secondary-screen secondary-sheet secondary-import \
   resynth resynth-all resynth-rank flow-test flow-fetch \
-  audit-sheet audit-check audit-score audit-apply audit-apply-check
+  audit-sheet audit-check audit-score audit-apply audit-apply-check \
+  sync-bib analyze compare tables-check analyze-test
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -93,6 +94,10 @@ help:
 	@echo "make flow-test            PRD-06: flow tests (AC-1, AC-2, AC-4), tool mode"
 	@echo "make resynth DESIGN=<id>  PRD-06 FR-1: simulate and synthesize one design into resynth/<id>/report.json"
 	@echo "make resynth-all          PRD-06 FR-1, FR-9, FR-10: every design, then results.csv and rank.json"
+	@echo "make sync-bib             PRD-07 FR-7 (N11): copy ../paper/refs/included.bib and included-keys.csv into refs/"
+	@echo "make analyze              PRD-07 FR-1 - FR-6: tables, figures, checklist, macros.tex, claims.yaml into results/"
+	@echo "make compare ARGS='...'   PRD-07 FR-7: comparison table (LaTeX, Markdown, CSV) and compare.bib into build/compare/"
+	@echo "make tables-check         PRD-07 AC-4: every results/tables/*.tex fits the iacrj and iacrcc text width"
 
 dirs:
 	@mkdir -p build runs search screen budget
@@ -435,3 +440,15 @@ resynth-one-%:
 
 resynth-rank: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(RESYNTH_RW) $(IMAGE) python -m paperc.resynth_rank
+
+# PRD-07: analysis (tool mode, no network). The paper repo is mounted read-only only where named.
+REFS_RW = -v "$(CURDIR)/refs":/work/refs
+RESULTS_RW = -v "$(CURDIR)/results":/work/results
+PAPER_RO = -v "$(abspath $(PAPER))":/paper:ro
+
+# FR-7, edit N11: included.bib and the key map from PRD-08, with their SHA-256 in refs/SYNC.json.
+sync-bib: dirs ensure-image
+	@mkdir -p refs
+	docker run --rm $(TOOL_FLAGS) $(REFS_RW) $(PAPER_RO) \
+	  -e PAPER_COMMIT="$$(git -C $(PAPER) rev-parse HEAD)$$(git -C $(PAPER) diff --quiet HEAD -- refs || echo -dirty)" \
+	  $(IMAGE) python -m paperc.syncbib
