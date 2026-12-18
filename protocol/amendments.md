@@ -92,6 +92,8 @@ hardware API could not be measured.
   categorical fields; a value that fails is never used. `extract/lwc-api.jsonl` is rebuilt from the log
   alone; `extract/lwc-api-check.csv` lists every accepted value for a human confirmation (`no` drops it).
 - **Data.** `extract/rows.jsonl` and `extract/rows-verified.jsonl` are not edited. The analysis merges the
-  accepted values, each with provenance `{quote, page, from: "amendment-A5"}` and the flag `a5-lwc-api`.
+  accepted values, each with the schema's own provenance (`{quote, page}`, or the A2 abstract form) and the
+  flag `a5-lwc-api`, which records where the value came from. (Corrected Dec 18, the same day: the first
+  wording gave a `from: "amendment-A5"` marker, which the frozen schema does not allow; no schema change.)
   These values were not part of the PRD-05 blind verification.
 - **Confirmation (Dec 18, 2026).** All 11 accepted values (every one `false`) were confirmed by the review team; none was dropped.

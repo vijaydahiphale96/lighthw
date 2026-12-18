@@ -275,8 +275,9 @@ class Data:
 
 def merge_lwc_api(raw: list[dict], base: Path) -> int:
     """PRD-04 amendment A5: `lwc_api_compliant` for Ascon rows from extract/lwc-api.jsonl (quote-checked,
-    status ok), minus values Vijay marked `no` in extract/lwc-api-check.csv. The value gets provenance
-    {quote, page, from: "amendment-A5"} and the flag `a5-lwc-api`. Without the file nothing changes."""
+    status ok), minus values Vijay marked `no` in extract/lwc-api-check.csv. The value gets the schema's
+    provenance ({quote, page}, or the A2 abstract form) and the flag `a5-lwc-api`. Without the file
+    nothing changes."""
     p = base / "extract/lwc-api.jsonl"
     if not p.exists():
         return 0
@@ -291,8 +292,11 @@ def merge_lwc_api(raw: list[dict], base: Path) -> int:
         if v is None or r.get("lwc_api_compliant") is not None:
             continue
         r["lwc_api_compliant"] = v["lwc_api_compliant"]
-        r["provenance"] = {**(r.get("provenance") or {}),
-                           "lwc_api_compliant": {"quote": v["quote"], "page": v["page"], "from": "amendment-A5"}}
+        # The schema's own provenance forms (PRD-02 FR-7; A2 for an abstract): the `a5-lwc-api` flag
+        # records where the value came from, so the row still validates against schema/row.json.
+        prov = ({"quote": v["quote"], "page": None, "from": "abstract"} if v.get("from") == "abstract"
+                else {"quote": v["quote"], "page": int(v["page"])})
+        r["provenance"] = {**(r.get("provenance") or {}), "lwc_api_compliant": prov}
         r["flags"] = list(r.get("flags") or []) + ["a5-lwc-api"]
         n += 1
     return n

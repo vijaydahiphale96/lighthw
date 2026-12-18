@@ -376,7 +376,8 @@ def test_a5_build_quote_check_and_merge(tmp_path, monkeypatch):
     data = A.load(base)
     a7 = next(r for r in data.rows if r.row_id == "a7")
     assert a7.clean["lwc_api_compliant"] is True and "a5-lwc-api" in a7.raw["flags"]
-    assert a7.raw["provenance"]["lwc_api_compliant"]["from"] == "amendment-A5"
+    assert a7.raw["provenance"]["lwc_api_compliant"] == {"quote": "fully compliant with the NIST LWC hardware API",
+                                                         "page": 4}
     lw = T.lwc_api(data).rows[0]
     assert (lw["api_true"], lw["api_false"]) == ("1", "0")
     # Vijay marks it `no`: the value is dropped
@@ -400,3 +401,21 @@ def test_t4_stated_rule_counts_false_as_reported(built):
     finally:
         r.clean.pop("lwc_api_compliant")
         r.clean.pop("test_vectors_reported")
+
+
+def test_a5_merged_rows_still_validate_against_the_schema():
+    """The real A5 values, merged into the real rows, validate against the frozen schema/row.json
+    (no new error on any merged row; PRD-10 validates rows before release)."""
+    import jsonschema
+    if not (REPO / "extract/lwc-api.jsonl").exists():
+        pytest.skip("no A5 file")
+    sch = json.loads((REPO / "schema/row.json").read_text())
+    v = jsonschema.Draft202012Validator(sch)
+    before = {json.loads(x)["row_id"]: json.loads(x) for x in (REPO / "extract/rows-verified.jsonl").read_text().splitlines()}
+    data = A.load(REPO)
+    merged = [r.raw for r in data.rows if "a5-lwc-api" in (r.raw.get("flags") or [])]
+    assert merged
+    for r in merged:
+        old = {e.message for e in v.iter_errors(before[r["row_id"]])}
+        new = {e.message for e in v.iter_errors({k: x for k, x in r.items()})}
+        assert new - old == set(), (r["row_id"], new - old)
