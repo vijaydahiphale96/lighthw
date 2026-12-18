@@ -1,0 +1,25 @@
+family,unit,cells_with,cells_without,compared,changed,order_with,order_without
+Artix-7,LUT,6,6,6,no,LBlock > GIFT > PRESENT > SPECK > Midori > SIMON,LBlock > GIFT > PRESENT > SPECK > Midori > SIMON
+Artix-7,slice,2,2,2,no,PRESENT > LED,PRESENT > LED
+Cyclone II,LE,2,2,2,no,LED > LBlock,LED > LBlock
+Cyclone III,LE,2,2,2,no,LED > LEA,LED > LEA
+Cyclone IV,LE,1,1,1,no,LED,LED
+Cyclone IV,LUT,3,3,3,no,Piccolo > PRESENT > LED,Piccolo > PRESENT > LED
+ECP5,LUT,11,11,11,no,GIFT > SPECK > Midori > SIMON > PRESENT > TWINE > RECTANGLE > SKINNY > Piccolo > CRAFT > LED,GIFT > SPECK > Midori > SIMON > PRESENT > TWINE > RECTANGLE > SKINNY > Piccolo > CRAFT > LED
+Kintex-7,LUT,1,1,1,no,PRESENT,PRESENT
+Kintex-7,slice,1,1,1,no,PRINCE,PRINCE
+PGL100H,LUT,1,1,1,no,Midori,Midori
+Spartan-3,LUT,8,7,7,yes,ANU-II > RECTANGLE > SPECK > LED > ANU > SIMON > Piccolo,ANU-II > RECTANGLE > SPECK > ANU > SIMON > Piccolo > LED
+Spartan-3,slice,5,2,2,no,mCrypton > PRESENT,mCrypton > PRESENT
+Spartan-3A,slice,1,1,1,no,PRESENT,PRESENT
+Spartan-3E,LUT,5,5,5,no,TWINE > PRESENT > SIMON > SPECK > LED,TWINE > PRESENT > SIMON > SPECK > LED
+Spartan-6,LUT,5,5,5,no,ANU-II > PRESENT > RECTANGLE > SPECK > Midori,ANU-II > PRESENT > RECTANGLE > SPECK > Midori
+Spartan-7,LUT,1,1,1,no,LBlock,LBlock
+Stratix II,LUT,1,1,1,no,KATAN/KTANTAN,KATAN/KTANTAN
+Virtex-4,LUT,3,3,3,no,ANU-II > PRESENT > RECTANGLE,ANU-II > PRESENT > RECTANGLE
+Virtex-4,slice,2,2,2,no,PRINCE > PRESENT,PRINCE > PRESENT
+Virtex-5,LUT,7,7,7,yes,Midori > PRESENT > RECTANGLE > CLEFIA > LEA > ANU > PRINCE,PRESENT > RECTANGLE > CLEFIA > LEA > Midori > ANU > PRINCE
+Virtex-5,slice,1,1,1,no,PRESENT,PRESENT
+Virtex-6,LUT,3,2,2,no,ANU-II > PRESENT,ANU-II > PRESENT
+Virtex-6,slice,3,1,1,no,SPECK,SPECK
+Virtex-7,LUT,7,7,7,no,LBlock > PRESENT > TWINE > SIMON > SPECK > Midori > LED,LBlock > PRESENT > TWINE > SIMON > SPECK > Midori > LED

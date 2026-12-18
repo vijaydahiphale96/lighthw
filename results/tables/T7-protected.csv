@@ -1,0 +1,7 @@
+variant,platform,where,unit,protection,n,sec,n_area,area_best,area_med,n_tpa,tpa_best,tpa_med,n_bpc,bpc_best,bpc_med,n_e_total,e_total_best,e_total_med,n_e_dyn,e_dyn_best,e_dyn_med,flags
+Ascon-128,asic,90,kGE,masked,2,0,2,42.8,66.8,1,64.8,64.8,0,,,0,,,0,,,n<3
+permutation,asic,65,kGE,masked,1,0,1,50.4,50.4,0,,,0,,,0,,,0,,,n<3
+Ascon-128,asic,≤28,kGE,other,1,0,1,24.8,24.8,0,,,0,,,0,,,0,,,n<3
+permutation,fpga,Artix-7,LUT,masked,3,0,3,6484,13270,0,,,0,,,0,,,0,,,
+permutation,fpga,Artix-7,LUT,other,1,0,1,484,484,0,,,0,,,0,,,0,,,n<3
+Ascon-128,fpga,Spartan-6,LUT,threshold,1,0,1,6364,6364,1,0.0212,0.0212,1,0.000205,0.000205,1,2666,2666,0,,,n<3

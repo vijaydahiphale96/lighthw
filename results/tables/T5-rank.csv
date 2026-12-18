@@ -1,0 +1,6 @@
+group,design,pub_tpa,pub_rank,rs_tpa,rs_rank
+block-cipher-LUT-ecp5-25f-ooc,dipper-gift64,1.75,1,1.16,2
+block-cipher-LUT-ecp5-25f-ooc,dipper-speck64,1.23,2,1.47,1
+block-cipher-LUT-ecp5-25f-ooc,dipper-simon64,0.845,3,0.762,4
+block-cipher-LUT-ecp5-25f-ooc,dipper-present128,0.770,4,0.723,5
+block-cipher-LUT-ecp5-25f-ooc,dipper-rectangle128,0.704,5,1.01,3

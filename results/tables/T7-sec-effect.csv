@@ -1,0 +1,8 @@
+platform,where,unit,cells_with,cells_without,compared,changed,order_with,order_without
+asic,65,kGE,1,1,1,no,Ascon-AEAD128+Ascon-Hash256,Ascon-AEAD128+Ascon-Hash256
+fpga,Artix-7,LUT,2,2,2,no,Ascon-128 > variant not stated,Ascon-128 > variant not stated
+fpga,Kintex-7,LUT,1,0,0,no,,
+fpga,Spartan-6,LUT,2,1,1,no,Ascon-128,Ascon-128
+fpga,Spartan-7,LUT,1,1,1,no,variant not stated,variant not stated
+fpga,UltraScale,LUT,2,2,2,no,Ascon-128 > variant not stated,Ascon-128 > variant not stated
+fpga,iCE40,LUT,1,1,1,no,Ascon-128,Ascon-128

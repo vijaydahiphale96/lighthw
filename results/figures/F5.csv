@@ -1,0 +1,211 @@
+panel,series,year,papers
+Included papers by primitive type,block-cipher,2012,7
+Included papers by primitive type,block-cipher,2013,5
+Included papers by primitive type,block-cipher,2014,11
+Included papers by primitive type,block-cipher,2015,24
+Included papers by primitive type,block-cipher,2016,27
+Included papers by primitive type,block-cipher,2017,27
+Included papers by primitive type,block-cipher,2018,23
+Included papers by primitive type,block-cipher,2019,35
+Included papers by primitive type,block-cipher,2020,32
+Included papers by primitive type,block-cipher,2021,29
+Included papers by primitive type,block-cipher,2022,25
+Included papers by primitive type,block-cipher,2023,31
+Included papers by primitive type,block-cipher,2024,38
+Included papers by primitive type,block-cipher,2025,33
+Included papers by primitive type,block-cipher,2026,36
+Included papers by primitive type,ascon,2012,0
+Included papers by primitive type,ascon,2013,0
+Included papers by primitive type,ascon,2014,0
+Included papers by primitive type,ascon,2015,1
+Included papers by primitive type,ascon,2016,1
+Included papers by primitive type,ascon,2017,1
+Included papers by primitive type,ascon,2018,2
+Included papers by primitive type,ascon,2019,4
+Included papers by primitive type,ascon,2020,3
+Included papers by primitive type,ascon,2021,4
+Included papers by primitive type,ascon,2022,7
+Included papers by primitive type,ascon,2023,6
+Included papers by primitive type,ascon,2024,25
+Included papers by primitive type,ascon,2025,29
+Included papers by primitive type,ascon,2026,44
+Included papers by primitive type,both,2012,0
+Included papers by primitive type,both,2013,0
+Included papers by primitive type,both,2014,0
+Included papers by primitive type,both,2015,0
+Included papers by primitive type,both,2016,0
+Included papers by primitive type,both,2017,1
+Included papers by primitive type,both,2018,2
+Included papers by primitive type,both,2019,0
+Included papers by primitive type,both,2020,0
+Included papers by primitive type,both,2021,0
+Included papers by primitive type,both,2022,0
+Included papers by primitive type,both,2023,0
+Included papers by primitive type,both,2024,1
+Included papers by primitive type,both,2025,1
+Included papers by primitive type,both,2026,1
+Included papers by primitive type,unknown,2012,2
+Included papers by primitive type,unknown,2013,0
+Included papers by primitive type,unknown,2014,1
+Included papers by primitive type,unknown,2015,3
+Included papers by primitive type,unknown,2016,1
+Included papers by primitive type,unknown,2017,3
+Included papers by primitive type,unknown,2018,4
+Included papers by primitive type,unknown,2019,5
+Included papers by primitive type,unknown,2020,11
+Included papers by primitive type,unknown,2021,7
+Included papers by primitive type,unknown,2022,4
+Included papers by primitive type,unknown,2023,5
+Included papers by primitive type,unknown,2024,6
+Included papers by primitive type,unknown,2025,6
+Included papers by primitive type,unknown,2026,6
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2012,1
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2014,1
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2015,2
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2016,1
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2017,2
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2018,6
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2019,7
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2020,7
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2021,8
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2022,3
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2023,6
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2024,3
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2025,4
+"Papers with rows, by cipher (a paper counts once per cipher)",PRESENT,2026,4
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2012,1
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2014,1
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2015,0
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2016,1
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2017,2
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2018,1
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2019,0
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2020,2
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2021,8
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2022,2
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2023,4
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2024,4
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2025,0
+"Papers with rows, by cipher (a paper counts once per cipher)",PRINCE,2026,2
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2012,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2014,3
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2015,7
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2016,1
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2017,1
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2018,1
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2019,2
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2020,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2021,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2022,1
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2023,1
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2024,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2025,2
+"Papers with rows, by cipher (a paper counts once per cipher)",SIMON,2026,6
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2012,1
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2014,0
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2015,1
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2016,3
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2017,0
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2018,2
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2019,1
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2020,1
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2021,1
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2022,1
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2023,3
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2024,3
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2025,0
+"Papers with rows, by cipher (a paper counts once per cipher)",LED,2026,2
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2012,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2014,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2015,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2016,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2017,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2018,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2019,1
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2020,1
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2021,4
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2022,1
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2023,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2024,1
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2025,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Midori,2026,4
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2012,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2014,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2015,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2016,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2017,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2018,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2019,1
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2020,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2021,2
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2022,2
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2023,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2024,1
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2025,0
+"Papers with rows, by cipher (a paper counts once per cipher)",SKINNY,2026,4
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2012,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2014,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2015,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2016,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2017,1
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2018,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2019,2
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2020,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2021,1
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2022,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2023,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2024,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2025,0
+"Papers with rows, by cipher (a paper counts once per cipher)",GIFT,2026,5
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2012,2
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2014,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2015,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2016,1
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2017,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2018,2
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2019,2
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2020,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2021,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2022,1
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2023,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2024,1
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2025,0
+"Papers with rows, by cipher (a paper counts once per cipher)",KATAN/KTANTAN,2026,0
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2012,4
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2014,3
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2015,7
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2016,7
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2017,7
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2018,6
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2019,8
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2020,5
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2021,2
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2022,10
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2023,3
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2024,7
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2025,8
+"Papers with rows, by cipher (a paper counts once per cipher)",other block ciphers,2026,16
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2012,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2013,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2014,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2015,1
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2016,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2017,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2018,2
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2019,1
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2020,0
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2021,3
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2022,3
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2023,3
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2024,10
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2025,15
+"Papers with rows, by cipher (a paper counts once per cipher)",Ascon,2026,24

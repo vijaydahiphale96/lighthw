@@ -1,0 +1,272 @@
+panel,row_id,architecture,datapath_bits,x,y
+"FPGA, block ciphers",c00fdd9d7-r05,round-based,,2296,419
+"FPGA, block ciphers",c00fdd9d7-r06,round-based,,2296,536
+"FPGA, block ciphers",c00fdd9d7-r08,round-based,,2296,280
+"FPGA, block ciphers",c1303da83-r01,not reported,,950,691.59
+"FPGA, block ciphers",c1303da83-r02,not reported,32,1033,534.22
+"FPGA, block ciphers",c1303da83-r03,not reported,,675,1203.91
+"FPGA, block ciphers",c1303da83-r04,not reported,,804,738.1
+"FPGA, block ciphers",c1303da83-r05,not reported,,880,388.38
+"FPGA, block ciphers",c1303da83-r06,not reported,,537,1158.79
+"FPGA, block ciphers",c1af09d22-r01,not reported,,435,1644
+"FPGA, block ciphers",c1af09d22-r02,not reported,,437,822
+"FPGA, block ciphers",c1af09d22-r03,not reported,,437,413
+"FPGA, block ciphers",c1af09d22-r04,not reported,,487,1644
+"FPGA, block ciphers",c1af09d22-r05,not reported,,489,822
+"FPGA, block ciphers",c1af09d22-r06,not reported,,489,413
+"FPGA, block ciphers",c1af09d22-r07,not reported,,615,1644
+"FPGA, block ciphers",c1af09d22-r08,not reported,,617,822
+"FPGA, block ciphers",c1af09d22-r09,not reported,,617,413
+"FPGA, block ciphers",c1af09d22-r19,not reported,,272,911.53
+"FPGA, block ciphers",c1af09d22-r20,not reported,,324,911.53
+"FPGA, block ciphers",c1af09d22-r21,not reported,,292,779.97
+"FPGA, block ciphers",c1af09d22-r22,not reported,,344,779.97
+"FPGA, block ciphers",c1af09d22-r23,not reported,,272,911.53
+"FPGA, block ciphers",c1af09d22-r24,not reported,,324,911.53
+"FPGA, block ciphers",c1af09d22-r25,not reported,,266,821.58
+"FPGA, block ciphers",c1af09d22-r29,not reported,,190,260.96
+"FPGA, block ciphers",c1af09d22-r30,not reported,,239,203.19
+"FPGA, block ciphers",c1af09d22-r31,not reported,,216,683.98
+"FPGA, block ciphers",c1af09d22-r32,not reported,,267,440.66
+"FPGA, block ciphers",c1af09d22-r33,not reported,,215,180.77
+"FPGA, block ciphers",c1af09d22-r34,not reported,,265,176
+"FPGA, block ciphers",c1cdfd9a7-r01,round-based,,187,643.3
+"FPGA, block ciphers",c1cdfd9a7-r02,round-based,,187,521.2
+"FPGA, block ciphers",c1cdfd9a7-r03,round-based,,187,944.5
+"FPGA, block ciphers",c1cdfd9a7-r07,round-based,,187,605.6
+"FPGA, block ciphers",c1cdfd9a7-r08,round-based,,249,686.6
+"FPGA, block ciphers",c1cdfd9a7-r09,round-based,,245,781.2
+"FPGA, block ciphers",c2483bec8-r01,round-based,,5317,546.448
+"FPGA, block ciphers",c2483bec8-r02,not reported,,6382,538.43
+"FPGA, block ciphers",c3176bf91-r01,not reported,,940,646.531
+"FPGA, block ciphers",c3176bf91-r02,not reported,,940,422.4
+"FPGA, block ciphers",c3176bf91-r03,not reported,,970,644.637
+"FPGA, block ciphers",c3176bf91-r04,not reported,,970,509.471
+"FPGA, block ciphers",c3176bf91-r05,not reported,,1250,344.296
+"FPGA, block ciphers",c3176bf91-r06,not reported,,1250,224.94
+"FPGA, block ciphers",c3176bf91-r07,not reported,,1340,353.531
+"FPGA, block ciphers",c3176bf91-r08,not reported,,1340,279.403
+"FPGA, block ciphers",c32fd44b3-r01,round-based,,413,1502.31
+"FPGA, block ciphers",c32fd44b3-r02,round-based,,230,1951.86
+"FPGA, block ciphers",c32fd44b3-r03,round-based,,493,2696.47
+"FPGA, block ciphers",c32fd44b3-r04,round-based,,229,3831.19
+"FPGA, block ciphers",c32fd44b3-r05,not reported,,757,168.9
+"FPGA, block ciphers",c32fd44b3-r06,not reported,,391,104.8
+"FPGA, block ciphers",c32fd44b3-r07,not reported,,444,116.54
+"FPGA, block ciphers",c32fd44b3-r08,not reported,,456,131.2
+"FPGA, block ciphers",c32fd44b3-r09,not reported,,381,209.4
+"FPGA, block ciphers",c5b8814db-r01,not reported,,2075,480.1
+"FPGA, block ciphers",c5b8814db-r02,not reported,,217,258.7
+"FPGA, block ciphers",c5b8814db-r03,unrolled,,2614,516.8
+"FPGA, block ciphers",c6781f946-r01,not reported,,245,1107.96
+"FPGA, block ciphers",c6781f946-r02,not reported,,248,596.9
+"FPGA, block ciphers",c6781f946-r03,not reported,,215,1223.67
+"FPGA, block ciphers",c6781f946-r04,not reported,,215,1223.67
+"FPGA, block ciphers",c6781f946-r05,not reported,,215,1223.67
+"FPGA, block ciphers",c6781f946-r06,not reported,,215,1223.67
+"FPGA, block ciphers",c6781f946-r07,not reported,,190,260.96
+"FPGA, block ciphers",c6fc6b832-r01,not reported,,213,628
+"FPGA, block ciphers",c6fc6b832-r02,not reported,,196,694
+"FPGA, block ciphers",c6fc6b832-r03,not reported,,183,814
+"FPGA, block ciphers",c748ecdec-r01,round-based,64,218,595.08
+"FPGA, block ciphers",c748ecdec-r02,round-based,64,266,595.08
+"FPGA, block ciphers",c748ecdec-r03,round-based,64,221,539.15
+"FPGA, block ciphers",c748ecdec-r04,round-based,64,271,577.58
+"FPGA, block ciphers",c748ecdec-r06,round-based,,285,341.64
+"FPGA, block ciphers",c79baea87-r01,not reported,,249,205.45
+"FPGA, block ciphers",c79baea87-r02,not reported,,306,218.48
+"FPGA, block ciphers",c79baea87-r03,not reported,,713,1161.63
+"FPGA, block ciphers",c79baea87-r04,not reported,,408,226.05
+"FPGA, block ciphers",c79baea87-r05,not reported,,403,453.4
+"FPGA, block ciphers",c79baea87-r06,not reported,,911,1496.57
+"FPGA, block ciphers",c79baea87-r07,not reported,,713,229.02
+"FPGA, block ciphers",c79baea87-r08,not reported,,987,225.6
+"FPGA, block ciphers",c79baea87-r09,not reported,,1131,1009.84
+"FPGA, block ciphers",c8b1f267d-r01,not reported,,241,588.027
+"FPGA, block ciphers",c8b1f267d-r02,not reported,,383,583.03
+"FPGA, block ciphers",c8b1f267d-r03,not reported,,660,1130.75
+"FPGA, block ciphers",c8b1f267d-r04,not reported,,792,1064.23
+"FPGA, block ciphers",c8b1f267d-r05,not reported,,383,548.08
+"FPGA, block ciphers",c8b1f267d-r06,not reported,,608,810.88
+"FPGA, block ciphers",c8b1f267d-r07,not reported,,740,763.19
+"FPGA, block ciphers",c8b1f267d-r08,not reported,,445,208
+"FPGA, block ciphers",c8b1f267d-r13,not reported,,476,189.33
+"FPGA, block ciphers",c8e70fc8f-r01,not reported,,437,822
+"FPGA, block ciphers",c8e70fc8f-r02,not reported,,489,822
+"FPGA, block ciphers",c8e70fc8f-r03,not reported,,617,822
+"FPGA, block ciphers",c8e70fc8f-r07,not reported,,272,911.53
+"FPGA, block ciphers",c8e70fc8f-r08,not reported,,324,911.53
+"FPGA, block ciphers",c8e70fc8f-r13,not reported,,190,260.96
+"FPGA, block ciphers",c8e70fc8f-r14,not reported,,239,203.19
+"FPGA, block ciphers",c8e70fc8f-r17,not reported,,216,683.98
+"FPGA, block ciphers",c8e70fc8f-r18,not reported,,267,440.66
+"FPGA, block ciphers",c8e70fc8f-r19,not reported,,426,736
+"FPGA, block ciphers",c8f4a3a9b-r01,not reported,,2145,21.769
+"FPGA, block ciphers",c8f4a3a9b-r02,not reported,,3982,25.397
+"FPGA, block ciphers",c8f4a3a9b-r03,not reported,,4315,26.891
+"FPGA, block ciphers",c8f4a3a9b-r04,not reported,,1947,372.093
+"FPGA, block ciphers",c8f4a3a9b-r05,not reported,,3662,480
+"FPGA, block ciphers",c8f4a3a9b-r06,not reported,,4075,438.356
+"FPGA, block ciphers",c8f4a3a9b-r07,not reported,,2649,312.195
+"FPGA, block ciphers",c8f4a3a9b-r08,not reported,,4170,355.556
+"FPGA, block ciphers",c8f4a3a9b-r09,not reported,,3859,426.667
+"FPGA, block ciphers",c8fc12ccc-r01,serialized,8,512,12.34
+"FPGA, block ciphers",c8fc12ccc-r02,serialized,8,439,12.81
+"FPGA, block ciphers",c8fc12ccc-r03,serialized,16,524,25.32
+"FPGA, block ciphers",c8fc12ccc-r04,serialized,16,532,24.58
+"FPGA, block ciphers",c8fc12ccc-r05,serialized,32,545,71.8
+"FPGA, block ciphers",c8fc12ccc-r06,serialized,32,575,49.78
+"FPGA, block ciphers",c9496e7b8-r01,not reported,,130,361.04
+"FPGA, block ciphers",c97610756-r01,not reported,,345,908.42
+"FPGA, block ciphers",ca6415121-r01,not reported,,53,6.25
+"FPGA, block ciphers",ca6415121-r04,not reported,,58,5
+"FPGA, block ciphers",ca6415121-r07,not reported,,67,4.5
+"FPGA, block ciphers",ca6415121-r10,not reported,,60,4.5
+"FPGA, block ciphers",ca6415121-r13,not reported,,64,4.2
+"FPGA, block ciphers",ca6415121-r16,not reported,,74,3.4
+"FPGA, block ciphers",ca6415121-r19,not reported,,77,3.3
+"FPGA, block ciphers",ca6415121-r22,not reported,,78,2.4
+"FPGA, block ciphers",ca6415121-r25,not reported,,87,2.3
+"FPGA, block ciphers",ca6415121-r28,not reported,,91,2.2
+"FPGA, block ciphers",caecee175-r01,serialized,8,385,5.48
+"FPGA, block ciphers",caecee175-r02,serialized,8,411,9.66
+"FPGA, block ciphers",caf28d595-r01,not reported,32,185,692.846
+"FPGA, block ciphers",caf28d595-r02,not reported,16,160,373.413
+"FPGA, block ciphers",cb3de7887-r01,round-based,,574,619.26
+"FPGA, block ciphers",cb3de7887-r02,round-based,,751,470.88
+"FPGA, block ciphers",cb3de7887-r03,round-based,,575,820.51
+"FPGA, block ciphers",cb3de7887-r04,round-based,,795,437.83
+"FPGA, block ciphers",cb3de7887-r05,round-based,,1141,287.19
+"FPGA, block ciphers",cb3de7887-r08,round-based,,356,259.38
+"FPGA, block ciphers",cb3de7887-r09,serialized,,262,53.61
+"FPGA, block ciphers",cb3de7887-r10,serialized,,268,105.2
+"FPGA, block ciphers",cb3de7887-r11,round-based,,549,381.47
+"FPGA, block ciphers",cb3de7887-r12,serialized,,390,47.81
+"FPGA, block ciphers",cb3de7887-r13,serialized,,482,98.37
+"FPGA, block ciphers",cb3de7887-r14,serialized,,15,116.44
+"FPGA, block ciphers",cb3de7887-r15,serialized,,12,238.5
+"FPGA, block ciphers",cb3de7887-r16,serialized,,12,194.12
+"FPGA, block ciphers",cb3de7887-r17,serialized,,20,194.91
+"FPGA, block ciphers",cb3de7887-r18,serialized,,11,400.98
+"FPGA, block ciphers",cb3de7887-r19,serialized,,11,330.489
+"FPGA, block ciphers",cc69982ba-r01,round-based,,2076,122.38
+"FPGA, block ciphers",cc69982ba-r02,unrolled,,2203,234.56
+"FPGA, block ciphers",cc69982ba-r03,unrolled,,2205,433.03
+"FPGA, block ciphers",cc69982ba-r04,unrolled,,2849,703.67
+"FPGA, block ciphers",cc69982ba-r05,unrolled,,4092,1125.87
+"FPGA, block ciphers",cc69982ba-r06,unrolled,,5244,1407.34
+"FPGA, block ciphers",cc69982ba-r07,unrolled,,2943,1876.45
+"FPGA, block ciphers",cc69982ba-r08,other,,1614,8800
+"FPGA, block ciphers",cc69982ba-r09,other,,1614,7670
+"FPGA, block ciphers",cc69982ba-r10,other,,1614,8960
+"FPGA, block ciphers",ccb1de29a-r17,not reported,,266,465.7
+"FPGA, block ciphers",ccb1de29a-r18,not reported,,291,245.8
+"FPGA, block ciphers",ccb1de29a-r19,not reported,,327,403.8
+"FPGA, block ciphers",ccb1de29a-r20,not reported,,417,309.4
+"FPGA, block ciphers",ccb1de29a-r21,not reported,,447,344.1
+"FPGA, block ciphers",ccb1de29a-r22,not reported,,485,223.5
+"FPGA, block ciphers",ccb1de29a-r23,not reported,,493,310.2
+"FPGA, block ciphers",ccb1de29a-r25,not reported,,570,613
+"FPGA, block ciphers",ccb1de29a-r26,not reported,,727,511.5
+"FPGA, block ciphers",ccb1de29a-r27,not reported,,749,169.9
+"FPGA, block ciphers",ccb1de29a-r28,not reported,,836,296.7
+"FPGA, block ciphers",ccc185708-r01,not reported,,435,1152
+"FPGA, block ciphers",ccc185708-r02,not reported,,565,329
+"FPGA, block ciphers",ccc185708-r03,not reported,,385,1245
+"FPGA, block ciphers",ccc185708-r04,not reported,,634,380
+"FPGA, block ciphers",ccc185708-r05,not reported,,649,160
+"FPGA, block ciphers",ccc185708-r06,not reported,,1021,49.7
+"FPGA, block ciphers",ccc185708-r07,not reported,,381,1108
+"FPGA, block ciphers",ccc185708-r08,not reported,,595,366
+"FPGA, block ciphers",ccc185708-r09,not reported,,602,411
+"FPGA, block ciphers",ccc185708-r10,not reported,,727,134
+"FPGA, block ciphers",ccc185708-r11,not reported,,302,982
+"FPGA, block ciphers",ccc185708-r12,not reported,,296,355
+"FPGA, block ciphers",cd463f081-r01,not reported,,202,256.496
+"FPGA, block ciphers",cd463f081-r02,not reported,,300,229.797
+"FPGA, block ciphers",cd463f081-r03,not reported,,198,101.555
+"FPGA, block ciphers",cd463f081-r04,not reported,,275,93.827
+"FPGA, block ciphers",cd463f081-r05,not reported,,160,230.667
+"FPGA, block ciphers",cd463f081-r06,not reported,,110,172.829
+"FPGA, block ciphers",cd463f081-r07,not reported,,472,838.298
+"FPGA, block ciphers",cd463f081-r08,not reported,,272,704.273
+"FPGA, block ciphers",cd463f081-r09,not reported,,231,626.252
+"FPGA, block ciphers",cd463f081-r10,not reported,,313,517.454
+"FPGA, block ciphers",cd463f081-r11,not reported,,226,206.107
+"FPGA, block ciphers",cd463f081-r12,not reported,,301,193.356
+"FPGA, block ciphers",cd463f081-r13,not reported,,224,366.394
+"FPGA, block ciphers",cd463f081-r14,not reported,,212,224.692
+"FPGA, block ciphers",cd463f081-r15,not reported,,573,1876.96
+"FPGA, block ciphers",cd463f081-r16,not reported,,278,1234.54
+"FPGA, block ciphers",cd463f081-r17,not reported,,312,156.217
+"FPGA, block ciphers",cd463f081-r18,not reported,,377,144.643
+"FPGA, block ciphers",cd463f081-r19,not reported,,350,57
+"FPGA, block ciphers",cd463f081-r20,not reported,,365,54.235
+"FPGA, block ciphers",cd463f081-r21,not reported,,262,181.149
+"FPGA, block ciphers",cd463f081-r22,not reported,,218,180.637
+"FPGA, block ciphers",cd463f081-r23,not reported,,624,474.188
+"FPGA, block ciphers",cd463f081-r24,not reported,,300,442.46
+"FPGA, block ciphers",cd463f081-r25,not reported,,311,376.974
+"FPGA, block ciphers",cd463f081-r26,not reported,,377,349.108
+"FPGA, block ciphers",cd463f081-r27,not reported,,350,136.872
+"FPGA, block ciphers",cd463f081-r28,not reported,,365,127.205
+"FPGA, block ciphers",cd463f081-r29,not reported,,261,334.36
+"FPGA, block ciphers",cd463f081-r30,not reported,,217,214.776
+"FPGA, block ciphers",cd463f081-r31,not reported,,624,1276.13
+"FPGA, block ciphers",cd463f081-r32,not reported,,300,1215.82
+"FPGA, block ciphers",ce00b7d22-r01,not reported,,2844,3.164
+"FPGA, block ciphers",ce00b7d22-r02,not reported,,3420,0.6008
+"FPGA, block ciphers",ce00b7d22-r03,not reported,,3442,0.4378
+"FPGA, block ciphers",ce00b7d22-r04,not reported,,2001,0.1182
+"FPGA, block ciphers",ce00b7d22-r05,not reported,,2135,0.1161
+"FPGA, block ciphers",ce00b7d22-r06,not reported,,2080,0.1074
+"FPGA, block ciphers",ce00b7d22-r07,not reported,,7889,0.9759
+"FPGA, block ciphers",ce00b7d22-r08,not reported,,8507,1.027
+"FPGA, block ciphers",ce00b7d22-r09,not reported,,7882,1.097
+"FPGA, block ciphers",ce00b7d22-r10,not reported,,1875,0.3658
+"FPGA, block ciphers",ce00b7d22-r11,not reported,,1932,0.5032
+"FPGA, block ciphers",ce00b7d22-r12,not reported,,1104,1.321
+"FPGA, block ciphers",cf6b8bb89-r02,not reported,32,1151,128
+"FPGA, Ascon",c060f6d19-r01,other,64,2048,255.4
+"FPGA, Ascon",c10258a37-r01,not reported,,1808,180.96
+"FPGA, Ascon",c10258a37-r02,not reported,,1808,180.96
+"FPGA, Ascon",c10258a37-r03,not reported,,1808,180.96
+"FPGA, Ascon",c20378e16-r01,not reported,,2263,24.2416
+"FPGA, Ascon",c2920e17c-r01,serialized,,582,4.761
+"FPGA, Ascon",c48e6a715-r01,round-based,,1794,416.05
+"FPGA, Ascon",c48e6a715-r02,round-based,,2472,620.29
+"FPGA, Ascon",c48e6a715-r03,round-based,,2045,300.12
+"FPGA, Ascon",c48e6a715-r04,round-based,,2902,367.76
+"FPGA, Ascon",c48e6a715-r05,not reported,,2958,5925.9
+"FPGA, Ascon",c48e6a715-r06,not reported,,2957,3535.9
+"FPGA, Ascon",c48e6a715-r07,round-based,,2060,315.2
+"FPGA, Ascon",c7601dc4a-r23,not reported,,680,60.1
+"FPGA, Ascon",c7601dc4a-r24,not reported,,1640,114
+"FPGA, Ascon",c7601dc4a-r25,round-based,64,1910,1116.4
+"FPGA, Ascon",c7601dc4a-r26,not reported,,2060,315.2
+"FPGA, Ascon",c95e35c52-r01,round-based,,1804,408.21
+"FPGA, Ascon",c95e35c52-r02,other,,2523,624.57
+"FPGA, Ascon",c95e35c52-r03,round-based,,2027,305.72
+"FPGA, Ascon",c95e35c52-r04,other,,2865,377.78
+"ASIC, block ciphers",c057bd9f6-r01,unrolled,,10.036,64
+"ASIC, block ciphers",c0acaf133-r01,round-based,,1.486,2
+"ASIC, block ciphers",c3506c7c7-r01,round-based,,3.597,5.33333
+"ASIC, block ciphers",c3506c7c7-r11,round-based,,3.596,5.33333
+"ASIC, block ciphers",c4d251fcb-r02,not reported,,1.57,2
+"ASIC, block ciphers",c653ed6b8-r01,round-based,,2.67,1.93939
+"ASIC, block ciphers",c77547d06-r01,round-based,,6.941,7.11111
+"ASIC, block ciphers",c77547d06-r02,round-based,,2.76,5.33333
+"ASIC, block ciphers",c77547d06-r03,round-based,,3.194,1.33333
+"ASIC, block ciphers",c77547d06-r04,round-based,,3.197,4.92308
+"ASIC, block ciphers",c77547d06-r05,round-based,,2.195,2.06452
+"ASIC, block ciphers",c77547d06-r06,not reported,,0.801,0.125984
+"ASIC, block ciphers",c77547d06-r07,not reported,,0.925,0.188976
+"ASIC, block ciphers",c77547d06-r08,not reported,,1.048,0.251969
+"ASIC, block ciphers",c79baea87-r28,not reported,,1.054,0.25098
+"ASIC, block ciphers",c79baea87-r29,not reported,,3.048,1.88235
+"ASIC, block ciphers",c79baea87-r30,not reported,,1.57,2
+"ASIC, block ciphers",c79baea87-r32,not reported,,1.265,0.034188
+"ASIC, block ciphers",cc1964059-r04,not reported,,1.886,2
+"ASIC, block ciphers",cf740b4ec-r01,round-based,64,1.6,2.46154
+"ASIC, block ciphers",cf740b4ec-r02,round-based,64,2.0635,2.46154
+"ASIC, block ciphers",cf740b4ec-r05,not reported,,0.966,0.0512821

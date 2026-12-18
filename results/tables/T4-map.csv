@@ -1,0 +1,17 @@
+item,short,fields
+1,Primitive and parameters,"block-cipher: cipher, block_bits, key_bits, function; ascon: variant, key_bits, function"
+2,"Architecture, datapath, rounds per cycle","architecture, datapath_bits, rounds_per_cycle"
+3,Key schedule,key_schedule
+4,"Device and speed grade, or node and library","asic: node_nm, cell_library; fpga: device_or_node, speed_grade_reported"
+5,Tool and version,"tool, tool_version"
+6,Result stage,result_stage
+7,Timing constraints,constraints_reported
+8,Area in native units,asic: area_ge; fpga: any of luts/slices/les/alms
+9,Fmax and the clock of each value,"fmax_mhz, throughput_freq_mhz if throughput_mbps, power_freq_mhz if power_uw"
+10,Latency and its basis,"latency_cycles, latency_basis"
+11,"Power: value, type and clock","power_uw, power_type, power_freq_mhz"
+12a,Test vectors,test_vectors_reported
+12b,Code link,code_url
+13,Ascon: message length,message_bytes; Ascon rows only
+14,Ascon: NIST LWC hardware API,lwc_api_compliant; Ascon rows only
+15,Protection,protection

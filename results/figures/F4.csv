@@ -1,0 +1,6 @@
+primitive_type,unit,target,design,published_rank,resynth_rank
+block-cipher,LUT,ecp5-25f-ooc,dipper-gift64,1,2
+block-cipher,LUT,ecp5-25f-ooc,dipper-present128,4,5
+block-cipher,LUT,ecp5-25f-ooc,dipper-rectangle128,5,3
+block-cipher,LUT,ecp5-25f-ooc,dipper-simon64,3,4
+block-cipher,LUT,ecp5-25f-ooc,dipper-speck64,2,1
