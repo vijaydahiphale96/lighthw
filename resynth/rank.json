@@ -26,21 +26,22 @@
   {
    "primitive_type": "block-cipher",
    "rank": {
-    "gift128-secworks": 7,
-    "own-p3-w16": 9,
-    "own-p3-w16v1": 14,
-    "own-p3-w32": 10,
-    "own-p3-w64": 5,
-    "own-p3-w8": 12,
-    "own-p5-w16": 11,
+    "gift128-secworks": 8,
+    "own-p3-w16": 10,
+    "own-p3-w16v1": 15,
+    "own-p3-w32": 11,
+    "own-p3-w64": 6,
+    "own-p3-w8": 13,
+    "own-p5-w16": 12,
     "own-p5-w32": 3,
-    "own-p5-w4": 13,
-    "own-p5-w8": 8,
+    "own-p5-w4": 14,
+    "own-p5-w8": 9,
+    "own-p6-present": 4,
     "present80-kul-unrolled": 2,
     "present80-saiedhk": 1,
-    "simon64-heads": 15,
-    "simon64-kul-unrolled": 4,
-    "speck64-kul-unrolled": 6
+    "simon64-heads": 16,
+    "simon64-kul-unrolled": 5,
+    "speck64-kul-unrolled": 7
    },
    "target": "asic-nangate45",
    "tput_per_area": {
@@ -54,6 +55,7 @@
     "own-p5-w32": 397.0144,
     "own-p5-w4": 47.813,
     "own-p5-w8": 138.0537,
+    "own-p6-present": 364.8181,
     "present80-kul-unrolled": 491.271,
     "present80-saiedhk": 1918.5277,
     "simon64-heads": 4.5884,
@@ -64,20 +66,21 @@
   {
    "primitive_type": "block-cipher",
    "rank": {
-    "gift128-secworks": 3,
-    "own-p3-w16": 7,
-    "own-p3-w16v1": 10,
-    "own-p3-w32": 4,
+    "gift128-secworks": 4,
+    "own-p3-w16": 8,
+    "own-p3-w16v1": 11,
+    "own-p3-w32": 5,
     "own-p3-w64": 2,
-    "own-p3-w8": 12,
-    "own-p5-w16": 5,
-    "own-p5-w4": 11,
-    "own-p5-w8": 6,
-    "present80-kul-unrolled": 9,
+    "own-p3-w8": 13,
+    "own-p5-w16": 6,
+    "own-p5-w4": 12,
+    "own-p5-w8": 7,
+    "own-p6-present": 3,
+    "present80-kul-unrolled": 10,
     "present80-saiedhk": 1,
-    "simon64-heads": 13,
-    "simon64-kul-unrolled": 14,
-    "speck64-kul-unrolled": 8
+    "simon64-heads": 14,
+    "simon64-kul-unrolled": 15,
+    "speck64-kul-unrolled": 9
    },
    "target": "ecp5-25f-ooc",
    "tput_per_area": {
@@ -90,6 +93,7 @@
     "own-p5-w16": 0.22306,
     "own-p5-w4": 0.11885,
     "own-p5-w8": 0.18994,
+    "own-p6-present": 0.90215,
     "present80-kul-unrolled": 0.12846,
     "present80-saiedhk": 1.69024,
     "simon64-heads": 0.07937,
@@ -147,10 +151,6 @@
   {
    "design_id": "own-p6-pride-w32",
    "reason": "P6's 32-bit PRIDE datapath: source not supplied (FR-8, edit R9)"
-  },
-  {
-   "design_id": "own-p6-present",
-   "reason": "no official vectors for present-128 (FR-4, edit R5)"
   }
  ],
  "min_designs_for_tau": 4,

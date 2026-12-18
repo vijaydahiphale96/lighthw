@@ -63,6 +63,10 @@ own-p5-w8,block-cipher,anu,ANU-128,serialized,asic-nangate45,True,ok,2820.33,,21
 own-p5-w8,block-cipher,anu,ANU-128,serialized,ecp5-25f-ooc,True,ok,,465,212,172.503,nextpnr-median-5-seeds,125,88.322,0.18994,LUT,,,,,
 own-p5-w8,block-cipher,anu,ANU-128,serialized,xc7-synth,True,ok,,279,228,,,125,,,LUT,,,,,
 own-p5-w8,block-cipher,anu,ANU-128,serialized,xc6s-synth,True,ok,,279,228,,,125,,,LUT,,,,,
+own-p6-present,block-cipher,present,PRESENT-128,round-based,asic-nangate45,True,ok,2936,,209,535.553,abc-estimate,32,1071.11,364.818,kGE,,,,,"fmax estimate = 1 / ABC combinational delay (no flop, wire or clock overheads)"
+own-p6-present,block-cipher,present,PRESENT-128,round-based,ecp5-25f-ooc,True,ok,,481,209,216.967,nextpnr-median-5-seeds,32,433.934,0.90215,LUT,,,,,
+own-p6-present,block-cipher,present,PRESENT-128,round-based,xc7-synth,True,ok,,343,209,,,32,,,LUT,,,,,
+own-p6-present,block-cipher,present,PRESENT-128,round-based,xc6s-synth,True,ok,,343,209,,,32,,,LUT,,,,,
 own-p6-pride,block-cipher,pride,PRIDE,round-based,asic-nangate45,False,sim-fail,,,,,,,,,kGE,,,,,100 of 105 vectors fail
 own-p6-pride,block-cipher,pride,PRIDE,round-based,ecp5-25f-ooc,False,sim-fail,,,,,,,,,LUT,,,,,100 of 105 vectors fail
 own-p6-pride,block-cipher,pride,PRIDE,round-based,xc7-synth,False,sim-fail,,,,,,,,,LUT,,,,,100 of 105 vectors fail
