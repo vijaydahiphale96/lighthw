@@ -1,5 +1,6 @@
-"""Edit R16: a design with a read-only memory has it turned into logic before synthesis; a RAM
-is left to the target, and a design with no ROM keeps its old scripts. Runs in the image."""
+"""Edit R16: in a design with a read-only memory, the ECP5 and Xilinx scripts map ROMs to logic
+just before their memory-mapping stage; RAMs are still mapped by the target; a design with no ROM
+keeps its old scripts. Runs in the image."""
 import sys
 from pathlib import Path
 
@@ -44,10 +45,17 @@ def test_ram_is_not_a_rom(tmp_path):
     assert not R.has_rom(_read(tmp_path, "ramtop", RAM), "ramtop", tmp_path)
 
 
-def test_rom_becomes_logic_and_ram_stays(tmp_path):
+def test_split_maps_rom_to_logic_and_keeps_ram(tmp_path):
+    """With R16 the Xilinx script maps the ROM to LUT logic and still maps the RAM to LUT-RAM."""
     out = tmp_path / "cells.txt"
-    for name, text, expect_mem in (("romtop", ROM, False), ("ramtop", RAM, True)):
-        R.sh(["yosys", "-q", "-p", f"{_read(tmp_path, name, text)}; hierarchy -top {name}; {R.ROM_STEP}; "
-              f"memory_collect; tee -q -o {out} select -list t:$mem_v2"], tmp_path)
-        has_mem = any(l.strip() for l in out.read_text().splitlines())
-        assert has_mem == expect_mem, name
+    for name, text, expect_ram in (("romtop", ROM, False), ("ramtop", RAM, True)):
+        cmd = R._split(f"synth_xilinx -family xc7 -top {name} -noiopad -noclkbuf -flatten", "map_memory", True)
+        p = R.sh(["yosys", "-q", "-p", f"{_read(tmp_path, name, text)}; hierarchy -top {name}; {cmd}; "
+                  f"tee -q -o {out} select -list t:RAM* t:$mem*"], tmp_path)
+        assert p.returncode == 0, p.stderr[-300:]
+        has_ram = any(l.strip() for l in out.read_text().splitlines())
+        assert has_ram == expect_ram, name
+
+
+def test_no_rom_keeps_old_script():
+    assert R._split("synth_ecp5 -top t", "map_ram", False, " -json s.json") == "synth_ecp5 -top t -json s.json"
