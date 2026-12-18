@@ -9,7 +9,7 @@ import csv
 import io
 from collections import Counter, defaultdict
 
-from paperc.analyze import ARCHS, NOT_REPORTED, PERIODS, TREND_PERIODS, Data
+from paperc.analyze import ARCHS, NOT_REPORTED, PERIODS, TREND_PERIODS, Data, design_labels
 
 PDF_META = {"CreationDate": None, "ModDate": None, "Producer": None, "Creator": None}
 PNG_META = {"Software": None}
@@ -160,6 +160,7 @@ def f3(data: Data, tables) -> dict[str, bytes]:
 def f4(data: Data) -> dict[str, bytes]:
     """Rank slope chart, published against re-synthesized, one panel per rank group (edit N1)."""
     plt = _plt()
+    lab = design_labels(data)
     groups = data.rank.get("groups", [])
     n = max(len(groups), 1)
     fig, axes = plt.subplots(1, n, figsize=(3.4 * n, 3.2), squeeze=False)
@@ -169,9 +170,9 @@ def f4(data: Data) -> dict[str, bytes]:
         for d in sorted(g["published_rank"]):
             a, b = g["published_rank"][d], g["resynth_rank"][d]
             ax.plot([0, 1], [a, b], marker="o", ms=3, lw=1)
-            ax.text(-0.04, a, d, ha="right", va="center", fontsize=6)
-            ax.text(1.04, b, d, ha="left", va="center", fontsize=6)
-            rows.append([g["primitive_type"], g["published_unit"], g["resynth_target"], d, a, b])
+            ax.text(-0.04, a, lab.get(d, d), ha="right", va="center", fontsize=6)
+            ax.text(1.04, b, lab.get(d, d), ha="left", va="center", fontsize=6)
+            rows.append([g["primitive_type"], g["published_unit"], g["resynth_target"], lab.get(d, d), a, b])
         ax.set_xlim(-0.9, 1.9)
         ax.set_ylim(k + 0.5, 0.5)
         ax.set_xticks([0, 1], ["published", g["resynth_target"]])

@@ -263,6 +263,7 @@ class Data:
     dataset: dict
     keys: dict[str, str] = field(default_factory=dict)       # paper_id -> BibTeX key
     ambiguous: set = field(default_factory=set)              # (row_id, field) answered ambiguous
+    designs: dict[str, dict] = field(default_factory=dict)   # design id -> designs/<id>/design.yaml
     bib: str = ""
 
     def used(self) -> list[Row]:
@@ -281,6 +282,9 @@ def load(base: Path = REPO) -> Data:
     missing = sorted({r.paper_id for r in rows} - set(papers))
     if missing:
         raise AnalyzeError(f"rows of {len(missing)} papers not in screen/included-final.csv: {missing[:5]}")
+    designs = {}
+    for p in sorted((base / "designs").glob("*/design.yaml")):
+        designs[p.parent.name] = yaml.safe_load(p.read_text()) or {}
     keys, bib = {}, ""
     kp, bp = base / "refs/included-keys.csv", base / "refs/included.bib"
     if kp.exists():
@@ -295,7 +299,42 @@ def load(base: Path = REPO) -> Data:
                 cross=read_jsonl(base / "extract/crosscheck.jsonl"),
                 rows_orig=read_jsonl(base / "extract/rows.jsonl"),
                 checklist=read_yaml(base / "config/checklist.yaml"),
-                dataset=read_yaml(base / "config/dataset.yaml"), keys=keys, bib=bib, ambiguous=amb)
+                dataset=read_yaml(base / "config/dataset.yaml"), keys=keys, bib=bib, ambiguous=amb,
+                designs=designs)
+
+
+# --- design labels (anonymity) -------------------------------------------------------------
+
+def design_labels(data: "Data") -> dict[str, str]:
+    """Display label per design id. The authors' own designs (`own: true` in design.yaml) get a
+    neutral label (variant, architecture, datapath width), never their `own-...` id, so an anonymous
+    submission cites them in the third person like any other design (PRD-06 FR-8, PRD-09 FR-3).
+    A corrected copy (`derived_from`) says so; equal labels get ", version 2", ... in id order."""
+    out: dict[str, str] = {}
+    seen: dict[str, int] = {}
+    for did in sorted(data.designs):
+        d = data.designs[did]
+        if not d.get("own"):
+            out[did] = did
+            continue
+        lab = f"{d.get('variant') or d.get('cipher')} ({d.get('architecture')}, {d.get('datapath_bits')}-bit)"
+        if d.get("derived_from"):
+            lab += ", corrected copy"
+        seen[lab] = seen.get(lab, 0) + 1
+        out[did] = lab if seen[lab] == 1 else f"{lab}, version {seen[lab]}"
+    return out
+
+
+def design_source(data: "Data", did: str) -> str:
+    """The dataset ID (`paper_id`) of an own design's paper, '' otherwise. Not the BibTeX key: the
+    authors' keys carry their surname, and table cells become macro text. PRD-09 cites the paper
+    through refs/included-keys.csv; the column stays out of the printed TeX."""
+    d = data.designs.get(did, {})
+    return (d.get("paper_id") or "") if d.get("own") else ""
+
+
+def design_label(data: "Data", did: str) -> str:
+    return design_labels(data).get(did, did)
 
 
 # --- small statistics --------------------------------------------------------------------

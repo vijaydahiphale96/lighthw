@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 from paperc import metrics
 from paperc.analyze import (ARCHS, NOT_REPORTED, OFF_LIST, PERIODS, TREND_PERIODS, AnalyzeError, Data, Row,
-                            ci, kendall_tau_b, median, num, pct)
+                            ci, design_labels, design_source, kendall_tau_b, median, num, pct)
 
 LONG = 30          # more body rows than this: longtable (no float, so never "Float too large")
 TEX_ESC = {"&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
@@ -424,14 +424,18 @@ def t4(data: Data) -> tuple[Table, Table]:
 
 def t5(data: Data) -> dict[str, Table]:
     rk = data.rank
+    lab = design_labels(data)
+    L = lambda d: lab.get(d, d)  # noqa: E731  (neutral label for the authors' own designs)
     res = {(r["design_id"]): r for r in data.results}
     ratios = []
     for a in sorted(rk.get("area_ratios", []), key=lambda a: (a["design_id"], a["target"], a["row_id"])):
         d = res.get(a["design_id"], {})
-        ratios.append({"design": a["design_id"], "cipher": d.get("cipher", ""), "row_id": a["row_id"],
+        ratios.append({"design": L(a["design_id"]), "source": design_source(data, a["design_id"]),
+                       "cipher": d.get("cipher", ""), "row_id": a["row_id"],
                        "target": a["target"], "match": a["match"], "published": num(float(a["published"])),
                        "resynth": num(float(a["resynth"])), "ratio": f"{a['ratio']:.2f}"})
-    t_ratio = Table("T5", [("design", "Design", "l"), ("cipher", "Cipher", "l"), ("row_id", "Published row", "l"),
+    t_ratio = Table("T5", [("design", "Design", "l"), ("source", "Design paper (dataset id)", "l"), ("cipher", "Cipher", "l"),
+                           ("row_id", "Published row", "l"),
                            ("target", "Target", "l"), ("match", "Match", "l"), ("published", "Published", "r"),
                            ("resynth", "Re-synth.", "r"), ("ratio", "Ratio", "r")], ratios, ["design", "target", "row_id"],
                     "Published versus re-synthesized area, same unit only (PRD-06 FR-9, R19); ratio = published / "
@@ -447,27 +451,35 @@ def t5(data: Data) -> dict[str, Table]:
         gmeta.append({"id": gid, "tau": tau, "lo": g["tau_ci95"][0], "hi": g["tau_ci95"][1],
                       "designs": g["designs"], "papers": g.get("papers", [])})
         for d in sorted(g["published_rank"], key=lambda d: g["published_rank"][d]):
-            grows.append({"group": gid, "design": d, "pub_tpa": num(g["published_tput_per_area"][d]),
+            grows.append({"group": gid, "design": L(d), "source": design_source(data, d),
+                          "pub_tpa": num(g["published_tput_per_area"][d]),
                           "pub_rank": str(g["published_rank"][d]), "rs_tpa": num(g["resynth_tput_per_area"][d]),
                           "rs_rank": str(g["resynth_rank"][d])})
-    t_rank = Table("T5-rank", [("group", "Group", "l"), ("design", "Design", "l"), ("pub_tpa", "Published T/A", "r"),
+    t_rank = Table("T5-rank", [("group", "Group", "l"), ("design", "Design", "l"), ("source", "Design paper (dataset id)", "l"),
+                               ("pub_tpa", "Published T/A", "r"),
                                ("pub_rank", "rank", "r"), ("rs_tpa", "Re-synth. T/A", "r"), ("rs_rank", "rank", "r")],
                    grows, ["group", "design"],
                    "Rank groups with at least 4 designs (PRD-06 FR-9): published and re-synthesized throughput per "
                    "area and ranks. All published values of the one group come from one paper that used an open "
-                   "flow (edit N1).", meta={"groups": gmeta})
+                   "flow (edit N1).", ["group", "design", "pub_tpa", "pub_rank", "rs_tpa", "rs_rank"],
+                   meta={"groups": gmeta})
     frows = []
     for fo in rk.get("flow_only", []):
         for d in sorted(fo["rank"], key=lambda d: fo["rank"][d]):
-            frows.append({"ptype": fo["primitive_type"], "target": fo["target"], "design": d,
+            frows.append({"ptype": fo["primitive_type"], "target": fo["target"], "design": L(d),
+                          "source": design_source(data, d),
                           "tpa": num(fo["tput_per_area"][d]), "rank": str(fo["rank"][d])})
     t_flow = Table("T5b", [("ptype", "Type", "l"), ("target", "Target", "l"), ("design", "Design", "l"),
-                           ("tpa", "T/A", "r"), ("rank", "Rank", "r")], frows, ["ptype", "target", "design"],
-                   "Flow-only ranking of every passing design (no published side).")
-    t_fail = Table("T5-failed", [("design", "Design", "l"), ("status", "Status", "l"), ("reason", "Reason", "l")],
-                   [{"design": f["design_id"], "status": f["status"], "reason": f["reason"]}
+                           ("source", "Design paper (dataset id)", "l"), ("tpa", "T/A", "r"), ("rank", "Rank", "r")], frows,
+                   ["ptype", "target", "design"],
+                   "Flow-only ranking of every passing design (no published side).",
+                   ["ptype", "target", "design", "tpa", "rank"])
+    t_fail = Table("T5-failed", [("design", "Design", "l"), ("source", "Design paper (dataset id)", "l"),
+                                 ("status", "Status", "l"), ("reason", "Reason", "l")],
+                   [{"design": L(f["design_id"]), "source": design_source(data, f["design_id"]),
+                     "status": f["status"], "reason": f["reason"]}
                     for f in sorted(rk.get("failed", []), key=lambda f: f["design_id"])], ["design"],
-                   "Designs that fail simulation (not synthesized).")
+                   "Designs that fail simulation (not synthesized).", ["design", "status", "reason"])
     return {"T5": t_ratio, "T5-rank": t_rank, "T5b": t_flow, "T5-failed": t_fail}
 
 

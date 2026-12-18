@@ -85,9 +85,11 @@ RANK = {
     "area_ratios": [{"design_id": "d-gift", "match": "same", "published": 300, "ratio": 0.75, "resynth": 400,
                      "row_id": "f1", "target": "ecp5-25f-ooc"}],
     "bootstrap": {"n": 10, "seed": 1, "interval": "percentile 95%"},
-    "failed": [{"design_id": "d-bad", "reason": "1 of 5 vectors fail", "status": "sim-fail"}],
+    "failed": [{"design_id": "d-bad", "reason": "1 of 5 vectors fail", "status": "sim-fail"},
+               {"design_id": "own-x-orig", "reason": "5 of 10 vectors fail", "status": "sim-fail"}],
     "flow_only": [{"primitive_type": "block-cipher", "target": "asic-nangate45",
-                   "rank": {"d1": 1, "d2": 2}, "tput_per_area": {"d1": 9.0, "d2": 3.0}}],
+                   "rank": {"d1": 1, "d2": 2, "own-x-a": 3, "own-x-b": 4, "own-x-fixed": 5},
+                   "tput_per_area": {"d1": 9.0, "d2": 3.0, "own-x-a": 2.0, "own-x-b": 1.0, "own-x-fixed": 0.5}}],
     # published order d1 > d2 > d3 > d4; re-synthesized d2 > d1 > d3 > d4: one discordant pair of 6
     "groups": [{"designs": 4, "kendall_tau": 0.6666666666666666, "papers": ["P2"], "primitive_type": "block-cipher",
                 "published_unit": "LUT", "resynth_target": "ecp5-25f-ooc",
@@ -133,6 +135,14 @@ def make_base(tmp: Path) -> Path:
     (b / "config").mkdir()
     shutil.copy(REPO / "config/checklist.yaml", b / "config/checklist.yaml")
     shutil.copy(REPO / "config/dataset.yaml", b / "config/dataset.yaml")
+    own = {"own-x-a": {}, "own-x-b": {}, "own-x-orig": {}, "own-x-fixed": {"derived_from": {"design": "own-x-orig"}}}
+    for did, extra in own.items():
+        (b / "designs" / did).mkdir(parents=True)
+        (b / "designs" / did / "design.yaml").write_text(json.dumps(
+            {"id": did, "own": True, "variant": "XCIPHER-64", "architecture": "serialized", "datapath_bits": 8,
+             "paper_id": "P2", **extra}))
+    (b / "designs/d1").mkdir()
+    (b / "designs/d1/design.yaml").write_text(json.dumps({"id": "d1", "variant": "PRESENT-80"}))
     write_csv(b / "refs/included-keys.csv", ["cand_id", "key", "id"], [(c, f"key{c}", "doi:x") for c, *_ in PAPERS])
     (b / "refs/included.bib").write_text("".join(
         f"@article{{key{c},\n  author = {{Author, A.}},\n  title = {{{{Title {c}}}}},\n  journal = {{J}},\n"
@@ -320,3 +330,19 @@ def test_outputs_name_no_author(built):
     from paperc import checklist as CL
     text += b"".join(CL.build(data, tables))
     assert b"Vijay" not in text and b"Dahiphale" not in text
+
+
+def test_own_designs_get_neutral_labels(built):
+    """Anonymity (PRD-06 FR-8, PRD-09 FR-3): the authors' own designs never appear by their own-... id
+    or BibTeX key; they get variant, architecture and width, and the dataset id of their paper."""
+    _, data, tables = built
+    text = b"".join(t.csv_bytes() + t.tex_bytes() for t in tables.values()) + M.build(data, tables)[0]
+    from paperc import analysis_c_figures as F
+    text += b"".join(v for k, v in F.f4(data).items() if k.endswith(".csv"))
+    assert b"own-x" not in text and b"keyP2" not in text
+    labels = sorted(r["design"] for r in tables["T5b"].rows)
+    assert labels == ["XCIPHER-64 (serialized, 8-bit)", "XCIPHER-64 (serialized, 8-bit), corrected copy",
+                      "XCIPHER-64 (serialized, 8-bit), version 2", "d1", "d2"]
+    assert {r["source"] for r in tables["T5b"].rows if r["design"].startswith("XCIPHER")} == {"P2"}
+    assert cell(tables["T5-failed"], design="XCIPHER-64 (serialized, 8-bit), version 3")["status"] == "sim-fail"
+    assert "source" not in (tables["T5b"].tex_cols or [])

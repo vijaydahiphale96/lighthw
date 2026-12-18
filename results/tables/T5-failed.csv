@@ -1,2 +1,2 @@
-design,status,reason
-own-p6-pride,sim-fail,100 of 105 vectors fail
+design,source,status,reason
+"PRIDE (round-based, 64-bit)",c40783041,sim-fail,100 of 105 vectors fail
