@@ -11,7 +11,7 @@ import csv
 import io
 import math
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from paperc import metrics
 from paperc.analyze import (ARCHS, NOT_REPORTED, OFF_LIST, PERIODS, TREND_PERIODS, AnalyzeError, Data, Row,
@@ -647,6 +647,13 @@ def t6(data: Data) -> dict[str, Table]:
 
 # --- all tables -------------------------------------------------------------------------------------
 
+def main_cut(t: Table, name: str) -> Table:
+    """PRD-07 amendment N18 (PRD-09 edit S3): the rows of a comparison table without the n<3 flag,
+    for the paper's main text. Nothing is recomputed; the rows are the same dicts."""
+    note = (t.note + " " if t.note else "") + "Cells with fewer than 3 rows are left out (the full table is in the supplement)."
+    return replace(t, name=name, rows=[r for r in t.rows if r.get("flags") != "n<3"], note=note)
+
+
 def build_all(data: Data) -> dict[str, Table]:
     t: dict[str, Table] = {"T1": t1(data)}
     t.update(t2_family(data))
@@ -660,4 +667,6 @@ def build_all(data: Data) -> dict[str, Table]:
     t["T2-sec-effect"] = rank_effect(t["T2"], t["T2-nosec"], "cipher", ["node"])
     t["T3-sec-effect"] = rank_effect(t["T3"], t["T3-nosec"], "cipher", ["family", "unit"])
     t["T7-sec-effect"] = rank_effect(t["T7"], t["T7-nosec"], "variant", ["platform", "where", "unit"])
+    for n in ("T2", "T3", "T7"):
+        t[f"{n}-main"] = main_cut(t[n], f"{n}-main")
     return dict(sorted(t.items()))

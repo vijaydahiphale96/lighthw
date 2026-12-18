@@ -419,3 +419,16 @@ def test_a5_merged_rows_still_validate_against_the_schema():
         old = {e.message for e in v.iter_errors(before[r["row_id"]])}
         new = {e.message for e in v.iter_errors({k: x for k, x in r.items()})}
         assert new - old == set(), (r["row_id"], new - old)
+
+
+def test_n18_main_tables_drop_only_small_cells(built):
+    """PRD-07 amendment N18: T2-main, T3-main and T7-main are T2, T3 and T7 without the n<3 cells,
+    the same rows in the same order, nothing recomputed."""
+    _, _, t = built
+    for n in ("T2", "T3", "T7"):
+        full, main = t[n], t[f"{n}-main"]
+        assert main.rows == [r for r in full.rows if r["flags"] != "n<3"], n
+        assert all(r["flags"] != "n<3" for r in main.rows)
+        assert main.cols == full.cols and main.tex_cols == full.tex_cols
+    assert cell(t["T2-main"], cipher="PRESENT", node="65")["n"] == "3"
+    assert not [r for r in t["T2-main"].rows if (r["cipher"], r["node"]) == ("GIFT", "65")]
