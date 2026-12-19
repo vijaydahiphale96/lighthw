@@ -1,0 +1,16 @@
+{
+ "label": "a7",
+ "kind": "cross",
+ "calls_planned": 5,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 5,
+   "worst_anthropic": 0.0,
+   "worst_openrouter": 0.4453,
+   "anthropic_remaining": 27.805396,
+   "openrouter_remaining": 25.578201
+  }
+ ],
+ "stopped": null
+}
