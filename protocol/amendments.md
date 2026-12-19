@@ -117,3 +117,26 @@ PRD-04's thesis step (`sources/sources.csv`, step 8) stored the wrong document f
   in chat first.
 - `c319f81cb` and `c3e61cae4` are two records of one work (the letter and its ePrint version). PRD-03 kept
   both; whether to merge them is for the re-extraction step, so the work is counted once.
+
+## A7 (Dec 18, 2026): re-extraction of papers whose stored copy was replaced
+
+Approved by Vijay in chat (PRD-09 edit S21: "Yes, include PRINCE"), with the paid run (about $0.75
+list, at the logged rate of about $0.12 per paper for extraction and $0.03 for the cross-check).
+
+- **Papers** (`extract/a7-ids.txt`):
+  - `c3e61cae4` (SIMON Says, ePrint 2014/237), `c6ab3c0d0` (BitCryptor, ePrint 2015/744), `c2128977b` (the
+    PRINCE and Midori case study, ePrint 2016/481) and `c9fb7cf6d` (SpecTre, ePrint 2015/691): the authors'
+    ePrint copies, which Vijay downloads (ePrint refuses the tool's fetch; never bypassed) and saves
+    through `sources/manual.csv`.
+  - `c77547d06` (the PRINCE design paper): its stored copy was a co-author's 212-page dissertation whose
+    74 rows covered far more than PRINCE; the paper's own free Springer PDF was fetched by `make
+    fetch-url` (title check passed).
+  - `c319f81cb` (the SIMON Says letter) is the same work as `c3e61cae4` and stays in
+    `extract/wrong-source.csv`, so the work's rows are counted once.
+- **Method.** The frozen prompt `extract-v1`, model, cross-check, budget checks and logging of PRD-04,
+  unchanged. `make extract-run REDO=extract/a7-ids.txt LABEL=a7` extracts the listed papers again once;
+  the latest call per paper is the one the rows come from (PRD-04 FR-6).
+- **Data.** `make extract-rows` rebuilds `extract/rows.jsonl`. PRD-05's `audit-apply` rebuilds
+  `extract/rows-verified.jsonl` from it (its AC-3 check is rerun). The new rows are unverified, like every
+  row outside the PRD-05 sample. The papers leave `extract/wrong-source.csv` (except `c319f81cb`), and
+  Vijay's second-check lines on their old rows no longer match any row (they are reported, not applied).

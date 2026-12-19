@@ -433,7 +433,9 @@ def latest(calls: Path, kind: str, prompt_sha: str) -> dict[str, dict]:
 
 
 def extract_items(ids: list[str], papers: dict[str, dict], calls: Path = CALLS,
-                  text_dir: Path = TEXT) -> tuple[list, list]:
+                  text_dir: Path = TEXT, redo: set[str] = frozenset(), label: str | None = None) -> tuple[list, list]:
+    """`redo` (PRD-04 amendment A7): papers to extract again although done, because their stored copy
+    was replaced; a paper whose latest call already carries `label` is not redone again."""
     system, template, psha = load_prompt(PROMPT)
     done = latest(calls, "extract", psha)
     srcs, layer = sources_by_id(), text_layer()
@@ -441,7 +443,8 @@ def extract_items(ids: list[str], papers: dict[str, dict], calls: Path = CALLS,
     for pid in ids:
         j = job(papers[pid], srcs.get(pid), layer, text_dir)
         # Done unless a paper extracted from its abstract has since got full text (a later free copy)
-        if pid in done and not (j and j["mode"] == "fulltext" and done[pid].get("mode") == "abstract"):
+        again = pid in redo and done.get(pid, {}).get("label") != label
+        if pid in done and not again and not (j and j["mode"] == "fulltext" and done[pid].get("mode") == "abstract"):
             skipped.append((pid, "done"))
             continue
         if j is None:
@@ -455,11 +458,13 @@ def extract_items(ids: list[str], papers: dict[str, dict], calls: Path = CALLS,
     return items, skipped
 
 
-def cross_items(ids: list[str], papers: dict[str, dict], calls: Path = CALLS, text_dir: Path = TEXT) -> list:
+def cross_items(ids: list[str], papers: dict[str, dict], calls: Path = CALLS, text_dir: Path = TEXT,
+                redo: set[str] = frozenset(), label: str | None = None) -> list:
     system, template, csha = load_prompt(CROSS_PROMPT)
     _, _, psha = load_prompt(PROMPT)
     ext = latest(calls, "extract", psha)
-    done = set(latest(calls, "cross", csha))
+    crossed = latest(calls, "cross", csha)
+    done = {p for p, e in crossed.items() if not (p in redo and e.get("label") != label)}
     items = []
     for pid in ids:
         e = ext.get(pid)
@@ -944,10 +949,13 @@ def main(argv=None) -> int:
     sub.add_parser("pilot-sample")
     es = sub.add_parser("estimate")
     es.add_argument("--ids", type=Path, required=True)
+    es.add_argument("--redo", type=Path)
+    es.add_argument("--label")
     for name in ("run", "cross"):
         r = sub.add_parser(name)
         r.add_argument("--ids", type=Path, required=True)
         r.add_argument("--label", required=True)
+        r.add_argument("--redo", type=Path, help="A7: file of paper IDs to extract again (their copy was replaced)")
         r.add_argument("--anthropic-cap", type=float, default=budget.ANTHROPIC_CAP_USD,
                        help="a lower Anthropic cap (spend above the baseline) than the $150 credit; never higher")
     sub.add_parser("resolve")
@@ -971,7 +979,8 @@ def main(argv=None) -> int:
         print(f"{len(ids)} pilot papers -> extract/pilot-ids.txt")
         return 0
     if a.cmd == "estimate":
-        items, skipped = extract_items(ids_of(a.ids), papers)
+        items, skipped = extract_items(ids_of(a.ids), papers, redo=set(ids_of(a.redo)) if a.redo else set(),
+                                       label=a.label)
         p_in, p_out = prices(MODEL)
         c_in, c_out = prices(CROSS_MODEL)
         chars = [len(s) + len(u) for _, s, u, _ in items]
@@ -983,15 +992,16 @@ def main(argv=None) -> int:
         return 0
     if a.cmd in ("run", "cross"):
         client = OpenRouter(api_key=__import__("os").environ.get("OPENROUTER_API_KEY"))
+        redo = set(ids_of(a.redo)) if a.redo else set()
         if a.cmd == "run":
-            items, skipped = extract_items(ids_of(a.ids), papers)
+            items, skipped = extract_items(ids_of(a.ids), papers, redo=redo, label=a.label)
             cap = min(a.anthropic_cap, budget.ANTHROPIC_CAP_USD)
             c = Caller(a.label, client, model=MODEL, provider={"order": [PROVIDER_TAG], "allow_fallbacks": False},
                        own_key=True, kind="extract", max_tokens=MAX_TOKENS, anthropic_cap=cap)
             s = c.run(items, parse_extract)
             s["skipped"] = dict(Counter(w for _, w in skipped))
         else:
-            items = cross_items(ids_of(a.ids), papers)
+            items = cross_items(ids_of(a.ids), papers, redo=redo, label=a.label)
             c = Caller(a.label, client, model=CROSS_MODEL,
                        provider={"order": [CROSS_PROVIDER], "allow_fallbacks": False, "data_collection": "deny"},
                        own_key=False, kind="cross", max_tokens=CROSS_MAX_TOKENS)

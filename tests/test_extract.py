@@ -413,3 +413,11 @@ def test_paper_with_new_full_text_is_extracted_again(tmp_path, monkeypatch):
     papers = {p: {"cand_id": p, "title": p, "year": "2020", "venue": "V"} for p in now}
     items, skipped = X.extract_items(list(now), papers, calls=calls)
     assert [i[0] for i in items] == ["a"] and sorted(skipped) == [("b", "done"), ("c", "done")]
+    # PRD-04 A7: a paper in `redo` is extracted again once; its call under the same label ends the redo
+    items, _ = X.extract_items(list(now), papers, calls=calls, redo={"c"}, label="a7")
+    assert [i[0] for i in items] == ["a", "c"]
+    with calls.open("a") as f:
+        f.write(json.dumps({"kind": "extract", "paper_id": "c", "prompt_sha256": psha, "mode": "fulltext",
+                            "label": "a7", "parsed": {"rows": []}}) + "\n")
+    items, _ = X.extract_items(list(now), papers, calls=calls, redo={"c"}, label="a7")
+    assert [i[0] for i in items] == ["a"]
