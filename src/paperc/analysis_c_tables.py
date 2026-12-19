@@ -683,8 +683,10 @@ def main_cut(t: Table, name: str) -> Table:
                     r[v] = ""
         rows.append(r)
     # round 2, point 12: the main cut has no secondary rows, so its always-zero sec column is not shown
-    shown = [c for c in (t.tex_cols or [c[0] for c in t.cols]) if c != "sec"]
-    return replace(t, name=name, rows=rows, note=note, tex_cols=shown)
+    # N29 (D13): flags is empty here too (no n<3 cells), and RECTANGLE needs a wider key at \footnotesize
+    shown = [c for c in (t.tex_cols or [c[0] for c in t.cols]) if c not in ("sec", "flags")]
+    widths = dict(t.widths, **({"cipher": "1.95cm"} if "cipher" in t.widths else {}))
+    return replace(t, name=name, rows=rows, note=note, tex_cols=shown, size="footnotesize", widths=widths)
 
 
 # --- N20 - N22 (PRD-09 S15): breakdowns and the same-result sensitivity check ------------------------
@@ -805,5 +807,8 @@ def build_all(data: Data) -> dict[str, Table]:
         # N25: a -nosec table has no secondary rows, so its TeX drops the always-zero sec column too
         ns = t[f"{n}-nosec"]
         t[f"{n}-nosec"] = replace(ns, tex_cols=[c[0] for c in ns.shown() if c[0] != "sec"])
+    # N29 (round 2, D13): the protected tables are in the main text too, so they are set in \footnotesize
+    for n in ("T2-protected", "T3-protected"):
+        t[n] = replace(t[n], size="footnotesize")
     t.update(breakdowns(data, t))
     return dict(sorted(t.items()))
