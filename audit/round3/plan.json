@@ -1,0 +1,9 @@
+{
+ "extra": [
+  "c77547d06-r33"
+ ],
+ "key_sha256": "c0be0f8bf6966397dd93b574ea6abf137c356bb50ac16a357c5ac4b4784f4f04",
+ "lines": 13,
+ "paper": "c77547d06",
+ "rule": "Vijay fills range-values.csv (my_value); key.json is not opened before he has filled it."
+}
