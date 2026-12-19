@@ -16,10 +16,10 @@ no-rows-open,Papers with no rows that report implementations (open),0,4,0.0,0.0,
 no-rows-abstract-only,Papers with no rows that report implementations (abstract-only),0,4,0.0,0.0,49.0,
 secondary-values,Secondary values equal to the primary value,83,150,55.3,47.3,63.1,
 secondary-pairs,Secondary rows that repeat the primary row exactly,24,58,41.4,29.6,54.2,
-expected-wrong,Unchecked values used in the comparison tables: expected wrong,967,4811,20.1,,,checked 294
-expected-wrong-T2,"Of these, in the ASIC block-cipher cells",132,851,15.6,,,checked 63
-expected-wrong-T3,"Of these, in the FPGA block-cipher cells",516,2545,20.3,,,checked 68
-expected-wrong-T2p,"Of these, in the protected ASIC block-cipher cells",145,657,22.0,,,checked 86
-expected-wrong-T3p,"Of these, in the protected FPGA block-cipher cells",60.9,306,19.9,,,checked 22
+expected-wrong,Unchecked values used in the comparison tables: expected wrong,961,4774,20.1,,,checked 294
+expected-wrong-T2,"Of these, in the ASIC block-cipher cells",132,846,15.6,,,checked 63
+expected-wrong-T3,"Of these, in the FPGA block-cipher cells",514,2531,20.3,,,checked 68
+expected-wrong-T2p,"Of these, in the protected ASIC block-cipher cells",142,642,22.1,,,checked 86
+expected-wrong-T3p,"Of these, in the protected FPGA block-cipher cells",60.4,303,19.9,,,checked 22
 expected-wrong-T7,"Of these, in the Ascon cells",103,411,25.2,,,checked 55
 expected-wrong-T7p,"Of these, in the protected Ascon cells",9.43,41,23.0,,,checked 0

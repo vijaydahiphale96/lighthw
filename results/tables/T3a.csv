@@ -47,10 +47,10 @@ PRESENT,MAX 10,LE,not reported,3,1,0,3,282,292,0,,,2,0.00685,0.00461,0,,,0,,,
 Midori,PGL100H,LUT,round-based,1,0,0,1,1141,1141,1,0.252,0.252,1,0.00144,0.00144,0,,,0,,,n<3
 ANU,Spartan-3,LUT,not reported,2,0,0,2,1340,1340,2,0.264,0.236,0,,,0,,,0,,,n<3
 ANU-II,Spartan-3,LUT,round-based,1,0,0,1,413,413,1,3.64,3.64,1,0.0119,0.0119,0,,,0,,,n<3
-LED,Spartan-3,LUT,not reported,3,3,0,3,391,444,3,0.288,0.268,3,0.00341,0.00300,0,,,0,,,
+LED,Spartan-3,LUT,not reported,3,3,0,3,391,444,3,0.288,0.268,0,,,0,,,0,,,
 LED,Spartan-3,LUT,serialized,2,0,0,2,385,398,2,0.0235,0.0189,0,,,0,,,0,,,n<3
-PRESENT,Spartan-3,LUT,not reported,6,4,0,6,58.0,282,1,0.550,0.550,1,0.00305,0.00305,0,,,0,,,
-Piccolo,Spartan-3,LUT,not reported,1,1,0,1,757,757,1,0.223,0.223,1,0.00273,0.00273,0,,,0,,,n<3
+PRESENT,Spartan-3,LUT,not reported,6,4,0,6,58.0,282,1,0.550,0.550,0,,,0,,,0,,,
+Piccolo,Spartan-3,LUT,not reported,1,1,0,1,757,757,1,0.223,0.223,0,,,0,,,0,,,n<3
 Piccolo,Spartan-3,LUT,serialized,6,0,0,6,439,528,6,0.132,0.0473,0,,,0,,,0,,,
 RECTANGLE,Spartan-3,LUT,not reported,8,0,0,8,218,331,8,1.47,0.596,0,,,8,1892,15753,0,,,
 SIMON,Spartan-3,LUT,bit-serial,3,0,0,3,72.0,187,2,0.0500,0.0357,1,0.000191,0.000191,1,3021,3021,0,,,
@@ -93,7 +93,7 @@ SIMON,Spartan-7,LUT,not reported,1,0,0,1,1026,1026,0,,,0,,,0,,,0,,,n<3
 KATAN/KTANTAN,Stratix II,ALUT,not reported,21,0,0,21,1104,3420,21,0.191,0.00111,4,0.00822,0.000425,0,,,0,,,
 PRESENT,Virtex,slice,serialized,1,0,0,1,51.0,51.0,0,,,0,,,0,,,0,,,n<3
 ANU-II,Virtex-4,LUT,round-based,1,0,0,1,493,493,1,5.47,5.47,1,0.00999,0.00999,0,,,0,,,n<3
-PRESENT,Virtex-4,LUT,not reported,6,3,0,6,194,240,4,2.67,1.55,4,0.00685,0.00403,0,,,0,,,
+PRESENT,Virtex-4,LUT,not reported,6,3,0,6,194,240,4,2.67,1.55,2,0.00685,0.00633,0,,,0,,,
 RECTANGLE,Virtex-4,LUT,not reported,8,0,0,8,217,330,8,4.05,1.10,0,,,7,1671,16147,0,,,
 PRESENT,Virtex-4,slice,not reported,1,0,0,1,8644,8644,1,0.0392,0.0392,0,,,0,,,0,,,n<3
 PRINCE,Virtex-4,slice,not reported,4,3,0,4,387,956,4,5.38,2.13,3,0.0669,0.0624,0,,,0,,,
@@ -102,7 +102,7 @@ CLEFIA,Virtex-5,LUT,not reported,6,0,0,6,537,842,6,2.16,0.823,0,,,0,,,0,,,
 LEA,Virtex-5,LUT,not reported,12,1,0,12,249,713,10,1.64,0.770,1,0.000582,0.000582,0,,,0,,,
 Midori,Virtex-5,LUT,round-based,1,0,0,1,751,751,1,0.627,0.627,1,0.00219,0.00219,0,,,0,,,n<3
 Midori,Virtex-5,LUT,serialized,2,2,0,2,11.0,11.5,2,30.0,23.1,0,,,0,,,0,,,n<3
-PRESENT,Virtex-5,LUT,not reported,32,13,0,32,65.0,216,23,5.69,2.81,21,0.00939,0.00617,0,,,0,,,
+PRESENT,Virtex-5,LUT,not reported,32,13,0,32,65.0,216,23,5.69,2.81,17,0.00939,0.00735,0,,,0,,,
 PRESENT,Virtex-5,LUT,round-based,4,1,0,4,218,268,4,2.73,2.18,4,0.00890,0.00712,0,,,0,,,
 PRINCE,Virtex-5,LUT,not reported,1,0,0,1,6382,6382,1,0.0844,0.0844,1,0.000836,0.000836,0,,,0,,,n<3
 PRINCE,Virtex-5,LUT,round-based,1,0,0,1,5317,5317,1,0.103,0.103,1,0.00100,0.00100,0,,,0,,,n<3
@@ -115,7 +115,7 @@ ANU-II,Virtex-6,LUT,round-based,1,0,0,1,229,229,1,16.7,16.7,1,0.0215,0.0215,0,,,
 Midori,Virtex-6,LUT,serialized,2,2,0,2,11.0,11.5,2,36.5,28.2,0,,,0,,,0,,,n<3
 PRESENT,Virtex-6,LUT,not reported,6,0,0,6,52.0,101,2,3.54,3.16,2,0.0308,0.0205,0,,,0,,,
 PRESENT,Virtex-6,slice,not reported,1,1,0,1,201,201,1,0.493,0.493,0,,,0,,,0,,,n<3
-PRINCE,Virtex-6,slice,not reported,2,1,0,2,137,196,1,10.6,10.6,1,0.0227,0.0227,0,,,0,,,n<3
+PRINCE,Virtex-6,slice,not reported,2,1,0,2,137,196,1,10.6,10.6,0,,,0,,,0,,,n<3
 PRINCE,Virtex-6,slice,unrolled,1,0,1,1,409,409,0,,,0,,,0,,,0,,,n<3
 SPECK,Virtex-6,slice,not reported,1,0,0,1,535,535,1,1.22,1.22,1,0.00443,0.00443,0,,,0,,,n<3
 LBlock,Virtex-7,LUT,round-based,1,0,0,1,187,187,1,5.05,5.05,0,,,0,,,0,,,n<3

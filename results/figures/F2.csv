@@ -229,14 +229,9 @@ panel,row_id,architecture,datapath_bits,x,y
 "FPGA, Ascon",c95e35c52-r04,other,,2865,377.78
 "ASIC, block ciphers",c057bd9f6-r01,unrolled,,10.036,64
 "ASIC, block ciphers",c0acaf133-r01,round-based,,1.486,2
-"ASIC, block ciphers",c2128977b-r05,round-based,,2.809,4.92308
-"ASIC, block ciphers",c2128977b-r06,round-based,,4.698,4.92308
-"ASIC, block ciphers",c2128977b-r07,round-based,,2.286,4.57143
-"ASIC, block ciphers",c2128977b-r08,round-based,,4.663,4.57143
 "ASIC, block ciphers",c3506c7c7-r01,round-based,,3.597,5.33333
 "ASIC, block ciphers",c3506c7c7-r11,round-based,,3.596,5.33333
 "ASIC, block ciphers",c4d251fcb-r02,not reported,,1.57,2
-"ASIC, block ciphers",c653ed6b8-r01,round-based,,2.67,1.93939
 "ASIC, block ciphers",c79baea87-r28,not reported,,1.054,0.25098
 "ASIC, block ciphers",c79baea87-r29,not reported,,3.048,1.88235
 "ASIC, block ciphers",c79baea87-r30,not reported,,1.57,2

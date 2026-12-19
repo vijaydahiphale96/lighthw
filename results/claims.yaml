@@ -776,10 +776,10 @@
   rq: RQ1
   kind: finding
   headline: true
-  rendered: The architecture is not reported for 823 of the 1312 rows.
+  rendered: The architecture is not reported for 831 of the 1312 rows.
   values:
     T1.Total.all_n/r:
-      value: '823'
+      value: '831'
       source: tables/T1.csv
     T1.Total.total:
       value: '1312'
@@ -818,7 +818,7 @@
   rq: RQ2
   kind: finding
   headline: true
-  rendered: Of the 371 comparable block-cipher ASIC rows, only 26 give a throughput per area at fmax and 21 an energy per bit, so the ASIC comparison leads with area.
+  rendered: Of the 371 comparable block-cipher ASIC rows, only 26 give a throughput per area at fmax and 13 an energy per bit, so the ASIC comparison leads with area.
   values:
     num.rows.comparable.asic.block-cipher:
       value: '371'
@@ -827,7 +827,7 @@
       value: '26'
       source: derived (paperc.macros.derived)
     num.rows.comparable.asic.block-cipher.energy:
-      value: '21'
+      value: '13'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -1105,10 +1105,10 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: Power is reported with its type and clock in 12.5% of papers, and side-channel protection, or its absence, is stated in 39.5% (30.0% and 95.0% in the sample read by hand).
+  rendered: Power is reported with its type and clock in 11.8% of papers, and side-channel protection, or its absence, is stated in 39.5% (30.0% and 95.0% in the sample read by hand).
   values:
     T4.11.papers_pct:
-      value: '12.5'
+      value: '11.8'
       source: tables/T4.csv
     T4.15.papers_pct:
       value: '39.5'
