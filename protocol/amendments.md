@@ -97,3 +97,23 @@ hardware API could not be measured.
   wording gave a `from: "amendment-A5"` marker, which the frozen schema does not allow; no schema change.)
   These values were not part of the PRD-05 blind verification.
 - **Confirmation (Dec 18, 2026).** All 11 accepted values (every one `false`) were confirmed by the review team; none was dropped.
+
+## A6 (Dec 18, 2026): rows extracted from a wrong source copy are left out
+
+Approved by Vijay in chat (PRD-09 edit S21, step 1). His second blind check (PRD-09 edit S17) found that
+PRD-04's thesis step (`sources/sources.csv`, step 8) stored the wrong document for four papers:
+
+- `c319f81cb` (SIMON Says, IEEE ESL 2014), `c3e61cae4` (its ePrint version, 2014/237) and `c6ab3c0d0`
+  (BitCryptor, ePrint 2015/744) all point to one MS thesis (the copy found for `ccf139325`, for which it is
+  a legitimate version: its row was confirmed by the check);
+- `c2128977b` (the PRINCE and Midori case study, ePrint 2016/481) points to a PhD dissertation.
+
+- **Rule.** Every row of a paper listed in `extract/wrong-source.csv` gets the flag `wrong-source` when the
+  analysis loads the rows, and is left out like a `duplicate` or `audit-rejected` row (counted in T1's
+  totals of excluded rows, never compared). `extract/rows.jsonl`, `extract/rows-verified.jsonl` and
+  `sources/sources.csv` are not edited.
+- **Next.** A paper leaves the list only when the right copy (a free author copy, such as its ePrint
+  version) is stored and its rows are re-extracted, which is a paid model run and needs Vijay's OK
+  in chat first.
+- `c319f81cb` and `c3e61cae4` are two records of one work (the letter and its ePrint version). PRD-03 kept
+  both; whether to merge them is for the re-extraction step, so the work is counted once.

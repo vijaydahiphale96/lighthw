@@ -32,7 +32,7 @@ from paperc import metrics
 
 REPO = Path(__file__).resolve().parents[2]
 
-EXCLUDE_FLAGS = ("duplicate", "audit-rejected")   # PRD-04 edit F10, PRD-05 edit V6
+EXCLUDE_FLAGS = ("duplicate", "audit-rejected", "wrong-source")   # PRD-04 edit F10, PRD-05 edit V6, PRD-04 A6
 ARCHS = ("round-based", "unrolled", "serialized", "bit-serial", "other")
 NOT_REPORTED = "not reported"
 OFF_LIST = "other (not on the protocol list)"
@@ -338,12 +338,28 @@ def merge_round2(raw: list[dict], base: Path) -> int:
     return n
 
 
+def merge_wrong_source(raw: list[dict], base: Path) -> int:
+    """PRD-04 amendment A6 (PRD-09 S21): rows of a paper whose stored copy is the wrong document are
+    flagged `wrong-source` and left out. Without the file nothing changes."""
+    p = base / "extract/wrong-source.csv"
+    if not p.exists():
+        return 0
+    bad = {r["paper_id"] for r in read_csv(p)}
+    n = 0
+    for r in raw:
+        if r["paper_id"] in bad:
+            r["flags"] = list(r.get("flags") or []) + ["wrong-source"]
+            n += 1
+    return n
+
+
 def load(base: Path = REPO) -> Data:
     papers = {p["cand_id"]: p for p in read_csv(base / "screen/included-final.csv")}
     names = CipherNames(read_yaml(base / "protocol/ciphers.yaml"))
     raw = read_jsonl(base / "extract/rows-verified.jsonl")
     merge_lwc_api(raw, base)
     merge_round2(raw, base)
+    merge_wrong_source(raw, base)
     amb = ambiguous_values(read_csv(base / "audit/changes.csv"))
     rows = [make_row(r, papers, names, amb) for r in raw]
     missing = sorted({r.paper_id for r in rows} - set(papers))

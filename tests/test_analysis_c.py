@@ -530,3 +530,12 @@ def test_s17_scores_become_macros(built, tmp_path):
     finally:
         (d / "scores.csv").unlink()
     assert (m["audit2.coding.all.agree.k"], m["audit2.coding.all.agree.kappa"]) == ("3", "0.50")
+
+
+def test_a6_wrong_source_rows_are_left_out(tmp_path):
+    from paperc import analyze as A
+    write_csv(tmp_path / "extract" / "wrong-source.csv", ["paper_id", "reason", "decided"], [("P9", "thesis", "V")])
+    raw = [{"row_id": "P9-r01", "paper_id": "P9", "flags": []}, {"row_id": "P1-r01", "paper_id": "P1", "flags": []}]
+    assert A.merge_wrong_source(raw, tmp_path) == 1
+    assert raw[0]["flags"] == ["wrong-source"] and raw[1]["flags"] == []
+    assert "wrong-source" in A.EXCLUDE_FLAGS
