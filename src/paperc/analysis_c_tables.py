@@ -672,7 +672,9 @@ def main_cut(t: Table, name: str) -> Table:
                 for v in vals:
                     r[v] = ""
         rows.append(r)
-    return replace(t, name=name, rows=rows, note=note)
+    # round 2, point 12: the main cut has no secondary rows, so its always-zero sec column is not shown
+    shown = [c for c in (t.tex_cols or [c[0] for c in t.cols]) if c != "sec"]
+    return replace(t, name=name, rows=rows, note=note, tex_cols=shown)
 
 
 # --- N20 - N22 (PRD-09 S15): breakdowns and the same-result sensitivity check ------------------------

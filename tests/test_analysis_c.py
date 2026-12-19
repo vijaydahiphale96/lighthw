@@ -438,7 +438,9 @@ def test_n18_n19_main_tables(built):
             for nk, vals in T.METRIC_N.items():
                 for v in vals:
                     assert m[v] == ("" if f.get(nk) and int(f[nk]) < 3 else f[v]), (n, nk, v)
-        assert main.cols == full.cols and main.tex_cols == full.tex_cols
+        # round 2, point 12: same CSV columns; the TeX drops only the sec column (always 0 in a -nosec table)
+        assert main.cols == full.cols and all(r["sec"] == "0" for r in full.rows), n
+        assert [c[0] for c in main.shown()] == [c[0] for c in full.shown() if c[0] != "sec"], n
     assert not [r for r in t["T2-main"].rows if (r["cipher"], r["node"]) == ("GIFT", "65")]
 
 

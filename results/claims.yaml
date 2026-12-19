@@ -431,7 +431,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: A second model from a different provider (DeepSeek V4 Pro) extracted the numbers again; every disagreement went to the human check.
+  rendered: A second model from a different provider (DeepSeek V4 Pro) extracted the numbers again, and the values on which the two models disagree form strata of the human check.
   values: {}
   holds: n/a
   test: null
@@ -440,7 +440,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 47ef00728ad153d9a3d95718fe4e6b9f56ede60f79182f2b62d2c115522f3ed1
+  spec_sha256: 47fa202a8b3980b4fad29ee29565c6f822ea916f270be8f9eaf54f12747f5be0
 - id: C-MET-07
   rq: design
   kind: descriptive
@@ -462,7 +462,7 @@
   rq: validity
   kind: descriptive
   headline: false
-  rendered: One human checker filled a blind sheet for a random sample of papers and for every row in the risk strata (failed quote checks, out-of-range values and model disagreements), without seeing the extracted values.
+  rendered: 'One human checker filled a blind sheet, without seeing the extracted values: every row of a random sample of papers and, outside that sample, every value in the risk strata (failed quote checks, out-of-range values, values the two models give differently) plus a random sample of the values that only one model gives; Table \ref{tab:T6s} gives each stratum''s size and how many of its values the scores rest on.'
   values: {}
   holds: n/a
   test: null
@@ -471,7 +471,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 4a751ae157d5e7041abd420f485dce7141693a6b9fbd0f56bba366f4798a452b
+  spec_sha256: 0a436507b58cecadbdc6fb3ddfb00b03975b700ce32bf1445832481c18b63e65
 - id: C-MET-09
   rq: design
   kind: descriptive
@@ -545,7 +545,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: Cells with one or two rows are shown but marked, and no claim rests on them.
+  rendered: Cells with one or two rows are left out of the main-text tables and shown, marked, in the supplement's full tables; no claim rests on them.
   values: {}
   holds: n/a
   test: null
@@ -554,7 +554,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 5ba5d033f8e3e2124eb09283f853c480004b5f261fd71781190043efa1555705
+  spec_sha256: f7d510a52964956a7914c0bbc3d14596df90d2c51c65ad0af76f0760e70233f3
 - id: C-MET-13
   rq: design
   kind: descriptive
@@ -850,7 +850,7 @@
   rq: RQ2
   kind: finding
   headline: true
-  rendered: 'Within one cell, the best and the median area can lie far apart: for PRESENT at 45/40 nm the smallest area is 2.39 kGE and the median 53.5 kGE, and on Artix-7 the smallest PRESENT core takes 94.0 LUTs against a median of 487.'
+  rendered: 'Within one cell, the best and the median area can lie far apart: for PRESENT at 45/40 nm the smallest area is 2.39 kGE and the median 53.5 kGE, since 6 of the cell''s 8 rows are fully unrolled cores (the smallest 50.4 kGE), and on Artix-7 the smallest PRESENT core takes 94.0 LUTs against a median of 487.'
   values:
     T2-main.PRESENT/45-40.area_best:
       value: '2.39'
@@ -858,6 +858,15 @@
     T2-main.PRESENT/45-40.area_med:
       value: '53.5'
       source: tables/T2-main.csv
+    T2-main.PRESENT/45-40.n:
+      value: '8'
+      source: tables/T2-main.csv
+    T2a.PRESENT/45-40/unrolled.n:
+      value: '6'
+      source: tables/T2a.csv
+    T2a.PRESENT/45-40/unrolled.area_best:
+      value: '50.4'
+      source: tables/T2a.csv
     T3-main.PRESENT/Artix-7/LUT.area_best:
       value: '94.0'
       source: tables/T3-main.csv
@@ -875,7 +884,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 679032f1697d5ca659ade48e701e8f45feac5e2e668c874496b0750f6a597b66
+  spec_sha256: 04bf8622380bb7b274a7caab39e2a913f5483e00b5ae715059d1d041c59a6ff9
 - id: C-RQ2-05
   rq: RQ2
   kind: finding
