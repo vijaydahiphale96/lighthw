@@ -764,8 +764,8 @@ def breakdowns(data: Data, t: dict[str, Table]) -> dict[str, Table]:
                     STAT_TEX, "As T2-main, each same result (N22) kept once.")
     d3 = comparison("T3-dedup", k3, lambda r: (r.cipher, r.where, r.area_unit), kc3.cols[:3],
                     lambda k: (k[1], k[2], k[0]), STAT_TEX, "As T3-main, each same result (N22) kept once.")
-    out["T2-main-dedup"] = main_cut(d2, "T2-main-dedup")
-    out["T3-main-dedup"] = main_cut(d3, "T3-main-dedup")
+    out["T2-main-dedup"] = replace(main_cut(d2, "T2-main-dedup"), size="scriptsize")  # supplement only
+    out["T3-main-dedup"] = replace(main_cut(d3, "T3-main-dedup"), size="scriptsize")  # supplement only
     out["T2-main-dedup"].meta["same"] = {"groups": len(g2), "extra": sum(len(g) - 1 for g in g2)}
     out["T3-main-dedup"].meta["same"] = {"groups": len(g3), "extra": sum(len(g) - 1 for g in g3)}
     return out
