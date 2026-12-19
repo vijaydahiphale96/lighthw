@@ -152,6 +152,9 @@ def derived(data: Data, tables) -> dict[str, str]:
         d[f"{t}.sec.changed"] = sum(1 for r in e if r["changed"] == "yes")
         d[f"{t}.cells"] = len(tables[t].rows)
         d[f"{t}.cells.small"] = sum(1 for r in tables[t].rows if r["flags"] == "n<3")
+        # review round 2, point 11: the cell counts of the tables the main text shows (no secondary rows)
+        d[f"{t}.nosec.cells"] = len(tables[f"{t}-nosec"].rows)
+        d[f"{t}.nosec.cells.small"] = sum(1 for r in tables[f"{t}-nosec"].rows if r["flags"] == "n<3")
     ee = tables["T6-summary"].meta["expected"]
     d["t6.cross_dropped_rows"] = getattr(data, "meta_cross_dropped", 0)
     d["t6.unchecked"] = ee["unchecked"]

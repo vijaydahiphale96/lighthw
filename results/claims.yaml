@@ -824,19 +824,19 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: 'Most cells are small: 27 of the 50 ASIC cells and 68 of the 105 FPGA cells hold fewer than three rows, so Tables \ref{tab:T2} and \ref{tab:T3} show only the larger cells, and the full tables are in the supplement.'
+  rendered: 'Most cells are small: without secondary rows, 25 of the 47 ASIC cells and 73 of the 99 FPGA cells hold fewer than three rows, so Tables \ref{tab:T2} and \ref{tab:T3} show only the larger cells, and the full tables are in the supplement.'
   values:
-    num.T2.cells.small:
-      value: '27'
+    num.T2.nosec.cells.small:
+      value: '25'
       source: derived (paperc.macros.derived)
-    num.T2.cells:
-      value: '50'
+    num.T2.nosec.cells:
+      value: '47'
       source: derived (paperc.macros.derived)
-    num.T3.cells.small:
-      value: '68'
+    num.T3.nosec.cells.small:
+      value: '73'
       source: derived (paperc.macros.derived)
-    num.T3.cells:
-      value: '105'
+    num.T3.nosec.cells:
+      value: '99'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -845,7 +845,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: d7a1d545ef2a51f0269ffb753f8dd1b317113a699f123cfcf836b80626a5cee1
+  spec_sha256: f725f2969dd47a5bb010e3e48aee942af9a15aeace4518a9132c94e2b8047cc0
 - id: C-RQ2-04
   rq: RQ2
   kind: finding
