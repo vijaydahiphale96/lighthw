@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PRD-10 FR-6b: static page, no server, no tracking, no cookies; it loads only its own files. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Lightweight cryptography hardware: comparison tables</title>
+<link rel="stylesheet" href="style.css">
+<script src="compare.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Lightweight cryptography hardware, PRESENT to Ascon</h1>
+  <p class="lede">Pick a cipher, a platform and a device family or process node. You get the published
+  FPGA and ASIC results with every value tied to its source paper and page, and a ready LaTeX comparison table with BibTeX.</p>
+  <div class="cite" id="cite">
+    <strong>How to cite.</strong> If you use these tables, please cite the paper and the source papers of the rows you use.
+    <span id="cite-text"></span>
+  </div>
+  <nav>
+    <a id="checklist-link" href="checklist/">Reporting checklist</a>
+    <a href="data/implementations.csv" download>Dataset (CSV)</a>
+    <a id="repo-link" hidden>Repository</a>
+  </nav>
+</header>
+
+<main>
+  <form id="filters" aria-label="Filters">
+    <label>Primitive <select name="primitive"></select></label>
+    <label>Cipher <select name="cipher"></select></label>
+    <label>Ascon variant <select name="variant"></select></label>
+    <label>Platform <select name="platform"></select></label>
+    <label>Node or family <select name="where"></select></label>
+    <label>Architecture <select name="arch"></select></label>
+    <label>Protection <select name="protection"></select></label>
+    <label>Year from <input name="year_from" type="number" inputmode="numeric"></label>
+    <label>Year to <input name="year_to" type="number" inputmode="numeric"></label>
+    <button type="reset" id="reset">Clear</button>
+  </form>
+
+  <section class="actions" aria-label="Export">
+    <p id="count" role="status">Loading the dataset…</p>
+    <div class="buttons">
+      <button type="button" id="copy-tex" disabled>Copy LaTeX</button>
+      <button type="button" id="copy-md" disabled>Copy Markdown</button>
+      <button type="button" id="dl-bib" disabled>Download BibTeX</button>
+      <button type="button" id="dl-tex" disabled>Download .tex</button>
+      <button type="button" id="dl-csv" disabled>Download CSV</button>
+    </div>
+    <p class="note">The table needs <code>booktabs</code> and <code>longtable</code>. Copied tables are in the dataset's
+    order (group, cipher, year), whatever column you sort by below. Compare only within one node bucket or FPGA family,
+    never block ciphers with Ascon or protected with unprotected designs.</p>
+  </section>
+
+  <div class="table-wrap"><table id="table"><thead></thead><tbody></tbody></table></div>
+  <p class="footer" id="footer"></p>
+</main>
+
+<footer>
+  <p>The same tables come from <code>python -m paperc.compare</code> in the repository. Data CC BY 4.0, code Apache-2.0.
+  Quotes in the dataset are short excerpts of the source papers, whose copyright stays with their authors.</p>
+</footer>
+</body>
+</html>

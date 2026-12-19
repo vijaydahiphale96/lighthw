@@ -1,0 +1,284 @@
+{
+ "checklist": "LIGHTREP",
+ "columns": [
+  [
+   "ref",
+   "Ref.",
+   "ref"
+  ],
+  [
+   "year",
+   "Year",
+   "year"
+  ],
+  [
+   "cipher",
+   "Cipher",
+   "cipher"
+  ],
+  [
+   "variant",
+   "Variant",
+   "variant"
+  ],
+  [
+   "arch",
+   "Arch.",
+   "architecture"
+  ],
+  [
+   "datapath",
+   "Width",
+   "datapath_bits"
+  ],
+  [
+   "device",
+   "Device/node",
+   "device_or_node"
+  ],
+  [
+   "group",
+   "Group",
+   "group"
+  ],
+  [
+   "protection",
+   "Prot.",
+   "protection"
+  ],
+  [
+   "area",
+   "Area",
+   "area"
+  ],
+  [
+   "unit",
+   "Unit",
+   "area_unit"
+  ],
+  [
+   "fmax",
+   "Fmax",
+   "fmax_mhz"
+  ],
+  [
+   "tput",
+   "Tput",
+   "throughput_mbps"
+  ],
+  [
+   "tput_f",
+   "at MHz",
+   "throughput_freq_mhz"
+  ],
+  [
+   "tpa",
+   "T/A",
+   "tput_per_area_at_fmax"
+  ],
+  [
+   "energy",
+   "pJ/bit",
+   "energy_per_bit_pj"
+  ],
+  [
+   "stage",
+   "Stage",
+   "result_stage"
+  ],
+  [
+   "pages",
+   "Pages",
+   "pages"
+  ],
+  [
+   "source",
+   "Source",
+   "source"
+  ],
+  [
+   "row_id",
+   "Row",
+   "row_id"
+  ]
+ ],
+ "dataset": {
+  "doi": null,
+  "name": "Lightweight cryptography hardware dataset (Paper C)",
+  "version": "0.1.0-dev"
+ },
+ "filters": [
+  "primitive",
+  "cipher",
+  "variant",
+  "platform",
+  "where",
+  "arch",
+  "protection",
+  "year_from",
+  "year_to"
+ ],
+ "footer": "Data: Lightweight cryptography hardware dataset (Paper C), version 0.1.0-dev, DOI: pending. Please cite the paper and the source papers. T/A = Mbps per area unit (kGE or the FPGA unit) at fmax. Values not checked by a human may be wrong (see the paper's extraction-accuracy table); the verified column marks the checked rows.",
+ "fpga_where": {
+  "7-series": "7-series",
+  "Artix-7": "Artix-7",
+  "Cyclone II": "Cyclone II",
+  "Cyclone III": "Cyclone III",
+  "Cyclone IV": "Cyclone IV",
+  "Cyclone V": "Cyclone V",
+  "ECP5": "ECP5",
+  "Kintex": "Kintex",
+  "Kintex-7": "Kintex-7",
+  "MAX 10": "MAX 10",
+  "PGL100H": "PGL100H",
+  "Spartan-3": "Spartan-3",
+  "Spartan-3A": "Spartan-3A",
+  "Spartan-3E": "Spartan-3E",
+  "Spartan-6": "Spartan-6",
+  "Spartan-7": "Spartan-7",
+  "Stratix II": "Stratix II",
+  "UltraScale": "UltraScale",
+  "UltraScale+": "UltraScale+",
+  "Virtex": "Virtex",
+  "Virtex-4": "Virtex-4",
+  "Virtex-5": "Virtex-5",
+  "Virtex-6": "Virtex-6",
+  "Virtex-7": "Virtex-7",
+  "Zynq-7000": "Zynq-7000",
+  "iCE40": "iCE40"
+ },
+ "generated_by": "python -m paperc.webpage (PRD-10 FR-6b); do not edit",
+ "options": {
+  "arch": [
+   "bit-serial",
+   "not reported",
+   "other",
+   "round-based",
+   "serialized",
+   "unrolled"
+  ],
+  "cipher": [
+   "ANU",
+   "ANU-II",
+   "Ascon",
+   "CLEFIA",
+   "CRAFT",
+   "GIFT",
+   "HIGHT",
+   "KATAN/KTANTAN",
+   "KLEIN",
+   "LBlock",
+   "LEA",
+   "LED",
+   "LiCi",
+   "LiCi-2",
+   "Midori",
+   "PRESENT",
+   "PRINCE",
+   "Piccolo",
+   "RECTANGLE",
+   "SIMON",
+   "SKINNY",
+   "SPECK",
+   "TWINE",
+   "mCrypton"
+  ],
+  "platform": [
+   "asic",
+   "fpga"
+  ],
+  "primitive": [
+   "ascon",
+   "block-cipher"
+  ],
+  "protection": [
+   "masked",
+   "other",
+   "threshold",
+   "unprotected"
+  ],
+  "variant": [
+   "Ascon-128",
+   "Ascon-128+Ascon-128a",
+   "Ascon-128+Ascon-Hash",
+   "Ascon-128+Ascon-XOF128",
+   "Ascon-128a",
+   "Ascon-AEAD128",
+   "Ascon-AEAD128+Ascon-Hash256",
+   "Ascon-Hash",
+   "Ascon-Hash256",
+   "Ascon-Hash256+Ascon-XOF128",
+   "Ascon-Xof",
+   "permutation",
+   "variant not stated"
+  ],
+  "where": {
+   "asic": [
+    "45/40",
+    "65",
+    "90",
+    "≤28",
+    "≥130"
+   ],
+   "fpga": [
+    "7-series",
+    "Artix-7",
+    "Cyclone II",
+    "Cyclone III",
+    "Cyclone IV",
+    "Cyclone V",
+    "ECP5",
+    "Kintex",
+    "Kintex-7",
+    "MAX 10",
+    "PGL100H",
+    "Spartan-3",
+    "Spartan-3A",
+    "Spartan-3E",
+    "Spartan-6",
+    "Spartan-7",
+    "Stratix II",
+    "UltraScale",
+    "UltraScale+",
+    "Virtex",
+    "Virtex-4",
+    "Virtex-5",
+    "Virtex-6",
+    "Virtex-7",
+    "Zynq-7000",
+    "iCE40"
+   ]
+  },
+  "year": [
+   2006,
+   2026
+  ]
+ },
+ "paper": {
+  "authors": [],
+  "eprint": null,
+  "title": "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit, and Reporting Checklist",
+  "year": 2027
+ },
+ "repo_url": null,
+ "tex_escape": {
+  "#": "\\#",
+  "$": "\\$",
+  "%": "\\%",
+  "&": "\\&",
+  "+": "+\\allowbreak{}",
+  "/": "/\\allowbreak{}",
+  "<": "$<$",
+  ">": "$>$",
+  "\\": "\\textbackslash{}",
+  "^": "\\textasciicircum{}",
+  "_": "\\_",
+  "{": "\\{",
+  "}": "\\}",
+  "~": "\\textasciitilde{}",
+  "τ": "$\\tau$",
+  "–": "--",
+  "≤": "$\\leq$",
+  "≥": "$\\geq$"
+ }
+}

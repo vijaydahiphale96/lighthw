@@ -1,0 +1,54 @@
+/* PRD-10 FR-6b: the comparison page. No web fonts, no external files. */
+:root {
+  --ink: #1d2126;
+  --muted: #5b6470;
+  --line: #d9dde2;
+  --bg: #fbfbfa;
+  --panel: #ffffff;
+  --accent: #1f5f8b;
+  --accent-ink: #ffffff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e6e8eb; --muted: #a2aab4; --line: #343a42; --bg: #15181c; --panel: #1c2026; --accent: #6fb0dd; --accent-ink: #0c1116; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header, main, footer { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.6rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+.lede { max-width: 70ch; color: var(--muted); margin: 0 0 14px; }
+.cite { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; max-width: 110ch; }
+.cite span { display: block; margin-top: 4px; color: var(--muted); }
+nav { display: flex; gap: 18px; margin: 14px 0 6px; flex-wrap: wrap; }
+a { color: var(--accent); }
+form {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; margin: 16px 0;
+}
+label { display: flex; flex-direction: column; font-size: 0.82rem; color: var(--muted); gap: 3px; }
+select, input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 5px 6px; }
+button {
+  font: inherit; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  border-radius: 4px; padding: 6px 12px; cursor: pointer;
+}
+button[type=reset] { background: transparent; color: var(--accent); align-self: end; }
+button:disabled { opacity: 0.45; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.actions p { margin: 0; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.note, .footer, footer { color: var(--muted); font-size: 0.85rem; }
+.note { flex-basis: 100%; max-width: 110ch; }
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; vertical-align: top; }
+td.num { text-align: right; }
+td.wrap { white-space: normal; min-width: 28ch; max-width: 48ch; font-size: 0.95em; color: var(--muted); }
+th { position: sticky; top: 0; background: var(--panel); cursor: pointer; user-select: none; }
+th[aria-sort=ascending]::after { content: " ▲"; font-size: 0.7em; }
+th[aria-sort=descending]::after { content: " ▼"; font-size: 0.7em; }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+footer { padding: 10px 20px 30px; }

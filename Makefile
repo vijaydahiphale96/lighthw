@@ -551,3 +551,13 @@ review-mirror-check: dirs ensure-image
 	$(MIRROR_RUN) -v "$(CURDIR)/release/anon":/work:ro $(IMAGE) bash -c 'mkdir -p $$TMPDIR && cd /work && \
 	  python -m pytest -q -p no:cacheprovider tests flow/tests && python -m paperc.release check --repo /work'
 	@echo "review-mirror: release/anon/, $$(git -C release/anon ls-files | wc -l | tr -d ' ') files in one commit by Anonymous; Vijay pushes it (edit L14)"
+
+# FR-6b, FR-6c, edit L4: docs/spec.json, docs/data/ and checklist/ from data/, compare.py and results/.
+WEB_RW = -v "$(CURDIR)/docs":/work/docs -v "$(CURDIR)/checklist":/work/checklist
+.PHONY: web web-test
+web: dirs ensure-image
+	@mkdir -p docs checklist
+	docker run --rm $(TOOL_FLAGS) $(WEB_RW) $(IMAGE) python -m paperc.webpage
+# AC-6: docs/compare.js under Node.js against compare.py (fixture filters and the three fixed sets).
+web-test: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m pytest -q tests/test_webpage.py'
