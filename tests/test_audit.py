@@ -332,3 +332,16 @@ def test_reference_line_scored_by_title_never_applied():
     assert audit.units_for("L0001", k, "Something else entirely", 0.01)[0]["match"] is False
     cors, _, _ = audit.corrections(sheet_of({"L0001": "Something else entirely"}), {"L0001": k}, 0.01)
     assert cors == [("L0001", "X-r01", "reference", ("REF", False, "Something else entirely"))]
+
+
+def test_a7_lines_on_reextracted_papers_are_stale(tmp_path, monkeypatch):
+    """PRD-04 A7: sheet lines on rows of a re-extracted paper are listed as stale and never applied."""
+    from paperc import audit as AU
+    f = tmp_path / "a7-ids.txt"
+    f.write_text("cAAA\n")
+    monkeypatch.setattr(AU, "REEXTRACTED", f)
+    key = {"L1": {"kind": "row", "row_id": "cAAA-r01", "field": "cipher"},
+           "L2": {"kind": "row", "row_id": "cBBB-r01", "field": "cipher"},
+           "L3": {"kind": "paper", "row_ids": ["cAAA-r02", "cAAA-r03"], "field": "tool"}}
+    assert AU.reextracted() == {"cAAA"}
+    assert AU.stale_lines(key) == [("L1", "cAAA-r01", "cipher"), ("L3", "cAAA-r02", "tool"), ("L3", "cAAA-r03", "tool")]

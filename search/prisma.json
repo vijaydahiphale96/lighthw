@@ -54,11 +54,11 @@
  "full_text": {
   "sought_for_retrieval": 616,
   "not_retrieved_kept": {
-   "secondary-only": 45,
-   "abstract-only": 334,
-   "none": 48
+   "secondary-only": 48,
+   "abstract-only": 332,
+   "none": 46
   },
-  "assessed_for_eligibility": 189,
+  "assessed_for_eligibility": 190,
   "excluded": {
    "no-numbers": 8,
    "out-of-scope-primitive": 9,

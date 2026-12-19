@@ -140,3 +140,9 @@ list, at the logged rate of about $0.12 per paper for extraction and $0.03 for t
   `extract/rows-verified.jsonl` from it (its AC-3 check is rerun). The new rows are unverified, like every
   row outside the PRD-05 sample. The papers leave `extract/wrong-source.csv` (except `c319f81cb`), and
   Vijay's second-check lines on their old rows no longer match any row (they are reported, not applied).
+- **Old sheet lines (Dec 18, found while rebuilding).** `audit-apply` matches PRD-05's sheet lines by row ID,
+  and the new rows reuse the IDs of different implementations; without a rule, 29 lines would have
+  rewritten new rows (one would have turned a PRINCE row into LED). So `audit-apply` leaves out every line
+  on a row of a paper in `extract/a7-ids.txt` and logs it as `stale: paper re-extracted (PRD-04 A7)`; those
+  rows are not marked verified or checked. PRD-05's scores (`audit/scores.csv`) are unchanged: they
+  describe the sheet as filled. AC-3's check passes (0 problems).

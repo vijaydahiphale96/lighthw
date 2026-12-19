@@ -87,9 +87,6 @@ L0527,c1cdfd9a7-r11,constraints_reported,null,false,confirmed-filled,
 L0528,c1cdfd9a7-r11,result_stage,null,null,confirmed,
 L0529,c1cdfd9a7-r11,test_vectors_reported,null,false,confirmed-filled,
 L0530,c1cdfd9a7-r11,code_url,null,null,confirmed,
-L0622,c2128977b-r01,architecture,"""round-based""","""round-based""",confirmed-requoted,"{""page"": 165, ""quote"": ""We implemented the LED encryption with our countermeasure following a round-based architecture.""}"
-L0623,c2128977b-r01,cipher,"""LED""","""LED""",confirmed-requoted,"{""page"": 165, ""quote"": ""We implemented the LED encryption with our countermeasure following a round-based architecture.""}"
-L0624,c2128977b-r01,function,"""enc""","""enc""",confirmed-requoted,"{""page"": 165, ""quote"": ""We implemented the LED encryption with our countermeasure following a round-based architecture.""}"
 L0631,c2920e17c-r03,energy_per_bit_pj,106,106.0,confirmed,"{""page"": 10, ""quote"": ""0.106""}"
 L0628,c2920e17c-r05,reference,"""c1b40d1f8""","""Side-channel and fault resistant ASCON implementation: A detailed hardware evaluation""",reference-match,
 L0051,c2920e17c-r06,architecture,null,null,confirmed,
@@ -298,7 +295,6 @@ L0684,c6366efe7-r03,area_ge,62300,62300.0,confirmed,"{""page"": 14, ""quote"": "
 L0687,c6781f946-r01,block_bits,64,64,confirmed,"{""page"": 2, ""quote"": ""It accepts a 64-bit plaintext""}"
 L0688,c68decc61-r01,message_bytes,4,4,confirmed-requoted,"{""page"": 7, ""quote"": ""four-byte payload""}"
 L0689,c68decc61-r02,message_bytes,4,4,confirmed-requoted,"{""page"": 7, ""quote"": ""four-byte payload""}"
-L0690,c6ab3c0d0-r03,freq_reported_mhz,null,100.0,corrected,
 L0691,c6fc6b832-r04,key_bits,80,80,confirmed,"{""page"": 13, ""quote"": ""TW   80/163   Virtex-5   1663   5016   319958 147   2176.58   Flexible design""}"
 L0692,c705f2409-r03,key_bits,128,128,confirmed,"{""page"": 2, ""quote"": ""128a uses a 320-bit state and a 128-bit key, nonce, and tag.""}"
 L0693,c705f2409-r06,key_bits,128,128,confirmed,"{""page"": 2, ""quote"": ""128a uses a 320-bit state and a 128-bit key, nonce, and tag.""}"
@@ -350,19 +346,6 @@ L0181,c7601dc4a-r25,result_stage,null,null,confirmed,
 L0182,c7601dc4a-r25,test_vectors_reported,null,false,confirmed-filled,
 L0183,c7601dc4a-r25,code_url,null,null,confirmed,
 L0725,c7601dc4a-r26,luts,2060,2060,confirmed-requoted,"{""page"": 4, ""quote"": ""[18]   Spartan-6   2.06 k   206.2   315.2   0.153""}"
-L0726,c77547d06-r01,freq_reported_mhz,0.1,0.1,confirmed-requoted,"{""page"": 44, ""quote"": ""(kHz)(GE)""}"
-L0739,c77547d06-r01,power_uw,37.09,37.09,confirmed,"{""page"": 44, ""quote"": ""37.09""}"
-L0740,c77547d06-r02,power_uw,2.18,2.18,confirmed,"{""page"": 44, ""quote"": ""2.18""}"
-L0741,c77547d06-r03,power_uw,2.34,2.34,confirmed,"{""page"": 44, ""quote"": ""2.34""}"
-L0742,c77547d06-r04,power_uw,2.5,2.5,confirmed,"{""page"": 44, ""quote"": ""2.50""}"
-L0743,c77547d06-r05,power_uw,1.14,1.14,confirmed,"{""page"": 44, ""quote"": ""1.14""}"
-L0744,c77547d06-r06,power_uw,0.43,0.43,confirmed,"{""page"": 44, ""quote"": ""0.43""}"
-L0745,c77547d06-r07,power_uw,0.49,0.49,confirmed,"{""page"": 44, ""quote"": ""0.49""}"
-L0746,c77547d06-r08,power_uw,0.56,0.56,confirmed,"{""page"": 44, ""quote"": ""0.56""}"
-L0747,c77547d06-r32,block_bits,null,64,corrected,
-L0748,c77547d06-r44,block_bits,null,64,corrected,
-L0749,c77547d06-r46,block_bits,null,64,corrected,
-L0750,c77547d06-r56,key_bits,null,128,corrected,
 L0158,c77772029-r01,tool,null,null,confirmed,
 L0159,c77772029-r01,tool_version,null,null,confirmed,
 L0160,c77772029-r01,speed_grade_reported,null,false,confirmed-filled,
@@ -938,18 +921,6 @@ L0626,c2920e17c-r01,power_freq_mhz,null,null,ambiguous,
 L0627,c2920e17c-r01,throughput_freq_mhz,null,null,ambiguous,
 L0636,c319f81cb-r02,slices,null,null,ambiguous,
 L0639,c3506c7c7-r10,area_ge,null,null,ambiguous,
-L0727,c77547d06-r31,area_ge,null,null,ambiguous,
-L0728,c77547d06-r34,area_ge,null,null,ambiguous,
-L0729,c77547d06-r40,area_ge,null,null,ambiguous,
-L0730,c77547d06-r43,area_ge,null,null,ambiguous,
-L0731,c77547d06-r46,area_ge,null,null,ambiguous,
-L0732,c77547d06-r47,area_ge,null,null,ambiguous,
-L0733,c77547d06-r48,area_ge,null,null,ambiguous,
-L0734,c77547d06-r49,area_ge,null,null,ambiguous,
-L0735,c77547d06-r50,area_ge,null,null,ambiguous,
-L0736,c77547d06-r52,area_ge,null,null,ambiguous,
-L0737,c77547d06-r53,area_ge,null,null,ambiguous,
-L0738,c77547d06-r54,area_ge,null,null,ambiguous,
 L0768,c8fc12ccc-r01,ffs,null,null,ambiguous,
 L0769,c8fc12ccc-r01,luts,null,null,ambiguous,
 L0770,c8fc12ccc-r02,ffs,null,null,ambiguous,
@@ -1055,3 +1026,32 @@ L0944,cf740b4ec-r04,throughput_freq_mhz,null,null,ambiguous,
 L0945,cf740b4ec-r04,throughput_mbps,null,null,ambiguous,
 L0958,,,null,null,ambiguous,
 L0959,,,null,null,ambiguous,
+L0622,c2128977b-r01,architecture,null,null,stale: paper re-extracted (PRD-04 A7),
+L0623,c2128977b-r01,cipher,null,null,stale: paper re-extracted (PRD-04 A7),
+L0624,c2128977b-r01,function,null,null,stale: paper re-extracted (PRD-04 A7),
+L0690,c6ab3c0d0-r03,freq_reported_mhz,null,null,stale: paper re-extracted (PRD-04 A7),
+L0726,c77547d06-r01,freq_reported_mhz,null,null,stale: paper re-extracted (PRD-04 A7),
+L0727,c77547d06-r31,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0728,c77547d06-r34,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0729,c77547d06-r40,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0730,c77547d06-r43,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0731,c77547d06-r46,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0732,c77547d06-r47,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0733,c77547d06-r48,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0734,c77547d06-r49,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0735,c77547d06-r50,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0736,c77547d06-r52,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0737,c77547d06-r53,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0738,c77547d06-r54,area_ge,null,null,stale: paper re-extracted (PRD-04 A7),
+L0739,c77547d06-r01,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0740,c77547d06-r02,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0741,c77547d06-r03,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0742,c77547d06-r04,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0743,c77547d06-r05,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0744,c77547d06-r06,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0745,c77547d06-r07,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0746,c77547d06-r08,power_uw,null,null,stale: paper re-extracted (PRD-04 A7),
+L0747,c77547d06-r32,block_bits,null,null,stale: paper re-extracted (PRD-04 A7),
+L0748,c77547d06-r44,block_bits,null,null,stale: paper re-extracted (PRD-04 A7),
+L0749,c77547d06-r46,block_bits,null,null,stale: paper re-extracted (PRD-04 A7),
+L0750,c77547d06-r56,key_bits,null,null,stale: paper re-extracted (PRD-04 A7),

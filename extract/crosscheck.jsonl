@@ -120,8 +120,12 @@
 {"disagreements": [{"field": "latency_cycles", "first": null, "second": 1}, {"field": "node_nm", "first": 90, "second": null}], "row_id": "c20988552-r09"}
 {"disagreements": [{"field": "latency_cycles", "first": null, "second": 1}, {"field": "node_nm", "first": 90, "second": null}], "row_id": "c20988552-r10"}
 {"disagreements": [{"field": "latency_cycles", "first": null, "second": 1}, {"field": "node_nm", "first": 90, "second": null}], "row_id": "c20988552-r11"}
-{"disagreements": [{"field": "node_nm", "first": 180, "second": null}], "row_id": "c2128977b-r01"}
-{"disagreements": [{"field": "node_nm", "first": 180, "second": null}], "row_id": "c2128977b-r02"}
+{"disagreements": [{"field": "latency_cycles", "first": null, "second": 1}], "row_id": "c2128977b-r01"}
+{"disagreements": [{"field": "latency_cycles", "first": null, "second": 1}], "row_id": "c2128977b-r02"}
+{"disagreements": [{"field": "latency_cycles", "first": null, "second": 1}], "row_id": "c2128977b-r03"}
+{"disagreements": [{"field": "latency_cycles", "first": null, "second": 1}], "row_id": "c2128977b-r04"}
+{"disagreements": [{"field": "latency_cycles", "first": null, "second": 40}], "row_id": "c2128977b-r11"}
+{"disagreements": [{"field": "latency_cycles", "first": null, "second": 40}], "row_id": "c2128977b-r12"}
 {"disagreements": [{"field": "key_bits", "first": 128, "second": null}, {"field": "throughput_freq_mhz", "first": 102.459, "second": null}], "row_id": "c2483bec8-r01"}
 {"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c2483bec8-r02"}
 {"disagreements": [{"field": "key_bits", "first": 128, "second": null}, {"field": "throughput_freq_mhz", "first": 100.472, "second": null}], "row_id": "c2483bec8-r03"}
@@ -230,8 +234,11 @@
 {"disagreements": [{"field": "block_bits", "first": 128, "second": null}, {"field": "key_bits", "first": 128, "second": null}, {"field": "rounds_per_cycle", "first": 1, "second": null}], "row_id": "c3a144182-r01"}
 {"disagreements": [{"field": "block_bits", "first": 128, "second": null}, {"field": "key_bits", "first": 128, "second": null}], "row_id": "c3a144182-r02"}
 {"disagreements": [{"field": "block_bits", "first": 128, "second": null}, {"field": "key_bits", "first": 128, "second": null}, {"field": "rounds_per_cycle", "first": 2, "second": null}], "row_id": "c3a144182-r03"}
-{"disagreements": [{"field": "block_bits", "first": 96, "second": null}, {"field": "fmax_mhz", "first": null, "second": 118}, {"field": "key_bits", "first": 96, "second": null}, {"field": "throughput_freq_mhz", "first": 118, "second": null}], "row_id": "c3e61cae4-r03"}
-{"disagreements": [{"field": "block_bits", "first": 96, "second": null}, {"field": "fmax_mhz", "first": null, "second": 118}, {"field": "key_bits", "first": 144, "second": null}, {"field": "throughput_freq_mhz", "first": 118, "second": null}], "row_id": "c3e61cae4-r04"}
+{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 136}, {"field": "throughput_freq_mhz", "first": null, "second": 136}], "row_id": "c3e61cae4-r01"}
+{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 135}, {"field": "throughput_freq_mhz", "first": null, "second": 135}], "row_id": "c3e61cae4-r02"}
+{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 135}, {"field": "throughput_freq_mhz", "first": null, "second": 135}], "row_id": "c3e61cae4-r03"}
+{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}], "row_id": "c3e61cae4-r05"}
+{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}], "row_id": "c3e61cae4-r06"}
 {"disagreements": [{"field": "fmax_mhz", "first": 150, "second": null}], "row_id": "c423fd3b8-r01"}
 {"disagreements": [{"field": "fmax_mhz", "first": 150, "second": null}], "row_id": "c423fd3b8-r02"}
 {"disagreements": [{"field": "fmax_mhz", "first": 150, "second": null}], "row_id": "c423fd3b8-r03"}
@@ -315,11 +322,10 @@
 {"disagreements": [{"field": "fmax_mhz", "first": null, "second": 100}, {"field": "message_bytes", "first": 4, "second": null}, {"field": "rounds_per_cycle", "first": 1, "second": null}], "row_id": "c68decc61-r02"}
 {"disagreements": [{"field": "latency_cycles", "first": null, "second": 3}], "row_id": "c68decc61-r03"}
 {"disagreements": [{"field": "fmax_mhz", "first": null, "second": 100}, {"field": "freq_reported_mhz", "first": 100, "second": null}, {"field": "key_bits", "first": 128, "second": null}, {"field": "latency_cycles", "first": 5191, "second": null}, {"field": "message_bytes", "first": 4, "second": null}, {"field": "power_freq_mhz", "first": null, "second": 100}], "row_id": "c68decc61-r04"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}], "row_id": "c6ab3c0d0-r01"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}], "row_id": "c6ab3c0d0-r02"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}, {"field": "fmax_mhz", "first": null, "second": 118}, {"field": "freq_reported_mhz", "first": null, "second": 118}], "row_id": "c6ab3c0d0-r03"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}, {"field": "freq_reported_mhz", "first": null, "second": 100}], "row_id": "c6ab3c0d0-r04"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}, {"field": "freq_reported_mhz", "first": null, "second": 172}], "row_id": "c6ab3c0d0-r05"}
+{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}, {"field": "freq_reported_mhz", "first": null, "second": 118}, {"field": "power_freq_mhz", "first": 100, "second": null}, {"field": "power_uw", "first": 10240, "second": null}, {"field": "throughput_mbps", "first": 4, "second": 4.12}], "row_id": "c6ab3c0d0-r01"}
+{"disagreements": [{"field": "datapath_bits", "first": null, "second": 1}, {"field": "freq_reported_mhz", "first": null, "second": 172}], "row_id": "c6ab3c0d0-r02"}
+{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 100}, {"field": "power_freq_mhz", "first": null, "second": 100}, {"field": "power_uw", "first": null, "second": 52310}, {"field": "rounds_per_cycle", "first": null, "second": 1}], "row_id": "c6ab3c0d0-r03"}
+{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 100}, {"field": "power_freq_mhz", "first": null, "second": 100}, {"field": "power_uw", "first": null, "second": 52310}, {"field": "rounds_per_cycle", "first": null, "second": 1}, {"field": "slices", "first": null, "second": 500}], "row_id": "c6ab3c0d0-r04"}
 {"disagreements": [{"field": "block_bits", "first": 64, "second": null}, {"field": "key_bits", "first": 128, "second": null}], "row_id": "c6b39ecec-r03"}
 {"disagreements": [{"field": "block_bits", "first": 128, "second": null}, {"field": "key_bits", "first": 128, "second": null}], "row_id": "c6b39ecec-r04"}
 {"disagreements": [{"field": "block_bits", "first": 64, "second": null}, {"field": "key_bits", "first": 80, "second": null}, {"field": "rounds_per_cycle", "first": 1, "second": null}], "row_id": "c6fc6b832-r01"}
@@ -378,71 +384,46 @@
 {"disagreements": [{"field": "block_bits", "first": null, "second": 128}, {"field": "key_bits", "first": null, "second": 128}], "row_id": "c7601dc4a-r18"}
 {"disagreements": [{"field": "node_nm", "first": null, "second": 90}], "row_id": "c7601dc4a-r21"}
 {"disagreements": [{"field": "energy_per_bit_pj", "first": null, "second": 1079.4}], "row_id": "c7601dc4a-r22"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 128}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 37.09, "second": 50.33}, {"field": "rounds_per_cycle", "first": null, "second": 1}], "row_id": "c77547d06-r01"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 64}, {"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 2.18, "second": 7.06}, {"field": "rounds_per_cycle", "first": null, "second": 1}], "row_id": "c77547d06-r02"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 64}, {"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 2.34, "second": 7.96}, {"field": "rounds_per_cycle", "first": null, "second": 1}], "row_id": "c77547d06-r03"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 64}, {"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 2.5, "second": 8.3}, {"field": "rounds_per_cycle", "first": null, "second": 1}], "row_id": "c77547d06-r04"}
-{"disagreements": [{"field": "datapath_bits", "first": null, "second": 64}, {"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 1.14, "second": 4.89}, {"field": "rounds_per_cycle", "first": null, "second": 1}], "row_id": "c77547d06-r05"}
-{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 0.43, "second": 1.95}], "row_id": "c77547d06-r06"}
-{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 0.49, "second": 2.2}], "row_id": "c77547d06-r07"}
-{"disagreements": [{"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "power_freq_mhz", "first": null, "second": 0.1}, {"field": "power_uw", "first": 0.56, "second": 2.5}], "row_id": "c77547d06-r08"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "throughput_freq_mhz", "first": 0.1, "second": null}], "row_id": "c77547d06-r09"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "freq_reported_mhz", "first": null, "second": 0.1}, {"field": "throughput_freq_mhz", "first": 0.1, "second": null}], "row_id": "c77547d06-r10"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "latency_cycles", "first": 969, "second": null}], "row_id": "c77547d06-r11"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "brams", "first": 0, "second": null}, {"field": "datapath_bits", "first": 16, "second": null}], "row_id": "c77547d06-r12"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "latency_cycles", "first": 1062, "second": null}], "row_id": "c77547d06-r13"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "brams", "first": 0, "second": null}, {"field": "datapath_bits", "first": 16, "second": null}], "row_id": "c77547d06-r14"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "latency_cycles", "first": 969, "second": null}], "row_id": "c77547d06-r15"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "brams", "first": 0, "second": null}, {"field": "datapath_bits", "first": 16, "second": null}], "row_id": "c77547d06-r16"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "latency_cycles", "first": 1062, "second": null}], "row_id": "c77547d06-r17"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "brams", "first": 0, "second": null}, {"field": "datapath_bits", "first": 16, "second": null}], "row_id": "c77547d06-r18"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r28"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r29"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r30"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r31"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r32"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r33"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r34"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r35"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r36"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r37"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r38"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r39"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r40"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r41"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r42"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r43"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r44"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r45"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r46"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r47"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r48"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r49"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r50"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r51"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r52"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r53"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r54"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 666.7}, {"field": "freq_reported_mhz", "first": 666.7, "second": null}, {"field": "key_bits", "first": null, "second": 128}], "row_id": "c77547d06-r55"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 188.7}, {"field": "freq_reported_mhz", "first": 188.7, "second": null}, {"field": "key_bits", "first": null, "second": 128}], "row_id": "c77547d06-r56"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 153.8}, {"field": "freq_reported_mhz", "first": 153.8, "second": null}, {"field": "key_bits", "first": null, "second": 128}], "row_id": "c77547d06-r57"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 833.3}, {"field": "freq_reported_mhz", "first": 833.3, "second": null}], "row_id": "c77547d06-r58"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 222.2}, {"field": "freq_reported_mhz", "first": 222.2, "second": null}], "row_id": "c77547d06-r59"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 196.1}, {"field": "freq_reported_mhz", "first": 196.1, "second": null}], "row_id": "c77547d06-r60"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 833.3}, {"field": "freq_reported_mhz", "first": 833.3, "second": null}], "row_id": "c77547d06-r61"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 294.1}, {"field": "freq_reported_mhz", "first": 294.1, "second": null}], "row_id": "c77547d06-r62"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 196.1}, {"field": "freq_reported_mhz", "first": 196.1, "second": null}], "row_id": "c77547d06-r63"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 312.5}, {"field": "freq_reported_mhz", "first": 312.5, "second": null}], "row_id": "c77547d06-r64"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 103.1}, {"field": "freq_reported_mhz", "first": 103.1, "second": null}], "row_id": "c77547d06-r65"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "fmax_mhz", "first": null, "second": 78.13}, {"field": "freq_reported_mhz", "first": 78.13, "second": null}], "row_id": "c77547d06-r66"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "key_bits", "first": null, "second": 128}], "row_id": "c77547d06-r67"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r68"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r69"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r70"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}, {"field": "key_bits", "first": null, "second": 128}], "row_id": "c77547d06-r71"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r72"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r73"}
-{"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "c77547d06-r74"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r01"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r02"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r03"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r04"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r05"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r06"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r07"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r08"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r09"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r10"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r11"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r12"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r13"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r14"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r15"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r16"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r17"}
+{"disagreements": [{"field": "key_bits", "first": 80, "second": null}], "row_id": "c77547d06-r18"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r19"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r20"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r21"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r22"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r23"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r24"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r25"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r26"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r27"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r28"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r29"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r30"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r31"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r32"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r33"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r34"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r35"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r36"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r37"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r38"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r39"}
+{"disagreements": [{"field": "key_bits", "first": 128, "second": null}], "row_id": "c77547d06-r40"}
 {"disagreements": [{"field": "block_bits", "first": 64, "second": null}], "row_id": "c7833409f-r01"}
 {"disagreements": [{"field": "block_bits", "first": 64, "second": null}, {"field": "key_bits", "first": 128, "second": null}], "row_id": "c7833409f-r02"}
 {"disagreements": [{"field": "block_bits", "first": 64, "second": null}, {"field": "key_bits", "first": 128, "second": null}], "row_id": "c7833409f-r03"}
@@ -540,6 +521,9 @@
 {"disagreements": [{"field": "rounds_per_cycle", "first": 2, "second": null}], "row_id": "c95e35c52-r04"}
 {"disagreements": [{"field": "power_uw", "first": null, "second": 465380}], "row_id": "c97610756-r04"}
 {"disagreements": [{"field": "power_uw", "first": null, "second": 687000}], "row_id": "c97610756-r05"}
+{"disagreements": [{"field": "latency_cycles", "first": 2048, "second": null}, {"field": "throughput_mbps", "first": 10.05, "second": null}], "row_id": "c9fb7cf6d-r03"}
+{"disagreements": [{"field": "block_bits", "first": 128, "second": null}, {"field": "key_bits", "first": 128, "second": null}], "row_id": "c9fb7cf6d-r05"}
+{"disagreements": [{"field": "block_bits", "first": 128, "second": null}, {"field": "key_bits", "first": 128, "second": null}], "row_id": "c9fb7cf6d-r06"}
 {"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "ca37f593e-r01"}
 {"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "ca37f593e-r02"}
 {"disagreements": [{"field": "block_bits", "first": null, "second": 64}], "row_id": "ca37f593e-r03"}

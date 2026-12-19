@@ -923,8 +923,23 @@ def _int_if(field: str, x):
     return x
 
 
+REEXTRACTED = ROOT / "extract" / "a7-ids.txt"
+
+
+def reextracted(path: Path | None = None) -> set[str]:
+    """PRD-04 amendment A7: papers extracted again from a replaced copy. Their rows are new, so a sheet
+    line written for an old row (matched by row ID) must not touch them."""
+    p = path or REEXTRACTED
+    return set(p.read_text().split()) if p.exists() else set()
+
+
+def _pid(rid: str) -> str:
+    return rid.rsplit("-r", 1)[0]
+
+
 def corrections(sheet: list[dict], key: dict, tol: float) -> tuple[list[tuple], set[str], list[str]]:
-    """[(line, row_id, field, new value)], rejected row ids, ambiguous lines."""
+    """[(line, row_id, field, new value)], rejected row ids, ambiguous lines. Lines on rows of papers
+    re-extracted under A7 are left out (see stale_lines)."""
     ev = evaluate(sheet, key, tol)
     out = []
     for u in ev["units"]:
@@ -954,7 +969,21 @@ def corrections(sheet: list[dict], key: dict, tol: float) -> tuple[list[tuple], 
                     h = u["human"]
                     vals = [] if h in (None, "NR") else [x.strip() for x in str(h).split(";")]
                     out.append((u["line"], rid, f, ("SEVERAL", vals) if len(vals) > 1 else (vals[0] if vals else None)))
-    return out, ev["not_a_row"], ev["ambiguous"]
+    gone = reextracted()
+    return ([c for c in out if _pid(c[1]) not in gone], {r for r in ev["not_a_row"] if _pid(r) not in gone},
+            [lid for lid in ev["ambiguous"] if _pid(key[lid].get("row_id") or "") not in gone])
+
+
+def stale_lines(key: dict) -> list[tuple[str, str, str]]:
+    """(line, row_id, field) of every sheet line on a row of a paper re-extracted under A7."""
+    gone = reextracted()
+    out = []
+    for lid, k in sorted(key.items()):
+        rids = [k["row_id"]] if k.get("row_id") else list(k.get("row_ids") or [])
+        for rid in rids:
+            if _pid(rid) in gone:
+                out.append((lid, rid, k.get("field", "")))
+    return out
 
 
 def apply(rows: list[dict], sheet: list[dict], key: dict, plan: dict, tol: float,
@@ -965,10 +994,11 @@ def apply(rows: list[dict], sheet: list[dict], key: dict, plan: dict, tol: float
     paper_matched = {(u["line"], u["field"]) for u in evaluate(sheet, key, tol)["units"]
                      if u["key"]["kind"] == "paper" and u["match"]}
     loc = {lid: (k.get("page"), k.get("text_line")) for lid, k in key.items()}
-    full = set(plan["random_rows"]) | set(plan["outlier_rows"])
+    gone = reextracted()
+    full = {r for r in set(plan["random_rows"]) | set(plan["outlier_rows"]) if _pid(r) not in gone}
     targeted_fields = defaultdict(set)
     for lid, k in key.items():
-        if k["kind"] == "row" and k["part"] == "targeted":
+        if k["kind"] == "row" and k["part"] == "targeted" and _pid(k["row_id"]) not in gone:
             targeted_fields[k["row_id"]].update(row_fields(k["field"]) if k["field"] != "row" else ["row"])
     changes: list[dict] = []
     by_row = defaultdict(list)
@@ -1051,6 +1081,8 @@ def apply(rows: list[dict], sheet: list[dict], key: dict, plan: dict, tol: float
     for lid in ambiguous:
         k = key[lid]
         changes.append(_change(lid, k.get("row_id", ""), k.get("field", ""), None, None, "ambiguous", None))
+    for lid, rid, f in stale_lines(key):
+        changes.append(_change(lid, rid, f, None, None, "stale: paper re-extracted (PRD-04 A7)", None))
     return out, changes
 
 
@@ -1069,7 +1101,7 @@ def apply_problems(verified: list[dict], sheet: list[dict], key: dict, changes: 
     for lid, rid, f, h in cors:
         if (lid, rid, f) in notapplied or f == "reference":
             continue
-        r = by_id[rid]
+        r = by_id[rid]   # corrections() has already left out rows of re-extracted papers (A7)
         if isinstance(h, tuple):
             ok = r.get(f) is not None and canon(str(r[f])) in {canon(x) for x in h[1]}
         elif f in checks.NUMERIC:
