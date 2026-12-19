@@ -544,3 +544,36 @@ def test_a6_wrong_source_rows_are_left_out(tmp_path):
     assert A.merge_wrong_source(raw, tmp_path) == 1
     assert raw[0]["flags"] == ["wrong-source"] and raw[1]["flags"] == []
     assert "wrong-source" in A.EXCLUDE_FLAGS
+
+
+def test_round3_range_sheet_score_and_merge(tmp_path, monkeypatch):
+    """Round 3: the sheet names each held-out value by table position only; a confirmed value gets
+    audit-checked (usable under edit N4), a differing one is corrected, both with the round3 tag."""
+    from paperc import humancheck as H, analyze as A
+    monkeypatch.setattr(H, "RANGE_PAPER", "pX")
+    monkeypatch.setattr(H, "RANGE_EXTRA", ["pX-r03"])
+    def row(i, ge, flags):
+        return {"row_id": f"pX-r{i:02d}", "paper_id": "pX", "cipher": "LED", "cell_library": "Lib 90",
+                "area_ge": ge, "flags": flags, "table_or_figure": "Table 1",
+                "provenance": {"cipher": {"quote": "LED-128", "page": 16}, "area_ge": {"quote": str(ge), "page": 16}}}
+    rows = [row(1, 281240, ["ge-out-of-range"]), row(2, 286779, ["ge-out-of-range"]), row(3, 98100, [])]
+    (tmp_path / "extract").mkdir()
+    (tmp_path / "extract" / "rows-verified.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    write_csv(tmp_path / "screen" / "included-final.csv", ["cand_id", "title"], [("pX", "Paper X")])
+    plan = H.range_sheet(tmp_path, tmp_path / "audit" / "round3")
+    sheet = list(csv.DictReader(open(tmp_path / "audit" / "round3" / "range-values.csv")))
+    assert plan["lines"] == 3 and [r["position"][:3] for r in sheet] == ["1st", "2nd", "3rd"]
+    assert all(str(v) not in "".join(r.values()) for r in sheet for v in (281240, 286779, 98100))
+    for r, v in zip(sheet, ("281240 GE", "286779 GE", "286500 GE")):
+        r["my_value"] = v
+    with open(tmp_path / "audit" / "round3" / "range-values.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, H.RANGE_COLS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(sheet)
+    res = H.score(tmp_path, rnd="round3")
+    assert res["best"]["match"] == 2 and res["best"]["differ"] == 1
+    raw = [dict(r, flags=list(r["flags"])) for r in rows]
+    assert A.merge_round2(raw, tmp_path) == 3
+    assert "audit-checked:area_ge" in raw[0]["flags"] and "audit3-checked:area_ge" in raw[0]["flags"]
+    assert not A.unusable_fields(raw[0]) and raw[2]["area_ge"] == 286500
+    assert "audit3-corrected:area_ge" in raw[2]["flags"]

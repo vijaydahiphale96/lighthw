@@ -320,12 +320,13 @@ def merge_round2(raw: list[dict], base: Path) -> int:
     in ai_value (as PRD-05's audit-apply does); `confirmed` marks the value checked; `rejected` marks the
     row audit-rejected. Flags audit2-* record the origin. Without the file nothing changes."""
     STALE_ROUND2.clear()
-    p = base / "audit/round2/changes.csv"
-    if not p.exists():
-        return 0
     by = {r["row_id"]: r for r in raw}
     n = 0
-    for c in read_csv(p):
+    # round2: the second blind check (S17); round3: the PRINCE paper's unrolled PRESENT/LED values (Dec 18)
+    lines = [(tag, c) for tag, rnd in (("audit2", "round2"), ("audit3", "round3"))
+             if (base / "audit" / rnd / "changes.csv").exists()
+             for c in read_csv(base / "audit" / rnd / "changes.csv")]
+    for tag, c in lines:
         r = by.get(c["row_id"])
         f, act = c["field"], c["action"]
         # PRD-04 A7: a line applies only while the row still holds the value Vijay checked; a row
@@ -335,9 +336,9 @@ def merge_round2(raw: list[dict], base: Path) -> int:
             continue
         flags = list(r.get("flags") or [])
         if act == "rejected":
-            flags += ["audit-rejected", "audit2-rejected"]
+            flags += ["audit-rejected", f"{tag}-rejected"]
         elif act == "confirmed":
-            flags += [f"audit-checked:{f}", f"audit2-checked:{f}"]
+            flags += [f"audit-checked:{f}", f"{tag}-checked:{f}"]
         elif act == "corrected":
             ai = dict(r.get("ai_value") or {})
             ai.setdefault(f, r.get(f))
@@ -346,7 +347,7 @@ def merge_round2(raw: list[dict], base: Path) -> int:
             page = int(c["page"]) if (c.get("page") or "").strip().isdigit() else None
             r["provenance"] = {**(r.get("provenance") or {}),
                                f: {"from": "audit", "sheet_line": c["sheet_line"], "page": page, "line": None}}
-            flags += [f"audit-checked:{f}", f"audit2-corrected:{f}"]
+            flags += [f"audit-checked:{f}", f"{tag}-corrected:{f}"]
         else:
             continue
         r["flags"] = flags

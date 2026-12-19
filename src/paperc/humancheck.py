@@ -138,15 +138,17 @@ def parse_best(text: str) -> tuple[str, dict | None]:
     return "value", {f: float(m.group(1).replace(",", "")) * scale}
 
 
-def score(base: Path, tol: float = 0.01) -> dict:
+def score(base: Path, tol: float = 0.01, rnd: str = "round2") -> dict:
     """Scores both sheets against key.json and writes audit/round2/scores.csv and changes.csv. A best
     value that differs is a correction (Vijay's reading wins, as in PRD-05); NOT-A-ROW rejects the row;
     an equal value confirms it (flag audit-checked)."""
     from paperc.audit import kappa, num_eq, wilson  # noqa: PLC0415
-    d = base / "audit" / "round2"
+    d = base / "audit" / rnd
     key = json.loads((d / "key.json").read_text())
-    best = list(csv.DictReader(open(d / "best-values.csv", encoding="utf-8-sig", newline="")))
-    code = list(csv.DictReader(open(d / "checklist-coding.csv", encoding="utf-8-sig", newline="")))
+    sheet = "best-values.csv" if rnd == "round2" else "range-values.csv"
+    best = list(csv.DictReader(open(d / sheet, encoding="utf-8-sig", newline="")))
+    cp = d / "checklist-coding.csv"
+    code = list(csv.DictReader(open(cp, encoding="utf-8-sig", newline=""))) if cp.exists() else []
     changes, out = [], {"match": 0, "differ": 0, "other-unit": 0, "not-a-row": 0, "unreadable": 0}
     for r in best:
         k = key["best"][r["line"]]
@@ -216,6 +218,55 @@ def score(base: Path, tol: float = 0.01) -> dict:
             "kappa": kap}
 
 
+# --- round 3: the PRINCE paper's unrolled PRESENT/LED values (PRD-09, Dec 18) --------------------------
+
+RANGE_PAPER = "c77547d06"          # the PRINCE design paper, re-extracted under PRD-04 A7
+RANGE_EXTRA = ["c77547d06-r33"]    # not flagged, but far from its two neighbours in the same table
+RANGE_COLS = ["line", "paper_id", "title", "page", "table_in_paper", "cipher", "cell_library", "position",
+              "field", "question", "my_value", "note"]   # locators only: no extracted area is shown
+ORD = {1: "1st", 2: "2nd", 3: "3rd"}
+
+
+def range_sheet(base: Path, out: Path) -> dict:
+    """Blind sheet for the PRINCE paper's area values the range rule holds out (over 100,000 GE) plus
+    RANGE_EXTRA. A confirmed value gets audit-checked and becomes usable, as PRD-05's did (edit N4)."""
+    rows = [json.loads(x) for x in (base / "extract" / "rows-verified.jsonl").read_text().splitlines() if x.strip()]
+    mine = [r for r in rows if r["paper_id"] == RANGE_PAPER]
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for r in sorted(mine, key=lambda r: r["row_id"]):
+        cq = ((r.get("provenance") or {}).get("cipher") or {}).get("quote") or r.get("cipher") or ""
+        groups[(cq, r.get("cell_library") or "")].append(r)
+    pick = []
+    for (cq, lib), rs in groups.items():
+        for i, r in enumerate(rs, 1):
+            if "ge-out-of-range" in (r.get("flags") or []) or r["row_id"] in RANGE_EXTRA:
+                pick.append((r, cq, lib, f"{ORD.get(i, str(i) + 'th')} of the {len(rs)} entries for this cipher and "
+                                         "library, in table order"))
+    title = next((p["title"] for p in csv.DictReader(open(base / "screen" / "included-final.csv", newline=""))
+                  if p["cand_id"] == RANGE_PAPER), "")
+    out.mkdir(parents=True, exist_ok=True)
+    lines, key = [], {"best": {}}
+    for n, (r, cq, lib, pos) in enumerate(sorted(pick, key=lambda t: t[0]["row_id"]), 1):
+        prov = (r.get("provenance") or {}).get("area_ge") or {}
+        lid = f"R{n:03d}"
+        lines.append({"line": lid, "paper_id": RANGE_PAPER, "title": title, "page": prov.get("page", ""),
+                      "table_in_paper": r.get("table_or_figure") or "", "cipher": cq, "cell_library": lib,
+                      "position": pos, "field": "area_ge",
+                      "question": "Area of this implementation as the paper reports it (GE), or NOT-A-ROW",
+                      "my_value": "", "note": ""})
+        key["best"][lid] = {"row_id": r["row_id"], "field": "area_ge", "value": r.get("area_ge"), "cell": []}
+    with (out / "range-values.csv").open("w", newline="") as fh:
+        w = csv.DictWriter(fh, RANGE_COLS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(lines)
+    kb = json.dumps(key, sort_keys=True, indent=1).encode()
+    (out / "key.json").write_bytes(kb)
+    plan = {"lines": len(lines), "paper": RANGE_PAPER, "extra": RANGE_EXTRA, "key_sha256": hashlib.sha256(kb).hexdigest(),
+            "rule": "Vijay fills range-values.csv (my_value); key.json is not opened before he has filled it."}
+    (out / "plan.json").write_text(json.dumps(plan, indent=1, sort_keys=True) + "\n")
+    return plan
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="paperc.humancheck")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -224,9 +275,16 @@ def main(argv=None) -> int:
     s.add_argument("--out", type=Path, default=None)
     s = sub.add_parser("score")
     s.add_argument("--base", type=Path, default=REPO)
+    s.add_argument("--round", default="round2", choices=("round2", "round3"))
+    s = sub.add_parser("range-sheet")
+    s.add_argument("--base", type=Path, default=REPO)
     a = ap.parse_args(argv)
+    if a.cmd == "range-sheet":
+        plan = range_sheet(a.base, a.base / "audit" / "round3")
+        print(f"humancheck: {plan['lines']} range-check lines -> audit/round3/range-values.csv; key.json not to be opened")
+        return 0
     if a.cmd == "score":
-        print(json.dumps(score(a.base), indent=1, default=str))
+        print(json.dumps(score(a.base, rnd=a.round), indent=1, default=str))
         return 0
     plan = sheets(load(a.base), a.out or a.base / "audit" / "round2")
     print(f"humancheck: {plan['best_lines']} best-value lines, {plan['coding_lines']} coding lines "
