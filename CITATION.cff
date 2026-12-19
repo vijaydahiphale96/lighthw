@@ -25,8 +25,8 @@ keywords:
 repository-code: https://github.com/vijaydahiphale96/lighthw
 preferred-citation:
   type: article
-  title: 'SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit,
-    and Reporting Checklist'
+  title: 'SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility
+    Audit'
   authors:
   - name: '[author pending: Vijay gives the author block in chat (PRD-10 edit L9)]'
   year: 2027

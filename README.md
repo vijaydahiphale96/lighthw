@@ -12,8 +12,8 @@ the data into a ready LaTeX comparison table with BibTeX.
   columns mean, what is covered, how accurate the extraction is, and which rows and values the paper's
   comparisons leave out.
 - **Checklist:** `checklist/` (one-page PDF and Markdown).
-- **Paper:** *SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset,
-  Reproducibility Audit, and Reporting Checklist* (preprint; see `CITATION.cff`).
+- **Paper:** *SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset
+  and Reproducibility Audit* (preprint; see `CITATION.cff`).
 
 ## How to cite
 

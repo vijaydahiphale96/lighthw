@@ -6,7 +6,7 @@ repo_name: lighthw   # FR-1, edit L15: Vijay, in chat, Dec 18 (was lwc-hw-datase
 repo_url: https://github.com/vijaydahiphale96/lighthw   # Vijay, in chat, Dec 18 (personal account)
 pages_url: null        # GitHub Pages URL of docs/, once Vijay turns Pages on
 paper:
-  title: "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit, and Reporting Checklist"   # PRD-09 FR-1b, option 1 (Vijay, Dec 18)
+  title: "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility Audit"   # PRD-09 FR-1b (Vijay, Dec 18: option 1, then shortened)
   status: "preprint"   # preprint until accepted; then the published reference (FR-6)
   eprint: null         # IACR ePrint ID, once Vijay posts it (FR-8)
   bibtex_key: null     # edit L15: the paper's key in release/paper.bib (built from the ePrint record by
