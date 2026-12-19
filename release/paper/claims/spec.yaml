@@ -1,0 +1,962 @@
+# Copied by make release-spec from paper commit addd1f7 (PRD-10 FR-7, edit L12); edit the paper's copy, never this one.
+# PRD-09 FR-6: the claim spec, one entry per claim. It is the only place a claim's wording is edited;
+# `make claims-sync` copies the text into sections/. Draft 1 (Dec 18, 2026). Audit entries name the
+# results table behind each claim (claims.py audit mode "tables").
+- id: C-ABS-01
+  rq: contribution
+  kind: contribution
+  headline: true
+  text: We present a normalized, machine-readable benchmark dataset of \res{num.rows.used} published FPGA and ASIC implementation results for lightweight block ciphers and Ascon, extracted with a verbatim quote and page for every value from \res{num.papers.with_rows} of the \res{num.papers.included} papers that a logged systematic search included, together with a tool that turns any slice of the dataset into a ready LaTeX comparison table with BibTeX.
+  keys:
+  - num.rows.used
+  - num.papers.with_rows
+  - num.papers.included
+  audit:
+  - num
+  novelty_refs:
+  - thakor2021lightweight
+  - hosseinzadeh2017evaluation
+  - kaur2025survey
+  - konstantopoulou2025review
+- id: C-ABS-02
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Every comparison stays within one ASIC node bucket or one FPGA device family, and Ascon is compared only with Ascon.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-ABS-03
+  rq: RQ3
+  kind: finding
+  headline: true
+  text: 'A reproducibility audit of the \res{num.papers.t4} papers with full text finds that \res{T4.5.papers_pct}\% name the synthesis tool and its version, \res{T4.7.papers_pct}\% state the timing constraint, \res{T4.12a.papers_pct}\% say which test vectors they checked and \res{T4.12b.papers_pct}\% link their code. The extracted rows miss more than they add, so these shares understate reporting: read by hand, a random sample of \res{num.audit2.coding.5.human-yes.n} of them gives \res{num.audit2.coding.5.human-yes.pct}\%, \res{num.audit2.coding.7.human-yes.pct}\%, \res{num.audit2.coding.12a.human-yes.pct}\% and \res{num.audit2.coding.12b.human-yes.pct}\%.'
+  keys:
+  - num.papers.t4
+  - T4.5.papers_pct
+  - T4.7.papers_pct
+  - T4.12a.papers_pct
+  - T4.12b.papers_pct
+  - num.audit2.coding.5.human-yes.n
+  - num.audit2.coding.5.human-yes.pct
+  - num.audit2.coding.7.human-yes.pct
+  - num.audit2.coding.12a.human-yes.pct
+  - num.audit2.coding.12b.human-yes.pct
+  audit:
+  - T4
+  novelty_refs: []
+  holds: num.audit2.coding.all.dataset-no-human-yes.k > num.audit2.coding.all.dataset-yes-human-no.k and num.audit2.coding.5.human-yes.pct >= T4.5.papers_pct and num.audit2.coding.7.human-yes.pct >= T4.7.papers_pct and num.audit2.coding.12a.human-yes.pct >= T4.12a.papers_pct and num.audit2.coding.12b.human-yes.pct >= T4.12b.papers_pct
+- id: C-ABS-04
+  rq: RQ4
+  kind: finding
+  headline: true
+  text: We re-synthesize \res{num.rq4.designs.passing} open designs in one pinned open flow; the published Nangate45 areas of the cores that have them, all from one paper that used an older version of the same open tools, lie at \res{T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio} to \res{T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio} times ours, a check of stability across open-tool versions rather than of vendor tools.
+  keys:
+  - num.rq4.designs.passing
+  - T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio
+  - T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio
+  audit:
+  - T5
+  novelty_refs: []
+  holds: T5.dipper-gift128/asic-nangate45/ccb1de29a-r08.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-gift128/asic-nangate45/ccb1de29a-r08.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-present80/asic-nangate45/ccb1de29a-r03.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-present80/asic-nangate45/ccb1de29a-r03.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-rectangle128/asic-nangate45/ccb1de29a-r14.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-rectangle128/asic-nangate45/ccb1de29a-r14.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-simon128/asic-nangate45/ccb1de29a-r07.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-simon128/asic-nangate45/ccb1de29a-r07.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-simon64/asic-nangate45/ccb1de29a-r02.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-simon64/asic-nangate45/ccb1de29a-r02.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-speck64/asic-nangate45/ccb1de29a-r10.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-speck64/asic-nangate45/ccb1de29a-r10.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio
+- id: C-ABS-05
+  rq: validity
+  kind: finding
+  headline: true
+  text: 'A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample of \res{num.audit.random.papers} papers agreed with the extraction on \res{T6-summary.random-all.pct}\% of the lines it checked; we expect \res{num.t6.expected_wrong_pct}\% of the unchecked values used in comparisons to be wrong, and the dataset marks which values were checked.'
+  keys:
+  - num.audit.random.papers
+  - T6-summary.random-all.pct
+  - num.t6.expected_wrong_pct
+  audit:
+  - T6-summary
+  novelty_refs: []
+- id: C-ABS-06
+  rq: contribution
+  kind: contribution
+  headline: false
+  text: From the gaps we derive \res{num.checklist.name}, a one-page reporting checklist for lightweight-cipher and Ascon hardware results.
+  keys:
+  - num.checklist.name
+  audit: []
+  novelty_refs:
+  - konstantopoulou2025review
+  - gaj2010athena
+- id: C-INT-01
+  rq: contribution
+  kind: contribution
+  headline: true
+  text: \emph{A normalized dataset.} We extract \res{num.rows.used} implementation results from \res{num.papers.with_rows} papers on lightweight block ciphers and Ascon, each value with its quote, page and result stage, and normalize them so that a reader compares only results from the same node bucket or device family.
+  keys:
+  - num.rows.used
+  - num.papers.with_rows
+  audit:
+  - T1
+  novelty_refs:
+  - thakor2021lightweight
+  - hosseinzadeh2017evaluation
+- id: C-INT-02
+  rq: contribution
+  kind: contribution
+  headline: false
+  text: \emph{A comparison tool.} The \texttt{compare} command and the companion web page filter the dataset by cipher, platform, device family or node, architecture and year, and write the comparison table that a new paper needs, with the BibTeX of every source paper.
+  keys: []
+  audit: []
+  novelty_refs:
+  - kaur2025survey
+- id: C-INT-03
+  rq: RQ3
+  kind: contribution
+  headline: true
+  text: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of \res{num.papers.t4} papers with full text, \res{T4.5.papers_pct}\% name the tool and its version and \res{T4.7.papers_pct}\% the timing constraint, shares that understate reporting (\res{num.audit2.coding.5.human-yes.pct}\% and \res{num.audit2.coding.7.human-yes.pct}\% in a random sample read by hand).'
+  keys:
+  - num.papers.t4
+  - T4.5.papers_pct
+  - T4.7.papers_pct
+  - num.audit2.coding.5.human-yes.pct
+  - num.audit2.coding.7.human-yes.pct
+  audit:
+  - T4
+  novelty_refs:
+  - mohajerani2021hardware
+  - sonmezturan2023status
+- id: C-INT-04
+  rq: contribution
+  kind: contribution
+  headline: true
+  text: \emph{Re-synthesis.} We re-synthesize \res{num.rq4.designs.passing} open designs, each first simulated against official test vectors, in one pinned open flow, and compare their areas and rankings with the published ones.
+  keys:
+  - num.rq4.designs.passing
+  audit:
+  - T5
+  novelty_refs:
+  - sonmezturan2023status
+  - mohajerani2021hardware
+- id: C-INT-05
+  rq: contribution
+  kind: contribution
+  headline: false
+  text: \emph{A reporting checklist.} \res{num.checklist.name} lists the items whose absence the audit measured, each with the share of papers that already report it.
+  keys:
+  - num.checklist.name
+  audit: []
+  novelty_refs:
+  - konstantopoulou2025review
+  - gaj2010athena
+- id: C-INT-06
+  rq: design
+  kind: descriptive
+  headline: false
+  text: 'Ascon has its own tables throughout: NIST selected it as the lightweight standard, its results are reported per variant and per message length, and we never rank it against the block ciphers.'
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-INT-07
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Dataset, code, flow and the comparison web page are released under open licences, and the dataset is versioned so that new results can be added.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-BG-01
+  rq: design
+  kind: descriptive
+  headline: false
+  text: An ASIC result is usually reported in gate equivalents (GE), the area divided by the area of a two-input NAND gate of the same cell library, so the same netlist gives different GE in different libraries and nodes.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-BG-02
+  rq: design
+  kind: descriptive
+  headline: false
+  text: An FPGA result is reported in the device's own units (LUTs, slices, logic elements or ALMs), which differ between device families, so we compare FPGA results only within a family and a unit.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-BG-03
+  rq: design
+  kind: descriptive
+  headline: false
+  text: We group ASIC results into node buckets ($\geq$130, 90, 65, 45/40 and $\leq$28 nm, with an unknown bucket) and FPGA results into device families, using the part-number table of the protocol.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-BG-04
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Throughput per area is computed at the reported maximum frequency only, since a throughput quoted at a low clock is not comparable with one at fmax; energy per bit is compared only for the same power type.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-01
+  rq: design
+  kind: descriptive
+  headline: false
+  text: The protocol (research questions, primitive list, years, inclusion and exclusion rules, search strings, normalization rules and row schema) was frozen and tagged before the first search, and every later change is a dated, logged amendment.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-02
+  rq: design
+  kind: descriptive
+  headline: false
+  text: The searches of OpenAlex, arXiv and IACR ePrint identified \res{num.prisma.identified.databases} records, and backward and forward snowballing identified a further \res{num.prisma.identified.other}.
+  keys:
+  - num.prisma.identified.databases
+  - num.prisma.identified.other
+  audit: []
+  novelty_refs: []
+- id: C-MET-03
+  rq: design
+  kind: descriptive
+  headline: false
+  text: After deduplication and title and abstract screening, \res{num.prisma.included_title_abstract} papers were included; \res{num.prisma.fulltext_excluded} were excluded at full text, which leaves \res{num.prisma.included_final}.
+  keys:
+  - num.prisma.included_title_abstract
+  - num.prisma.fulltext_excluded
+  - num.prisma.included_final
+  audit: []
+  novelty_refs: []
+- id: C-MET-04
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Of the included papers, \res{num.papers.access.open} have a free full text, \res{num.papers.access.secondary-only} are known only through other papers' comparison tables, \res{num.papers.access.abstract-only} only through their abstract, and \res{num.papers.access.none} through neither.
+  keys:
+  - num.papers.access.open
+  - num.papers.access.secondary-only
+  - num.papers.access.abstract-only
+  - num.papers.access.none
+  audit: []
+  novelty_refs: []
+- id: C-MET-05
+  rq: design
+  kind: descriptive
+  headline: false
+  text: A language model (Claude Sonnet~5.5, through our own API key) read each paper's text and wrote one row per implementation, with a verbatim quote and page for every value; a script then checked that each quote appears on its page.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-06
+  rq: design
+  kind: descriptive
+  headline: false
+  text: A second model from a different provider (DeepSeek~V4~Pro) extracted the numbers again, and the values on which the two models disagree form strata of the human check.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-07
+  rq: design
+  kind: descriptive
+  headline: false
+  text: For papers without a free copy we take the values that later papers repeat in their comparison tables, marked as secondary; \res{num.rows.secondary} rows are secondary.
+  keys:
+  - num.rows.secondary
+  audit: []
+  novelty_refs: []
+- id: C-MET-08
+  rq: validity
+  kind: descriptive
+  headline: false
+  text: 'One human checker filled a blind sheet, without seeing the extracted values: every row of a random sample of papers and, outside that sample, every value in the risk strata (failed quote checks, out-of-range values, values the two models give differently) plus a random sample of the values that only one model gives; Table~\ref{tab:T6s} gives each stratum''s size and how many of its values the scores rest on.'
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-09
+  rq: design
+  kind: descriptive
+  headline: false
+  text: We leave out \res{num.rows.excluded.duplicate} duplicate rows, \res{num.rows.excluded.audit-rejected} rows that the human checks found are not implementations, and \res{num.rows.excluded.wrong-source} rows extracted from a stored copy that turned out to be another document, which leaves \res{num.rows.used} rows; \res{num.rows.comparable} of them have the platform and area that a comparison needs.
+  keys:
+  - num.rows.excluded.duplicate
+  - num.rows.excluded.audit-rejected
+  - num.rows.excluded.wrong-source
+  - num.rows.used
+  - num.rows.comparable
+  audit: []
+  novelty_refs: []
+  holds: num.rows.total == num.rows.used + num.rows.excluded.duplicate + num.rows.excluded.audit-rejected + num.rows.excluded.wrong-source
+- id: C-MET-10
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Rows that state no side-channel protection (\res{num.rows.protection_not_stated}) are pooled with the unprotected ones; the \res{num.rows.protected} masked, threshold or otherwise protected rows are always shown apart.
+  keys:
+  - num.rows.protection_not_stated
+  - num.rows.protected
+  audit: []
+  novelty_refs: []
+- id: C-MET-11
+  rq: design
+  kind: descriptive
+  headline: false
+  text: A value whose quote check failed, or that is out of range, is used in a comparison only if the human check confirmed it; on these rules we leave out \res{num.values.unusable.quote-fail} values with a failed quote check and \res{num.values.unusable.out-of-range} out-of-range values.
+  keys:
+  - num.values.unusable.quote-fail
+  - num.values.unusable.out-of-range
+  audit: []
+  novelty_refs: []
+- id: C-MET-12
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Cells with one or two rows are left out of the main-text tables and shown, marked, in the supplement's full tables; no claim rests on them.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-13
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Each open design is first simulated against official test vectors from a Yosys netlist with every register starting at zero; only designs that pass are synthesized.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-14
+  rq: design
+  kind: descriptive
+  headline: false
+  text: ASIC area comes from Yosys and ABC mapped to the Nangate45 open cell library and is reported in GE; ECP5 LUTs and fmax come from nextpnr out of context (register to register, no I/O) over five seeds; Xilinx Series 7 and Spartan-6 LUT counts come from Yosys synthesis only, with no timing.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-15
+  rq: design
+  kind: descriptive
+  headline: false
+  text: Where a paper published results for a design we re-synthesize on a matching target, we compare the areas as a ratio (published over re-synthesized), and, for groups of at least four designs, the rankings by Kendall's tau-b with a bootstrap interval.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-MET-16
+  rq: validity
+  kind: descriptive
+  headline: true
+  text: 'We checked the screening by hand: of a random sample of \res{num.screen.excludes_sampled} records that the model excluded at title and abstract, \res{num.screen.excludes_flipped} should have been included (estimated miss rate \res{num.screen.miss_pct}\%, 95\% CI \res{num.screen.miss_lo}--\res{num.screen.miss_hi}\%); we also decided all \res{num.screen.maybes} uncertain records and checked all \res{num.screen.ai_includes} model includes, excluding \res{num.screen.ai_includes_excluded} of them.'
+  keys:
+  - num.screen.excludes_sampled
+  - num.screen.excludes_flipped
+  - num.screen.miss_pct
+  - num.screen.miss_lo
+  - num.screen.miss_hi
+  - num.screen.maybes
+  - num.screen.ai_includes
+  - num.screen.ai_includes_excluded
+  audit:
+  - num
+  novelty_refs: []
+- id: C-MET-17
+  rq: design
+  kind: descriptive
+  headline: false
+  text: The supplement lists all \res{num.queries} search strings. Scopus and Web of Science need paid access, which we did not use, and Semantic Scholar and DBLP refused keyless requests; OpenAlex covers IEEE, ACM and Springer venues through their DOI metadata, and snowballing reaches papers the queries miss.
+  keys:
+  - num.queries
+  audit: []
+  novelty_refs: []
+- id: C-MET-18
+  rq: validity
+  kind: descriptive
+  headline: true
+  text: 'A second blind check re-read, in the source paper, the row behind the smallest area of every main-text cell: of \res{num.audit2.best.all.agree.n} rows, \res{num.audit2.best.all.agree.k} were confirmed, \res{num.audit2.best.all.differ.k} corrected and \res{num.audit2.best.all.not-a-row.k} found not to be an implementation that the paper reports. Of these lines, \res{num.audit2.stale.n} (\res{num.audit2.stale.rejected} rejections, \res{num.audit2.stale.corrected} corrections and \res{num.audit2.stale.confirmed} confirmations) fell on rows that were later extracted again from the paper''s right copy, so they are not applied, and the checker re-read the new rows instead (\res{num.audit2.a7.confirmed} values confirmed); every table uses the rest.'
+  keys:
+  - num.audit2.best.all.agree.n
+  - num.audit2.best.all.agree.k
+  - num.audit2.best.all.differ.k
+  - num.audit2.best.all.not-a-row.k
+  - num.audit2.stale.n
+  - num.audit2.stale.rejected
+  - num.audit2.stale.corrected
+  - num.audit2.stale.confirmed
+  - num.audit2.a7.confirmed
+  audit:
+  - num
+  novelty_refs: []
+  holds: num.audit2.stale.rejected + num.audit2.stale.corrected + num.audit2.stale.confirmed == num.audit2.stale.n
+- id: C-RQ1-01
+  rq: RQ1
+  kind: finding
+  headline: false
+  text: 'The dataset holds \res{T1.Total.total} usable rows: \res{T1.Total.asic} ASIC results, \res{T1.Total.fpga} FPGA results and \res{num.rows.no_platform} row whose paper names no platform.'
+  keys:
+  - T1.Total.total
+  - T1.Total.asic
+  - T1.Total.fpga
+  - num.rows.no_platform
+  audit: []
+  novelty_refs: []
+  holds: T1.Total.total == T1.Total.asic + T1.Total.fpga + num.rows.no_platform
+- id: C-RQ1-02
+  rq: RQ1
+  kind: finding
+  headline: true
+  text: PRESENT has the most rows (\res{T1.PRESENT.total}), followed by SIMON (\res{T1.SIMON.total}) and PRINCE (\res{T1.PRINCE.total}).
+  keys:
+  - T1.PRESENT.total
+  - T1.SIMON.total
+  - T1.PRINCE.total
+  audit:
+  - T1
+  novelty_refs: []
+  holds: T1.PRESENT.total > T1.SIMON.total and T1.SIMON.total > T1.PRINCE.total and T1.PRINCE.total > T1.Midori.total and T1.PRINCE.total > T1.LED.total and T1.PRINCE.total > T1.KATAN-KTANTAN.total and T1.PRINCE.total > T1.RECTANGLE.total and T1.PRINCE.total > T1.SKINNY.total and T1.PRINCE.total > T1.LEA.total and T1.PRINCE.total > T1.GIFT.total and T1.PRINCE.total > T1.CRAFT.total and T1.PRINCE.total > T1.Piccolo.total and T1.PRINCE.total > T1.SPECK.total and T1.PRINCE.total > T1.CLEFIA.total and T1.PRINCE.total > T1.KLEIN.total and T1.PRINCE.total > T1.LBlock.total and T1.PRINCE.total > T1.HIGHT.total and T1.PRINCE.total > T1.TWINE.total and T1.PRINCE.total > T1.ANU.total and T1.PRINCE.total > T1.ANU-II.total and T1.PRINCE.total > T1.LiCi.total and T1.PRINCE.total > T1.mCrypton.total and T1.PRINCE.total > T1.LiCi-2.total
+- id: C-RQ1-03
+  rq: RQ1
+  kind: finding
+  headline: true
+  text: The architecture is not reported for \res{T1.Total.all_n/r} of the \res{T1.Total.total} rows.
+  keys:
+  - T1.Total.all_n/r
+  - T1.Total.total
+  audit:
+  - T1
+  novelty_refs: []
+- id: C-RQ1-04
+  rq: RQ1
+  kind: descriptive
+  headline: false
+  text: \res{num.rows.off_list} rows name \res{num.rows.off_list.ciphers} block ciphers that are not on the protocol's list; they are counted in Table~\ref{tab:T1} but kept out of the comparisons.
+  keys:
+  - num.rows.off_list
+  - num.rows.off_list.ciphers
+  audit: []
+  novelty_refs: []
+- id: C-RQ2-01
+  rq: RQ2
+  kind: finding
+  headline: true
+  text: Of the \res{num.rows.comparable.asic.block-cipher} comparable block-cipher ASIC rows, only \res{num.rows.comparable.asic.block-cipher.tpa} give a throughput per area at fmax and \res{num.rows.comparable.asic.block-cipher.energy} an energy per bit, so the ASIC comparison leads with area.
+  keys:
+  - num.rows.comparable.asic.block-cipher
+  - num.rows.comparable.asic.block-cipher.tpa
+  - num.rows.comparable.asic.block-cipher.energy
+  audit:
+  - num
+  novelty_refs: []
+  holds: num.rows.comparable.asic.block-cipher.tpa < num.rows.comparable.asic.block-cipher
+- id: C-RQ2-02
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: On FPGA, \res{num.rows.comparable.fpga.block-cipher.tpa} of the \res{num.rows.comparable.fpga.block-cipher} comparable block-cipher rows give a throughput per area at fmax.
+  keys:
+  - num.rows.comparable.fpga.block-cipher.tpa
+  - num.rows.comparable.fpga.block-cipher
+  audit: []
+  novelty_refs: []
+- id: C-RQ2-03
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: 'Most cells are small: without secondary rows, \res{num.T2.nosec.cells.small} of the \res{num.T2.nosec.cells} ASIC cells and \res{num.T3.nosec.cells.small} of the \res{num.T3.nosec.cells} FPGA cells hold fewer than three rows, so Tables~\ref{tab:T2} and~\ref{tab:T3} show only the larger cells, and the full tables are in the supplement.'
+  keys:
+  - num.T2.nosec.cells.small
+  - num.T2.nosec.cells
+  - num.T3.nosec.cells.small
+  - num.T3.nosec.cells
+  audit: []
+  novelty_refs: []
+  holds: num.T2.nosec.cells.small * 2 > num.T2.nosec.cells and num.T3.nosec.cells.small * 2 > num.T3.nosec.cells and num.T2.nosec.cells - num.T2.nosec.cells.small == num.T2.main.cells and num.T3.nosec.cells - num.T3.nosec.cells.small == num.T3.main.cells
+- id: C-RQ2-04
+  rq: RQ2
+  kind: finding
+  headline: true
+  text: 'Within one cell, the best and the median area can lie far apart: for PRESENT at 45/40~nm the smallest area is \res{T2-main.PRESENT/45-40.area_best}~kGE and the median \res{T2-main.PRESENT/45-40.area_med}~kGE, since \res{T2a.PRESENT/45-40/unrolled.n} of the cell''s \res{T2-main.PRESENT/45-40.n} rows are fully unrolled cores (the smallest \res{T2a.PRESENT/45-40/unrolled.area_best}~kGE), and on Artix-7 the smallest PRESENT core takes \res{T3-main.PRESENT/Artix-7/LUT.area_best} LUTs against a median of \res{T3-main.PRESENT/Artix-7/LUT.area_med}.'
+  keys:
+  - T2-main.PRESENT/45-40.area_best
+  - T2-main.PRESENT/45-40.area_med
+  - T2-main.PRESENT/45-40.n
+  - T2a.PRESENT/45-40/unrolled.n
+  - T2a.PRESENT/45-40/unrolled.area_best
+  - T3-main.PRESENT/Artix-7/LUT.area_best
+  - T3-main.PRESENT/Artix-7/LUT.area_med
+  audit:
+  - T2-main
+  - T3-main
+  novelty_refs: []
+  holds: T2-main.PRESENT/45-40.area_med > 10 * T2-main.PRESENT/45-40.area_best and 2 * T2a.PRESENT/45-40/unrolled.n > T2-main.PRESENT/45-40.n and T2a.PRESENT/45-40/unrolled.area_best > T2-main.PRESENT/45-40.area_med / 2 and T3-main.PRESENT/Artix-7/LUT.area_med > 4 * T3-main.PRESENT/Artix-7/LUT.area_best
+- id: C-RQ2-05
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: The cells pool architectures, and \res{num.rows.comparable.arch_not_reported} of the \res{num.rows.comparable} comparable rows do not name theirs, so a cell's median says little about any one architecture; the appendix tables of the supplement break the cells down by architecture.
+  keys:
+  - num.rows.comparable.arch_not_reported
+  - num.rows.comparable
+  audit: []
+  novelty_refs: []
+- id: C-RQ2-06
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: The main tables leave out secondary rows; adding them back changes the order of a group's cells (sorted by the median of the leading metric) in \res{num.T3.sec.changed} of the \res{num.T3.sec.groups_compared} FPGA groups that can be compared both ways.
+  keys:
+  - num.T3.sec.changed
+  - num.T3.sec.groups_compared
+  audit: []
+  novelty_refs: []
+  holds: num.T3.sec.changed <= num.T3.sec.groups_compared
+- id: C-RQ3-01
+  rq: RQ3
+  kind: finding
+  headline: false
+  text: Table~\ref{tab:T4} counts the \res{num.papers.t4} papers whose full text we read and that have rows; the \res{num.papers.t4.not_assessable} papers known only through an abstract or another paper cannot be assessed.
+  keys:
+  - num.papers.t4
+  - num.papers.t4.not_assessable
+  audit: []
+  novelty_refs: []
+- id: C-RQ3-02
+  rq: RQ3
+  kind: finding
+  headline: true
+  text: Area is almost always given in native units (\res{T4.8.papers_pct}\% of papers), and \res{T4.6.papers_pct}\% say whether a number is post-synthesis, post-place-and-route or measured.
+  keys:
+  - T4.8.papers_pct
+  - T4.6.papers_pct
+  audit:
+  - T4
+  novelty_refs: []
+- id: C-RQ3-03
+  rq: RQ3
+  kind: finding
+  headline: true
+  text: 'The items that a reader needs to reproduce a result are often missing. The audit finds the tool and its version in \res{T4.5.papers_pct}\% of papers (95\% CI \res{T4.5.lo}--\res{T4.5.hi}\%), the device with its speed grade or the node with its cell library in \res{T4.4.papers_pct}\%, the timing constraint in \res{T4.7.papers_pct}\%, the test vectors in \res{T4.12a.papers_pct}\% and a code link in \res{T4.12b.papers_pct}\%. These shares understate reporting: read by hand, a random sample of \res{num.audit2.coding.5.human-yes.n} papers gives \res{num.audit2.coding.5.human-yes.pct}\%, \res{num.audit2.coding.4.human-yes.pct}\%, \res{num.audit2.coding.7.human-yes.pct}\%, \res{num.audit2.coding.12a.human-yes.pct}\% and \res{num.audit2.coding.12b.human-yes.pct}\% (Table~\ref{tab:T4}, column hand).'
+  keys:
+  - T4.5.papers_pct
+  - T4.5.lo
+  - T4.5.hi
+  - T4.4.papers_pct
+  - T4.7.papers_pct
+  - T4.12a.papers_pct
+  - T4.12b.papers_pct
+  - num.audit2.coding.5.human-yes.n
+  - num.audit2.coding.5.human-yes.pct
+  - num.audit2.coding.4.human-yes.pct
+  - num.audit2.coding.7.human-yes.pct
+  - num.audit2.coding.12a.human-yes.pct
+  - num.audit2.coding.12b.human-yes.pct
+  audit:
+  - T4
+  novelty_refs: []
+  holds: num.audit2.coding.7.human-yes.pct < 50 and num.audit2.coding.12a.human-yes.pct < 50 and num.audit2.coding.12b.human-yes.pct < 50 and num.audit2.coding.5.human-yes.pct >= T4.5.papers_pct and num.audit2.coding.4.human-yes.pct >= T4.4.papers_pct
+- id: C-RQ3-04
+  rq: RQ3
+  kind: finding
+  headline: false
+  text: 'The periods hold few papers, so the trend is uncertain: the tool and its version are named by \res{T4.5.p1_k} of \res{T4.5.p1_n} papers from 2012--2016 and \res{T4.5.p3_k} of \res{T4.5.p3_n} from 2022--2026, and test vectors by \res{T4.12a.p1_k} of \res{T4.12a.p1_n} and \res{T4.12a.p3_k} of \res{T4.12a.p3_n}; Figure~\ref{fig:F3} shows every item over time.'
+  keys:
+  - T4.5.p1_k
+  - T4.5.p1_n
+  - T4.5.p3_k
+  - T4.5.p3_n
+  - T4.12a.p1_k
+  - T4.12a.p1_n
+  - T4.12a.p3_k
+  - T4.12a.p3_n
+  audit:
+  - T4
+  novelty_refs: []
+- id: C-RQ3-05
+  rq: RQ3
+  kind: finding
+  headline: false
+  text: 'Power is reported with its type and clock in \res{T4.11.papers_pct}\% of papers, and side-channel protection, or its absence, is stated in \res{T4.15.papers_pct}\% (\res{num.audit2.coding.11.human-yes.pct}\% and \res{num.audit2.coding.15.human-yes.pct}\% in the sample read by hand).'
+  keys:
+  - T4.11.papers_pct
+  - T4.15.papers_pct
+  - num.audit2.coding.11.human-yes.pct
+  - num.audit2.coding.15.human-yes.pct
+  audit:
+  - T4
+  novelty_refs: []
+- id: C-RQ4-01
+  rq: RQ4
+  kind: finding
+  headline: false
+  text: Of the open designs, \res{num.rq4.designs.passing} pass simulation against the official vectors and \res{num.rq4.designs.failing} fails, and is not synthesized.
+  keys:
+  - num.rq4.designs.passing
+  - num.rq4.designs.failing
+  audit:
+  - T5b
+  novelty_refs: []
+- id: C-RQ4-02
+  rq: RQ4
+  kind: finding
+  headline: true
+  text: \res{num.rq4.area_ratios} published areas can be compared with a re-synthesized one on the same target (Table~\ref{tab:T5}); the published Nangate45 areas lie at \res{T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio} to \res{T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio} times ours.
+  keys:
+  - num.rq4.area_ratios
+  - T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio
+  - T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio
+  audit:
+  - T5
+  novelty_refs: []
+  holds: T5.dipper-gift128/asic-nangate45/ccb1de29a-r08.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-gift128/asic-nangate45/ccb1de29a-r08.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-present80/asic-nangate45/ccb1de29a-r03.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-present80/asic-nangate45/ccb1de29a-r03.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-rectangle128/asic-nangate45/ccb1de29a-r14.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-rectangle128/asic-nangate45/ccb1de29a-r14.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-simon128/asic-nangate45/ccb1de29a-r07.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-simon128/asic-nangate45/ccb1de29a-r07.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-simon64/asic-nangate45/ccb1de29a-r02.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-simon64/asic-nangate45/ccb1de29a-r02.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio and T5.dipper-speck64/asic-nangate45/ccb1de29a-r10.ratio >= T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-speck64/asic-nangate45/ccb1de29a-r10.ratio <= T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio
+- id: C-RQ4-03
+  rq: RQ4
+  kind: finding
+  headline: true
+  text: 'The ECP5 LUT counts agree less closely: the published value is \res{T5.dipper-gift64/ecp5-25f-ooc/ccb1de29a-r17.ratio} times ours for GIFT-64 and \res{T5.dipper-rectangle128/ecp5-25f-ooc/ccb1de29a-r26.ratio} times for RECTANGLE-128.'
+  keys:
+  - T5.dipper-gift64/ecp5-25f-ooc/ccb1de29a-r17.ratio
+  - T5.dipper-rectangle128/ecp5-25f-ooc/ccb1de29a-r26.ratio
+  audit:
+  - T5
+  novelty_refs: []
+  holds: T5.dipper-gift64/ecp5-25f-ooc/ccb1de29a-r17.ratio < T5.dipper-gift64/asic-nangate45/ccb1de29a-r01.ratio and T5.dipper-rectangle128/ecp5-25f-ooc/ccb1de29a-r26.ratio > T5.dipper-present128/asic-nangate45/ccb1de29a-r06.ratio
+- id: C-RQ4-04
+  rq: RQ4
+  kind: finding
+  headline: true
+  text: 'Only one group reaches four designs with a published ranking: \res{num.rq4.block-cipher-LUT-ecp5-25f-ooc.designs} block-cipher cores on ECP5, all published in \res{num.rq4.block-cipher-LUT-ecp5-25f-ooc.papers} paper. Their Kendall''s tau-b between the published and the re-synthesized throughput per LUT is \res{num.rq4.block-cipher-LUT-ecp5-25f-ooc.tau}, with a 95\% bootstrap interval of \res{num.rq4.block-cipher-LUT-ecp5-25f-ooc.lo} to \res{num.rq4.block-cipher-LUT-ecp5-25f-ooc.hi}.'
+  keys:
+  - num.rq4.block-cipher-LUT-ecp5-25f-ooc.designs
+  - num.rq4.block-cipher-LUT-ecp5-25f-ooc.papers
+  - num.rq4.block-cipher-LUT-ecp5-25f-ooc.tau
+  - num.rq4.block-cipher-LUT-ecp5-25f-ooc.lo
+  - num.rq4.block-cipher-LUT-ecp5-25f-ooc.hi
+  audit:
+  - T5-rank
+  novelty_refs: []
+  holds: num.rq4.block-cipher-LUT-ecp5-25f-ooc.designs >= 4 and num.rq4.block-cipher-LUT-ecp5-25f-ooc.lo <= 0 and num.rq4.block-cipher-LUT-ecp5-25f-ooc.hi >= 0
+- id: C-RQ4-05
+  rq: RQ4
+  kind: limitation
+  headline: false
+  text: That paper used the same open flow family (older Yosys and nextpnr versions and one seed), so the tau measures how stable a ranking is across tool versions and seeds, not how vendor-tool results compare with an open flow; the interval spans every value, so we draw no conclusion from its sign, and no ASIC or Ascon group reaches four designs.
+  keys: []
+  audit: []
+  novelty_refs: []
+  holds: num.rq4.block-cipher-LUT-ecp5-25f-ooc.lo <= 0 and num.rq4.block-cipher-LUT-ecp5-25f-ooc.hi >= 0 and num.rq4.groups == 1
+- id: C-RQ2-07
+  rq: RQ2
+  kind: finding
+  headline: true
+  text: 'Comparison tables in later papers often repeat a result inexactly: where we read both the original and a later paper''s copy of the same value, the two are equal in \res{T6-summary.secondary-values.k} of \res{T6-summary.secondary-values.n} cases (\res{T6-summary.secondary-values.pct}\%, 95\% CI \res{T6-summary.secondary-values.lo}--\res{T6-summary.secondary-values.hi}\%).'
+  keys:
+  - T6-summary.secondary-values.k
+  - T6-summary.secondary-values.n
+  - T6-summary.secondary-values.pct
+  - T6-summary.secondary-values.lo
+  - T6-summary.secondary-values.hi
+  audit:
+  - T6-summary
+  novelty_refs: []
+- id: C-RQ2-08
+  rq: RQ2
+  kind: finding
+  headline: true
+  text: 'Most cells pool implementations that differ in more than the design: of the \res{num.T2.main.cells} ASIC cells in Table~\ref{tab:T2}, \res{num.T2.main.mix_params} hold more than one block and key size and \res{num.T2.main.mix_stage} more than one result stage; of the \res{num.T3.main.cells} FPGA cells in Table~\ref{tab:T3}, \res{num.T3.main.mix_params} and \res{num.T3.main.mix_stage}.'
+  keys:
+  - num.T2.main.cells
+  - num.T2.main.mix_params
+  - num.T2.main.mix_stage
+  - num.T3.main.cells
+  - num.T3.main.mix_params
+  - num.T3.main.mix_stage
+  audit:
+  - T2-ps
+  - T3-ps
+  novelty_refs: []
+  holds: num.T2.main.mix_params * 2 > num.T2.main.cells and num.T3.main.mix_params * 2 > num.T3.main.cells
+- id: C-RQ2-09
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: Only \res{num.rows.asic.with_library} of the ASIC rows behind Table~\ref{tab:T2} name their cell library, so the GE comparisons cannot be split by library; the supplement gives those rows by library.
+  keys:
+  - num.rows.asic.with_library
+  audit:
+  - T2-lib
+  novelty_refs: []
+- id: C-RQ2-10
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: Some results appear in more than one paper with the same values (\res{num.T2.same_result.groups} ASIC and \res{num.T3.same_result.groups} FPGA value sets, adding \res{num.T2.same_result.extra_rows} and \res{num.T3.same_result.extra_rows} repeated rows); keeping each once leaves \res{num.T2.main_dedup.cells} of the \res{num.T2.main.cells_n} ASIC and \res{num.T3.main_dedup.cells} of the \res{num.T3.main.cells_n} FPGA cells with at least three rows.
+  keys:
+  - num.T2.same_result.groups
+  - num.T3.same_result.groups
+  - num.T2.same_result.extra_rows
+  - num.T3.same_result.extra_rows
+  - num.T2.main_dedup.cells
+  - num.T2.main.cells_n
+  - num.T3.main_dedup.cells
+  - num.T3.main.cells_n
+  audit:
+  - T2-main-dedup
+  - T3-main-dedup
+  novelty_refs: []
+  holds: num.T2.main_dedup.cells <= num.T2.main.cells_n and num.T3.main_dedup.cells <= num.T3.main.cells_n
+- id: C-PROT-01
+  rq: RQ2
+  kind: descriptive
+  headline: false
+  text: The dataset holds \res{num.rows.protected} masked, threshold or otherwise protected rows; Tables~\ref{tab:T2p} and~\ref{tab:T3p} give the block-cipher ones by protection class, never beside the unprotected cells, and most of their cells hold one or two rows.
+  keys:
+  - num.rows.protected
+  audit: []
+  novelty_refs: []
+  holds: num.rows.protected > 0
+- id: C-ASC-01
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: The dataset holds \res{num.rows.comparable.asic.ascon} comparable Ascon ASIC rows and \res{num.rows.comparable.fpga.ascon} comparable Ascon FPGA rows; Table~\ref{tab:T7} shows the cells with at least three rows.
+  keys:
+  - num.rows.comparable.asic.ascon
+  - num.rows.comparable.fpga.ascon
+  audit: []
+  novelty_refs: []
+- id: C-ASC-02
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: 'The variant is often not stated: \res{T1.Ascon:-variant-not-stated.total} of the \res{T7-lwc.218.rows} Ascon rows give none, and on Artix-7 such rows form a cell of their own with \res{T7-main.variant-not-stated/fpga/Artix-7/LUT.n} rows, which no named variant can be compared with.'
+  keys:
+  - T1.Ascon:-variant-not-stated.total
+  - T7-lwc.218.rows
+  - T7-main.variant-not-stated/fpga/Artix-7/LUT.n
+  audit:
+  - T7-main
+  novelty_refs: []
+  holds: 3 * T1.Ascon:-variant-not-stated.total > T7-lwc.218.rows
+- id: C-ASC-03
+  rq: RQ3
+  kind: finding
+  headline: true
+  text: Of the \res{T7-lwc.218.rows} Ascon rows, \res{T7-lwc.218.api_false} say they do not use the NIST LWC hardware API, \res{T7-lwc.218.api_true} say they do, and \res{T7-lwc.218.api_null} do not say; at the paper level, \res{T4.14.papers_k} of \res{T4.14.papers_n} Ascon papers with full text state it, and \res{T4.13.papers_k} state the message length behind their throughput.
+  keys:
+  - T7-lwc.218.rows
+  - T7-lwc.218.api_false
+  - T7-lwc.218.api_true
+  - T7-lwc.218.api_null
+  - T4.14.papers_k
+  - T4.14.papers_n
+  - T4.13.papers_k
+  audit:
+  - T7-lwc
+  - T4
+  novelty_refs: []
+- id: C-CHK-01
+  rq: contribution
+  kind: descriptive
+  headline: false
+  text: \res{num.checklist.name} turns the audit's items into a checklist that fits on one page (Table~\ref{tab:checklist}); each item gives the share of full-text papers in this review that already report it.
+  keys:
+  - num.checklist.name
+  audit: []
+  novelty_refs: []
+- id: C-CHK-02
+  rq: contribution
+  kind: descriptive
+  headline: false
+  text: 'The key schedule, a draft item, was dropped: no analysis needed it. Protection and the Ascon interface stay, since the comparisons depend on them.'
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-DIS-01
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: 'Comparison tables in new papers mix values that the dataset shows to be incomparable. Of the \res{num.mix.tables} published comparison tables that we can rebuild from the dataset (rows on one platform, at least one of them quoted from another paper), \res{num.mix.mixes} set rows from different node buckets or FPGA families side by side, and \res{num.mix.mixes_or_no_group} do so or hold rows with no node or family; \res{num.mix.fpga_units} of the \res{num.mix.fpga} FPGA tables mix area units. Rows we did not extract are missing, so these counts are lower bounds.'
+  keys:
+  - num.mix.tables
+  - num.mix.mixes
+  - num.mix.mixes_or_no_group
+  - num.mix.fpga_units
+  - num.mix.fpga
+  audit: []
+  novelty_refs: []
+  holds: 2 * num.mix.mixes > num.mix.tables and num.mix.mixes_or_no_group >= num.mix.mixes
+- id: C-DIS-02
+  rq: RQ3
+  kind: finding
+  headline: false
+  text: 'Read by hand, the least reported of the items asked of every paper are the code link (\res{num.audit2.coding.12b.human-yes.pct}\%), the test vectors (\res{num.audit2.coding.12a.human-yes.pct}\%), the timing constraint (\res{num.audit2.coding.7.human-yes.pct}\%) and power with its type and clock (\res{num.audit2.coding.11.human-yes.pct}\%); the first three are what a reader needs to reproduce a result.'
+  keys:
+  - num.audit2.coding.12b.human-yes.pct
+  - num.audit2.coding.12a.human-yes.pct
+  - num.audit2.coding.7.human-yes.pct
+  - num.audit2.coding.11.human-yes.pct
+  audit:
+  - T4
+  novelty_refs: []
+  holds: num.audit2.coding.12b.human-yes.pct < num.audit2.coding.1.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.2.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.3.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.4.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.5.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.6.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.8.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.9.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.10.human-yes.pct and num.audit2.coding.12b.human-yes.pct < num.audit2.coding.15.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.1.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.2.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.3.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.4.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.5.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.6.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.8.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.9.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.10.human-yes.pct and num.audit2.coding.12a.human-yes.pct < num.audit2.coding.15.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.1.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.2.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.3.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.4.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.5.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.6.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.8.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.9.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.10.human-yes.pct and num.audit2.coding.7.human-yes.pct < num.audit2.coding.15.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.1.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.2.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.3.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.4.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.5.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.6.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.8.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.9.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.10.human-yes.pct and num.audit2.coding.11.human-yes.pct < num.audit2.coding.15.human-yes.pct
+- id: C-DIS-03
+  rq: validity
+  kind: limitation
+  headline: false
+  text: 'Coverage: \res{num.papers.access.open} of the \res{num.prisma.included_final} papers had a free full text; the others enter through abstracts or secondary values, which carry less context, and we bought no access.'
+  keys:
+  - num.papers.access.open
+  - num.prisma.included_final
+  audit: []
+  novelty_refs: []
+- id: C-DIS-04
+  rq: validity
+  kind: limitation
+  headline: true
+  text: 'Accuracy: the human check confirmed \res{T6-summary.random-all.k} of \res{T6-summary.random-all.n} lines of the random sample (\res{T6-summary.random-all.pct}\%, 95\% CI \res{T6-summary.random-all.lo}--\res{T6-summary.random-all.hi}\%); from the per-field rates we expect \res{num.t6.expected_wrong_pct}\% of the unchecked values used in the comparisons to be wrong.'
+  keys:
+  - T6-summary.random-all.k
+  - T6-summary.random-all.n
+  - T6-summary.random-all.pct
+  - T6-summary.random-all.lo
+  - T6-summary.random-all.hi
+  - num.t6.expected_wrong_pct
+  audit:
+  - T6-summary
+  novelty_refs: []
+- id: C-DIS-05
+  rq: validity
+  kind: limitation
+  headline: false
+  text: The weakest fields were the architecture (\res{T6.architecture.pct}\% exact match, Cohen's kappa \res{T6.architecture.kappa}) and the datapath width (\res{T6.datapath_bits.pct}\%), which is one more reason the main tables do not split cells by architecture; the supplement gives every field's agreement and kappa.
+  keys:
+  - T6.architecture.pct
+  - T6.architecture.kappa
+  - T6.datapath_bits.pct
+  audit:
+  - T6
+  novelty_refs: []
+  holds: T6.architecture.pct < T6-summary.random-all.pct and T6.datapath_bits.pct < T6-summary.random-all.pct
+- id: C-DIS-06
+  rq: validity
+  kind: limitation
+  headline: false
+  text: A single person checked the sample, so we report agreement with that person, not between checkers.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-DIS-07
+  rq: validity
+  kind: limitation
+  headline: false
+  text: 'Re-synthesis uses one open flow: GE on Nangate45 is not the GE of a commercial library, ECP5 fmax is out of context, the Xilinx LUT counts come from open-source synthesis with no timing, and iCE40 was left out; vendor tools and commercial libraries are out of scope.'
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-DIS-08
+  rq: validity
+  kind: limitation
+  headline: false
+  text: The rankings rest on one group of \res{num.rq4.block-cipher-LUT-ecp5-25f-ooc.designs} designs from one paper, so RQ4 says how stable a published ranking is under a newer open flow, not whether vendor results hold.
+  keys:
+  - num.rq4.block-cipher-LUT-ecp5-25f-ooc.designs
+  audit: []
+  novelty_refs: []
+- id: C-DIS-09
+  rq: validity
+  kind: limitation
+  headline: false
+  text: Rows for ciphers outside the protocol's list (\res{num.rows.off_list}) are kept in the dataset but not compared; a cipher joins the comparisons only through a dated protocol amendment.
+  keys:
+  - num.rows.off_list
+  audit: []
+  novelty_refs: []
+- id: C-DIS-10
+  rq: validity
+  kind: limitation
+  headline: true
+  text: The audit counts what the extracted rows hold, so it inherits extraction errors. A second blind check coded every checklist item for a random sample of full-text papers and agreed with the audit on \res{num.audit2.coding.all.agree.k} of \res{num.audit2.coding.all.agree.n} answers (\res{num.audit2.coding.all.agree.pct}\%, Cohen's kappa \res{num.audit2.coding.all.agree.kappa}); in \res{num.audit2.coding.all.dataset-no-human-yes.k} answers the paper reports an item that its rows miss, and in \res{num.audit2.coding.all.dataset-yes-human-no.k} the reverse, so the shares in Table~\ref{tab:T4} understate reporting; its hand column gives the share from the sample read by hand.
+  keys:
+  - num.audit2.coding.all.agree.k
+  - num.audit2.coding.all.agree.n
+  - num.audit2.coding.all.agree.pct
+  - num.audit2.coding.all.agree.kappa
+  - num.audit2.coding.all.dataset-no-human-yes.k
+  - num.audit2.coding.all.dataset-yes-human-no.k
+  audit:
+  - num
+  novelty_refs: []
+  holds: num.audit2.coding.all.dataset-no-human-yes.k > num.audit2.coding.all.dataset-yes-human-no.k
+- id: C-DIS-11
+  rq: validity
+  kind: limitation
+  headline: false
+  text: Papers known only through an abstract or another paper's table (\res{num.papers.access.abstract-only} and \res{num.papers.access.secondary-only}) were included on their title and abstract and never screened at full text, and free full texts may favour open-access venues.
+  keys:
+  - num.papers.access.abstract-only
+  - num.papers.access.secondary-only
+  audit: []
+  novelty_refs: []
+- id: C-RW-01
+  rq: design
+  kind: descriptive
+  headline: false
+  text: 'This SoK differs from all of these in what it releases: a normalized dataset of published results with per-value provenance, a tool that writes comparison tables from it, a reproducibility audit and a re-synthesis check.'
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-CON-01
+  rq: contribution
+  kind: descriptive
+  headline: false
+  text: We release a dataset of \res{num.rows.used} results from \res{num.papers.with_rows} papers, the \texttt{compare} tool, the re-synthesis flow and \res{num.checklist.name}, and we invite authors to add their own results to the dataset.
+  keys:
+  - num.rows.used
+  - num.papers.with_rows
+  - num.checklist.name
+  audit: []
+  novelty_refs: []
+- id: C-AVL-01
+  rq: design
+  kind: descriptive
+  headline: false
+  text: The dataset, code, flow, comparison web page and checklist are available at \anonmirror{} for review; the command below writes the comparison table that follows it, with a BibTeX file for the cited papers.
+  keys: []
+  audit: []
+  novelty_refs: []
+- id: C-AI-01
+  rq: validity
+  kind: descriptive
+  headline: false
+  text: A large language model screened titles and abstracts and extracted the data under a frozen, logged protocol, with a measured agreement rate (\res{T6-summary.random-all.pct}\% exact match with a blind human check of a random sample, Table~\ref{tab:T6s}).
+  keys:
+  - T6-summary.random-all.pct
+  audit:
+  - T6-summary
+  novelty_refs: []
+- id: C-MET-19
+  rq: validity
+  kind: descriptive
+  headline: false
+  text: 'A value counts as equal when a number agrees within \res{num.audit.tol_pct}\% after unit conversion, or a name agrees when case, spaces and punctuation are ignored. The random part covers \res{num.audit.random.papers} papers; since the lines of one paper are not independent, Table~\ref{tab:T6s} also gives an interval that resamples papers (\res{num.audit.random.boot_lo}--\res{num.audit.random.boot_hi}\%).'
+  keys:
+  - num.audit.tol_pct
+  - num.audit.random.papers
+  - num.audit.random.boot_lo
+  - num.audit.random.boot_hi
+  audit:
+  - T6-summary
+  novelty_refs: []
+- id: C-DIS-12
+  rq: RQ2
+  kind: finding
+  headline: false
+  text: 'Values copied from paper to paper are the weak link: a value repeated in a later paper''s comparison table equals the original in only \res{T6-summary.secondary-values.pct}\% of the cases we could check, so a comparison table should give each value''s source and page, as the dataset does.'
+  keys:
+  - T6-summary.secondary-values.pct
+  audit:
+  - T6-summary
+  novelty_refs: []
+  holds: T6-summary.secondary-values.pct < 75
+- id: C-MET-20
+  rq: validity
+  kind: descriptive
+  headline: false
+  text: 'The keyword filter on snowballed records was checked the same way: of a random \res{num.screen.kw.n} of the \res{num.screen.kw.pool} records it removed, a human screening title and abstract found \res{num.screen.kw.include} that should have been kept (95\% CI \res{num.screen.kw.include_lo}--\res{num.screen.kw.include_hi}\%), and \res{num.screen.kw.maybe} that title and abstract could not settle.'
+  keys:
+  - num.screen.kw.n
+  - num.screen.kw.pool
+  - num.screen.kw.include
+  - num.screen.kw.include_lo
+  - num.screen.kw.include_hi
+  - num.screen.kw.maybe
+  audit: []
+  novelty_refs: []

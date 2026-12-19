@@ -1,0 +1,723 @@
+# Copied by make release-spec from paper commit addd1f7 (PRD-10 FR-7, edit L12); edit the paper's copy, never this one.
+# PRD-08 FR-7: evidence entries (Paper A PRD-13 FR-7). Written before their sentences exist, so each has a
+# note_id (refs/related-work-notes.md) and sentence_id: null; PRD-09 sets sentence_id when it writes the sentence.
+- key: thakor2021lightweight
+  sentence_id: null
+  note_id: N-RW-01
+  use: differentiation
+  says: Reviews lightweight cryptography algorithms for resource-constrained IoT devices and compares them on implementation cost, hardware and software performance and attack resistance.
+  quote: we have compared the existing algorithms in terms of implementation cost, hardware and software performances and attack resistance properties
+  locator: p. 1 of the open copy
+  source: refs/sources/thakor2021lightweight.pdf
+  source_sha256: a40818bd5334d4f38d9ccbe971d536bbdc201009c7d6d9b3689c95dfb15b552e
+  access: full-text
+- key: elhajj2023analysis
+  sentence_id: null
+  note_id: N-RW-02
+  use: differentiation
+  says: Implements a large set of lightweight schemes in software and compares their performance on two hardware platforms (microcontroller boards), not as hardware designs.
+  quote: in this work we performed a software implementation of almost 119 different schemes and compared their performance using two different hardware platforms
+  locator: p. 4 of the open copy
+  source: refs/sources/elhajj2023analysis.pdf
+  source_sha256: 0985d5008ace3ebc072c5502d14d0045d99dc0218ced9e6ed834c0bc84379e2c
+  access: full-text
+- key: kaur2025survey
+  sentence_id: null
+  note_id: N-RW-03
+  use: differentiation
+  says: Surveys Ascon implementations on FPGA and ASIC by area, power, throughput, energy and efficiency, together with attacks and countermeasures.
+  quote: This work summarizes the different implementations of ASCON on field-programmable gate array (FPGA) and ASIC hardware platforms on the basis of area, power, throughput, energy, and efficiency overheads.
+  locator: p. 1 of the open copy
+  source: refs/sources/kaur2025survey.pdf
+  source_sha256: 9c61aa82ab7a36208cdf46726b8bfe44708b3f03d5c8c732436394e5785d3054
+  access: full-text
+- key: hosseinzadeh2017evaluation
+  sentence_id: null
+  note_id: N-RW-04
+  use: differentiation
+  says: Surveys lightweight block ciphers by speed, cost, performance and balanced efficiency in hardware, to compare the ciphers studied.
+  quote: This paper presents the first comprehensive survey evaluation of lightweight block ciphers in terms of their speed, cost, performance, and balanced efficiency in hardware implementation
+  locator: p. 1 of the open copy
+  source: refs/sources/hosseinzadeh2017evaluation.pdf
+  source_sha256: 729c1f4219387fc3c5d58d0241f52ad6ad424c515c50f6b9cdbe7972b2f72fe8
+  access: full-text
+- key: mirigaldi2025quest
+  sentence_id: null
+  note_id: N-RW-05
+  use: comparison
+  says: Reviews existing solutions for implementing Ascon efficiently and securely.
+  quote: The primary goal of this review is to provide a comprehensive overview of existing solutions for implementing ASCON efficiently and securely.
+  locator: p. 3 of the open copy
+  source: refs/sources/mirigaldi2025quest.pdf
+  source_sha256: 105c96c39d3940f0c7cc731dd16dcd026905bec277b0cd3865f3f1e1682e00ed
+  access: full-text
+- key: konstantopoulou2025review
+  sentence_id: null
+  note_id: N-RW-06
+  use: differentiation
+  says: Reviews FPGA and ASIC implementations of the NIST LWC finalists and compares their performance.
+  quote: This review explores hardware implementations of the NIST LWC finalists, studying their performance. A detailed comparison of FPGA and ASIC implementations is provided
+  locator: abstract
+  source: refs/meta/konstantopoulou2025review.json
+  access: abstract-only
+- key: sonmezturan2023status
+  sentence_id: null
+  note_id: N-RW-07
+  use: differentiation
+  says: NIST's final-round report treats hardware performance as an evaluation criterion for the LWC finalists and summarizes the hardware benchmarking.
+  quote: Performance in hardware is another important criterion for the evaluation of the finalists.
+  locator: p. 62 of the open copy
+  source: refs/sources/sonmezturan2023status.pdf
+  source_sha256: 0f89ee7b08f4670042a3f558fb911230af1f24fc0932fe3604cf2150a00db5eb
+  access: full-text
+- key: mohajerani2021hardware
+  sentence_id: null
+  note_id: N-RW-08
+  use: differentiation
+  says: GMU benchmarked the Round 2 LWC candidates' hardware implementations that comply with the LWC Hardware API, on FPGA toolsets from three vendors.
+  quote: All implementations compliant with the LWC Hardware API, proposed in 2019, have been submitted for hardware benchmarking to George Mason University's LWC benchmarking team.
+  locator: abstract
+  source: refs/meta/mohajerani2021hardware.json
+  access: abstract-only
+- key: mohajerani2025lightweight
+  sentence_id: null
+  note_id: N-RW-09
+  use: comparison
+  says: Describes a coordinated effort to develop side-channel-resistant open hardware for all finalists of a standardization process.
+  quote: we discuss the first coordinated effort at developing SCA-resistant open hardware for all finalists of a cryptographic standardization process
+  locator: abstract
+  source: refs/meta/mohajerani2025lightweight.json
+  access: abstract-only
+- key: gaj2010athena
+  sentence_id: null
+  note_id: N-RW-10
+  use: method-source
+  says: ATHENa is an open-source environment for fair, automated hardware benchmarking of algorithms of the same class, starting with cryptography.
+  quote: we introduce an open-source environment, called ATHENa for fair, comprehensive, automated, and collaborative hardware benchmarking of algorithms belonging to the same class
+  locator: abstract
+  source: refs/meta/gaj2010athena.json
+  access: abstract-only
+- key: page2021prisma
+  sentence_id: null
+  note_id: N-RW-11
+  use: method-source
+  says: PRISMA 2020 updates the reporting guideline for systematic reviews.
+  quote: Over the last decade, there have been many advances in systematic review methodology and terminology, which have necessitated an update to the guideline.
+  locator: p. 4 of the open copy
+  source: refs/sources/page2021prisma.pdf
+  source_sha256: a8e53a3715d397e709fb7141f747ec5cd7d1bea2568d64ee3e017a16102b9105
+  access: full-text
+- key: rethlefsen2021prismas
+  sentence_id: null
+  note_id: N-RW-12
+  use: method-source
+  says: PRISMA-S is the PRISMA extension for reporting the literature searches of a systematic review.
+  quote: This document presents the PRISMA-S (Preferred Reporting Items for Systematic reviews and Meta-Analyses literature search extension) checklist, and explanation and elaboration.
+  locator: p. 1 of the open copy
+  source: refs/sources/rethlefsen2021prismas.pdf
+  source_sha256: 82a893638c69647c3699552f07f13e309648c2921017331aa07b99965a3e9a21
+  access: full-text
+- key: dobraunig2021ascon
+  sentence_id: null
+  note_id: N-RW-13
+  use: background
+  says: Presents the Ascon cipher suite for authenticated encryption with associated data and hashing.
+  quote: we present the cipher suite Ascon, which provides authenticated encryption with associated data (AEAD) and hashing functionality
+  locator: p. 2 of the open copy
+  source: refs/sources/dobraunig2021ascon.pdf
+  source_sha256: 05f6cbbb637fbba51f81579557a100cc24f0e99d9923e028401d69f2abc0e2a4
+  access: full-text
+- key: turan2025asconbased
+  sentence_id: null
+  note_id: N-RW-14
+  use: background
+  says: 'NIST SP 800-232 specifies the Ascon family: authenticated encryption, a hash function and two extendable-output functions.'
+  quote: This standard specifies the Ascon family of algorithms to provide Authenticated Encryption with Associated Data (AEAD), a hash function, and two eXtendable Output Functions (XOFs).
+  locator: p. 12 of the open copy
+  source: refs/sources/turan2025asconbased.pdf
+  source_sha256: 1be9bb9a5fef3665ee8b258babe54b8e500d667fcfbbcc99710fe6077c6bad27
+  access: full-text
+- key: khraisha2024can
+  sentence_id: null
+  note_id: N-RW-15
+  use: comparison
+  says: Evaluates GPT-4 on title/abstract screening, full-text review and data extraction without a human in the loop.
+  quote: This pre-registered study evaluates GPT-4’s capability in title/abstract screening, full-text review, and data extraction across various literature types and languages
+  locator: p. 1 of the open copy
+  source: refs/sources/khraisha2024can.pdf
+  source_sha256: 68c9b95af31f743315579f6961abf4d6b33876a76f0381b32232b4e90acc0d9e
+  access: full-text
+- key: kataoka2025automating
+  sentence_id: null
+  note_id: N-RW-16
+  use: comparison
+  says: Builds an open-source GPT-4o system that extracts systematic-review data with no human intervention during extraction.
+  quote: We developed an open-source system using GPT-4o to automatically extract data with no human intervention during the extraction process.
+  locator: p. 1 of the open copy
+  source: refs/sources/kataoka2025automating.pdf
+  source_sha256: 3797148507600f78a6ceb468c9ade591ad8be1a4671b938af973e3d1fa7e514f
+  access: full-text
+- key: konet2024performance
+  sentence_id: null
+  note_id: N-RW-17
+  use: comparison
+  says: Compares two LLMs (Claude 2 and GPT-4) on extracting pre-specified data elements from published articles of a completed systematic review.
+  quote: We compare the performance of two widely available LLMs (Claude 2 and GPT-4) for extracting pre-specified data elements from 10 published articles included in a previously completed systematic review.
+  locator: abstract
+  source: refs/meta/konet2024performance.json
+  access: abstract-only
+- key: olszewski2025reproducibility
+  sentence_id: null
+  note_id: N-RW-18
+  use: comparison
+  says: Measures whether artifact evaluation committees at two security venues improved reproducibility, by availability and by running code.
+  quote: We conduct an indirect (i.e., availability) and a direct (i.e., running code) reproducibility studies
+  locator: abstract
+  source: refs/meta/olszewski2025reproducibility.json
+  access: abstract-only
+- key: thakor2021lightweight
+  sentence_id: S-INT-01
+  use: differentiation
+  says: Reviews lightweight cryptography algorithms for resource-constrained IoT devices and compares them on implementation cost, hardware and software performance and attack resistance.
+  quote: we have compared the existing algorithms in terms of implementation cost, hardware and software performances and attack resistance properties
+  locator: p. 1 of the open copy
+  source: refs/sources/thakor2021lightweight.pdf
+  source_sha256: a40818bd5334d4f38d9ccbe971d536bbdc201009c7d6d9b3689c95dfb15b552e
+  access: full-text
+  note_id: N-RW-01
+- key: hosseinzadeh2017evaluation
+  sentence_id: S-INT-01
+  use: differentiation
+  says: Surveys lightweight block ciphers by speed, cost, performance and balanced efficiency in hardware, to compare the ciphers studied.
+  quote: This paper presents the first comprehensive survey evaluation of lightweight block ciphers in terms of their speed, cost, performance, and balanced efficiency in hardware implementation
+  locator: p. 1 of the open copy
+  source: refs/sources/hosseinzadeh2017evaluation.pdf
+  source_sha256: 729c1f4219387fc3c5d58d0241f52ad6ad424c515c50f6b9cdbe7972b2f72fe8
+  access: full-text
+  note_id: N-RW-04
+- key: kaur2025survey
+  sentence_id: S-INT-01
+  use: differentiation
+  says: Surveys Ascon implementations on FPGA and ASIC by area, power, throughput, energy and efficiency, together with attacks and countermeasures.
+  quote: This work summarizes the different implementations of ASCON on field-programmable gate array (FPGA) and ASIC hardware platforms on the basis of area, power, throughput, energy, and efficiency overheads.
+  locator: p. 1 of the open copy
+  source: refs/sources/kaur2025survey.pdf
+  source_sha256: 9c61aa82ab7a36208cdf46726b8bfe44708b3f03d5c8c732436394e5785d3054
+  access: full-text
+  note_id: N-RW-03
+- key: konstantopoulou2025review
+  sentence_id: S-INT-01
+  use: differentiation
+  says: Reviews FPGA and ASIC implementations of the NIST LWC finalists and compares their performance.
+  quote: This review explores hardware implementations of the NIST LWC finalists, studying their performance. A detailed comparison of FPGA and ASIC implementations is provided
+  locator: abstract
+  source: refs/meta/konstantopoulou2025review.json
+  access: abstract-only
+  note_id: N-RW-06
+- key: sonmezturan2023status
+  sentence_id: S-INT-02
+  use: differentiation
+  says: NIST's final-round report treats hardware performance as an evaluation criterion for the LWC finalists and summarizes the hardware benchmarking.
+  quote: Performance in hardware is another important criterion for the evaluation of the finalists.
+  locator: p. 62 of the open copy
+  source: refs/sources/sonmezturan2023status.pdf
+  source_sha256: 0f89ee7b08f4670042a3f558fb911230af1f24fc0932fe3604cf2150a00db5eb
+  access: full-text
+  note_id: N-RW-07
+- key: mohajerani2021hardware
+  sentence_id: S-INT-02
+  use: differentiation
+  says: GMU benchmarked the Round 2 LWC candidates' hardware implementations that comply with the LWC Hardware API, on FPGA toolsets from three vendors.
+  quote: All implementations compliant with the LWC Hardware API, proposed in 2019, have been submitted for hardware benchmarking to George Mason University's LWC benchmarking team.
+  locator: abstract
+  source: refs/meta/mohajerani2021hardware.json
+  access: abstract-only
+  note_id: N-RW-08
+- key: bansod2016anu
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the ANU block cipher.
+  quote: This paper proposes an ultra lightweight cipher ANU.
+  locator: abstract
+  source: refs/meta/bansod2016anu.json
+  access: abstract-only
+- key: dahiphale2017anuii
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the ANU-II block cipher.
+  quote: The paper proposes a new lightweight encryption design ANU-II which supports block length of 64 bits with a key size of 80/128 bits.
+  locator: abstract
+  source: refs/meta/dahiphale2017anuii.json
+  access: abstract-only
+- key: beierle2019craft
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the CRAFT tweakable block cipher.
+  quote: Traditionally, countermeasures against physical attacks are integrated into the implementation of cryptographic primitives after the algorithms have been designed for achieving a certain level of cryptanalytic security.
+  locator: abstract
+  source: refs/meta/beierle2019craft.json
+  access: abstract-only
+- key: patil2017lici
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the LiCi block cipher.
+  quote: In this paper, we have presented a new lightweight, low power block cipher “LiCi”.
+  locator: abstract
+  source: refs/meta/patil2017lici.json
+  access: abstract-only
+- key: khairnar2018light
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the LiCi-2 block cipher.
+  quote: Lightweight cryptography is an emerging field in the field of research, which endorses algorithms which are best suited for constrained environment.
+  locator: abstract
+  source: refs/meta/khairnar2018light.json
+  access: abstract-only
+- key: dobraunig2021ascon
+  sentence_id: S-BG-03
+  use: background
+  says: Presents the Ascon cipher suite for authenticated encryption with associated data and hashing.
+  quote: we present the cipher suite Ascon, which provides authenticated encryption with associated data (AEAD) and hashing functionality
+  locator: p. 2 of the open copy
+  source: refs/sources/dobraunig2021ascon.pdf
+  source_sha256: 05f6cbbb637fbba51f81579557a100cc24f0e99d9923e028401d69f2abc0e2a4
+  access: full-text
+  note_id: N-RW-13
+- key: turan2025asconbased
+  sentence_id: S-BG-03
+  use: background
+  says: 'NIST SP 800-232 specifies the Ascon family: authenticated encryption, a hash function and two extendable-output functions.'
+  quote: This standard specifies the Ascon family of algorithms to provide Authenticated Encryption with Associated Data (AEAD), a hash function, and two eXtendable Output Functions (XOFs).
+  locator: p. 12 of the open copy
+  source: refs/sources/turan2025asconbased.pdf
+  source_sha256: 1be9bb9a5fef3665ee8b258babe54b8e500d667fcfbbcc99710fe6077c6bad27
+  access: full-text
+  note_id: N-RW-14
+- key: page2021prisma
+  sentence_id: S-MET-01
+  use: method-source
+  says: PRISMA 2020 updates the reporting guideline for systematic reviews.
+  quote: Over the last decade, there have been many advances in systematic review methodology and terminology, which have necessitated an update to the guideline.
+  locator: p. 4 of the open copy
+  source: refs/sources/page2021prisma.pdf
+  source_sha256: a8e53a3715d397e709fb7141f747ec5cd7d1bea2568d64ee3e017a16102b9105
+  access: full-text
+  note_id: N-RW-11
+- key: rethlefsen2021prismas
+  sentence_id: S-MET-01
+  use: method-source
+  says: PRISMA-S is the PRISMA extension for reporting the literature searches of a systematic review.
+  quote: This document presents the PRISMA-S (Preferred Reporting Items for Systematic reviews and Meta-Analyses literature search extension) checklist, and explanation and elaboration.
+  locator: p. 1 of the open copy
+  source: refs/sources/rethlefsen2021prismas.pdf
+  source_sha256: 82a893638c69647c3699552f07f13e309648c2921017331aa07b99965a3e9a21
+  access: full-text
+  note_id: N-RW-12
+- key: steveicarusndsteveicarusiverilog
+  sentence_id: S-MET-02
+  note_id: null
+  use: method-source
+  says: Icarus Verilog, the simulator used for the test-vector checks.
+  quote: Icarus Verilog
+  locator: abstract
+  source: refs/meta/steveicarusndsteveicarusiverilog.json
+  access: abstract-only
+- key: ghdlndghdlghdl
+  sentence_id: S-MET-02
+  note_id: null
+  use: method-source
+  says: GHDL, the VHDL simulator and front end.
+  quote: VHDL 2008/93/87 simulator
+  locator: abstract
+  source: refs/meta/ghdlndghdlghdl.json
+  access: abstract-only
+- key: ghdl2026ghdlghdlyosysplugin
+  sentence_id: S-MET-02
+  note_id: null
+  use: method-source
+  says: The GHDL plugin that lets Yosys read VHDL.
+  quote: VHDL synthesis (based on ghdl)
+  locator: abstract
+  source: refs/meta/ghdl2026ghdlghdlyosysplugin.json
+  access: abstract-only
+- key: yosyshqndyosyshqyosys
+  sentence_id: S-MET-03
+  note_id: null
+  use: method-source
+  says: Yosys, the open synthesis suite used for ASIC and FPGA synthesis.
+  quote: Yosys Open SYnthesis Suite
+  locator: abstract
+  source: refs/meta/yosyshqndyosyshqyosys.json
+  access: abstract-only
+- key: yosyshqndyosyshqnextpnr
+  sentence_id: S-MET-03
+  note_id: null
+  use: method-source
+  says: nextpnr, the open FPGA place-and-route tool used for ECP5.
+  quote: nextpnr portable FPGA place and route tool
+  locator: abstract
+  source: refs/meta/yosyshqndyosyshqnextpnr.json
+  access: abstract-only
+- key: theopenroadproject2026theopenroadprojectopenroadflowscripts
+  sentence_id: S-MET-03
+  note_id: null
+  use: method-source
+  says: OpenROAD-flow-scripts, the source of the Nangate45 library files.
+  quote: OpenROAD's scripts implementing an RTL-to-GDS Flow.
+  locator: abstract
+  source: refs/meta/theopenroadproject2026theopenroadprojectopenroadflowscripts.json
+  access: abstract-only
+- key: thakor2021lightweight
+  sentence_id: S-RW-01
+  use: differentiation
+  says: Reviews lightweight cryptography algorithms for resource-constrained IoT devices and compares them on implementation cost, hardware and software performance and attack resistance.
+  quote: we have compared the existing algorithms in terms of implementation cost, hardware and software performances and attack resistance properties
+  locator: p. 1 of the open copy
+  source: refs/sources/thakor2021lightweight.pdf
+  source_sha256: a40818bd5334d4f38d9ccbe971d536bbdc201009c7d6d9b3689c95dfb15b552e
+  access: full-text
+  note_id: N-RW-01
+- key: hosseinzadeh2017evaluation
+  sentence_id: S-RW-02
+  use: differentiation
+  says: Surveys lightweight block ciphers by speed, cost, performance and balanced efficiency in hardware, to compare the ciphers studied.
+  quote: This paper presents the first comprehensive survey evaluation of lightweight block ciphers in terms of their speed, cost, performance, and balanced efficiency in hardware implementation
+  locator: p. 1 of the open copy
+  source: refs/sources/hosseinzadeh2017evaluation.pdf
+  source_sha256: 729c1f4219387fc3c5d58d0241f52ad6ad424c515c50f6b9cdbe7972b2f72fe8
+  access: full-text
+  note_id: N-RW-04
+- key: elhajj2023analysis
+  sentence_id: S-RW-03
+  use: differentiation
+  says: Implements a large set of lightweight schemes in software and compares their performance on two hardware platforms (microcontroller boards), not as hardware designs.
+  quote: in this work we performed a software implementation of almost 119 different schemes and compared their performance using two different hardware platforms
+  locator: p. 4 of the open copy
+  source: refs/sources/elhajj2023analysis.pdf
+  source_sha256: 0985d5008ace3ebc072c5502d14d0045d99dc0218ced9e6ed834c0bc84379e2c
+  access: full-text
+  note_id: N-RW-02
+- key: kaur2025survey
+  sentence_id: S-RW-04
+  use: differentiation
+  says: Surveys Ascon implementations on FPGA and ASIC by area, power, throughput, energy and efficiency, together with attacks and countermeasures.
+  quote: This work summarizes the different implementations of ASCON on field-programmable gate array (FPGA) and ASIC hardware platforms on the basis of area, power, throughput, energy, and efficiency overheads.
+  locator: p. 1 of the open copy
+  source: refs/sources/kaur2025survey.pdf
+  source_sha256: 9c61aa82ab7a36208cdf46726b8bfe44708b3f03d5c8c732436394e5785d3054
+  access: full-text
+  note_id: N-RW-03
+- key: mirigaldi2025quest
+  sentence_id: S-RW-04
+  use: comparison
+  says: Reviews existing solutions for implementing Ascon efficiently and securely.
+  quote: The primary goal of this review is to provide a comprehensive overview of existing solutions for implementing ASCON efficiently and securely.
+  locator: p. 3 of the open copy
+  source: refs/sources/mirigaldi2025quest.pdf
+  source_sha256: 105c96c39d3940f0c7cc731dd16dcd026905bec277b0cd3865f3f1e1682e00ed
+  access: full-text
+  note_id: N-RW-05
+- key: konstantopoulou2025review
+  sentence_id: S-RW-05
+  use: differentiation
+  says: Reviews FPGA and ASIC implementations of the NIST LWC finalists and compares their performance.
+  quote: This review explores hardware implementations of the NIST LWC finalists, studying their performance. A detailed comparison of FPGA and ASIC implementations is provided
+  locator: abstract
+  source: refs/meta/konstantopoulou2025review.json
+  access: abstract-only
+  note_id: N-RW-06
+- key: sonmezturan2023status
+  sentence_id: S-RW-06
+  use: differentiation
+  says: NIST's final-round report treats hardware performance as an evaluation criterion for the LWC finalists and summarizes the hardware benchmarking.
+  quote: Performance in hardware is another important criterion for the evaluation of the finalists.
+  locator: p. 62 of the open copy
+  source: refs/sources/sonmezturan2023status.pdf
+  source_sha256: 0f89ee7b08f4670042a3f558fb911230af1f24fc0932fe3604cf2150a00db5eb
+  access: full-text
+  note_id: N-RW-07
+- key: mohajerani2021hardware
+  sentence_id: S-RW-06
+  use: differentiation
+  says: GMU benchmarked the Round 2 LWC candidates' hardware implementations that comply with the LWC Hardware API, on FPGA toolsets from three vendors.
+  quote: All implementations compliant with the LWC Hardware API, proposed in 2019, have been submitted for hardware benchmarking to George Mason University's LWC benchmarking team.
+  locator: abstract
+  source: refs/meta/mohajerani2021hardware.json
+  access: abstract-only
+  note_id: N-RW-08
+- key: mohajerani2025lightweight
+  sentence_id: S-RW-06
+  use: comparison
+  says: Describes a coordinated effort to develop side-channel-resistant open hardware for all finalists of a standardization process.
+  quote: we discuss the first coordinated effort at developing SCA-resistant open hardware for all finalists of a cryptographic standardization process
+  locator: abstract
+  source: refs/meta/mohajerani2025lightweight.json
+  access: abstract-only
+  note_id: N-RW-09
+- key: gaj2010athena
+  sentence_id: S-RW-07
+  use: method-source
+  says: ATHENa is an open-source environment for fair, automated hardware benchmarking of algorithms of the same class, starting with cryptography.
+  quote: we introduce an open-source environment, called ATHENa for fair, comprehensive, automated, and collaborative hardware benchmarking of algorithms belonging to the same class
+  locator: abstract
+  source: refs/meta/gaj2010athena.json
+  access: abstract-only
+  note_id: N-RW-10
+- key: olszewski2025reproducibility
+  sentence_id: S-RW-08
+  use: comparison
+  says: Measures whether artifact evaluation committees at two security venues improved reproducibility, by availability and by running code.
+  quote: We conduct an indirect (i.e., availability) and a direct (i.e., running code) reproducibility studies
+  locator: abstract
+  source: refs/meta/olszewski2025reproducibility.json
+  access: abstract-only
+  note_id: N-RW-18
+- key: khraisha2024can
+  sentence_id: S-RW-09
+  use: comparison
+  says: Evaluates GPT-4 on title/abstract screening, full-text review and data extraction without a human in the loop.
+  quote: This pre-registered study evaluates GPT-4’s capability in title/abstract screening, full-text review, and data extraction across various literature types and languages
+  locator: p. 1 of the open copy
+  source: refs/sources/khraisha2024can.pdf
+  source_sha256: 68c9b95af31f743315579f6961abf4d6b33876a76f0381b32232b4e90acc0d9e
+  access: full-text
+  note_id: N-RW-15
+- key: kataoka2025automating
+  sentence_id: S-RW-09
+  use: comparison
+  says: Builds an open-source GPT-4o system that extracts systematic-review data with no human intervention during extraction.
+  quote: We developed an open-source system using GPT-4o to automatically extract data with no human intervention during the extraction process.
+  locator: p. 1 of the open copy
+  source: refs/sources/kataoka2025automating.pdf
+  source_sha256: 3797148507600f78a6ceb468c9ade591ad8be1a4671b938af973e3d1fa7e514f
+  access: full-text
+  note_id: N-RW-16
+- key: konet2024performance
+  sentence_id: S-RW-09
+  use: comparison
+  says: Compares two LLMs (Claude 2 and GPT-4) on extracting pre-specified data elements from published articles of a completed systematic review.
+  quote: We compare the performance of two widely available LLMs (Claude 2 and GPT-4) for extracting pre-specified data elements from 10 published articles included in a previously completed systematic review.
+  locator: abstract
+  source: refs/meta/konet2024performance.json
+  access: abstract-only
+  note_id: N-RW-17
+- key: albrecht2014block
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the PRIDE block cipher (a linear-layer construction).
+  quote: The linear layer is a core component in any substitution
+  locator: p. 1 of the open copy
+  source: refs/sources/albrecht2014block.pdf
+  source_sha256: d337c29fb20fc11dab3a13890ab62c04eb7fcfa601bb212dbbc9bb6808fd7e11
+  access: full-text
+- key: banik2017gift
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the GIFT block cipher.
+  quote: In this article, we revisit the design strategy of PRESENT
+  locator: p. 1 of the open copy
+  source: refs/sources/banik2017gift.pdf
+  source_sha256: b482b1ade7b261a118f129f641045904be77077711fd95bddb92e1642e0c6327
+  access: full-text
+- key: zhang2015rectangle
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the RECTANGLE block cipher.
+  quote: In this paper, we propose a new lightweight block cipher named RECTANGLE.
+  locator: p. 1 of the open copy
+  source: refs/sources/zhang2015rectangle.pdf
+  source_sha256: 95775e8287812dfbf814b2829d7d4f0a603813fa79a878bedece049c9f7a9e7f
+  access: full-text
+- key: beaulieu2013simon
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the SIMON and SPECK block cipher families.
+  quote: In this paper we propose two families of block ciphers, SIMON and SPECK, each of which comes in a variety of widths and key sizes.
+  locator: abstract (ePrint page)
+  source: refs/meta/beaulieu2013simon.json
+  access: abstract-only
+- key: kaps2019comprehensive
+  sentence_id: S-RW-10
+  note_id: null
+  use: method-source
+  says: Defines the LWC hardware API, whose major parts are the minimum compliance criteria, the interface and the communication protocol of an LWC core.
+  quote: The major parts of our API include the minimum compliance criteria, interface, and communication protocol supported by the LWC core.
+  locator: abstract (ePrint page)
+  source: refs/meta/kaps2019comprehensive.json
+  access: abstract-only
+- key: mohajerani2023sca
+  sentence_id: S-RW-10
+  note_id: null
+  use: comparison
+  says: GMU evaluation of the side-channel resistance of the NIST LWC finalists.
+  quote: Side-channel resistance is one of the primary criteria identified by NIST for use in evaluating candidates in the Lightweight Cryptography (LWC) Standardization process.
+  locator: abstract (ePrint page)
+  source: refs/meta/mohajerani2023sca.json
+  access: abstract-only
+- key: banik2015midori
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the Midori block cipher.
+  quote: The designers’ focus has been predominantly to minimize the hardware area
+  locator: p. 1 of the authors’ extended version, IACR ePrint 2015/1142 (supplied by Vijay, Dec 18)
+  source: refs/sources/banik2015midori.pdf
+  source_sha256: 3f7795230286d18105acda60c718c25a0d20989119ba1b01348d6f4f8b8cf590
+  access: full-text
+- key: beierle2016skinny
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the SKINNY tweakable block cipher family.
+  quote: We present a new tweakable block cipher family SKINNY
+  locator: p. 1 of the authors’ full version, IACR ePrint 2016/660 (supplied by Vijay, Dec 18)
+  source: refs/sources/beierle2016skinny.pdf
+  source_sha256: 1f0ff1522c1edad2bfef83fdf71f2f28153eec2d87943d721648162fe3755d35
+  access: full-text
+- key: shirai2007128bit
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the CLEFIA block cipher.
+  quote: We propose a new 128-bit blockcipher CLEFIA supporting key lengths of 128, 192 and 256 bits
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/shirai2007128bit.pdf
+  source_sha256: a9c7fd71542a8b35ccea2e709019c6feb56e811b1e0b7e97f8fab201ac1f0699
+  access: full-text
+- key: hong2006hight
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the HIGHT block cipher.
+  quote: In this paper, we propose a new block cipher HIGHT with 64-bit block length and 128-bit key length.
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/hong2006hight.pdf
+  source_sha256: b423303049fdf52ef0496ac3270e4cfc05d30b86cb361e25f239128ac37ac7db
+  access: full-text
+- key: decanniere2009katan
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the KATAN and KTANTAN block cipher.
+  quote: The family contains six block ciphers divided into two
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/decanniere2009katan.pdf
+  source_sha256: 2124ef3403f080bb6624b8ef2964bd248004dd45e0b18088759d300b18391530
+  access: full-text
+- key: gong2012klein
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the KLEIN block cipher.
+  quote: Resource-efficient cryptographic primitives are essential for realizing both security and efficiency in embedded systems like RFID tags and sensor nodes.
+  locator: p. 1 of Springer's public two-page preview, supplied by Vijay (Dec 18)
+  source: refs/sources/gong2012klein.pdf
+  source_sha256: 4001684ae659d03dd367c0b92ddae496460dc4b318af85e3dcb5769fcfcc29cc
+  access: full-text
+- key: wu2011lblock
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the LBlock block cipher.
+  quote: In this paper, we propose a new lightweight block cipher called LBlock.
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/wu2011lblock.pdf
+  source_sha256: 9b3a325814cf370852a66a80e2df7e1ea11f0c1b82a8a365ef94898466f3dcbf
+  access: full-text
+- key: hong2014lea
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the LEA block cipher.
+  quote: We propose a new block cipher LEA, which has 128-bit block size and 128, 192, or 256-bit key size.
+  locator: p. 1 of the copy supplied by Vijay, open access per Vijay in chat (Dec 18); the tool's fetch got an HTML page
+  source: refs/sources/hong2014lea.pdf
+  source_sha256: cedfed735c4c5e0a81e1904961c3044eb5ca8bb06036c708b8ab5d4b6d4e6dc9
+  access: full-text
+- key: guo2011led
+  sentence_id: S-BG-01
+  note_id: null
+  use: background
+  says: The design paper of the LED block cipher.
+  quote: We present a new block cipher LED.
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/guo2011led.pdf
+  source_sha256: 8120b444a3ad949a64e6367059c55b0ed2f69656f5e63b196b02f416a313ee80
+  access: full-text
+- key: lim2006mcrypton
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the mCrypton block cipher.
+  quote: This paper presents a new 64-bit block cipher mCrypton with three key size options
+  locator: p. 1 of Springer's public two-page preview, supplied by Vijay (Dec 18)
+  source: refs/sources/lim2006mcrypton.pdf
+  source_sha256: 7eb23472169971c00341fbe6792c2a61aea3ec996343d31ea24fc36082cd45c8
+  access: full-text
+- key: shibutani2011piccolo
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the Piccolo block cipher.
+  quote: We propose a new 64-bit blockcipher Piccolo supporting 80 and 128-bit keys.
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/shibutani2011piccolo.pdf
+  source_sha256: a5c657429c901cc4940ed4410a9a8ece26c90cac015322896db0d068e5db90d9
+  access: full-text
+- key: bogdanov2007present
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the PRESENT block cipher.
+  quote: With the establishment of the AES the need for new block ciphers has been greatly diminished
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/bogdanov2007present.pdf
+  source_sha256: 9191590c5e20f8ef97494bd1037e86762fba3f9a20dbb6bdc16c372f06f9038b
+  access: full-text
+- key: borghoff2012prince
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the PRINCE block cipher.
+  quote: This paper presents a block cipher that is optimized with respect to latency when implemented in hardware.
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/borghoff2012prince.pdf
+  source_sha256: b1cb747d11da0c309f9a809c452c222c870e6974200966f993b01a04f36c5270
+  access: full-text
+- key: suzaki2013textnormaltextsctwine
+  sentence_id: S-BG-02
+  note_id: null
+  use: background
+  says: The design paper of the TWINE block cipher.
+  quote: This paper presents a 64-bit lightweight block cipher TWINE supporting 80 and 128-bit keys.
+  locator: p. 1 of the Springer PDF, free to read, fetched by refs-source (Dec 18)
+  source: refs/sources/suzaki2013textnormaltextsctwine.pdf
+  source_sha256: 1fce43b7277a8f98f809dfdaf821c381a70374daec27fd94ae4ee758a65c6dd7
+  access: full-text
+- key: gaj2010athena
+  sentence_id: S-RW-11
+  note_id: N-RW-10
+  use: differentiation
+  says: ATHENa is an open-source environment for fair, automated hardware benchmarking of algorithms of the same class, starting with cryptography.
+  quote: we introduce an open-source environment, called ATHENa for fair, comprehensive, automated, and collaborative hardware benchmarking of algorithms belonging to the same class
+  locator: abstract
+  source: refs/meta/gaj2010athena.json
+  access: abstract-only
+- key: kaps2019comprehensive
+  sentence_id: S-RW-11
+  note_id: null
+  use: differentiation
+  says: Proposes a framework for fair and efficient benchmarking of hardware implementations of lightweight cryptography.
+  quote: In this paper, we propose a comprehensive framework for fair and efficient benchmarking of hardware implementations of lightweight cryptography (LWC).
+  locator: abstract (ePrint page)
+  source: refs/meta/kaps2019comprehensive.json
+  access: abstract-only
