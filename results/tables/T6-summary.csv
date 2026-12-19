@@ -16,4 +16,4 @@ no-rows-open,Papers with no rows that report implementations (open),0,4,0.0,0.0,
 no-rows-abstract-only,Papers with no rows that report implementations (abstract-only),0,4,0.0,0.0,49.0,
 secondary-values,Secondary values equal to the primary value,83,150,55.3,47.3,63.1,
 secondary-pairs,Secondary rows that repeat the primary row exactly,24,58,41.4,29.6,54.2,
-expected-wrong,Unchecked values used in the comparison tables: expected wrong,966,4808,20.1,,,checked 266
+expected-wrong,Unchecked values used in the comparison tables: expected wrong,968,4815,20.1,,,checked 295
