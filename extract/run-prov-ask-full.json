@@ -1,0 +1,25 @@
+{
+ "label": "a9-full",
+ "kind": "prov-ask",
+ "calls_planned": 22,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 20,
+   "worst_anthropic": 2.31,
+   "worst_openrouter": 0.5845,
+   "anthropic_remaining": 27.805396,
+   "openrouter_remaining": 25.3735
+  },
+  {
+   "batch": 2,
+   "n": 2,
+   "worst_anthropic": 0.2687,
+   "worst_openrouter": 0.2822,
+   "anthropic_remaining": 26.839662,
+   "openrouter_remaining": 25.3735
+  }
+ ],
+ "stopped": null,
+ "skipped": {}
+}
