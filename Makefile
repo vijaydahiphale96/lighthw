@@ -492,3 +492,62 @@ human-range-sheet: dirs ensure-image
 # AC-4: every results/tables/*.tex fits the iacrj and iacrcc text width (probes first).
 tables-check: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.tablescheck'
+
+# ----------------------------------------------------------------------------- PRD-10 release
+# Edits L1-L14 (Vijay, Dec 18). Nothing here pushes, publishes, mints or uploads: making the repo
+# public, GitHub Pages, the Zenodo DOI, the Hugging Face upload and the ePrint preprint are Vijay's.
+.PHONY: release-data release-purity release-history release-archive release-hf release-hf-check
+DATA_RW = -v "$(CURDIR)/data":/work/data
+# FR-3, FR-4 (edit L3): data/ (implementations, papers, resynth; the data card) from paperc.analyze.load.
+release-data: dirs ensure-image
+	@mkdir -p data
+	docker run --rm $(TOOL_FLAGS) $(DATA_RW) $(IMAGE) python -m paperc.release dataset
+# FR-7, AC-1: HEAD's tracked tree, a fresh make analyze and a fresh data/ from it (in the container's
+# scratch space), then the exclusions, provenance and fresh-output checks.
+release-purity: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.release check --repo /work'
+# Edit L2, AC-1b: every commit's tree, by path.
+release-history: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.release history --repo /work
+# FR-8, edit L6: build/release/<name>-<version>.tar.gz and its SHA-256 (tracked files of HEAD only).
+release-archive: dirs ensure-image
+	@test -z "$$(git status --porcelain --untracked-files=no)" || { echo "release-archive: commit first (it archives HEAD)" >&2; exit 2; }
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.release archive --repo /work --out /work/build/release
+# FR-8, AC-4: the Hugging Face folder and its offline load_dataset test.
+release-hf: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.release hf --out /work/build/release/hf
+release-hf-check: release-hf
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.release hf-check /work/build/release/hf'
+# FR-7, edit L12: a fresh clone has no paper/ repo, so make analyze reads the claims spec from
+# release/claims-spec.yaml, copied here from the paper's last commit (PRD-09 writes the spec).
+release-spec:
+	@mkdir -p release
+	@git -C $(PAPER) diff --quiet HEAD -- claims/spec.yaml || echo "release-spec: note: ../paper has uncommitted spec changes; copying its HEAD" >&2
+	{ echo "# Copied by make release-spec from paper commit $$(git -C $(PAPER) rev-parse --short HEAD) (PRD-10 FR-7, edit L12); edit the paper's copy, never this one."; \
+	  git -C $(PAPER) show HEAD:claims/spec.yaml; } > release/claims-spec.yaml
+
+# FR-8d, edit L7, AC-8: the anonymized review mirror in release/anon/ (git-ignored): HEAD's tracked files,
+# rewritten by config/mirror.yaml and .identity.yaml, one commit by "Anonymous" (UTC date). Then, on the
+# mirror: anoncheck --review-copy (tree and history), the residue scan, its own tests and a fresh
+# make analyze against its results/. It never deletes: move an old export away first.
+MIRROR_DAY = $$(date -u +%Y-%m-%dT00:00:00+0000)
+MIRROR_RUN = docker run --rm --platform $(PLATFORM) --network none $(HARDEN) -e PAPERC_MODE=tool \
+  -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*'
+.PHONY: release-spec review-mirror review-mirror-check
+review-mirror: dirs ensure-image
+	@test -z "$$(git status --porcelain --untracked-files=no)" || { echo "review-mirror: commit first (it exports HEAD)" >&2; exit 2; }
+	@test -f .identity.yaml || { echo "review-mirror: .identity.yaml missing (anoncheck needs it)" >&2; exit 2; }
+	@mkdir -p release/anon
+	$(MIRROR_RUN) -v "$(CURDIR)":/work:ro -v "$(CURDIR)/release/anon":/anon -v "$(CURDIR)/.identity.yaml":/identity.yaml:ro \
+	  $(IMAGE) python -m paperc.release mirror --repo /work --out /anon --identity /identity.yaml --day "$(MIRROR_DAY)"
+	$(MAKE) review-mirror-check
+review-mirror-check: dirs ensure-image
+	$(MIRROR_RUN) -v "$(CURDIR)/release/anon":/anon:ro -v "$(CURDIR)/src":/src:ro -e PYTHONPATH=/src \
+	  -v "$(CURDIR)/.identity.yaml":/identity.yaml:ro $(IMAGE) python -m paperc.anoncheck --review-copy \
+	  --identity /identity.yaml --source /anon --names-allowed 'refs/*.bib' --names-allowed 'docs/data/*.bib' --git /anon \
+	  | tee build/review-mirror-anoncheck.txt; test $${PIPESTATUS[0]} -eq 0
+	$(MIRROR_RUN) -v "$(CURDIR)/release/anon":/anon:ro -v "$(CURDIR)/src":/src:ro -e PYTHONPATH=/src \
+	  -v "$(CURDIR)/config":/cfg:ro $(IMAGE) python -m paperc.release mirror-residue /anon --rules /cfg/mirror.yaml
+	$(MIRROR_RUN) -v "$(CURDIR)/release/anon":/work:ro $(IMAGE) bash -c 'mkdir -p $$TMPDIR && cd /work && \
+	  python -m pytest -q -p no:cacheprovider tests flow/tests && python -m paperc.release check --repo /work'
+	@echo "review-mirror: release/anon/, $$(git -C release/anon ls-files | wc -l | tr -d ' ') files in one commit by Anonymous; Vijay pushes it (edit L14)"

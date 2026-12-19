@@ -12,8 +12,8 @@ and `/opt/papera/` → `/opt/paperc/`; nothing else changed unless listed below.
 | `papera_macros` (was `macros`) | `src/papera/macros.py` | Paper A tests | PRD-07 edit N10 (Dec 18): renamed; Paper C's `macros` is new, same line format so `claims` reads it |
 | `claims` | `src/papera/claims.py` | PRD-07, PRD-09 | `evaluate` used by Paper C's `macros.claims` (PRD-07 FR-6). PRD-09 FR-6 (Dec 18): audit mode `tables` (an `audit` entry names the results table behind the claim; Paper A's T9 mode kept for its tests); `macros.claims` passes `paper/refs/evidence.yaml` |
 | `paperclaims` | `src/papera/paperclaims.py` | PRD-07, PRD-09 | PRD-09 FR-6 (Dec 18): no run IDs; abstract and `\input` order from `body.tex`; `generated/claims.yaml`; no `models.yaml` allowlist (only `checks/digits-allow.txt`); ledger titled C4 with a Tables line. `test_claims.py`'s two paper-tree tests use the Paper C layout (assertions unchanged), and four Paper C tests are added |
-| `datacard` | `src/papera/datacard.py` | PRD-10 | No Paper A test; import smoke test only (edit E2) |
-| `release` | `src/papera/release.py` | PRD-10 | Purity rules still name Paper A runs; PRD-10 adapts |
+| `datacard` | `src/papera/datacard.py` | PRD-10 | PRD-10 (Dec 18): rewritten for Paper C (FR-4): the card's numbers come from the exported rows, `T6-summary.csv` and `config/*.yaml`; Paper A's LLM-benchmark card is gone |
+| `release` | `src/papera/release.py` | PRD-10 | PRD-10 (Dec 18): rewritten for Paper C (FR-3, FR-7, FR-8, edits L2, L3, L6): FR-2 exclusions (also inside archives), schema-required provenance, fresh-output and history checks, dataset export, archive, Hugging Face folder. Paper A's run-ID, redaction and README-table code is gone, and `test_release.py` is replaced by Paper C tests |
 | `papera_tablescheck` (was `tablescheck`) | `src/papera/tablescheck.py` | none | PRD-07 edit N10 (Dec 18): renamed; Paper C's `tablescheck` is new (latexmk, `iacrj` and `iacrcc`, same probe idea) |
 | `anoncheck` | `src/papera/anoncheck.py` | PRD-09, PRD-10 | |
 | `papera_analyze` (was `analyze`) | `src/papera/analyze.py` | support | **Paper A support code** (edit E2), renamed by PRD-07 edit N10 (Dec 18) for the copied Paper A tests; Paper C's `analyze` is new |
@@ -25,8 +25,7 @@ and `/opt/papera/` → `/opt/paperc/`; nothing else changed unless listed below.
 Written fresh for Paper C (not copies): `budget` (FR-6, edit E4), `runmeta` (FR-3, edit E3;
 Paper A's depends on its `sandbox`), `checkenv` (FR-7), `venue` (FR-9, FR-10).
 
-The only lazy import still pointing at a Paper A module that isn't copied is `release_parquet`
-(in `release`); no test reaches it, and PRD-10 replaces that path.
+PRD-10 (Dec 18) removed the last lazy import of an uncopied Paper A module (`release_parquet`).
 
 **Paper A config kept out of Paper C's `config/`** (edit E2): `analyze` and `macros` read Paper A's
 `conditions.yaml`, `models.yaml` and `divcount.yaml` from `analyze.CONFIG` =

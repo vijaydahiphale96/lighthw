@@ -225,3 +225,81 @@ def test_archive_is_deterministic_and_hashed(tmp_path):
     assert (tmp_path / "o1" / (t1.name + ".sha256")).read_text().split()[0] == R.sha256(t1)
     with tarfile.open(t1) as tf:
         assert tf.getnames() == ["lwc-hw-dataset-1.0.0", "lwc-hw-dataset-1.0.0/a.txt"]
+
+
+# --- FR-8d, AC-8: the review mirror (fictional identity, as tests/test_anoncheck.py) -------------
+
+def _mirror_repo(tmp: Path) -> Path:
+    import yaml
+    repo = tmp / "src-repo"
+    files = {
+        "README.md": "Screened by Testauthor (in chat, Dec 13). Testauthor's own key.\n",
+        "screen/stage1.csv": "cand_id,stage1_decision_by\nc1,testauthor\n",
+        "src/paperc/x.py": 'BY = "testauthor"\nKEY = "excludes_testauthor_would_include"\n',
+        "designs/own-p3-w8/design.yaml": "id: own-p3-w8\nown: true\npaper: P3\n"
+                                         "licence: own work of the paper's authors (release decided in PRD-10)\n",
+        "src/paperc/analyze.py": 'def f(d):\n    return d.get("own")  # the authors\' own designs\n',
+        "refs/included.bib": "@article{t2019, author = {Testauthor, Jane Q.}, title = {T}}\n",
+        "CITATION.cff": "authors:\n  - family-names: Testauthor\n",
+        "config/release.yaml": yaml.safe_dump({"repo_name": "x", "repo_url": "https://github.com/jtestauthor42/x",
+                                               "pages_url": None, "authors": [{"family-names": "Testauthor"}],
+                                               "paper": {"title": "T"}}),
+        "config/mirror.yaml": (REPO / "config/mirror.yaml").read_text(),
+    }
+    for rel, body in files.items():
+        p = repo / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(body)
+    _git(repo.parent, "init", "-q", str(repo))
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "by Testauthor")
+    return repo
+
+
+def test_mirror_is_anonymous_one_commit_and_planted_names_fail(tmp_path):
+    import yaml
+    from paperc import anoncheck
+    from test_anoncheck import IDENT
+    ident = tmp_path / "identity.yaml"
+    ident.write_text(yaml.safe_dump(IDENT))
+    repo = _mirror_repo(tmp_path)
+    out = tmp_path / "anon"
+    n = R.mirror(repo, out, ident, repo / "config/mirror.yaml", "2026-12-19T00:00:00+0000")
+    assert n["dropped"] == 2 and n["renamed"] == 1        # CITATION.cff, config/mirror.yaml; own-p3-w8
+    log = subprocess.run(["git", "-C", str(out), "log", "--format=%an|%ae|%cn|%ce"], capture_output=True,
+                         text=True, check=True).stdout.splitlines()
+    assert log == ["Anonymous|anonymous@example.invalid|Anonymous|anonymous@example.invalid"]
+    assert not (out / "CITATION.cff").exists() and not (out / "config/mirror.yaml").exists()
+    d = (out / "designs/des-p3-w8/design.yaml").read_text()
+    assert d == "id: des-p3-w8\nrelabel: true\nlicence: Apache-2.0 (this repository's licence)\n"
+    assert (out / "README.md").read_text() == "Screened by the author (in chat, Dec 13). the author's own key.\n"
+    assert 'd.get("relabel")' in (out / "src/paperc/analyze.py").read_text()
+    assert '"excludes_author_would_include"' in (out / "src/paperc/x.py").read_text()
+    assert "Testauthor, Jane Q." in (out / "refs/included.bib").read_text()     # third-person citation stays
+    cfg = yaml.safe_load((out / "config/release.yaml").read_text())
+    assert cfg["authors"] == [] and cfg["repo_url"] is None
+    rules = yaml.safe_load((REPO / "config/mirror.yaml").read_text())
+    assert R.mirror_residue(out, rules) == []
+    check = ["--review-copy", "--identity", ident, "--source", out, "--names-allowed", "refs/*.bib", "--git", out]
+    assert anoncheck.main([str(a) for a in check]) == 0
+    # AC-8: a planted name in a file fails ...
+    (out / "NOTES.md").write_text("Thanks, Testauthor.\n")
+    assert anoncheck.main([str(a) for a in check]) == 1
+    (out / "NOTES.md").unlink()
+    # ... and so does a commit by a named author.
+    subprocess.run(["git", "-C", str(out), "-c", "user.name=Jane Q. Testauthor", "-c", "user.email=jane@example.org",
+                    "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "x"], check=True)
+    assert anoncheck.main([str(a) for a in check]) == 1
+
+
+def test_mirror_refuses_a_non_empty_folder(tmp_path):
+    import yaml
+    from test_anoncheck import IDENT
+    ident = tmp_path / "identity.yaml"
+    ident.write_text(yaml.safe_dump(IDENT))
+    repo = _mirror_repo(tmp_path)
+    (tmp_path / "anon").mkdir()
+    (tmp_path / "anon/keep.txt").write_text("x")
+    with pytest.raises(SystemExit):
+        R.mirror(repo, tmp_path / "anon", ident, repo / "config/mirror.yaml", "2026-12-19T00:00:00+0000")
+    assert (tmp_path / "anon/keep.txt").read_text() == "x"

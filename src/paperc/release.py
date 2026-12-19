@@ -5,6 +5,7 @@
     python -m paperc.release check [--repo .]                FR-7: purity of HEAD's tree against fresh outputs
     python -m paperc.release history [--repo .]              edit L2, AC-1b: every commit's tree, by path
     python -m paperc.release archive --out build/release     FR-8, edit L6: git archive of HEAD plus SHA-256
+    python -m paperc.release mirror --day D [--out release/anon]   FR-8d, edit L7: anonymized one-commit mirror
     python -m paperc.release hf --out build/release/hf       FR-8: Parquet tables and the card
     python -m paperc.release hf-check build/release/hf       AC-4: load_dataset on every table (offline)
 
@@ -434,6 +435,126 @@ def fresh_check(repo: Path, spec: Path | None) -> list[str]:
     return purity(tree, fresh)
 
 
+# ----------------------------------------------------------------------------- FR-8d mirror
+
+MIRROR_ENV = {"GIT_AUTHOR_NAME": "Anonymous", "GIT_AUTHOR_EMAIL": "anonymous@example.invalid",
+              "GIT_COMMITTER_NAME": "Anonymous", "GIT_COMMITTER_EMAIL": "anonymous@example.invalid"}
+
+
+def _name_sub(m) -> str:
+    text = m.group(0)
+    poss = text.endswith(("'s", "\u2019s"))
+    core = text[:-2] if poss else text
+    if core.islower():
+        word = "author"                    # an identifier (stage1_decision_by: vijay, excludes_vijay_...)
+    elif core.isupper():
+        word = "AUTHOR"
+    else:
+        word = "the author"
+    return word + ("'s" if poss else "")
+
+
+def anonymize_text(text: str, ident, rules: dict, rel: str) -> str:
+    """Identity terms first (names -> 'the author', others -> '[anonymized]'), then the rewrite table."""
+    import re  # noqa: PLC0415
+    allow_names = any(fnmatch.fnmatch(rel, g) for g in rules.get("names_allowed") or [])
+    for cat, _term, pat in ident.terms:
+        if cat == "names":
+            if not allow_names:
+                text = pat.sub(_name_sub, text)
+        else:
+            text = pat.sub("[anonymized]", text)
+    for r in rules.get("rewrites") or []:
+        text = re.sub(r["find"], r["repl"], text)
+    return text
+
+
+def anonymize_path(rel: str, rules: dict) -> str:
+    import re  # noqa: PLC0415
+    for r in rules.get("rewrites") or []:
+        if r.get("path"):
+            rel = re.sub(r["find"], r["repl"], rel)
+    return rel
+
+
+def mirror_residue(tree: Path, rules: dict) -> list[str]:
+    import re  # noqa: PLC0415
+    pats = [re.compile(f) for f in rules.get("forbidden") or []]
+    out = []
+    for p in sorted(tree.rglob("*")):
+        rel = p.relative_to(tree).as_posix()
+        if ".git" in p.relative_to(tree).parts or not p.is_file():
+            continue
+        for pat in pats:
+            if pat.search(rel):
+                out.append(f"{rel}: path matches {pat.pattern!r}")
+        b = p.read_bytes()
+        if b"\0" in b or any(fnmatch.fnmatch(rel, g) for g in rules.get("names_allowed") or []):
+            continue
+        t = b.decode("utf-8", errors="replace")
+        for pat in pats:
+            m = pat.search(t)
+            if m:
+                out.append(f"{rel}:{t.count(chr(10), 0, m.start()) + 1}: matches {pat.pattern!r}")
+    return out
+
+
+def mirror(repo: Path, out: Path, identity: Path, rules_path: Path, day: str) -> dict:
+    """FR-8d: HEAD's tracked files, anonymized, as a one-commit git repo by "Anonymous" in `out`
+    (which must be empty or missing; nothing is ever deleted). data/ is then rebuilt inside the mirror
+    from the mirror's own files, so it agrees with them. Returns counts for the report."""
+    import yaml  # noqa: PLC0415
+    from paperc.anoncheck import Identity  # noqa: PLC0415
+    out = Path(out)
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"mirror: {out} is not empty; move it away first (nothing is deleted)")
+    rules = yaml.safe_load(rules_path.read_text())
+    ident = Identity.load(identity)
+    drop = set(rules.get("drop") or [])
+    tar = subprocess.run(["git", "-C", str(repo), "archive", "HEAD"], capture_output=True, check=True).stdout
+    n = {"files": 0, "dropped": 0, "renamed": 0, "rewritten": 0}
+    with tarfile.open(fileobj=io.BytesIO(tar)) as tf:
+        for m in tf.getmembers():
+            if not m.isfile():
+                continue
+            if m.name in drop:
+                n["dropped"] += 1
+                continue
+            data = tf.extractfile(m).read()
+            rel = anonymize_path(m.name, rules)
+            n["renamed"] += rel != m.name
+            if b"\0" not in data:
+                try:
+                    text = data.decode("utf-8")
+                except UnicodeDecodeError:
+                    text = None
+                if text is not None:
+                    if m.name == "config/release.yaml":
+                        cfg = yaml.safe_load(text)
+                        for k in rules.get("release_yaml_blank") or []:
+                            cfg[k] = [] if isinstance(cfg.get(k), list) else None
+                        text = "# Anonymized for review (PRD-10 FR-8d).\n" + yaml.safe_dump(cfg, sort_keys=False,
+                                                                                               allow_unicode=True)
+                    new = anonymize_text(text, ident, rules, m.name)
+                    n["rewritten"] += new != text
+                    data = new.encode("utf-8")
+            p = out / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+            if m.mode & 0o111:
+                p.chmod(0o755)
+            n["files"] += 1
+    if (out / "data").is_dir():
+        write_files(out / "data", export_dataset(out))
+    env = {**os.environ, **MIRROR_ENV, "GIT_AUTHOR_DATE": day, "GIT_COMMITTER_DATE": day}
+    git = ["git", "-C", str(out), "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+    subprocess.run(git + ["init", "-q", "--template=", "-b", "main"], check=True, env=env)
+    subprocess.run(git + ["add", "-A"], check=True, env=env)
+    subprocess.run(git + ["commit", "-q", "-m", "Review copy of the dataset, code and flow (anonymized for "
+                          "double-blind review)"], check=True, env=env)
+    return n
+
+
 # ----------------------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> int:
@@ -445,6 +566,15 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("purity")
     s.add_argument("tree", type=Path)
     s.add_argument("--fresh", type=Path, default=None)
+    s = sub.add_parser("mirror")
+    s.add_argument("--repo", type=Path, default=REPO)
+    s.add_argument("--out", type=Path, default=REPO / "release/anon")
+    s.add_argument("--identity", type=Path, default=REPO / ".identity.yaml")
+    s.add_argument("--rules", type=Path, default=REPO / "config/mirror.yaml")
+    s.add_argument("--day", required=True, help="commit date, e.g. 2026-12-19T00:00:00+0000")
+    s = sub.add_parser("mirror-residue")
+    s.add_argument("tree", type=Path)
+    s.add_argument("--rules", type=Path, default=REPO / "config/mirror.yaml")
     s = sub.add_parser("check")
     s.add_argument("--repo", type=Path, default=REPO)
     s.add_argument("--spec", type=Path, default=REPO / "release/claims-spec.yaml")
@@ -476,6 +606,18 @@ def main(argv: list[str] | None = None) -> int:
         if len(fails) > 200:
             print(f"... and {len(fails) - 200} more")
         print(f"{a.cmd}: {'PASS' if not fails else f'FAIL ({len(fails)})'}")
+        return 1 if fails else 0
+    if a.cmd == "mirror":
+        n = mirror(a.repo, a.out, a.identity, a.rules, a.day)
+        print(f"release mirror: {n['files']} files ({n['dropped']} dropped, {n['renamed']} renamed, "
+              f"{n['rewritten']} rewritten) -> {a.out}, one commit by Anonymous")
+        return 0
+    if a.cmd == "mirror-residue":
+        import yaml  # noqa: PLC0415
+        fails = mirror_residue(a.tree, yaml.safe_load(a.rules.read_text()))
+        for f in fails:
+            print("FAIL " + f)
+        print(f"mirror-residue: {'PASS' if not fails else f'FAIL ({len(fails)})'}")
         return 1 if fails else 0
     if a.cmd == "archive":
         import yaml  # noqa: PLC0415

@@ -1,0 +1,44 @@
+# PRD-10 FR-8d, edit L7: how the anonymized review mirror (release/anon/) is made from HEAD.
+# Applied by `python -m paperc.release mirror` (make review-mirror). Identity terms are never written
+# here: they come at run time from the git-ignored .identity.yaml (names become "the author";
+# every other identity term becomes "[anonymized]"). This file is not copied into the mirror.
+
+# Files left out of the mirror (besides this file): they name the author or are about the public release.
+drop:
+  - CITATION.cff
+  - .zenodo.json
+  - config/mirror.yaml
+  - release/outreach.md
+  - release/repo-names.md
+  - release/hf-card.md
+
+# config/release.yaml keeps only what names no one (the data card reads it).
+release_yaml_blank: [repo_name, repo_url, pages_url, authors]
+
+# Names in fetched bibliographic metadata stay: third-person citations, as in the paper's references.
+names_allowed:
+  - "refs/*.bib"
+  - "docs/data/*.bib"
+
+# Rewrites applied after the identity terms, in this order, to every text file (paths too for `path: true`).
+rewrites:
+  - {find: 'own-p(\d)', repl: 'des-p\1', path: true}
+  - {find: '(?m)^own: (true|false)', repl: 'relabel: \1'}
+  - {find: 'd\.get\("own"\)', repl: 'd.get("relabel")'}
+  - {find: '"own": True', repl: '"relabel": True'}
+  - {find: '`own: true`', repl: '`relabel: true`'}
+  - {find: "own work of the paper's authors \\(release decided in PRD-10\\)", repl: "Apache-2.0 (this repository's licence)"}
+  - {find: '(?m)^paper: P\d+\n', repl: ''}
+  - {find: "The authors' own designs", repl: 'Relabelled designs'}
+  - {find: "the authors' own designs", repl: 'the relabelled designs'}
+  - {find: "an own design's paper", repl: "a relabelled design's paper"}
+  - {find: "\\*\\*the author's own designs\\.\\*\\* P3 \\(RECTANGLE datapaths\\), P5 \\(ANU datapaths\\) and P6 \\(PRIDE and PRESENT\\)\\n   are in, from `designs/des-p3/src/`, `des-p5/src/` and `des-p6/src/`\\. the author copies them in\\n   before PRD-06; as of Dec 13 they are not on the laptop\\.",
+     repl: "**Further designs.** Designs from three included papers (RECTANGLE datapaths, ANU datapaths,\n   PRIDE and PRESENT) are in, from `designs/des-p3*/`, `des-p5*/` and `des-p6*/`."}
+
+# After the rewrites none of these may match outside names_allowed (the mirror check fails if one does).
+forbidden:
+  - 'own-p\d'
+  - '(?m)^own:'
+  - "authors' own designs"
+  - "author's own designs"
+  - "own work of the paper's authors"

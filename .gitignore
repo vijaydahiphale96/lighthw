@@ -40,3 +40,5 @@ audit/round2/key.json
 audit/round3/key.json
 audit/round4/key.json
 audit/round4/keyword-sheet.csv
+# PRD-10 edit L6/L7: the review mirror is a nested git repo; archives and the HF folder live in build/
+release/anon/
