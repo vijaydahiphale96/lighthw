@@ -323,9 +323,8 @@ def merge_round2(raw: list[dict], base: Path) -> int:
     by = {r["row_id"]: r for r in raw}
     n = 0
     # round2: the second blind check (S17); round3: the PRINCE paper's unrolled PRESENT/LED values (Dec 18)
-    lines = [(tag, c) for tag, rnd in (("audit2", "round2"), ("audit3", "round3"))
-             if (base / "audit" / rnd / "changes.csv").exists()
-             for c in read_csv(base / "audit" / rnd / "changes.csv")]
+    files = (("audit2", "round2/changes.csv"), ("audit2", "round2/changes-a7.csv"), ("audit3", "round3/changes.csv"))
+    lines = [(tag, c) for tag, f in files if (base / "audit" / f).exists() for c in read_csv(base / "audit" / f)]
     for tag, c in lines:
         r = by.get(c["row_id"])
         f, act = c["field"], c["action"]

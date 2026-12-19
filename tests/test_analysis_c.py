@@ -577,3 +577,19 @@ def test_round3_range_sheet_score_and_merge(tmp_path, monkeypatch):
     assert "audit-checked:area_ge" in raw[0]["flags"] and "audit3-checked:area_ge" in raw[0]["flags"]
     assert not A.unusable_fields(raw[0]) and raw[2]["area_ge"] == 286500
     assert "audit3-corrected:area_ge" in raw[2]["flags"]
+
+
+def test_a7_remap_lines(tmp_path):
+    """Round-2 lines Vijay re-read in a replaced copy apply to the current row his note names."""
+    from paperc import humancheck as H, analyze as A
+    (tmp_path / "extract").mkdir()
+    (tmp_path / "extract" / "rows-verified.jsonl").write_text(
+        json.dumps({"row_id": "pX-r01", "slices": 36, "flags": []}) + "\n" + json.dumps({"row_id": "pX-r02", "slices": 14, "flags": []}) + "\n")
+    write_csv(tmp_path / "audit" / "round2" / "a7-remap.csv", ["sheet_line", "row_id", "field", "human_value", "basis"],
+              [("B051", "pX-r01", "slices", "36", "n"), ("B055", "pX-r02", "slices", "13", "n")])
+    ch = H.a7_changes(tmp_path)
+    assert [c["action"] for c in ch] == ["confirmed", "corrected"]
+    write_csv(tmp_path / "audit" / "round2" / "changes-a7.csv", list(ch[0]), [list(c.values()) for c in ch])
+    raw = [{"row_id": "pX-r01", "slices": 36, "flags": []}, {"row_id": "pX-r02", "slices": 14, "flags": []}]
+    assert A.merge_round2(raw, tmp_path) == 2
+    assert "audit2-checked:slices" in raw[0]["flags"] and raw[1]["slices"] == 13

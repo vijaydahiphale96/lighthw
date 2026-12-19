@@ -1,0 +1,8 @@
+sheet,item,measure,k,n,pct,lo,hi,kappa
+best,all,agree,13,13,100.0,77.2,100.0,
+best,all,differ,0,13,0.0,0.0,22.8,
+best,all,not-a-row,0,13,0.0,0.0,22.8,
+best,all,other-unit,0,13,0.0,0.0,22.8,
+coding,all,agree,0,0,,,,
+coding,all,dataset-yes-human-no,0,0,,,,
+coding,all,dataset-no-human-yes,0,0,,,,

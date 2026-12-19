@@ -218,6 +218,28 @@ def score(base: Path, tol: float = 0.01, rnd: str = "round2") -> dict:
             "kappa": kap}
 
 
+# --- round 2 lines Vijay re-read in the replaced copies (PRD-04 A7, Dec 18) --------------------------------
+
+def a7_changes(base: Path, tol: float = 0.01) -> list[dict]:
+    """audit/round2/a7-remap.csv maps each round-2 line Vijay re-read in a replaced copy (A7) to the current
+    row his note describes. The value is his; equal to the row's value -> confirmed, else corrected.
+    Written to audit/round2/changes-a7.csv in the changes.csv format, so the merge treats it alike."""
+    from paperc.audit import num_eq  # noqa: PLC0415
+    rows = {r["row_id"]: r for r in map(json.loads, (base / "extract" / "rows-verified.jsonl").read_text().splitlines())
+            if r}
+    out = []
+    for m in csv.DictReader(open(base / "audit" / "round2" / "a7-remap.csv", newline="")):
+        r = rows.get(m["row_id"])
+        if r is None:
+            raise SystemExit(f"a7-remap.csv: {m['row_id']} is not a current row")
+        old, new = r.get(m["field"]), float(m["human_value"])
+        new = int(new) if new.is_integer() else new
+        out.append({"sheet_line": m["sheet_line"], "row_id": m["row_id"], "field": m["field"],
+                    "ai_value": json.dumps(old), "new_value": json.dumps(new),
+                    "action": "confirmed" if num_eq(old, new, tol) else "corrected", "page": "", "note": m["basis"]})
+    return out
+
+
 # --- round 3: the PRINCE paper's unrolled PRESENT/LED values (PRD-09, Dec 18) --------------------------
 
 RANGE_PAPER = "c77547d06"          # the PRINCE design paper, re-extracted under PRD-04 A7
@@ -285,6 +307,15 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "score":
         print(json.dumps(score(a.base, rnd=a.round), indent=1, default=str))
+        if a.round == "round2" and (a.base / "audit" / "round2" / "a7-remap.csv").exists():
+            ch = a7_changes(a.base)
+            with (a.base / "audit" / "round2" / "changes-a7.csv").open("w", newline="") as fh:
+                w = csv.DictWriter(fh, ["sheet_line", "row_id", "field", "ai_value", "new_value", "action", "page", "note"],
+                                   lineterminator="\n")
+                w.writeheader()
+                w.writerows(ch)
+            print(f"a7 re-read lines: {len(ch)} -> audit/round2/changes-a7.csv "
+                  f"({sum(c['action'] == 'confirmed' for c in ch)} confirmed)")
         return 0
     plan = sheets(load(a.base), a.out or a.base / "audit" / "round2")
     print(f"humancheck: {plan['best_lines']} best-value lines, {plan['coding_lines']} coding lines "
