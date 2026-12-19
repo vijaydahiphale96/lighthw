@@ -870,6 +870,31 @@ def score(sheet: list[dict], key: dict, plan: dict, tol: float) -> list[dict]:
             add("sided_with", f"targeted:{s}", "all", "*all", len(fu), tally[side],
                 tally[side] / len(fu) if fu else None, wilson(tally[side], len(fu)), note=side)
 
+    # PRD-07 N30 (review round 2, D4b): the random part was drawn by paper, so its lines are clustered;
+    # a percentile bootstrap that resamples papers (fixed seed, 2,000 draws) gives a second interval.
+    paper_of = {l["line"]: l.get("paper_id") for l in sheet}
+    rnd_units = groups["random"]
+    for subset in ("all", "ascon", "block-cipher"):
+        su = [u for u in rnd_units if subset == "all" or u["key"].get("primitive_type") == subset]
+        if not su:
+            continue
+        byp: dict[str, list[bool]] = defaultdict(list)
+        for u in su:
+            byp[paper_of[u["line"]]].append(bool(u["match"]))
+        ps = sorted(byp)
+        rng = random.Random(plan.get("seed", 0))
+        stats = []
+        for _ in range(2000):
+            pick = [ps[rng.randrange(len(ps))] for _ in ps]
+            k = sum(sum(byp[p]) for p in pick)
+            n = sum(len(byp[p]) for p in pick)
+            stats.append(k / n)
+        stats.sort()
+        k = sum(1 for u in su if u["match"])
+        add("exact_match_paper_bootstrap", "random", subset, "*all", len(ps), k, k / len(su),
+            (stats[int(0.025 * len(stats))], stats[int(0.975 * len(stats)) - 1]),
+            note=f"{len(su)} lines")
+
     # Missed implementations.
     for acc in ("open", "abstract-only"):
         cs = [c for c in ev["counts"] if c["key"]["kind"] == "no-rows" and c["key"]["access"] == acc]

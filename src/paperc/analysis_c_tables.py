@@ -610,12 +610,15 @@ def t6(data: Data) -> dict[str, Table]:
                      "note": extra})
     ra = score(data, "exact_match", "random", "all", "*all")
     rr = score(data, "exact_match", "random", "all", "row")
-    add("random-all", "Random part, all lines", int(ra["k"]), int(ra["n"]))
+    def boot(sub):  # N30 (round 2, D4b): papers in the sample and the by-paper bootstrap interval
+        b = score(data, "exact_match_paper_bootstrap", "random", sub, "*all")
+        return f"{b['n']} papers; by-paper {100 * float(b['ci_lo']):.1f}--{100 * float(b['ci_hi']):.1f}" if b else ""
+    add("random-all", "Random part, all lines", int(ra["k"]), int(ra["n"]), boot("all"))
     add("random-no-row-line", "Random part, without the is-a-row line",
         int(ra["k"]) - int(rr["k"]), int(ra["n"]) - int(rr["n"]))
     for sub in ("ascon", "block-cipher"):
         s = score(data, "exact_match", "random", sub, "*all")
-        add(f"random-{sub}", f"Random part, {sub}", int(s["k"]), int(s["n"]))
+        add(f"random-{sub}", f"Random part, {sub}", int(s["k"]), int(s["n"]), boot(sub))
     add("is-a-row", "Random part: rows that are real implementations", int(rr["k"]), int(rr["n"]))
     for st in ("quote-fail", "out-of-range", "both-differ", "one-null"):
         s = score(data, "exact_match", f"targeted:{st}", "all", "*all")

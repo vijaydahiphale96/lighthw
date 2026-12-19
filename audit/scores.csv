@@ -460,6 +460,9 @@ sided_with,targeted:both-differ,all,*all,41,0,0.0000,0.0000,0.0857,neither
 sided_with,targeted:one-null,all,*all,56,34,0.6071,0.4763,0.7242,first
 sided_with,targeted:one-null,all,*all,56,19,0.3393,0.2292,0.4700,second
 sided_with,targeted:one-null,all,*all,56,3,0.0536,0.0184,0.1461,neither
+exact_match_paper_bootstrap,random,all,*all,20,472,0.8414,0.8090,0.8929,561 lines
+exact_match_paper_bootstrap,random,ascon,*all,8,187,0.8386,0.8019,0.9375,223 lines
+exact_match_paper_bootstrap,random,block-cipher,*all,12,285,0.8432,0.7963,0.9107,338 lines
 no_rows_papers_with_implementations,no-rows:open,all,implementations,4,0,0.0000,0.0000,0.4899,implementations found: 0
 no_rows_papers_with_implementations,no-rows:abstract-only,all,implementations,4,0,0.0000,0.0000,0.4899,implementations found: 0
 missed_implementation_rate,random,all,implementations,33,3,0.0909,0.0314,0.2357,15 papers; AI rows 34

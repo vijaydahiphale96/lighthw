@@ -141,6 +141,7 @@ def make_base(tmp: Path) -> Path:
     (b / "config").mkdir()
     shutil.copy(REPO / "config/checklist.yaml", b / "config/checklist.yaml")
     shutil.copy(REPO / "config/dataset.yaml", b / "config/dataset.yaml")
+    shutil.copy(REPO / "config/audit.yaml", b / "config/audit.yaml")   # N30: scoring tolerance
     own = {"own-x-a": {}, "own-x-b": {}, "own-x-orig": {}, "own-x-fixed": {"derived_from": {"design": "own-x-orig"}}}
     for did, extra in own.items():
         (b / "designs" / did).mkdir(parents=True)

@@ -159,6 +159,15 @@ def derived(data: Data, tables) -> dict[str, str]:
     d["t6.cross_dropped_rows"] = getattr(data, "meta_cross_dropped", 0)
     d["t6.unchecked"] = ee["unchecked"]
     d["t6.checked"] = ee["checked"]
+    # N30 (round 2, D4b): the scoring tolerance and the papers behind the random part
+    import yaml  # noqa: PLC0415
+    tol = float(yaml.safe_load((data.base / "config" / "audit.yaml").read_text()).get("tolerance", 0.01))
+    d["audit.tol_pct"] = f"{100 * tol:g}"
+    for s_ in data.scores:
+        if s_["metric"] == "exact_match_paper_bootstrap" and s_["part"] == "random" and s_["subset"] == "all":
+            d["audit.random.papers"] = s_["n"]
+            d["audit.random.boot_lo"] = f"{100 * float(s_['ci_lo']):.1f}"
+            d["audit.random.boot_hi"] = f"{100 * float(s_['ci_hi']):.1f}"
     d["t6.expected_wrong"] = num(ee["expected_wrong"])
     d["t6.expected_wrong_pct"] = f"{100 * ee['rate']:.1f}"
     p = data.prisma
