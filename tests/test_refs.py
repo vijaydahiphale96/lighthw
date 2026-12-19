@@ -273,6 +273,7 @@ def test_title_markup_out_of_bibtex_title():
     """PRD-08: TeX and JATS markup in fetched titles is not printed literally; words stay exact."""
     assert refs.title_text("$\\textnormal{\\textsc{TWINE}}$: A Lightweight Block Cipher") == "TWINE: A Lightweight Block Cipher"
     assert refs.title_text("Evaluating <scp>GPT</scp>-4's efficacy") == "Evaluating GPT-4's efficacy"
+    assert refs.title_text("Evaluating <scp>GPT</scp> \u20104's efficacy") == "Evaluating GPT\u20104's efficacy"   # C4 review
     assert refs.title_text("Costs of $50 and $x$ in 2$^{n}$") == "Costs of $50 and x in 2$^{n}$"
     m = {"fields": {"title": "$\\textnormal{\\textsc{TWINE}}$: A Lightweight Block Cipher", "authors": []}}
     assert refs.bib_fields(m)["title"] == "{TWINE: A Lightweight Block Cipher}"

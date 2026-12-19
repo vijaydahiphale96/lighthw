@@ -172,6 +172,20 @@ def derived(data: Data, tables) -> dict[str, str]:
                 d["screen.kw.n"] = r_["n"]
                 if r_["measure"] == "include":
                     d["screen.kw.include_lo"], d["screen.kw.include_hi"] = r_["lo"], r_["hi"]
+    # PRD-09 C4 review: round-2 lines that fell on rows re-extracted under PRD-04 A7 (not applied), by action,
+    # and the re-reads of the new rows that apply instead (audit/round2/changes-a7.csv)
+    from paperc import analyze as _an  # noqa: PLC0415
+    import csv as _csv2  # noqa: PLC0415
+    c2 = data.base / "audit" / "round2" / "changes.csv"
+    if c2.exists():
+        stale = set(_an.STALE_ROUND2)
+        lines = [c for c in _csv2.DictReader(c2.open(newline="")) if c["sheet_line"] in stale]
+        d["audit2.stale.n"] = len(lines)
+        for act in ("rejected", "corrected", "confirmed"):
+            d[f"audit2.stale.{act}"] = sum(1 for c in lines if c["action"] == act)
+    ca = data.base / "audit" / "round2" / "changes-a7.csv"
+    if ca.exists():
+        d["audit2.a7.confirmed"] = sum(1 for c in _csv2.DictReader(ca.open(newline="")) if c["action"] == "confirmed")
     # N33 (round 2, D6): published comparison tables that mix groups (lower bounds)
     mx = tables["T8-mix"].rows
     d["mix.tables"] = len(mx)

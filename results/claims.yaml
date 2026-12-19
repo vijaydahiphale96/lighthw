@@ -47,7 +47,7 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: A reproducibility audit of the 152 papers with full text finds that at least 38.2% name the synthesis tool and its version, 1.3% state the timing constraint, 11.2% say which test vectors they checked and 4.6% link their code; read by hand, a random sample of 20 of them gives 45.0%, 30.0%, 15.0% and 10.0%.
+  rendered: 'A reproducibility audit of the 152 papers with full text finds that 38.2% name the synthesis tool and its version, 1.3% state the timing constraint, 11.2% say which test vectors they checked and 4.6% link their code. The extracted rows miss more than they add, so these shares understate reporting: read by hand, a random sample of 20 of them gives 45.0%, 30.0%, 15.0% and 10.0%.'
   values:
     num.papers.t4:
       value: '152'
@@ -88,7 +88,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 41d9a7c4eaf27c871f4517899d2bca726a75f009d2cfa88a0d9e45140a9156c1
+  spec_sha256: e65c95523deb749908b409f9d6b17fa9c107043aafcabd492514adde51342c2a
 - id: C-ABS-04
   rq: RQ4
   kind: finding
@@ -201,7 +201,7 @@
   rq: RQ3
   kind: contribution
   headline: true
-  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 152 papers with full text, at least 38.2% name the tool and its version and 1.3% the timing constraint (45.0% and 30.0% in a random sample read by hand).'
+  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 152 papers with full text, 38.2% name the tool and its version and 1.3% the timing constraint, shares that understate reporting (45.0% and 30.0% in a random sample read by hand).'
   values:
     num.papers.t4:
       value: '152'
@@ -229,7 +229,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 713c8546e61a8e913eba0e4ef275c85d25d7084268ba480c7b0512ac61fa7671
+  spec_sha256: ec3081f6d1e7ab6a4fe7e7a491a800debbfb7f24a0f7627022b36d513982a8e0
 - id: C-INT-04
   rq: contribution
   kind: contribution
@@ -682,7 +682,7 @@
   rq: validity
   kind: descriptive
   headline: true
-  rendered: 'A second blind check re-read, in the source paper, the row behind the smallest area of every main-text cell: of 120 rows, 99 were confirmed, 9 corrected and 12 found not to be an implementation that the paper reports; every table uses the corrected data.'
+  rendered: 'A second blind check re-read, in the source paper, the row behind the smallest area of every main-text cell: of 120 rows, 99 were confirmed, 9 corrected and 12 found not to be an implementation that the paper reports. 11 of these lines (6 rejections, 3 corrections and 2 confirmations) fell on rows that were later extracted again from the paper''s right copy, so they are not applied, and the checker re-read the new rows instead (16 values confirmed); every table uses the rest.'
   values:
     num.audit2.best.all.agree.n:
       value: '120'
@@ -696,7 +696,22 @@
     num.audit2.best.all.not-a-row.k:
       value: '12'
       source: derived (paperc.macros.derived)
-  holds: n/a
+    num.audit2.stale.n:
+      value: '11'
+      source: derived (paperc.macros.derived)
+    num.audit2.stale.rejected:
+      value: '6'
+      source: derived (paperc.macros.derived)
+    num.audit2.stale.corrected:
+      value: '3'
+      source: derived (paperc.macros.derived)
+    num.audit2.stale.confirmed:
+      value: '2'
+      source: derived (paperc.macros.derived)
+    num.audit2.a7.confirmed:
+      value: '16'
+      source: derived (paperc.macros.derived)
+  holds: true
   test: null
   audit:
   - table: num
@@ -705,7 +720,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 3617824e6fc34e68efa8880e40f6e0e908bc92fb7658f7ce03a85d1f9f32a1ab
+  spec_sha256: 9ed84098f58bd9d50acaa91c39ab7395a5490bb78d930a6a6ac26f283f59f25f
 - id: C-RQ1-01
   rq: RQ1
   kind: finding
@@ -995,7 +1010,7 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: 'The items that a reader needs to reproduce a result are often missing. The audit finds the tool and its version in 38.2% of papers (95% CI 30.8–46.1%), the device with its speed grade or the node with its cell library in 19.1%, the timing constraint in 1.3%, the test vectors in 11.2% and a code link in 4.6%. These are lower bounds: read by hand, a random sample of 20 papers gives 45.0%, 60.0%, 30.0%, 15.0% and 10.0% (Table \ref{tab:T4}, column hand).'
+  rendered: 'The items that a reader needs to reproduce a result are often missing. The audit finds the tool and its version in 38.2% of papers (95% CI 30.8–46.1%), the device with its speed grade or the node with its cell library in 19.1%, the timing constraint in 1.3%, the test vectors in 11.2% and a code link in 4.6%. These shares understate reporting: read by hand, a random sample of 20 papers gives 45.0%, 60.0%, 30.0%, 15.0% and 10.0% (Table \ref{tab:T4}, column hand).'
   values:
     T4.5.papers_pct:
       value: '38.2'
@@ -1045,7 +1060,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 71a0787d88c8d5ba03e7728b5e86a0ff4e3551e37aa0a577948d4aa2a9828173
+  spec_sha256: 63fd54d81515e8a1c4a91dd8256350dd414feb483af8c81b433523540bca17ce
 - id: C-RQ3-04
   rq: RQ3
   kind: finding
@@ -1521,9 +1536,21 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: The most frequent omissions (tool version, timing constraint, test vectors and code) are the ones that would let a reader reproduce a result.
-  values: {}
-  holds: n/a
+  rendered: Read by hand, the least reported of the items asked of every paper are the code link (10.0%), the test vectors (15.0%), the timing constraint (30.0%) and power with its type and clock (30.0%); the first three are what a reader needs to reproduce a result.
+  values:
+    num.audit2.coding.12b.human-yes.pct:
+      value: '10.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.12a.human-yes.pct:
+      value: '15.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.7.human-yes.pct:
+      value: '30.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.11.human-yes.pct:
+      value: '30.0'
+      source: derived (paperc.macros.derived)
+  holds: true
   test: null
   audit:
   - table: T4
@@ -1532,7 +1559,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 41568f77d8a08a90c3c62b3bcf0b8f271a9ea996c1f7d9096e037453834bb5c3
+  spec_sha256: 04313a6d63c265fc89f90f20bdef0df27a73c5cc22ddd3635007f93eb73de23a
 - id: C-DIS-03
   rq: validity
   kind: limitation
@@ -1678,7 +1705,7 @@
   rq: validity
   kind: limitation
   headline: true
-  rendered: The audit counts what the extracted rows hold, so it inherits extraction errors. A second blind check coded every checklist item for a random sample of full-text papers and agreed with the audit on 183 of 284 answers (64.4%, Cohen's kappa 0.34); in 99 answers the paper reports an item that its rows miss, and in 2 the reverse, so the shares in Table \ref{tab:T4} are lower bounds.
+  rendered: The audit counts what the extracted rows hold, so it inherits extraction errors. A second blind check coded every checklist item for a random sample of full-text papers and agreed with the audit on 183 of 284 answers (64.4%, Cohen's kappa 0.34); in 99 answers the paper reports an item that its rows miss, and in 2 the reverse, so the shares in Table \ref{tab:T4} understate reporting; its hand column gives the share from the sample read by hand.
   values:
     num.audit2.coding.all.agree.k:
       value: '183'
@@ -1707,7 +1734,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 2b756c7720143420592552f5de5250315f3426f6ce11566bbb3a041cedf24193
+  spec_sha256: ed0cc8226d26b89222953c572f3313eff59e3bfe9139bbd7074cc8ff6db56b0f
 - id: C-DIS-11
   rq: validity
   kind: limitation

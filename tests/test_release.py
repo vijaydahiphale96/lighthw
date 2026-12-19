@@ -1,167 +1,227 @@
-"""PRD-20: release tooling (FR-6, FR-9, FR-12, AC-3 compare)."""
+"""PRD-10: release module (FR-3 dataset files, FR-7 purity, edit L2 history, FR-8 archive, AC-1, AC-4).
+
+Replaces Paper A's PRD-20 release tests (REUSED.md): Paper C's release checks other files.
+The dataset tests use PRD-07's fixture base (tests/test_analysis_c.py), never the real data.
+"""
 from __future__ import annotations
 
+import csv
 import io
 import json
+import shutil
+import subprocess
+import tarfile
 import zipfile
 from pathlib import Path
 
 import pytest
 
+from paperc import analyze as A
 from paperc import release as R
 
+from test_analysis_c import make_base
 
-def _tree(tmp: Path, files: dict[str, str | bytes]) -> Path:
-    for rel, content in files.items():
-        p = tmp / rel
+REPO = Path(__file__).resolve().parents[1]
+
+
+def _tree(tmp: Path) -> Path:
+    t = tmp / "tree"
+    for rel, body in {"README.md": "x", "src/paperc/x.py": "x", "results/figures/F1.pdf": "%PDF",
+                      "results/checklist-onepage.pdf": "%PDF", "search/prisma-flow.pdf": "%PDF",
+                      "designs/dipper-gift64/src/FETCHED.json": "{}", "checklist/LIGHTREP.pdf": "%PDF",
+                      "extract/rows.jsonl": "{}"}.items():
+        p = t / rel
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(content.encode() if isinstance(content, str) else content)
-    return tmp
-
-
-CLEAN = {
-    "src/paperc/pilot.py": "RUN = 'pilot-1'  # code naming a pilot run is not data\n",
-    "config/run-pilot-1.yaml": "run_id: pilot-1\n",
-    "results/paper-2/tables/T1.csv": "row,n\n# run: paper-2\n",
-    "runs/paper-2/RUNLOG.md": "make pilot-controls RUN_ID=paper-2 passed\n",
-    "dataset/data/labels.jsonl": '{"sample_id": "paper-2/m/ascon/zero_shot/00"}\n',
-}
+        p.write_text(body)
+    return t
 
 
 def test_clean_tree_passes(tmp_path):
-    assert R.purity(_tree(tmp_path, CLEAN), ["pilot-1"]) == []
+    assert R.path_failures(_tree(tmp_path)) == []
 
 
-@pytest.mark.parametrize("rel,content", [
-    ("dataset/data/labels.jsonl", '{"sample_id": "pilot-1/m/ascon/zero_shot/00"}\n'),
-    ("results/paper-2/summary.md", "borrowed from pilot-1\n"),
-    ("runs/paper-2/budget.json", '{"note": "pilot-7b"}\n'),
-])
-def test_pilot_run_id_fails(tmp_path, rel, content):
-    fails = R.purity(_tree(tmp_path, {**CLEAN, rel: content}))
-    assert len(fails) == 1 and fails[0].startswith(rel) and "pilot run ID" in fails[0]
+@pytest.mark.parametrize("rel", ["sources/pdf/c1.pdf", "paper.pdf", "designs/own-x/doc.pdf", ".env", "sub/.env",
+                                 ".identity.yaml", "extract/requests/c1.json", "search/raw/q1.json",
+                                 "search/abstracts/c1.txt", "screen/requests/r.json", "screen/check-sheet.csv",
+                                 "sources/text/c1/p1.txt", "pages/c1.txt", "agent-log/2026-12-18.md",
+                                 "audit/key.json", "audit/round2/key.json", "refs/abstracts/k.json",
+                                 "designs/dipper-gift64/src/gift.v", "release/anon/README.md"])
+def test_planted_file_fails(tmp_path, rel):
+    """AC-1: a planted PDF, .env or extract/requests/ file (and every other FR-2 exclusion) fails."""
+    t = _tree(tmp_path)
+    p = t / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("planted")
+    fails = R.path_failures(t)
+    assert len(fails) == 1 and fails[0].startswith(rel + ":"), fails
 
 
-def test_named_pilot_id_without_digit(tmp_path):
-    t = _tree(tmp_path, {**CLEAN, "dataset/x.jsonl": '{"run": "pilot-gpt4o"}\n'})
-    assert R.purity(t) == []                       # the pattern alone needs a digit
-    assert R.purity(t, ["pilot-gpt4o"])            # a known pilot folder name is caught
+@pytest.mark.parametrize("member", ["lwc-1.0/extract/requests/c1.json", "lwc-1.0/.env", "lwc-1.0/sources/pdf/a.pdf",
+                                    "extract/requests/c1.json"])
+def test_planted_file_inside_an_archive_fails(tmp_path, member):
+    """AC-1: the same files inside a test archive (tar.gz and zip)."""
+    t = _tree(tmp_path)
+    tgz = t / "release.tar.gz"
+    with tarfile.open(tgz, "w:gz") as tf:
+        for name, body in (("lwc-1.0/README.md", b"ok"), (member, b"planted")):
+            info = tarfile.TarInfo(name)
+            info.size = len(body)
+            tf.addfile(info, io.BytesIO(body))
+    zp = t / "release.zip"
+    with zipfile.ZipFile(zp, "w") as z:
+        z.writestr("lwc-1.0/README.md", "ok")
+        z.writestr(member, "planted")
+    fails = R.path_failures(t)
+    assert len(fails) == 2 and all(member in f for f in fails), fails
 
 
-def test_pilot_id_inside_zip(tmp_path):
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("taint.jsonl", '{"sample_id": "pilot-1/x"}\n')
-    fails = R.purity(_tree(tmp_path, {**CLEAN, "runs/paper-2/ci-artifacts/x86-taint.zip": buf.getvalue()}))
-    assert len(fails) == 1 and "x86-taint.zip!taint.jsonl" in fails[0]
+def test_clean_archive_passes(tmp_path):
+    t = _tree(tmp_path)
+    with tarfile.open(t / "release.tar.gz", "w:gz") as tf:
+        info = tarfile.TarInfo("lwc-1.0/results/figures/F1.pdf")
+        info.size = 4
+        tf.addfile(info, io.BytesIO(b"%PDF"))
+    assert R.path_failures(t) == []
 
 
-@pytest.mark.parametrize("rel", ["agent-log/2026-12-09.md", "gates/G4.md", ".identity.yaml",
-                                 "docs/.reviewed-titles.txt", ".env", "sub/agent-log/x.md"])
-def test_agent_and_private_files_fail(tmp_path, rel):
-    fails = R.purity(_tree(tmp_path, {**CLEAN, rel: "x\n"}))
-    assert len(fails) == 1 and "agent or private file" in fails[0]
+# --- dataset export (FR-3) and the provenance part of purity (FR-7) ------------------------
+
+@pytest.fixture(scope="module")
+def exported(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("prd10")
+    base = make_base(tmp)
+    (base / "schema").mkdir()
+    shutil.copy(REPO / "schema/row.json", base / "schema/row.json")
+    shutil.copy(REPO / "config/release.yaml", base / "config/release.yaml")
+    files = R.export_dataset(base)
+    R.write_files(base / "data", files)
+    return base, files
 
 
-@pytest.mark.parametrize("rel", ["runs/paper-1/generations.jsonl", "results/pilot-1/T1.csv",
-                                 "runs/controls/labels.jsonl"])
-def test_unreleased_run_folder_fails(tmp_path, rel):
-    fails = R.purity(_tree(tmp_path, {**CLEAN, rel: "{}\n"}))
-    assert len(fails) == 1 and "is not released" in fails[0]
+def test_export_is_deterministic(exported):
+    base, files = exported
+    assert R.export_dataset(base) == files
 
 
-def test_tool_names_are_not_run_ids(tmp_path):
-    t = _tree(tmp_path, {**CLEAN, "results/paper-2/summary.md": "pilot-controls, pilot.py, copilot-1x\n"})
-    assert R.purity(t) == []
+def test_export_tables_agree(exported):
+    """CSV, JSONL and Parquet hold the same rows; the normalized columns are PRD-07's own values."""
+    import pyarrow.parquet as pq
+    base, files = exported
+    data = A.load(base)
+    csv_rows = list(csv.DictReader(io.StringIO(files["implementations.csv"].decode())))
+    jl = [json.loads(x) for x in files["implementations.jsonl"].decode().splitlines()]
+    pt = pq.read_table(base / "data/implementations.parquet").to_pylist()
+    assert [r["row_id"] for r in csv_rows] == [r["row_id"] for r in jl] == [r["row_id"] for r in pt] \
+        == sorted(r.row_id for r in data.rows)
+    by = {r.row_id: r for r in data.rows}
+    for c, p in zip(csv_rows, pt):
+        r = by[c["row_id"]]
+        assert c["used"] == ("true" if r.excluded is None else "false")
+        assert c["norm_group"] == (r.where or "") and p["norm_group"] == r.where
+        assert (p["norm_tpa_fmax"] is None) == (r.tpa is None)
+        if r.tpa is not None:
+            assert abs(p["norm_tpa_fmax"] - r.tpa) < 1e-12 and float(c["norm_tpa_fmax"]) == r.tpa
+        for f, prov in (r.raw.get("provenance") or {}).items():
+            assert c[f"{f}__quote"] == (prov.get("quote") or "")
+    assert all(r["source"] == "extracted" for r in jl)
 
 
-def test_compare_ignores_only_claims(tmp_path):
-    a = _tree(tmp_path / "a", {"tables/T1.csv": "1\n", "claims.yaml": "x\n"})
-    b = _tree(tmp_path / "b", {"tables/T1.csv": "1\n", "claims.yaml": "y\n"})
-    assert R.compare(a, b)["identical"]
-    (b / "tables" / "T1.csv").write_text("2\n")
-    r = R.compare(a, b)
-    assert not r["identical"] and r["differs"] == ["tables/T1.csv"]
-    (b / "tables" / "T1.csv").write_text("1\n")
-    (b / "figures").mkdir()
-    (b / "figures" / "F1.csv").write_text("extra\n")
-    assert R.compare(a, b)["differs"] == ["figures/F1.csv"]
+def test_export_jsonl_is_the_merged_rows_unchanged(exported):
+    """The JSONL rows are analyze.load's merged rows, with only `source: extracted` added."""
+    base, files = exported
+    data = A.load(base)
+    by = {r.row_id: r.raw for r in data.rows}
+    for line in files["implementations.jsonl"].decode().splitlines():
+        r = json.loads(line)
+        assert r.pop("source") == "extracted"
+        assert r == json.loads(json.dumps(by[r["row_id"]]))
 
 
-def test_policy_is_fail_closed(tmp_path):
-    p = tmp_path / "release.yaml"
-    p.write_text("run_id: paper-2\nraw_text: {default: hash, models: {m: publish}}\n")
-    pol = R.load_policy(p)
-    assert R._publish(pol, "m") and not R._publish(pol, "other")
-    p.write_text("run_id: paper-2\nraw_text: {default: yes}\n")
-    with pytest.raises(ValueError):
-        R.load_policy(p)
+def test_purity_on_the_exported_tree_and_a_value_without_provenance(exported, tmp_path):
+    base, _ = exported
+    t = tmp_path / "t"
+    shutil.copytree(base, t)
+    before = R.purity(t)
+    rows = [json.loads(x) for x in (t / "data/implementations.jsonl").read_text().splitlines()]
+    target = next(r for r in rows if r.get("provenance") and r.get(next(iter(r["provenance"]))) is not None)
+    fld = next(iter(target["provenance"]))
+    del target["provenance"][fld]
+    (t / "data/implementations.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    after = R.purity(t)
+    assert set(before) < set(after)
+    assert [f for f in after if f not in before] == [
+        f"data/implementations.jsonl: {target['row_id']}.{fld}: value without provenance (FR-7)"]
 
 
-def _mini_run(tmp: Path) -> Path:
-    run = tmp / "runs" / "paper-9"
-    prompt = "Implement Ascon."
-    import hashlib
-    sha = hashlib.sha256(prompt.encode()).hexdigest()
-    raw = {"request": {"messages": [{"role": "user", "content": prompt}]},
-           "response": {"choices": [{"message": {"content": "```c\nint x;\n```"}}]}}
-    files = {
-        "raw/a__ascon__zero_shot__00__r0.json": json.dumps(raw),
-        "raw/b__ascon__zero_shot__00__r0.json": json.dumps(raw),
-        "generations.jsonl": "".join(json.dumps({
-            "sample_id": f"paper-9/{m}/ascon/zero_shot/00", "model_key": m, "algo": "ascon",
-            "condition": "zero_shot", "round": 0, "status": "ok",
-            "raw_response_path": f"raw/{m}__ascon__zero_shot__00__r0.json"}) + "\n" for m in "ab"),
-        "samples/a/ascon/zero_shot/00/round0/impl.c": "int x;\n",
-        "samples/b/ascon/zero_shot/00/round0/impl.c": "int x;\n",
-        "prompts.lock.json": json.dumps({"cells": {"ascon/zero_shot": sha}}),
-        "env.json": json.dumps({"run_id": "paper-9", "toolchain": {"gcc": "14"}}),
-        **{f"{n}.jsonl": "" for n in R.RECORD_FILES},
-    }
-    for rel, c in files.items():
-        p = run / rel
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(c)
-    return run
+def test_protection_none_needs_no_provenance():
+    """The schema's own rule (PRD-02 FR-7): `protection: none` is not a claimed value."""
+    schema = json.loads((REPO / "schema/row.json").read_text())
+    rows = [{"row_id": "a", "protection": "none", "provenance": {}},
+            {"row_id": "b", "protection": "masked", "provenance": {}},
+            {"row_id": "c", "luts": 5, "provenance": {"luts": {"quote": "5", "page": 1}}}]
+    assert R.missing_provenance(rows, schema) == [("b", "protection")]
 
 
-def test_dataset_hashes_unless_published(tmp_path):
-    run = _mini_run(tmp_path)
-    pol = {"default": "hash", "models": {"a": "publish"}, "run_id": "paper-9", "version": "v1.0"}
-    # Paper C: Paper A's oracle manifest lives in tests/fixtures/papera-repo (PRD-01 edit E2).
-    counts = R.export_dataset(run, tmp_path / "ds", None, pol,
-                              repo=Path(__file__).parent / "fixtures" / "papera-repo")
-    assert counts["generations"] == 2 and counts["samples"] == 2 and counts["prompts"] == 1
-    gens = {r["model_key"]: r for r in map(json.loads, (tmp_path / "ds/data/generations.jsonl").open())}
-    assert gens["a"]["response_text"].startswith("```c") and gens["a"]["response_released"]
-    assert gens["b"]["response_text"] is None and gens["b"]["response_sha256"] == gens["a"]["response_sha256"]
-    samples = {r["model_key"]: r for r in map(json.loads, (tmp_path / "ds/data/samples.jsonl").open())}
-    assert samples["a"]["content"] == "int x;\n" and samples["b"]["content"] is None
+def test_purity_fresh_outputs_differ(exported, tmp_path):
+    base, _ = exported
+    t, fresh = tmp_path / "t", tmp_path / "fresh"
+    shutil.copytree(base, t)
+    (t / "results/tables").mkdir(parents=True)
+    (t / "results/tables/T1.csv").write_text("a\n")
+    (fresh / "results/tables").mkdir(parents=True)
+    (fresh / "results/tables/T1.csv").write_text("b\n")
+    shutil.copytree(t / "data", fresh / "data")
+    fails = [f for f in R.purity(t, fresh) if "(fresh output)" in f]
+    assert fails == ["results/tables/T1.csv: differs (fresh output)"]
+    (fresh / "results/tables/T1.csv").write_text("a\n")
+    (fresh / "data/papers.csv").write_text("changed\n")
+    assert [f for f in R.purity(t, fresh) if "(fresh output)" in f] == ["data/papers.csv: differs (fresh output)"]
 
 
-def test_readme_markers_roundtrip(tmp_path):
-    p = tmp_path / "README.md"
-    p.write_text(f"intro\n{R.BEGIN}\nold\n{R.END}\nrest\n")
-    assert not R.write_readme_table(p, "| new |", check=True)
-    R.write_readme_table(p, "| new |")
-    assert R.write_readme_table(p, "| new |", check=True)
-    assert p.read_text() == f"intro\n{R.BEGIN}\n| new |\n{R.END}\nrest\n"
+def test_data_card_reads_its_numbers(exported):
+    base, files = exported
+    card = files["README.md"].decode()
+    data = A.load(base)
+    assert f"{len(data.papers)} included papers" in card
+    assert f"{len(data.rows)} in `implementations.*`" in card
+    assert "[authors pending]" in card and "DOI pending" in card
 
 
-def test_deterministic_tar(tmp_path):
-    src = _tree(tmp_path / "pkg", {"a.txt": "1\n", "sub/b.txt": "2\n"})
-    s1 = R._det_tar(src, tmp_path / "one.tar.gz", "pkg")
-    import os
-    import time
-    os.utime(src / "a.txt", (time.time() + 100, time.time() + 100))
-    s2 = R._det_tar(src, tmp_path / "two.tar.gz", "pkg")
-    assert s1 == s2
-    (src / "a.txt").write_text("changed\n")
-    assert R._det_tar(src, tmp_path / "three.tar.gz", "pkg") != s1
+# --- edit L2: history --------------------------------------------------------------------
+
+def _git(repo, *args):
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                    "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
 
 
-def test_archive_refuses_hash_only_models_unless_candidate(tmp_path):
-    run = _mini_run(tmp_path)
-    pol = {"default": "hash", "models": {"a": "publish"}, "run_id": "paper-9", "version": "v1.0"}
-    with pytest.raises(SystemExit, match="hash-only.*: b"):
-        R.build_archive(tmp_path, tmp_path / "out", "c0ffee", "sha256:x", pol, candidate=False)
+def test_history_finds_a_file_removed_later(tmp_path):
+    repo = tmp_path / "r"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    (repo / "a.txt").write_text("a")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "one")
+    assert R.history_failures(repo) == []
+    (repo / "extract/requests").mkdir(parents=True)
+    (repo / "extract/requests/c1.json").write_text("page text")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "two")
+    _git(repo, "rm", "-rq", "extract")
+    _git(repo, "commit", "-qm", "three")
+    fails = R.history_failures(repo)
+    assert len(fails) == 1 and "extract/requests/c1.json" in fails[0]
+
+
+def test_archive_is_deterministic_and_hashed(tmp_path):
+    repo = tmp_path / "r"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    (repo / "a.txt").write_text("a")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "one")
+    t1 = R.archive(repo, tmp_path / "o1", "1.0.0")
+    t2 = R.archive(repo, tmp_path / "o2", "1.0.0")
+    assert t1.read_bytes() == t2.read_bytes()
+    assert (tmp_path / "o1" / (t1.name + ".sha256")).read_text().split()[0] == R.sha256(t1)
+    with tarfile.open(t1) as tf:
+        assert tf.getnames() == ["lwc-hw-dataset-1.0.0", "lwc-hw-dataset-1.0.0/a.txt"]

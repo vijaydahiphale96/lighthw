@@ -420,7 +420,7 @@ def t4(data: Data) -> tuple[Table, Table]:
     note = (f"Share of full-text papers (and of their primary rows) that report each draft checklist item "
             f"(edit N5), with 95% Wilson intervals; columns by period of publication; {TREND_PERIODS[0]} to "
             f"{TREND_PERIODS[-1]} make the trend, before 2012 is apart. hand: the share a human found by reading a "
-            f"random sample of the papers (second blind check), with its sample size; the audit's share is a lower bound.")
+            f"random sample of the papers (second blind check), with its sample size; the audit's share tends to understate reporting.")
     t = Table("T4", cols, out, ["item"], note, shown,
               meta={"papers": len(by), "rows": len(rows), "not_assessable": len(na)},
               widths={"short": "3.4cm", "note": "2.0cm"}, size="scriptsize")

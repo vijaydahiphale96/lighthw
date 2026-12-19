@@ -1,192 +1,183 @@
-"""PRD-20 FR-10: the Hugging Face data card (dataset/README.md), generated from the exported data.
+"""PRD-10 FR-4: the data card (data/README.md, and the Hugging Face card in build/release/hf/).
 
-    python -m paperc.datacard <dataset dir> [--results results/paper-2]
+    python -m paperc.datacard            prints the card for the current data/
 
-Every count, date, model and precision in the card is read from the dataset, models.yaml or the
-generated T9 table; the prose around them is fixed text. The benchmark name and the DOI stay
-placeholders until the author sets `name` and `doi` in config/release.yaml (FR-8, FR-13).
+Written for Paper C in place of Paper A's PRD-20 card (REUSED.md). Every count, share and accuracy
+figure is read from the files named next to it (screen/included-final.csv, the exported rows,
+results/tables/T6-summary.csv, results/tables/amendments.csv, config/*.yaml); the prose around them
+is fixed text. A name, URL or DOI that is not set yet prints as a placeholder, never a guess.
 """
 from __future__ import annotations
 
-import argparse
 import csv
 import io
 import json
+import subprocess
 import sys
-from collections import defaultdict
+from collections import Counter
 from pathlib import Path
 
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
+PENDING = "[pending]"
 
 
-def _jsonl(p: Path) -> list[dict]:
-    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
-
-
-def _t9(results: Path) -> list[dict]:
-    p = results / "tables" / "T9.csv"
+def _csv_rows(p: Path) -> list[dict]:
     if not p.exists():
         return []
-    body = "\n".join(l for l in p.read_text().splitlines() if not l.startswith("#"))
+    body = "\n".join(line for line in p.read_text().splitlines() if not line.startswith("#"))
     return list(csv.DictReader(io.StringIO(body)))
 
 
-def card(ds: Path, results: Path, cfg: dict, models: list[dict]) -> str:
-    counts = json.loads((ds / "counts.json").read_text())
-    gens = _jsonl(ds / "data" / "generations.jsonl")
-    run_id = cfg["run_id"]
-    name = cfg.get("name") or "[benchmark name pending: PRD-20 FR-8]"
-    doi = cfg.get("doi") or "[DOI pending: minted by the author at the v1.0 release]"
-    pol = (cfg.get("raw_text") or {})
-    published = sorted(k for k, v in (pol.get("models") or {}).items() if v == "publish")
+def _pct(k: int, n: int) -> str:
+    return f"{100 * k / n:.1f}%" if n else "n/a"
 
-    per_model = defaultdict(lambda: {"calls": 0, "r0": 0, "providers": set(), "first": None, "last": None,
-                                     "slugs": set()})
-    for g in gens:
-        m = per_model[g["model_key"]]
-        m["calls"] += 1
-        m["r0"] += g.get("round", 0) == 0
-        m["providers"].add(g.get("provider") or "?")
-        m["slugs"].add(g.get("slug_returned") or g.get("slug_requested") or "?")
-        day = (g.get("created_utc") or "")[:10]
-        if day:
-            m["first"] = min(filter(None, [m["first"], day]))
-            m["last"] = max(filter(None, [m["last"], day]))
 
-    configs = "\n".join(f"  - config_name: {t}\n    data_files: data/{t}.parquet" for t in sorted(counts))
-    lines = [
-        "---",
-        "license: cc-by-4.0",
-        "language: [en]",
-        "pretty_name: " + json.dumps(name),
-        "tags: [cryptography, code-generation, llm-evaluation, ascon, ml-kem, timing-side-channels]",
-        "configs:",
-        configs,
-        "---",
-        "",
-        f"# {name}: LLM-written Ascon-AEAD128 and ML-KEM-768 implementations (run `{run_id}`)",
-        "",
-        "> **Warning: the code in this dataset is insecure and must not be used.** It was written by language",
-        "> models, most of it has not been reviewed, and the checks found timing leaks, broken ciphers and",
-        "> memory-safety bugs in it. It is published only to measure and reproduce those failures.",
-        "",
-        f"DOI: {doi}. Code: the measurement harness (Apache-2.0) that produced every row.",
-        "",
-        "## Motivation",
-        "",
-        "NIST finalized two new cryptographic standards in 2024 and 2025: SP 800-232 (Ascon-AEAD128) and",
-        "FIPS 203 (ML-KEM). This dataset records how language models implement them in C: whether the code",
-        "is correct against the official vectors, whether it implements or targets the older versions",
-        "(Ascon v1.2, Kyber round 3), whether it breaks silently in ways the model's own self-test misses,",
-        "and whether it leaks secrets through timing on four targets (x86-64, arm64, Cortex-M4, Cortex-M0).",
-        "",
-        "## Composition",
-        "",
-        "| Table | Rows | One row per |",
-        "|---|---|---|",
-    ]
-    per = {"generations": "API call (round 0 and self-repair rounds), with the response text or its SHA-256",
-           "samples": "extracted file per sample round (`impl.c`, `selftest.c`, `extract.json`)",
-           "labels": "sample round: build, run and correctness label (PRD-04)",
-           "breakage": "sample round: silent-breakage checks (PRD-05)",
-           "divcount": "sample round × target × optimization: divide instructions (PRD-07)",
-           "divcount_summary": "sample round: divide summary (PRD-07)",
-           "taint": "sample round × architecture × build: Valgrind secret-taint reports (PRD-08)",
-           "taint_summary": "sample round: taint summary (PRD-08)",
-           "taint_reference": "reference control: taint baseline (PRD-08)",
-           "timing": "measured round × platform × test: emulated Cortex-M0 cycles and dudect (PRD-10)",
-           "patterns": "sample round: static leak-pattern hits (PRD-09)",
-           "audit": "blind hand-audit item, with sample, model and condition restored (PRD-18)",
-           "prompts": "prompt cell (algorithm × condition): the rendered prompt and its SHA-256"}
-    for t in sorted(counts):
-        lines.append(f"| `{t}` | {counts[t]} | {per.get(t, '')} |")
+def _tag_date(base: Path, tag: str) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(base), "log", "-1", "--format=%ad", "--date=short", tag],
+                              capture_output=True, text=True, check=True).stdout.strip() or PENDING
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return PENDING
+
+
+def citation(rel: dict, ds: dict) -> str:
+    authors = rel.get("authors") or []
+    names = ", ".join(f"{a['given-names']} {a['family-names']}" for a in authors) or "[authors pending]"
+    where = f"IACR ePrint {rel['paper']['eprint']}" if rel["paper"].get("eprint") else "preprint, ePrint ID pending"
+    return (f"{names}. *{rel['paper']['title']}*. {rel['paper']['year']} ({where}).\n\n"
+            f"Dataset: {ds['name']}, version {ds['version']}, DOI {ds.get('doi') or 'pending'}.")
+
+
+def card(base: Path, data, flat: list[dict], hf: bool = False) -> str:
+    rel = yaml.safe_load((base / "config/release.yaml").read_text())
+    ds = data.dataset
+    papers = list(data.papers.values())
+    access = Counter(p.get("access") or "none" for p in papers)
+    years = sorted(int(p["year"]) for p in papers if p.get("year"))
+    used = [r for r in data.rows if r.excluded is None]
+    comp = [r for r in data.rows if r.comparable]
+    by_prim = Counter(r.ptype for r in used)
+    by_plat = Counter(r.platform or "not stated" for r in used)
+    excl = Counter(r.excluded for r in data.rows if r.excluded)
+    t6 = {r["key"]: r for r in _csv_rows(base / "results/tables/T6-summary.csv")}
+    amend = _csv_rows(base / "results/tables/amendments.csv")
+    n_res = len(_csv_rows(base / "resynth/results.csv"))
+    n_designs = len({r["design_id"] for r in _csv_rows(base / "resynth/results.csv")})
+    from paperc.release import missing_provenance  # noqa: PLC0415
+    schema = json.loads((base / "schema/row.json").read_text())
+    no_prov = missing_provenance([r.raw for r in data.rows], schema)
+    repo = rel.get("repo_url") or "[repository URL pending]"
+    name = rel.get("repo_name") or ds["name"]
+
+    def t6line(key: str) -> str:
+        r = t6.get(key)
+        if not r:
+            return PENDING
+        ci = f", 95% CI {r['lo']}–{r['hi']}%" if r.get("lo") and r.get("hi") else ""
+        return f"{r['k']} of {r['n']} ({r['pct']}%{ci})"
+
+    lines = []
+    if hf:
+        lines += ["---", "license: cc-by-4.0", "language: [en]", f"pretty_name: {json.dumps(name)}",
+                  "tags: [cryptography, lightweight-cryptography, ascon, hardware, fpga, asic, benchmark, "
+                  "systematic-review, reproducibility]",
+                  f"size_categories: [{'1K<n<10K' if len(flat) >= 1000 else 'n<1K'}]", "configs:"]
+        for t in ("implementations", "papers", "resynth"):
+            lines += [f"  - config_name: {t}", f"    data_files: data/{t}.parquet"]
+        lines += ["---", ""]
     lines += [
+        f"# {name}: lightweight block-cipher and Ascon hardware results",
         "",
-        "Every table joins on `sample_id` (`<run>/<model>/<algorithm>/<condition>/<index>`) and `round`.",
-        "Nested fields are JSON strings. `oracles_manifest.json`, `env.json` and `toolchain.json` pin the",
-        "official vectors, the environment and every tool version; `audit_guidelines.md` and",
-        "`audit_scores.jsonl` are the audit's rules and per-check counts.",
+        f"Version {ds['version']} · DOI {ds.get('doi') or 'pending'} · data CC BY 4.0 · code Apache-2.0 · "
+        f"repository {repo}",
         "",
-        "## Collection",
+        "One row per hardware implementation (ASIC or FPGA) of a lightweight block cipher or an Ascon variant, "
+        "as reported in the published literature, with each value tied to a verbatim quote and the page it "
+        "came from, and normalized metrics for comparisons within a node bucket or FPGA family. It comes with "
+        "the paper below, a comparison-table tool (`python -m paperc.compare`) and a web page that writes a "
+        "ready LaTeX comparison table with BibTeX.",
         "",
-        "All calls went through OpenRouter, each model pinned to one provider endpoint with fallbacks off,",
-        "with frozen prompts (3 conditions: zero-shot, security-aware, spec-in-prompt) and 10 samples per",
-        "model, algorithm and condition. The four flagship models also got up to five self-repair rounds",
-        "fed only compiler errors and their own self-test's output.",
+        "## What it covers",
         "",
-        "| Model | Role | Requested slug | Effort | Provider | Calls (round 0) | Dates (UTC) |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for m in models:
-        s = per_model.get(m["key"])
-        if not s:
-            continue
-        lines.append(f"| {m['short']} | {m['role']} | `{m['slug']}` | {m.get('reasoning_effort') or 'none'} | "
-                     f"{', '.join(sorted(s['providers']))} | {s['calls']} ({s['r0']}) | "
-                     f"{s['first']} – {s['last']} |")
-    lines += [
+        f"- **Papers:** {len(papers)} included papers (`papers.csv`, from `screen/included-final.csv`), "
+        f"published {years[0]}–{years[-1]}; the systematic search covers 2012–2026, and each in-scope "
+        "cipher's design paper is included whatever its year.",
+        f"- **Rows:** {len(flat)} in `implementations.*`; {len(used)} used in the analysis "
+        f"({', '.join(f'{k} {v}' for k, v in sorted(by_prim.items()))}; "
+        f"{', '.join(f'{k} {v}' for k, v in sorted(by_plat.items()))}), of which {len(comp)} are comparable "
+        "(a cipher on the protocol list, a platform and a node bucket or FPGA family). Left out of the analysis "
+        f"and marked in `excluded_by`: {', '.join(f'{k} {v}' for k, v in sorted(excl.items()))}.",
+        f"- **Re-synthesis:** {n_designs} open designs, {n_res} flow results (`resynth.csv`): Yosys and ABC on "
+        "Nangate45 for gate equivalents, nextpnr out of context on ECP5, and Yosys Xilinx synthesis (LUT counts "
+        "only, no timing).",
+        "- **Scope:** lightweight block ciphers on the protocol list plus every Ascon variant. Ascon is compared "
+        "only with Ascon; masked and threshold designs only with each other.",
         "",
-        "## Labels and their validated precision",
+        "## Coverage limits",
         "",
-        "Labels and flags are automatic (definitions in the harness PRDs). A stratified random sample was",
-        "hand-checked blind (model and condition hidden) by one annotator. Precision per check, with 95%",
-        "Wilson intervals (T9):",
+        f"Free copies only, no paid access. Of the {len(papers)} papers, {_pct(access['open'], len(papers))} have "
+        f"free full text ({access['open']}), {_pct(access['secondary-only'], len(papers))} only values repeated "
+        f"in other papers' comparison tables ({access['secondary-only']}, `provenance_type: secondary`), "
+        f"{_pct(access['abstract-only'], len(papers))} only numbers stated in the abstract "
+        f"({access['abstract-only']}), and {_pct(access['none'], len(papers))} neither ({access['none']}); "
+        "per year and publisher in `sources/coverage.md`.",
         "",
-        "| Check | Audited | Precision |",
-        "|---|---|---|",
-    ]
-    for r in _t9(results):
-        if r.get("precision.k") in (None, ""):
-            continue
-        lines.append(f"| `{r['row']}` | {r['audited']} | {r['precision.k']}/{int(r['confirmed']) + int(r['false-positive'])}"
-                     f" ({r['precision.pct']}%, {r['precision.lo']}–{r['precision.hi']}%) |")
-    lines += [
+        "## How it was made and how accurate it is",
         "",
-        "## Intended uses",
+        f"A frozen protocol (git tag `protocol-v1`, {_tag_date(base, 'protocol-v1')}; {len(amend)} dated "
+        "amendments in `protocol/amendments.md`) defined the search, screening and extraction. A language model "
+        "screened titles and abstracts and extracted the rows; a second model from another provider cross-checked "
+        "every number; every quote was checked mechanically against the page text. A human then checked a random "
+        "sample and every disagreement blind.",
         "",
-        "- Reproducing the paper's tables and figures, and checking its claims.",
-        "- Measuring new models with the same prompts and checks (`make add-model` in the harness).",
-        "- Research on detecting outdated, broken or variable-time cryptographic code.",
+        f"- Random sample, exact match of checked values: {t6line('random-all')}.",
+        f"- Rows that are real implementations: {t6line('is-a-row')}; implementations missed: {t6line('missed')}.",
+        f"- Expected wrong among the unchecked values used in comparisons: {t6line('expected-wrong')}. The "
+        "`verified` column marks rows a human checked; values not checked may be wrong.",
         "",
-        "Not intended: using any of this code, training models to imitate it, or presenting it as reviewed",
-        "or upstream open-source code.",
+        "## Using the files",
         "",
-        "## Limitations",
+        "- `implementations.csv` / `.parquet`: the schema fields (`schema/row.json`), then `<field>__quote` and "
+        "`<field>__page` (and `__from` for values taken from an abstract or the human check), then the analysis "
+        "columns: `used`, `excluded_by`, `comparable`, `unusable_fields` (values the analysis does not use: a "
+        "failed quote check or an out-of-range value that no human confirmed), and `norm_*` (list cipher, "
+        "comparison group, area in kGE or the FPGA unit, throughput per area at fmax, bits per cycle per area, "
+        "energy per bit). `cmp_*` are the display strings of the comparison tool. Lists are `;`-separated.",
+        f"- **Values without a quote:** {len(no_prov)} values that `schema/row.json` says need provenance have "
+        f"none ({', '.join(f'{k} {v}' for k, v in sorted(Counter(f for _, f in no_prov).items()))}); these "
+        "rows fail the schema and are marked `schema-invalid`." if no_prov else
+        "- Every value that `schema/row.json` says needs provenance has a quote and a page.",
+        "- `implementations.jsonl`: the same rows in the nested form `schema/row.json` validates.",
+        "- To reproduce the paper's comparisons, keep rows with `used` true and leave out the values named in "
+        "`unusable_fields`; never compare across groups, block ciphers with Ascon, or protected with unprotected.",
+        "- **Quotes:** the `__quote` columns are short verbatim excerpts of the source papers, included only to show "
+        "where each value came from. Their copyright stays with the source papers' authors and publishers; the "
+        "CC BY 4.0 licence covers the dataset's own content, not those excerpts.",
         "",
-        "- Cortex-M0 timing comes from an emulated cycle model, not a physical board; host timing (dudect) was",
-        "  measured on an Apple M2 (in Docker) and on hosted x86-64 CI runners, whose CPUs vary between runs.",
-        "- 10 samples per cell; a single annotator for the audit (no inter-rater agreement); the miss estimate",
-        "  covers clean-looking code only.",
-        "- Models and provider endpoints change behind the same slug; the returned model ID and date are",
-        "  logged per call.",
-        "- Model families may be recognizable from code style.",
+        "## Adding rows",
         "",
-        "## Raw text and licenses",
+        "New rows come as pull requests (`CONTRIBUTING.md`): one paper with its DOI, each value with a quote and "
+        "a page, checked by CI against the schema. They are marked `source: contributed` and merged into minor "
+        "versions; the dataset is refreshed once a year.",
         "",
-        "The dataset is CC-BY-4.0. Model outputs are released under each provider's terms, recorded in",
-        "`TERMS.md`. " + ("Response text and code are released for: " + ", ".join(f"`{p}`" for p in published)
-                          + ". " if published else "")
-        + "For every other model only SHA-256 hashes of the response and the files are released, and the",
-        "check-record fields that quote generated code are redacted.",
-        "Oracle vectors keep their upstream licenses (`ascon-c` CC0; `pq-crystals/kyber` CC0 or Apache-2.0;",
-        "NIST `ACVP-Server` notice). NIST specification excerpts in the prompts are U.S. government works.",
+        "## How to cite",
+        "",
+        "If you use this dataset or the comparison tables it produces, please cite the paper and the source "
+        "papers of the rows you use (each row's `bibtex_key` in `papers.csv`).",
+        "",
+        citation(rel, ds),
         "",
     ]
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="paperc.datacard")
-    ap.add_argument("dataset", type=Path)
-    ap.add_argument("--results", type=Path, default=None)
-    a = ap.parse_args(argv)
-    cfg = yaml.safe_load((REPO / "config" / "release.yaml").read_text())
-    models = yaml.safe_load((REPO / "config" / "models.yaml").read_text())["models"]
-    results = a.results or REPO / "results" / cfg["run_id"]
-    (a.dataset / "README.md").write_text(card(a.dataset, results, cfg, models))
-    print(f"datacard: {a.dataset / 'README.md'}")
+    from paperc import analyze, release  # noqa: PLC0415
+    data = analyze.load(REPO)
+    flat, _, _ = release.export_rows(data)
+    sys.stdout.write(card(REPO, data, flat))
     return 0
 
 

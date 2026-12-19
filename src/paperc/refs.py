@@ -676,7 +676,10 @@ def unescape_all(s: str) -> str:
 
 
 def title_text(s: str) -> str:
-    s = JATS_TAG.sub("", unescape_all(s or ""))
+    # PRD-09 C4 review: Crossref titles can put a space between a closing small-caps tag and the hyphen that
+    # follows it ("<scp>GPT</scp> ‐4's" for GPT-4's); the space is markup residue, not part of the title
+    s = re.sub(r"(</(?:scp|sc)>)\s+(?=[\u2010\u2011-])", r"\1", unescape_all(s or ""), flags=re.I)
+    s = JATS_TAG.sub("", s)
     prev = None
     while prev != s:
         prev, s = s, TEX_WRAP.sub(r"\1", s)
