@@ -682,7 +682,7 @@
   rq: validity
   kind: descriptive
   headline: true
-  rendered: 'A second blind check re-read, in the source paper, the row behind the smallest area of every main-text cell: of 120 rows, 99 were confirmed, 9 corrected and 12 found not to be an implementation that the paper reports. 11 of these lines (6 rejections, 3 corrections and 2 confirmations) fell on rows that were later extracted again from the paper''s right copy, so they are not applied, and the checker re-read the new rows instead (16 values confirmed); every table uses the rest.'
+  rendered: 'A second blind check re-read, in the source paper, the row behind the smallest area of every main-text cell: of 120 rows, 99 were confirmed, 9 corrected and 12 found not to be an implementation that the paper reports. Of these lines, 11 (6 rejections, 3 corrections and 2 confirmations) fell on rows that were later extracted again from the paper''s right copy, so they are not applied, and the checker re-read the new rows instead (16 values confirmed); every table uses the rest.'
   values:
     num.audit2.best.all.agree.n:
       value: '120'
@@ -720,7 +720,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 9ed84098f58bd9d50acaa91c39ab7395a5490bb78d930a6a6ac26f283f59f25f
+  spec_sha256: 655e8964af1ced43de660c0a7bd92d94cf993d5dee766aa4a76e513d8cea0b7b
 - id: C-RQ1-01
   rq: RQ1
   kind: finding
