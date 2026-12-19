@@ -100,15 +100,6 @@ panel,row_id,architecture,datapath_bits,x,y
 "FPGA, block ciphers",c8e70fc8f-r17,not reported,,216,683.98
 "FPGA, block ciphers",c8e70fc8f-r18,not reported,,267,440.66
 "FPGA, block ciphers",c8e70fc8f-r19,not reported,,426,736
-"FPGA, block ciphers",c8f4a3a9b-r01,not reported,,2145,21.769
-"FPGA, block ciphers",c8f4a3a9b-r02,not reported,,3982,25.397
-"FPGA, block ciphers",c8f4a3a9b-r03,not reported,,4315,26.891
-"FPGA, block ciphers",c8f4a3a9b-r04,not reported,,1947,372.093
-"FPGA, block ciphers",c8f4a3a9b-r05,not reported,,3662,480
-"FPGA, block ciphers",c8f4a3a9b-r06,not reported,,4075,438.356
-"FPGA, block ciphers",c8f4a3a9b-r07,not reported,,2649,312.195
-"FPGA, block ciphers",c8f4a3a9b-r08,not reported,,4170,355.556
-"FPGA, block ciphers",c8f4a3a9b-r09,not reported,,3859,426.667
 "FPGA, block ciphers",c8fc12ccc-r01,serialized,8,512,12.34
 "FPGA, block ciphers",c8fc12ccc-r02,serialized,8,439,12.81
 "FPGA, block ciphers",c8fc12ccc-r03,serialized,16,524,25.32
@@ -214,18 +205,6 @@ panel,row_id,architecture,datapath_bits,x,y
 "FPGA, block ciphers",cd463f081-r30,not reported,,217,214.776
 "FPGA, block ciphers",cd463f081-r31,not reported,,624,1276.13
 "FPGA, block ciphers",cd463f081-r32,not reported,,300,1215.82
-"FPGA, block ciphers",ce00b7d22-r01,not reported,,2844,3.164
-"FPGA, block ciphers",ce00b7d22-r02,not reported,,3420,0.6008
-"FPGA, block ciphers",ce00b7d22-r03,not reported,,3442,0.4378
-"FPGA, block ciphers",ce00b7d22-r04,not reported,,2001,0.1182
-"FPGA, block ciphers",ce00b7d22-r05,not reported,,2135,0.1161
-"FPGA, block ciphers",ce00b7d22-r06,not reported,,2080,0.1074
-"FPGA, block ciphers",ce00b7d22-r07,not reported,,7889,0.9759
-"FPGA, block ciphers",ce00b7d22-r08,not reported,,8507,1.027
-"FPGA, block ciphers",ce00b7d22-r09,not reported,,7882,1.097
-"FPGA, block ciphers",ce00b7d22-r10,not reported,,1875,0.3658
-"FPGA, block ciphers",ce00b7d22-r11,not reported,,1932,0.5032
-"FPGA, block ciphers",ce00b7d22-r12,not reported,,1104,1.321
 "FPGA, block ciphers",cf6b8bb89-r02,not reported,32,1151,128
 "FPGA, Ascon",c060f6d19-r01,other,64,2048,255.4
 "FPGA, Ascon",c10258a37-r01,not reported,,1808,180.96

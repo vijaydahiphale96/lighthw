@@ -30,7 +30,7 @@ from paperc.analyze import REPO, Data, Row, load
 
 SEED = 20261218
 SAMPLE = 20
-AREA_FIELD = {"kGE": "area_ge", "LUT": "luts", "slice": "slices", "LE": "les", "ALM": "alms"}
+AREA_FIELD = {"kGE": "area_ge", "LUT": "luts", "ALUT": "luts", "slice": "slices", "LE": "les", "ALM": "alms"}
 BEST_COLS = ["line", "paper_id", "title", "page", "table", "table_in_paper", "cipher", "platform", "field",
              "question", "my_value", "note"]   # locators only: no extracted value is shown
 CODE_COLS = ["line", "paper_id", "title", "item", "question", "my_answer", "page", "note"]

@@ -43,6 +43,16 @@ def test_fpga_simon():
     assert m.group(r) == m.Group("block-cipher", "fpga", "Artix-7", False, "LUT")
 
 
+
+def test_a8_alut_unit_on_adaptive_lut_families():
+    """Amendment A8: `luts` on Stratix II+/Arria/Cyclone V is in ALUTs; Cyclone IV and Xilinx stay LUT."""
+    base = dict(load("fpga-simon"), device_or_node=None)
+    for fam, unit in (("Stratix II", "ALUT"), ("Stratix IV", "ALUT"), ("Arria II GX", "ALUT"),
+                      ("Cyclone V", "ALUT"), ("Cyclone IV", "LUT"), ("Stratix", "LUT"), ("Artix-7", "LUT")):
+        r = dict(base, device_family=fam)
+        assert m.area(r) == (unit, 200.0), fam
+        assert m.group(r, loose=True).area_unit == unit, fam
+
 def test_masked_row_is_its_own_group_and_has_no_clock():
     r = load("masked-present-ti")
     assert m.recompute_throughput(r) is None                      # no throughput clock and no fmax

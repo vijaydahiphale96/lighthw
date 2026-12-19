@@ -124,9 +124,9 @@ PRINCE,not stated,not stated,Spartan-6,slice,1,0,1,46.0,46.0,0,,,0,,,0,,,0,,,n<3
 SIMON,not stated,post-place-and-route,Spartan-6,slice,1,0,1,32.0,32.0,0,,,0,,,0,,,0,,,n<3
 LBlock,64b/80k,synthesis,Spartan-7,LUT,1,0,1,187,187,1,2.79,2.79,0,,,0,,,0,,,n<3
 SIMON,not stated,not stated,Spartan-7,LUT,1,0,1,1026,1026,0,,,0,,,0,,,0,,,n<3
-KATAN/KTANTAN,32b/80k,not stated,Stratix II,LUT,7,0,7,1875,2145,7,0.191,0.00111,2,0.00822,0.00432,0,,,0,,,
-KATAN/KTANTAN,48b/80k,not stated,Stratix II,LUT,7,0,7,1932,3662,7,0.131,0.000260,1,0.000344,0.000344,0,,,0,,,
-KATAN/KTANTAN,64b/80k,not stated,Stratix II,LUT,7,0,7,1104,3859,7,0.111,0.00120,1,0.000424,0.000424,0,,,0,,,
+KATAN/KTANTAN,32b/80k,not stated,Stratix II,ALUT,7,0,7,1875,2145,7,0.191,0.00111,2,0.00822,0.00432,0,,,0,,,
+KATAN/KTANTAN,48b/80k,not stated,Stratix II,ALUT,7,0,7,1932,3662,7,0.131,0.000260,1,0.000344,0.000344,0,,,0,,,
+KATAN/KTANTAN,64b/80k,not stated,Stratix II,ALUT,7,0,7,1104,3859,7,0.111,0.00120,1,0.000424,0.000424,0,,,0,,,
 PRESENT,not stated,not stated,Virtex,slice,1,0,1,51.0,51.0,0,,,0,,,0,,,0,,,n<3
 ANU-II,64b/128k,not stated,Virtex-4,LUT,1,0,1,493,493,1,5.47,5.47,1,0.00999,0.00999,0,,,0,,,n<3
 PRESENT,64b/128k,not stated,Virtex-4,LUT,1,0,1,344,344,1,2.27,2.27,1,0.00581,0.00581,0,,,0,,,n<3

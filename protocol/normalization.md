@@ -58,6 +58,8 @@ uses. Families as the vendors name them:
 
 Any other family keeps the paper's name, and PRD-07 reports it as its own group.
 
+**Amendment A8 (Dec 18):** on Altera/Intel families built from adaptive logic modules (Stratix II–V, Arria, Cyclone V), a `luts` value is an ALUT count and is compared in the unit `ALUT`, never with LUTs.
+
 ## 2. Derived metrics (FR-10)
 
 **Recomputed throughput:** `block_bits × f / latency_cycles` (Mbps, with f in MHz).

@@ -150,15 +150,28 @@ class Group:
     platform: str                # asic | fpga
     where: str                   # node bucket or FPGA family
     protected: bool              # protection not none (FR-3b: never compared with unprotected)
-    area_unit: str               # kGE | LUT | slice | LE | ALM
+    area_unit: str               # kGE | LUT | ALUT | slice | LE | ALM
+
+
+# Amendment A8 (PRD-09 review round 2, D10): Altera/Intel families built from adaptive logic modules
+# report adaptive LUTs (ALUTs), not LUTs; their `luts` value is compared in the ALUT unit.
+ALUT_FAMILY = re.compile(r"^(Stratix (II|III|IV|V)|Arria|Cyclone V)\b", re.I)
+
+
+def alut_family(row: dict) -> bool:
+    fam = fpga_family(row.get("device_or_node"), row.get("device_family"), loose=True)
+    return bool(fam and ALUT_FAMILY.match(fam))
 
 
 def area(row: dict) -> tuple[str, float] | None:
-    """The area the group compares in: kGE for ASIC; LUTs, else slices, LEs or ALMs for FPGA."""
+    """The area the group compares in: kGE for ASIC; LUTs (ALUTs on adaptive-LUT Altera families,
+    amendment A8), else slices, LEs or ALMs for FPGA."""
     if row["platform"] == "asic":
         return ("kGE", row["area_ge"] / 1000) if row.get("area_ge") else None
     for unit, field in (("LUT", "luts"), ("slice", "slices"), ("LE", "les"), ("ALM", "alms")):
         if row.get(field):
+            if unit == "LUT" and alut_family(row):
+                unit = "ALUT"
             return unit, float(row[field])
     return None
 

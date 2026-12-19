@@ -146,3 +146,18 @@ list, at the logged rate of about $0.12 per paper for extraction and $0.03 for t
   on a row of a paper in `extract/a7-ids.txt` and logs it as `stale: paper re-extracted (PRD-04 A7)`; those
   rows are not marked verified or checked. PRD-05's scores (`audit/scores.csv`) are unchanged: they
   describe the sheet as filled. AC-3's check passes (0 problems).
+
+## A8 (Dec 18, 2026): ALUT unit on Altera/Intel adaptive-LUT families (PRD-09 review round 2, D10)
+
+Approved by Vijay in chat (Dec 18: "Yes, do the bundle", decision D10 in `paper/review/round-2.md`).
+
+- **Why.** Review round 2 found that both Stratix II papers (`c8f4a3a9b`, `ce00b7d22`) report ALUTs,
+  which the extraction put in `luts` (the schema has no ALUT field). An ALUT is not a LUT of the
+  Xilinx or Lattice families, so these values must not share the LUT unit.
+- **Rule.** On families built from adaptive logic modules (Stratix II, III, IV and V, every Arria,
+  and Cyclone V), a `luts` value is compared in the unit `ALUT` (`paperc.metrics.area`). Families with
+  4-input LUT logic elements (Cyclone I–IV, the first Stratix, MAX) keep `LUT`. No value changes; only
+  the unit its cell is keyed by.
+- **Effect.** The 21 Stratix II rows form a `KATAN/KTANTAN, Stratix II, ALUT` cell instead of `LUT`; they
+  were already a cell of their own, so no comparison changes, and F2 (LUT rows only) no longer plots them.
+
