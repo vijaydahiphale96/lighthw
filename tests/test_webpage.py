@@ -39,7 +39,8 @@ def node(docs: Path, f: dict) -> dict:
 
 def python(data, f: dict) -> dict:
     rs = C.rows(data, {k: f.get(k) for k in C.FILTERS})
-    return {"rows": [r["row_id"] for r in rs], "files": {k: v.decode() for k, v in C.render(data, rs).items()}}
+    cite = C.paper_cite(data.base)                        # edit L15: as the CLI does by default
+    return {"rows": [r["row_id"] for r in rs], "files": {k: v.decode() for k, v in C.render(data, rs, cite).items()}}
 
 
 def _docs(base: Path, out: Path) -> Path:
@@ -111,3 +112,56 @@ def test_page_loads_only_its_own_files():
             assert not re.match(r"^(https?:)?//|^data:", target), f"{name} loads {target}"
     html = (REPO / "docs/index.html").read_text()
     assert "Content-Security-Policy" in html and "default-src 'self'" in html
+
+
+# --- edit L15: the paper's own citation in the footer and first in compare.bib --------------------
+
+PAPER_ENTRY = "@misc{testauthor2027sok,\n  author = {Testauthor, Jane Q.},\n  title = {{SoK: fixture}},\n  year = {2027},\n}\n"
+
+
+@pytest.fixture(scope="module")
+def cited_site(tmp_path_factory, fixture_site):
+    import yaml
+    data, docs = fixture_site
+    tmp = tmp_path_factory.mktemp("prd10cite")
+    base = tmp / "base"
+    shutil.copytree(data.base, base)
+    rel = yaml.safe_load((base / "config/release.yaml").read_text())
+    rel["paper"]["bibtex_key"] = "testauthor2027sok"
+    (base / "config/release.yaml").write_text(yaml.safe_dump(rel))
+    (base / "release").mkdir(exist_ok=True)
+    (base / "release/paper.bib").write_text(PAPER_ENTRY)
+    return A.load(base), _docs(base, tmp / "site")
+
+
+@pytest.mark.parametrize("f", [{}, {"cipher": "PRESENT"}, {"primitive": "ascon"}], ids=["all", "present", "ascon"])
+def test_js_matches_compare_with_the_paper_cited(cited_site, f):
+    data, docs = cited_site
+    js, py = node(docs, f), python(data, f)
+    assert js == py
+    tex, bib, md = py["files"]["compare.tex"], py["files"]["compare.bib"], py["files"]["compare.md"]
+    assert r"Please cite the LightHW paper~\cite{testauthor2027sok} and the source papers" in tex
+    assert "Please cite the LightHW paper (testauthor2027sok) and the source papers" in md
+    assert bib.split("\n\n", 1)[1].startswith("@misc{testauthor2027sok,")
+    assert bib.count("@misc{testauthor2027sok,") == 1
+
+
+def test_no_paper_cite_and_missing_entry(cited_site, tmp_path):
+    data, _ = cited_site
+    out = tmp_path / "o"
+    assert C.main(["--base", str(data.base), "--out", str(out), "--no-paper-cite"]) == 0
+    assert "testauthor2027sok" not in (out / "compare.tex").read_text() + (out / "compare.bib").read_text()
+    assert C.main(["--base", str(data.base), "--out", str(out)]) == 0
+    assert r"\cite{testauthor2027sok}" in (out / "compare.tex").read_text()
+    (data.base / "release/paper.bib").write_text("")
+    with pytest.raises(A.AnalyzeError):
+        C.paper_cite(data.base)
+    (data.base / "release/paper.bib").write_text(PAPER_ENTRY)
+
+
+def test_without_a_key_nothing_is_cited(fixture_site):
+    data, _ = fixture_site
+    assert C.paper_cite(data.base) is None
+    rs = C.rows(data, {})
+    files = C.render(data, rs, None)
+    assert b"\\cite{testauthor" not in files["compare.tex"] and b"Please cite the LightHW paper and the source" in files["compare.md"]

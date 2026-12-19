@@ -11,9 +11,10 @@ drop:
   - release/outreach.md
   - release/repo-names.md
   - release/hf-card.md
+  - release/paper.bib
 
 # config/release.yaml keeps only what names no one (the data card reads it).
-release_yaml_blank: [repo_name, repo_url, pages_url, authors]
+release_yaml_blank: [repo_name, repo_url, pages_url, authors, paper.eprint, paper.bibtex_key]
 
 # Names in fetched bibliographic metadata stay: third-person citations, as in the paper's references.
 names_allowed:

@@ -224,7 +224,7 @@ def test_archive_is_deterministic_and_hashed(tmp_path):
     assert t1.read_bytes() == t2.read_bytes()
     assert (tmp_path / "o1" / (t1.name + ".sha256")).read_text().split()[0] == R.sha256(t1)
     with tarfile.open(t1) as tf:
-        assert tf.getnames() == ["lwc-hw-dataset-1.0.0", "lwc-hw-dataset-1.0.0/a.txt"]
+        assert tf.getnames() == ["lighthw-1.0.0", "lighthw-1.0.0/a.txt"]
 
 
 # --- FR-8d, AC-8: the review mirror (fictional identity, as tests/test_anoncheck.py) -------------
@@ -243,7 +243,8 @@ def _mirror_repo(tmp: Path) -> Path:
         "CITATION.cff": "authors:\n  - family-names: Testauthor\n",
         "config/release.yaml": yaml.safe_dump({"repo_name": "x", "repo_url": "https://github.com/jtestauthor42/x",
                                                "pages_url": None, "authors": [{"family-names": "Testauthor"}],
-                                               "paper": {"title": "T"}}),
+                                               "paper": {"title": "T", "eprint": "2027/0001",
+                                                         "bibtex_key": "testauthor2027sok"}}),
         "config/mirror.yaml": (REPO / "config/mirror.yaml").read_text(),
     }
     for rel, body in files.items():
@@ -283,6 +284,7 @@ def test_mirror_is_anonymous_one_commit_and_planted_names_fail(tmp_path):
     assert "Testauthor, Jane Q." in (out / "refs/included.bib").read_text()     # third-person citation stays
     cfg = yaml.safe_load((out / "config/release.yaml").read_text())
     assert cfg["authors"] == [] and cfg["repo_url"] is None
+    assert cfg["paper"]["bibtex_key"] is None and cfg["paper"]["eprint"] is None and cfg["paper"]["title"] == "T"
     rules = yaml.safe_load((REPO / "config/mirror.yaml").read_text())
     assert R.mirror_residue(out, rules) == []
     check = ["--review-copy", "--identity", ident, "--source", out, "--names-allowed", "refs/*.bib", "--git", out]
@@ -318,7 +320,7 @@ def _cite_base(tmp: Path, authors) -> Path:
     b = tmp / "b"
     (b / "config").mkdir(parents=True)
     rel = yaml.safe_load((REPO / "config/release.yaml").read_text())
-    rel.update(authors=authors, repo_url="https://github.com/example/lwc-hw-dataset")
+    rel.update(authors=authors, repo_url="https://github.com/example/lighthw")
     rel["paper"]["eprint"] = "2027/0001"
     (b / "config/release.yaml").write_text(yaml.safe_dump(rel))
     shutil.copy(REPO / "config/dataset.yaml", b / "config/dataset.yaml")

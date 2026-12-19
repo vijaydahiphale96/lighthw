@@ -373,7 +373,7 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
-def archive(repo: Path, out: Path, version: str, prefix: str = "lwc-hw-dataset") -> Path:
+def archive(repo: Path, out: Path, version: str, prefix: str = "lighthw") -> Path:
     """`git archive` of HEAD (only tracked files, so git-ignored copies never enter), with its SHA-256.
     Deterministic for one commit (git sets every mtime to the commit time)."""
     out.mkdir(parents=True, exist_ok=True)
@@ -535,7 +535,11 @@ def mirror(repo: Path, out: Path, identity: Path, rules_path: Path, day: str) ->
                     if m.name == "config/release.yaml":
                         cfg = yaml.safe_load(text)
                         for k in rules.get("release_yaml_blank") or []:
-                            cfg[k] = [] if isinstance(cfg.get(k), list) else None
+                            *path, last = k.split(".")       # dotted keys reach nested fields (paper.eprint)
+                            d = cfg
+                            for part in path:
+                                d = d.setdefault(part, {})
+                            d[last] = [] if isinstance(d.get(last), list) else None
                         text = "# Anonymized for review (PRD-10 FR-8d).\n" + yaml.safe_dump(cfg, sort_keys=False,
                                                                                                allow_unicode=True)
                     new = anonymize_text(text, ident, rules, m.name)
@@ -785,7 +789,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "archive":
         import yaml  # noqa: PLC0415
         version = yaml.safe_load((a.repo / "config/dataset.yaml").read_text())["version"]
-        name = yaml.safe_load((a.repo / "config/release.yaml").read_text()).get("repo_name") or "lwc-hw-dataset"
+        name = yaml.safe_load((a.repo / "config/release.yaml").read_text()).get("repo_name") or "lighthw"
         tgz = archive(a.repo, a.out, version, name)
         print(f"release archive: {tgz} sha256 {sha256(tgz)}")
         return 0

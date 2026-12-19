@@ -24,6 +24,7 @@ def spec(base: Path) -> dict:
     from paperc import analyze, compare, metrics  # noqa: PLC0415
     from paperc.analysis_c_tables import TEX_ESC  # noqa: PLC0415
     data = analyze.load(base)
+    cite = compare.paper_cite(base)
     rel = yaml.safe_load((base / "config/release.yaml").read_text())
     rs = [r for r in data.used() if r.platform in ("asic", "fpga")]
     groups = {p: sorted({r.where for r in rs if r.platform == p and r.where}) for p in ("asic", "fpga")}
@@ -34,7 +35,10 @@ def spec(base: Path) -> dict:
         "generated_by": "python -m paperc.webpage (PRD-10 FR-6b); do not edit",
         "filters": list(compare.FILTERS),
         "columns": [list(c) for c in compare.COLUMNS],
-        "footer": compare.footer(data),
+        "footer": compare.footer(data, cite[0] if cite else None),
+        "footer_pre": compare.footer_parts(data)[0],
+        "footer_post": compare.footer_parts(data)[1],
+        "paper_cite": {"key": cite[0], "entry": cite[1]} if cite else None,   # edit L15
         "tex_escape": TEX_ESC,
         "fpga_where": fpga_where,
         "options": {
@@ -47,7 +51,8 @@ def spec(base: Path) -> dict:
             "protection": sorted({r.prot for r in rs}),
             "year": [years[0], years[-1]] if years else [],
         },
-        "dataset": {"name": data.dataset["name"], "version": data.dataset["version"], "doi": data.dataset.get("doi")},
+        "dataset": {"name": data.dataset["name"], "short_name": data.dataset.get("short_name"),
+                    "version": data.dataset["version"], "doi": data.dataset.get("doi")},
         "paper": {"title": rel["paper"]["title"], "year": rel["paper"]["year"], "eprint": rel["paper"].get("eprint"),
                   "authors": [f"{a['given-names']} {a['family-names']}" for a in authors]},
         "repo_url": rel.get("repo_url"),
