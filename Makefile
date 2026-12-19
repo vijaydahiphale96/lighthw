@@ -55,7 +55,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   code-links secondary-candidates secondary-screen secondary-sheet secondary-import \
   resynth resynth-all resynth-rank flow-test flow-fetch \
   audit-sheet audit-check audit-score audit-apply audit-apply-check \
-  sync-bib analyze compare tables-check human-sheets human-score human-range-sheet analyze-test lwc-estimate lwc-run lwc-rows
+  sync-bib analyze compare tables-check human-sheets human-score human-range-sheet human-round4-sheets analyze-test lwc-estimate lwc-run lwc-rows
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -483,6 +483,9 @@ human-sheets: dirs ensure-image
 human-score: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(AUDIT2_RW) $(IMAGE) python -m paperc.humancheck score $(if $(ROUND),--round $(ROUND))
 # Round 3 (Dec 18): the PRINCE paper's held-out unrolled PRESENT/LED areas; score with make human-score ROUND=round3.
+# Round 4 (PRD-09 S23): D3 re-read line and D5b keyword-filter sample; Vijay fills both sheets.
+human-round4-sheets: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(AUDIT2_RW) $(IMAGE) python -m paperc.humancheck round4-sheets
 human-range-sheet: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(AUDIT2_RW) $(IMAGE) python -m paperc.humancheck range-sheet
 

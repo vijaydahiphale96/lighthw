@@ -295,6 +295,58 @@ def range_sheet(base: Path, out: Path) -> dict:
     return plan
 
 
+
+# --- round 4 (PRD-09 S23, review round 2 D3 and D5b) -------------------------------------------------
+
+REREAD_ROW = "c7833409f-r01"
+KEYWORD_SAMPLE = 100
+KEYWORD_SEED = 20261218
+KW_COLS = ["line", "openalex", "doi", "year", "title", "abstract", "question", "my_answer", "note"]
+
+
+def round4_sheets(base: Path, out: Path) -> dict:
+    """Two blind sheets for Vijay. row-reread.csv: one line, the Wetzels row whose round-2 LUT correction
+    left the round function's throughput on it (D3). keyword-sheet.csv: a random sample of the snowball
+    records the keyword filter removed, to be screened on title and abstract (D5b). The sheet holds
+    publisher abstracts, so it is git-ignored, like screen/check-sheet.csv."""
+    from paperc import snowball  # noqa: PLC0415
+    out.mkdir(parents=True, exist_ok=True)
+    rows = {json.loads(x)["row_id"]: json.loads(x) for x in (base / "extract" / "rows-verified.jsonl").read_text().splitlines() if x.strip()}
+    r = rows[REREAD_ROW]
+    title = next((p["title"] for p in csv.DictReader(open(base / "screen" / "included-final.csv", newline=""))
+                  if p["cand_id"] == r["paper_id"]), "")
+    lq = ((r.get("provenance") or {}).get("luts") or {})
+    line = {"line": "R4-001", "paper_id": r["paper_id"], "title": title, "page": lq.get("page", ""),
+            "table_in_paper": r.get("table_or_figure") or "", "cipher": r.get("cipher") or "", "cell_library": "",
+            "position": "the table row whose cells read: " + (lq.get("quote") or ""), "field": "luts",
+            "question": "LUTs of the full implementation this table row reports, or NOT-A-ROW if the row is not a "
+                        "full implementation", "my_value": "", "note": ""}
+    with (out / "row-reread.csv").open("w", newline="") as fh:
+        w = csv.DictWriter(fh, RANGE_COLS, lineterminator="\n")
+        w.writeheader()
+        w.writerow(line)
+    pool = sorted(snowball.keyword_excluded(base / "search" / "raw"), key=lambda x: x["openalex"])
+    rng = random.Random(KEYWORD_SEED)
+    pick = sorted(rng.sample(pool, min(KEYWORD_SAMPLE, len(pool))), key=lambda x: x["openalex"])
+    q = ("Would this record pass title-and-abstract screening under the protocol's inclusion rules? "
+         "include / exclude / maybe")
+    with (out / "keyword-sheet.csv").open("w", newline="") as fh:
+        w = csv.DictWriter(fh, KW_COLS, lineterminator="\n")
+        w.writeheader()
+        for i, x in enumerate(pick, 1):
+            w.writerow({"line": f"K{i:03d}", "openalex": x["openalex"], "doi": x.get("doi") or "",
+                        "year": x.get("year") or "", "title": x["title"], "abstract": (x.get("abstract") or "")[:1500],
+                        "question": q, "my_answer": "", "note": ""})
+    key = {"reread": {"R4-001": {"row_id": REREAD_ROW, "field": "luts", "value": r.get("luts")}}}
+    kb = json.dumps(key, sort_keys=True, indent=1).encode()
+    (out / "key.json").write_bytes(kb)
+    plan = {"reread_lines": 1, "keyword_pool": len(pool), "keyword_sample": len(pick), "seed": KEYWORD_SEED,
+            "key_sha256": hashlib.sha256(kb).hexdigest(),
+            "sample_openalex": [x["openalex"] for x in pick],
+            "rule": "Vijay fills row-reread.csv (my_value) and keyword-sheet.csv (my_answer); the assistant never "
+                    "fills or suggests an answer and does not open key.json before both are filled."}
+    (out / "plan.json").write_text(json.dumps(plan, indent=1, sort_keys=True) + "\n")
+    return plan
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="paperc.humancheck")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -306,7 +358,14 @@ def main(argv=None) -> int:
     s.add_argument("--round", default="round2", choices=("round2", "round3"))
     s = sub.add_parser("range-sheet")
     s.add_argument("--base", type=Path, default=REPO)
+    s = sub.add_parser("round4-sheets")
+    s.add_argument("--base", type=Path, default=REPO)
     a = ap.parse_args(argv)
+    if a.cmd == "round4-sheets":
+        plan = round4_sheets(a.base, a.base / "audit" / "round4")
+        print(f"humancheck: 1 re-read line and {plan['keyword_sample']} of {plan['keyword_pool']} keyword-removed records "
+              f"-> audit/round4/; key.json not to be opened")
+        return 0
     if a.cmd == "range-sheet":
         plan = range_sheet(a.base, a.base / "audit" / "round3")
         print(f"humancheck: {plan['lines']} range-check lines -> audit/round3/range-values.csv; key.json not to be opened")

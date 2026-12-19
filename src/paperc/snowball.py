@@ -134,6 +134,31 @@ def fetch(seed_file: Path, raw: Path, cands_csv: Path) -> int:
 
 # ----------------------------------------------------------------------------- select (tool)
 
+def keyword_excluded(raw: Path) -> list[dict]:
+    """PRD-09 S23 (review round 2, D5b): the snowball records that select() removes for `no-keyword-match`,
+    rebuilt read-only with the same grouping and filter (nothing is written)."""
+    out_snow = raw / "snowball"
+    base = C.load_records(raw)
+    links = [json.loads(x) for x in (out_snow / "fetched.jsonl").read_text().splitlines() if x.strip()]
+    snow: dict[str, dict] = {}
+    for ln in links:
+        r = C.rec_from_openalex(ln["work"], "snowball", ln["via"])
+        snow.setdefault(r["openalex"], r)
+    srecs = list(snow.values())
+    allr = base + srecs
+    nb = len(base)
+    gr = loose_groups()
+    out = []
+    for g in C.groups(allr):
+        s_idx = [i for i in g if i >= nb]
+        if not s_idx or any(i < nb for i in g):
+            continue
+        main = C.main_record([allr[i] for i in s_idx])
+        if passes(main, gr) == "no-keyword-match":
+            out.append(main)
+    return out
+
+
 def select(raw: Path, out: Path) -> dict:
     out_snow = raw / "snowball"
     old = out_snow / "records.jsonl"

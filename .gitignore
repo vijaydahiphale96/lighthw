@@ -38,3 +38,5 @@ designs/dipper-*/src/*
 !designs/dipper-*/src/FETCHED.json
 audit/round2/key.json
 audit/round3/key.json
+audit/round4/key.json
+audit/round4/keyword-sheet.csv
