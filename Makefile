@@ -577,3 +577,9 @@ citation: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(CITE_RW) $(IMAGE) python -m paperc.release citation
 cff-check: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'cd /work && cffconvert --validate -i CITATION.cff'
+
+# FR-9: release/outreach.md from the paper's fetched BibTeX, the designs and the re-synthesis results.
+.PHONY: outreach
+outreach: dirs ensure-image
+	@mkdir -p release && touch release/outreach.md
+	docker run --rm $(TOOL_FLAGS) $(PAPER_RO) -v "$(CURDIR)/release/outreach.md":/work/release/outreach.md $(IMAGE) python -m paperc.release outreach
