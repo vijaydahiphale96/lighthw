@@ -400,6 +400,7 @@ def t4(data: Data) -> tuple[Table, Table]:
         out.append(d)
     shown = ["item", "short", "papers_pct", "lo", "hi", "papers_n"] + \
         [f"p{i}_pct" for i in range(len(PERIODS))] + ["note"]
+    shown = [c for c in shown if any(d.get(c) for d in out)]  # review round 2, point 20: no empty columns
     rows, by = t4_population(data)
     na = sorted({r.paper_id for r in data.used()} - set(by))
     note = (f"Share of full-text papers (and of their primary rows) that report each draft checklist item "
