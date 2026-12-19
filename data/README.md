@@ -17,16 +17,16 @@ Free copies only, no paid access. Of the 587 papers, 27.4% have free full text (
 
 ## How it was made and how accurate it is
 
-A frozen protocol (git tag `protocol-v1`, set before the search; 8 dated amendments in `protocol/amendments.md`) defined the search, screening and extraction. A language model screened titles and abstracts and extracted the rows; a second model from another provider cross-checked every number; every quote was checked mechanically against the page text. A human then checked a random sample and every disagreement blind.
+A frozen protocol (git tag `protocol-v1`, set before the search; 9 dated amendments in `protocol/amendments.md`) defined the search, screening and extraction. A language model screened titles and abstracts and extracted the rows; a second model from another provider cross-checked every number; every quote was checked mechanically against the page text. A human then checked a random sample and every disagreement blind.
 
 - Random sample, exact match of checked values: 472 of 561 (84.1%, 95% CI 80.9–86.9%).
 - Rows that are real implementations: 35 of 40 (87.5%, 95% CI 73.9–94.5%); implementations missed: 3 of 33 (9.1%, 95% CI 3.1–23.6%).
-- Expected wrong among the unchecked values used in comparisons: 967 of 4811 (20.1%). The `verified` column marks rows a human checked; values not checked may be wrong.
+- Expected wrong among the unchecked values used in comparisons: 961 of 4774 (20.1%). The `verified` column marks rows a human checked; values not checked may be wrong.
 
 ## Using the files
 
 - `implementations.csv` / `.parquet`: the schema fields (`schema/row.json`), then `<field>__quote` and `<field>__page` (and `__from` for values taken from an abstract or the human check), then the analysis columns: `used`, `excluded_by`, `comparable`, `unusable_fields` (values the analysis does not use: a failed quote check or an out-of-range value that no human confirmed), and `norm_*` (list cipher, comparison group, area in kGE or the FPGA unit, throughput per area at fmax, bits per cycle per area, energy per bit). `cmp_*` are the display strings of the comparison tool. Lists are `;`-separated.
-- **Values without a quote:** 114 values that `schema/row.json` says need provenance have none (architecture 17, function 13, latency_basis 78, power_type 4, protection 1, result_stage 1); these rows fail the schema and are marked `schema-invalid`.
+- Every value that `schema/row.json` says needs provenance has a quote and a page.
 - `implementations.jsonl`: the same rows in the nested form `schema/row.json` validates.
 - To reproduce the paper's comparisons, keep rows with `used` true and leave out the values named in `unusable_fields`; never compare across groups, block ciphers with Ascon, or protected with unprotected.
 - **Quotes:** the `__quote` columns are short verbatim excerpts of the source papers, included only to show where each value came from. Their copyright stays with the source papers' authors and publishers; the CC BY 4.0 licence covers the dataset's own content, not those excerpts.
