@@ -159,6 +159,14 @@ def derived(data: Data, tables) -> dict[str, str]:
     d["t6.cross_dropped_rows"] = getattr(data, "meta_cross_dropped", 0)
     d["t6.unchecked"] = ee["unchecked"]
     d["t6.checked"] = ee["checked"]
+    # N33 (round 2, D6): published comparison tables that mix groups (lower bounds)
+    mx = tables["T8-mix"].rows
+    d["mix.tables"] = len(mx)
+    d["mix.mixes"] = sum(1 for r in mx if r["mixes"] == "yes")
+    d["mix.mixes_or_no_group"] = sum(1 for r in mx if r["mixes"] == "yes" or int(r["no_group"]) > 0)
+    d["mix.fpga"] = sum(1 for r in mx if r["platform"] == "fpga")
+    d["mix.fpga_units"] = sum(1 for r in mx if r["platform"] == "fpga" and r["units"] and int(r["units"]) > 1)
+    d["mix.papers"] = len({r["paper"] for r in mx})
     # N30 (round 2, D4b): the scoring tolerance and the papers behind the random part
     import yaml  # noqa: PLC0415
     tol = float(yaml.safe_load((data.base / "config" / "audit.yaml").read_text()).get("tolerance", 0.01))

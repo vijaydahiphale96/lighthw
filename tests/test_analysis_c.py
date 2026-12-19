@@ -607,3 +607,12 @@ def test_n29_amendments_table(built):
     assert [r["id"] for r in a.rows] == [h.split()[1] for h in heads]
     assert all("PRD" not in r["what"] and "`" not in r["what"] and r["date"] for r in a.rows)
 
+
+
+def test_n33_mix_tables(built):
+    """N33 (round 2, D6): every rebuilt table has a secondary row and at least two rows on one platform;
+    'mixes' says yes exactly when it holds more than one node bucket or family."""
+    _, _, t = built
+    for r in t["T8-mix"].rows:
+        assert int(r["secondary"]) >= 1 and int(r["rows"]) >= 2 and r["platform"] in ("asic", "fpga")
+        assert (r["mixes"] == "yes") == (int(r["groups"]) > 1)

@@ -842,10 +842,54 @@ def amendments(data: Data) -> Table:
     return Table("amendments", [("id", "", "l"), ("date", "Date", "l"), ("what", "Change", "l")], rows, ["id"],
                  "Protocol amendments after the freeze (tag protocol-v1), each dated and logged with its reason "
                  "in protocol/amendments.md.", widths={"what": "10cm"})
+
+
+def mix_tables(data: Data) -> Table:
+    """N33 (PRD-09 round 2, D6): published comparison tables rebuilt from the dataset. A table is a citing
+    paper's table_or_figure: its own rows plus the secondary rows quoted from it. Only tables with a
+    secondary row and at least two rows on one platform count. Rows of a table that were never extracted are
+    missing, so every share is a lower bound."""
+    tabs: dict[tuple, list[Row]] = defaultdict(list)
+    for r in data.used():
+        t = r.raw.get("table_or_figure")
+        if t:
+            tabs[(r.raw.get("quoted_in") if r.secondary else r.paper_id, t)].append(r)
+    out = []
+    for (host, t), rs in sorted(tabs.items(), key=lambda kv: (str(kv[0][0]), str(kv[0][1]))):
+        if not any(r.secondary for r in rs):
+            continue
+        for plat in ("asic", "fpga"):
+            rp = [r for r in rs if r.platform == plat]
+            if len(rp) < 2:
+                continue
+            wh = sorted({r.where for r in rp if r.where})
+            units = sorted({r.area_unit for r in rp if r.area_unit})
+            out.append({"key": f"{host}/{slugkey(t)}/{plat}", "paper": host, "table": t, "platform": plat,
+                        "rows": str(len(rp)), "secondary": str(sum(r.secondary for r in rp)),
+                        "groups": str(len(wh)), "no_group": str(sum(1 for r in rp if r.where is None)),
+                        "units": str(len(units)) if plat == "fpga" else "",
+                        "mixes": "yes" if len(wh) > 1 else "no"})
+    return Table("T8-mix", [("key", "key", "l"), ("paper", "Citing paper", "l"), ("table", "Table", "l"),
+                            ("platform", "Plat.", "l"), ("rows", "rows", "r"), ("secondary", "sec", "r"),
+                            ("groups", "groups", "r"), ("no_group", "no group", "r"), ("units", "units", "r"),
+                            ("mixes", "mixes groups", "l")], out, ["key"],
+                 "Published comparison tables rebuilt from the dataset (a citing paper's own rows and the rows it "
+                 "quotes from others); groups = node buckets or FPGA families among the rows; no group = rows "
+                 "without node or family; units = FPGA area units. Unextracted rows are missing, so mixing is a "
+                 "lower bound.", ["paper", "table", "platform", "rows", "secondary", "groups", "no_group", "units",
+                                  "mixes"], widths={"table": "2.2cm"})
+
+
+def slugkey(s: str) -> str:
+    import re  # noqa: PLC0415
+    return re.sub(r"[^A-Za-z0-9]+", "-", str(s)).strip("-") or "t"
+
+
 def build_all(data: Data) -> dict[str, Table]:
     t: dict[str, Table] = {"T1": t1(data)}
     t.update(t0(data))
     t["amendments"] = amendments(data)
+    t["T8-mix"] = mix_tables(data)
     t.update(t2_family(data))
     t.update(t3_family(data))
     t4t, t4m = t4(data)
