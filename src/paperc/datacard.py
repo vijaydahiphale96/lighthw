@@ -12,7 +12,6 @@ from __future__ import annotations
 import csv
 import io
 import json
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -32,14 +31,6 @@ def _csv_rows(p: Path) -> list[dict]:
 
 def _pct(k: int, n: int) -> str:
     return f"{100 * k / n:.1f}%" if n else "n/a"
-
-
-def _tag_date(base: Path, tag: str) -> str:
-    try:
-        return subprocess.run(["git", "-C", str(base), "log", "-1", "--format=%ad", "--date=short", tag],
-                              capture_output=True, text=True, check=True).stdout.strip() or PENDING
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return PENDING
 
 
 def citation(rel: dict, ds: dict) -> str:
@@ -126,7 +117,7 @@ def card(base: Path, data, flat: list[dict], hf: bool = False) -> str:
         "",
         "## How it was made and how accurate it is",
         "",
-        f"A frozen protocol (git tag `protocol-v1`, {_tag_date(base, 'protocol-v1')}; {len(amend)} dated "
+        f"A frozen protocol (git tag `protocol-v1`, set before the search; {len(amend)} dated "
         "amendments in `protocol/amendments.md`) defined the search, screening and extraction. A language model "
         "screened titles and abstracts and extracted the rows; a second model from another provider cross-checked "
         "every number; every quote was checked mechanically against the page text. A human then checked a random "

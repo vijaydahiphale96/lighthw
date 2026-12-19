@@ -17,7 +17,7 @@ Free copies only, no paid access. Of the 587 papers, 27.4% have free full text (
 
 ## How it was made and how accurate it is
 
-A frozen protocol (git tag `protocol-v1`, 2026-12-13; 8 dated amendments in `protocol/amendments.md`) defined the search, screening and extraction. A language model screened titles and abstracts and extracted the rows; a second model from another provider cross-checked every number; every quote was checked mechanically against the page text. A human then checked a random sample and every disagreement blind.
+A frozen protocol (git tag `protocol-v1`, set before the search; 8 dated amendments in `protocol/amendments.md`) defined the search, screening and extraction. A language model screened titles and abstracts and extracted the rows; a second model from another provider cross-checked every number; every quote was checked mechanically against the page text. A human then checked a random sample and every disagreement blind.
 
 - Random sample, exact match of checked values: 472 of 561 (84.1%, 95% CI 80.9–86.9%).
 - Rows that are real implementations: 35 of 40 (87.5%, 95% CI 73.9–94.5%); implementations missed: 3 of 33 (9.1%, 95% CI 3.1–23.6%).
