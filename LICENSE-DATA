@@ -1,0 +1,25 @@
+Data licence
+
+The dataset and the other data in this repository are licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0, SPDX: CC-BY-4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers data/, docs/data/ (copies of data/), checklist/, results/, protocol/, schema/, search/,
+screen/, sources/, extract/, audit/, resynth/ and refs/ (bibliographic metadata as fetched), except
+as stated below. The code (src/, flow/ other than third-party designs, tests/, scripts/, docs/*.js and
+the Makefile) is licensed under Apache-2.0 (LICENSE).
+
+Exceptions
+
+- Quotes. The `quote` fields (in data/implementations.*, extract/, audit/ and release/paper/refs/)
+  are short verbatim excerpts of the source papers, included only to show where each value came
+  from. Their copyright stays with the source papers' authors and publishers; CC BY 4.0 covers this
+  dataset's own content, not those excerpts.
+- Third-party designs under designs/ keep their own licences, given in each design.yaml and the
+  licence files beside the sources. Designs whose licence forbids redistribution, or that have none,
+  are not included: they are linked by URL and commit (FETCHED.json).
+- The Nangate45 cell library and the IACR LaTeX classes are fetched by the Docker build at pinned
+  versions and are not part of this repository.
+
+When you use the data, please cite the paper and the source papers of the rows you use
+(CITATION.cff, data/README.md).
