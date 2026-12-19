@@ -72,9 +72,6 @@ Piccolo,nab/128k,not stated,Spartan-3,LUT,6,0,6,439,528,6,0.132,0.0473,0,,,0,,,0
 RECTANGLE,nab/128k,not stated,Spartan-3,LUT,2,0,2,365,371,2,0.384,0.266,0,,,2,15155,24955,0,,,n<3
 RECTANGLE,nab/80k,not stated,Spartan-3,LUT,5,0,5,218,300,5,1.47,0.691,0,,,5,9811,16351,0,,,
 RECTANGLE,not stated,not stated,Spartan-3,LUT,1,0,1,624,624,1,0.760,0.760,0,,,1,1892,1892,0,,,n<3
-SIMON,96b/144k,post-place-and-route,Spartan-3,LUT,1,0,1,187,187,0,,,0,,,0,,,0,,,n<3
-SIMON,96b/96k,post-place-and-route,Spartan-3,LUT,1,0,1,187,187,0,,,0,,,0,,,0,,,n<3
-SIMON,96b/nak,not stated,Spartan-3,LUT,1,0,1,187,187,0,,,0,,,0,,,0,,,n<3
 SIMON,nab/128k,not stated,Spartan-3,LUT,2,0,2,64.0,71.0,2,0.0656,0.0482,0,,,0,,,0,,,n<3
 SIMON,nab/144k,not stated,Spartan-3,LUT,1,0,1,77.0,77.0,1,0.0429,0.0429,0,,,0,,,0,,,n<3
 SIMON,nab/192k,not stated,Spartan-3,LUT,1,0,1,87.0,87.0,1,0.0264,0.0264,0,,,0,,,0,,,n<3
@@ -91,7 +88,6 @@ PRESENT,64b/80k,not stated,Spartan-3,slice,1,0,1,181,181,0,,,0,,,0,,,0,,,n<3
 PRESENT,64b/80k,synthesis,Spartan-3,slice,1,0,1,393,393,0,,,0,,,0,,,0,,,n<3
 PRESENT,64b/nak,not stated,Spartan-3,slice,2,0,2,181,206,0,,,0,,,0,,,0,,,n<3
 PRESENT,nab/128k,not stated,Spartan-3,slice,2,0,2,83.0,84.0,2,0.0943,0.0879,0,,,0,,,0,,,n<3
-SIMON,96b/96k,not stated,Spartan-3,slice,1,0,1,95.0,95.0,0,,,0,,,1,3003,3003,0,,,n<3
 SIMON,not stated,post-place-and-route,Spartan-3,slice,1,0,1,90.0,90.0,0,,,0,,,0,,,0,,,n<3
 SPECK,not stated,not stated,Spartan-3,slice,1,0,1,45.0,45.0,0,,,0,,,0,,,0,,,n<3
 mCrypton,64b/64k,post-place-and-route,Spartan-3,slice,1,0,1,375,375,1,1.72,1.72,1,0.00569,0.00569,0,,,0,,,n<3
@@ -116,9 +112,7 @@ RECTANGLE,nab/80k,not stated,Spartan-6,LUT,5,0,5,110,198,5,2.59,1.44,0,,,5,1034,
 RECTANGLE,not stated,not stated,Spartan-6,LUT,1,0,1,472,472,1,1.78,1.78,0,,,1,338,338,0,,,n<3
 SIMON,64b/128k,not stated,Spartan-6,LUT,6,0,6,328,2224,0,,,0,,,0,,,0,,,
 SIMON,64b/nak,not stated,Spartan-6,LUT,1,0,1,328,328,0,,,0,,,0,,,0,,,n<3
-SIMON,96b/96k,not stated,Spartan-6,LUT,1,0,1,136,136,0,,,0,,,0,,,0,,,n<3
 SIMON,96b/96k,synthesis,Spartan-6,LUT,1,0,1,1063,1063,0,,,0,,,0,,,0,,,n<3
-SIMON,96b/nak,not stated,Spartan-6,LUT,1,0,1,136,136,0,,,0,,,0,,,0,,,n<3
 SIMON,not stated,not stated,Spartan-6,LUT,1,0,1,136,136,0,,,0,,,0,,,0,,,n<3
 SPECK,128b/128k,not stated,Spartan-6,LUT,1,0,1,608,608,1,1.33,1.33,1,0.00658,0.00658,0,,,0,,,n<3
 SPECK,128b/256k,not stated,Spartan-6,LUT,1,0,1,740,740,1,1.03,1.03,1,0.00509,0.00509,0,,,0,,,n<3
