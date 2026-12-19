@@ -256,6 +256,11 @@ def _mirror_repo(tmp: Path) -> Path:
     return repo
 
 
+NO_MIRROR_RULES = pytest.mark.skipif(not (REPO / "config/mirror.yaml").exists(),
+                                     reason="review copy: config/mirror.yaml is left out of the mirror (FR-8d)")
+
+
+@NO_MIRROR_RULES
 def test_mirror_is_anonymous_one_commit_and_planted_names_fail(tmp_path):
     import yaml
     from paperc import anoncheck
@@ -292,6 +297,7 @@ def test_mirror_is_anonymous_one_commit_and_planted_names_fail(tmp_path):
     assert anoncheck.main([str(a) for a in check]) == 1
 
 
+@NO_MIRROR_RULES
 def test_mirror_refuses_a_non_empty_folder(tmp_path):
     import yaml
     from test_anoncheck import IDENT
