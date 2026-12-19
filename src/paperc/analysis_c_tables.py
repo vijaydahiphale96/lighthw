@@ -15,7 +15,7 @@ from dataclasses import dataclass, field, replace
 
 from paperc import metrics
 from paperc.analyze import (ARCHS, NOT_REPORTED, OFF_LIST, PERIODS, TREND_PERIODS, AnalyzeError, Data, Row,
-                            ci, design_labels, design_source, kendall_tau_b, median, num, pct)
+                            ci, design_labels, design_source, kendall_tau_b, median, num, pct, read_csv)
 
 LONG = 30          # more body rows than this: longtable (no float, so never "Float too large")
 TEX_ESC = {"&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
@@ -394,20 +394,33 @@ def t4(data: Data) -> tuple[Table, Table]:
     for i, (label, _, _) in enumerate(PERIODS):
         cols += [(f"p{i}_k", f"k {label}", "r"), (f"p{i}_n", f"n {label}", "r"),
                  (f"p{i}_pct", PERIOD_SHORT[label], "r")]
+    cols += [("hand_k", "hand k", "r"), ("hand_n", "hand n", "r"), ("hand_pct", r"hand \%", "r"),
+             ("hand_lo", "hand lo", "r"), ("hand_hi", "hand hi", "r")]
     cols.append(("note", "note", "l"))
+    # N32 (round 2, D5): the second blind check coded each item by hand for a random sample of papers
+    hand = {}
+    hp = data.base / "audit" / "round2" / "scores.csv"
+    if hp.exists():
+        for r in read_csv(hp):
+            if r["sheet"] == "coding" and r["measure"] == "human-yes":
+                hand[r["item"]] = r
     out = []
     for iid, it in items.items():
         d = {"item": iid, "short": it["short"], **share_rows(data, [it])}
+        h = hand.get(str(iid))
+        d.update({"hand_k": h["k"], "hand_n": h["n"], "hand_pct": h["pct"], "hand_lo": h["lo"], "hand_hi": h["hi"]}
+                 if h else {"hand_k": "", "hand_n": "", "hand_pct": "", "hand_lo": "", "hand_hi": ""})
         d["note"] = "" if measured(data, it) else "not measured: no row has these fields"
         out.append(d)
     shown = ["item", "short", "papers_pct", "lo", "hi", "papers_n"] + \
-        [f"p{i}_pct" for i in range(len(PERIODS))] + ["note"]
+        [f"p{i}_pct" for i in range(len(PERIODS))] + ["hand_pct", "hand_n", "note"]
     shown = [c for c in shown if any(d.get(c) for d in out)]  # review round 2, point 20: no empty columns
     rows, by = t4_population(data)
     na = sorted({r.paper_id for r in data.used()} - set(by))
     note = (f"Share of full-text papers (and of their primary rows) that report each draft checklist item "
             f"(edit N5), with 95% Wilson intervals; columns by period of publication; {TREND_PERIODS[0]} to "
-            f"{TREND_PERIODS[-1]} make the trend, before 2012 is apart.")
+            f"{TREND_PERIODS[-1]} make the trend, before 2012 is apart. hand: the share a human found by reading a "
+            f"random sample of the papers (second blind check), with its sample size; the audit's share is a lower bound.")
     t = Table("T4", cols, out, ["item"], note, shown,
               meta={"papers": len(by), "rows": len(rows), "not_assessable": len(na)},
               widths={"short": "3.4cm", "note": "2.0cm"}, size="scriptsize")

@@ -176,6 +176,7 @@ def score(base: Path, tol: float = 0.01, rnd: str = "round2") -> dict:
                 ch.update(action="corrected", new_value=json.dumps(v))
         changes.append(ch)
     pairs, per = [], defaultdict(lambda: [0, 0])
+    yes = defaultdict(lambda: [0, 0])   # N32 (round 2, D5): per item, human yes and dataset yes
     unread = 0
     for r in code:
         k = key["coding"][r["line"]]
@@ -187,6 +188,8 @@ def score(base: Path, tol: float = 0.01, rnd: str = "round2") -> dict:
         pairs.append((ai, h))
         per[k["item"]][0] += ai == h
         per[k["item"]][1] += 1
+        yes[k["item"]][0] += h
+        yes[k["item"]][1] += ai
     rows = []
     n_best = len(best) - out["unreadable"]
     rows.append(("best", "all", "agree", out["match"], n_best))
@@ -199,6 +202,9 @@ def score(base: Path, tol: float = 0.01, rnd: str = "round2") -> dict:
     rows.append(("coding", "all", "dataset-no-human-yes", sum(1 for ai, h in pairs if h and not ai), len(pairs)))
     for item in sorted(per, key=lambda x: (len(x), x)):
         rows.append(("coding", item, "agree", per[item][0], per[item][1]))
+    for item in sorted(per, key=lambda x: (len(x), x)):   # N32: appended after the first-fill rows
+        rows.append(("coding", item, "human-yes", yes[item][0], per[item][1]))
+        rows.append(("coding", item, "dataset-yes", yes[item][1], per[item][1]))
     kap = kappa(pairs)
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
