@@ -787,9 +787,24 @@ def t0(data: Data) -> dict[str, Table]:
                                 widths={"query": "10cm"})}
 
 
+
+def amendments(data: Data) -> Table:
+    """N29 (PRD-09 round 2, D12): every protocol amendment with its date, from protocol/amendments.md
+    (headings `## A<n> (<date>): <what>`); internal PRD references are left out."""
+    import re  # noqa: PLC0415
+    rows = []
+    for line in (data.base / "protocol" / "amendments.md").read_text().splitlines():
+        m = re.match(r"^## (A\d+) \(([^)]*)\): (.*)$", line)
+        if m:
+            what = re.sub(r"\s*\((PRD|edit)[^)]*\)", "", m.group(3)).replace("`", "").strip()
+            rows.append({"id": m.group(1), "date": m.group(2), "what": what[:1].upper() + what[1:]})
+    return Table("amendments", [("id", "", "l"), ("date", "Date", "l"), ("what", "Change", "l")], rows, ["id"],
+                 "Protocol amendments after the freeze (tag protocol-v1), each dated and logged with its reason "
+                 "in protocol/amendments.md.", widths={"what": "10cm"})
 def build_all(data: Data) -> dict[str, Table]:
     t: dict[str, Table] = {"T1": t1(data)}
     t.update(t0(data))
+    t["amendments"] = amendments(data)
     t.update(t2_family(data))
     t.update(t3_family(data))
     t4t, t4m = t4(data)
