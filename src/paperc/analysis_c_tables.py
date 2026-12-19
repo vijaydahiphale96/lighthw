@@ -136,8 +136,8 @@ def t2_family(data: Data) -> dict[str, Table]:
     kca = kc + [("arch", "Arch.", "l")]
     kcp = kc + [("protection", "Prot.", "l")]
     note = ("ASIC, block ciphers, unprotected or protection not stated (edit N4). A = area in kGE; "
-            "T/A = Mbps per kGE at fmax; B/A = bits per cycle per kGE; E = pJ/bit, total power "
-            "(dynamic in the CSV). n<3: shown, never used in a claim.")
+            "T/A = Mbps per kGE at fmax; B/A = bits per cycle per kGE; E = pJ/bit, total power over the "
+            "throughput at the frequency where the paper measured power (dynamic in the CSV). n<3: shown, never used in a claim.")
     s = lambda k: (BUCKET_ORDER.get(k[1], 99), k[0]) + tuple(k[2:])  # noqa: E731
     return {
         "T2": comparison("T2", _sel(data, "asic", "block-cipher", False), lambda r: (r.cipher, r.where), kc, s,
@@ -157,7 +157,8 @@ def t3_family(data: Data) -> dict[str, Table]:
     kca = kc + [("arch", "Arch.", "l")]
     kcp = kc + [("protection", "Prot.", "l")]
     note = ("FPGA, block ciphers, unprotected or protection not stated (edit N4). A = area in the unit "
-            "shown; T/A = Mbps per unit at fmax; B/A = bits per cycle per unit; E = pJ/bit, total power. "
+            "shown; T/A = Mbps per unit at fmax; B/A = bits per cycle per unit; E = pJ/bit, total power (static included) over the "
+            "throughput at the frequency where the paper measured power. "
             "n<3: shown, never used in a claim.")
     s = lambda k: (k[1], k[2], k[0]) + tuple(k[3:])  # noqa: E731
     kf = lambda r: (r.cipher, r.where, r.area_unit)  # noqa: E731
@@ -658,7 +659,8 @@ def main_cut(t: Table, name: str) -> Table:
     """PRD-07 amendment N18 (PRD-09 edit S3): the rows of a comparison table without the n<3 flag,
     for the paper's main text. N23 (S16): a metric value backed by one or two rows is left blank here
     (the full table keeps it). Nothing is recomputed."""
-    note = (t.note + " " if t.note else "") + ("Cells with fewer than 3 rows are left out, and a metric "
+    base = t.note.replace(" n<3: shown, never used in a claim.", "")  # round 2, point 12: the full tables' rule
+    note = (base + " " if base else "") + ("Cells with fewer than 3 rows are left out, and a metric "
                                                "from one or two rows is blank (the full table is in the supplement).")
     rows = []
     for r in t.rows:

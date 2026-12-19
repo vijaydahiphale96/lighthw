@@ -157,8 +157,7 @@ def f3(data: Data, tables) -> dict[str, bytes]:
         # N23: n per period in the title, so small denominators are visible
         ns = "/".join(str(r[f"p{i}_n"] or 0) for i in idx)
         import textwrap  # noqa: PLC0415
-        t = textwrap.wrap(f"{r['item']}. {r['short']}", 24)
-        t = "\n".join(t[:2]) + ("." if len(t) > 2 else "")
+        t = "\n".join(textwrap.wrap(f"{r['item']}. {r['short']}", 24))  # round 2, point 18: never cut
         ax.set_title(f"{t}\nn = {ns}", fontsize=7)
         ax.set_ylim(0, 100)
         ax.grid(True, lw=0.3, alpha=0.5)
