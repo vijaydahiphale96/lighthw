@@ -302,11 +302,48 @@ def merge_lwc_api(raw: list[dict], base: Path) -> int:
     return n
 
 
+def merge_round2(raw: list[dict], base: Path) -> int:
+    """PRD-09 edit S17: Vijay's second blind check (audit/round2/changes.csv, written by
+    `paperc.humancheck score`). `corrected` sets his value, with audit provenance and the old value kept
+    in ai_value (as PRD-05's audit-apply does); `confirmed` marks the value checked; `rejected` marks the
+    row audit-rejected. Flags audit2-* record the origin. Without the file nothing changes."""
+    p = base / "audit/round2/changes.csv"
+    if not p.exists():
+        return 0
+    by = {r["row_id"]: r for r in raw}
+    n = 0
+    for c in read_csv(p):
+        r = by.get(c["row_id"])
+        if r is None:
+            raise AnalyzeError(f"audit/round2/changes.csv: row {c['row_id']} not in rows-verified.jsonl")
+        f, act = c["field"], c["action"]
+        flags = list(r.get("flags") or [])
+        if act == "rejected":
+            flags += ["audit-rejected", "audit2-rejected"]
+        elif act == "confirmed":
+            flags += [f"audit-checked:{f}", f"audit2-checked:{f}"]
+        elif act == "corrected":
+            ai = dict(r.get("ai_value") or {})
+            ai.setdefault(f, r.get(f))
+            r["ai_value"] = ai
+            r[f] = json.loads(c["new_value"])
+            page = int(c["page"]) if (c.get("page") or "").strip().isdigit() else None
+            r["provenance"] = {**(r.get("provenance") or {}),
+                               f: {"from": "audit", "sheet_line": c["sheet_line"], "page": page, "line": None}}
+            flags += [f"audit-checked:{f}", f"audit2-corrected:{f}"]
+        else:
+            continue
+        r["flags"] = flags
+        n += 1
+    return n
+
+
 def load(base: Path = REPO) -> Data:
     papers = {p["cand_id"]: p for p in read_csv(base / "screen/included-final.csv")}
     names = CipherNames(read_yaml(base / "protocol/ciphers.yaml"))
     raw = read_jsonl(base / "extract/rows-verified.jsonl")
     merge_lwc_api(raw, base)
+    merge_round2(raw, base)
     amb = ambiguous_values(read_csv(base / "audit/changes.csv"))
     rows = [make_row(r, papers, names, amb) for r in raw]
     missing = sorted({r.paper_id for r in rows} - set(papers))

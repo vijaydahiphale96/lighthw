@@ -55,7 +55,7 @@ MODEL_FLAGS = --platform $(PLATFORM) $(HARDEN) \
   code-links secondary-candidates secondary-screen secondary-sheet secondary-import \
   resynth resynth-all resynth-rank flow-test flow-fetch \
   audit-sheet audit-check audit-score audit-apply audit-apply-check \
-  sync-bib analyze compare tables-check human-sheets analyze-test lwc-estimate lwc-run lwc-rows
+  sync-bib analyze compare tables-check human-sheets human-score analyze-test lwc-estimate lwc-run lwc-rows
 
 help:
 	@echo "make image               build the pinned image ($(PLATFORM))"
@@ -479,6 +479,9 @@ compare: dirs ensure-image
 AUDIT2_RW = -v "$(CURDIR)/audit":/work/audit
 human-sheets: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(AUDIT2_RW) $(IMAGE) python -m paperc.humancheck sheets
+# ... and, once Vijay has filled both sheets, their scores and changes.csv (merged by make analyze).
+human-score: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(AUDIT2_RW) $(IMAGE) python -m paperc.humancheck score
 
 # AC-4: every results/tables/*.tex fits the iacrj and iacrcc text width (probes first).
 tables-check: dirs ensure-image

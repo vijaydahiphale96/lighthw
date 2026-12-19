@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import random
 import sys
@@ -121,13 +122,112 @@ def sheets(data: Data, out: Path) -> dict:
     return plan
 
 
+# --- scoring (after Vijay has filled both sheets) ------------------------------------------------------
+
+def parse_best(text: str) -> tuple[str, dict | None]:
+    """('not-a-row', None) | ('value', {field: number}) | ('unreadable', None). Units as PRD-05's sheet."""
+    from paperc.audit import AREA_UNITS, NUM  # noqa: PLC0415
+    t = (text or "").strip()
+    if t.upper().replace(" ", "-") == "NOT-A-ROW":
+        return "not-a-row", None
+    m = NUM.match(t)
+    unit = (m.group(2) if m else "").strip().lower()
+    if not m or unit not in AREA_UNITS:
+        return "unreadable", None
+    f, scale = AREA_UNITS[unit]
+    return "value", {f: float(m.group(1).replace(",", "")) * scale}
+
+
+def score(base: Path, tol: float = 0.01) -> dict:
+    """Scores both sheets against key.json and writes audit/round2/scores.csv and changes.csv. A best
+    value that differs is a correction (Vijay's reading wins, as in PRD-05); NOT-A-ROW rejects the row;
+    an equal value confirms it (flag audit-checked)."""
+    from paperc.audit import kappa, num_eq, wilson  # noqa: PLC0415
+    d = base / "audit" / "round2"
+    key = json.loads((d / "key.json").read_text())
+    best = list(csv.DictReader(open(d / "best-values.csv", encoding="utf-8-sig", newline="")))
+    code = list(csv.DictReader(open(d / "checklist-coding.csv", encoding="utf-8-sig", newline="")))
+    changes, out = [], {"match": 0, "differ": 0, "other-unit": 0, "not-a-row": 0, "unreadable": 0}
+    for r in best:
+        k = key["best"][r["line"]]
+        kind, val = parse_best(r["my_value"])
+        ch = {"sheet_line": r["line"], "row_id": k["row_id"], "field": k["field"], "ai_value": json.dumps(k["value"]),
+              "new_value": "", "action": "", "page": r.get("page", ""), "note": (r.get("note") or "").strip()}
+        if kind == "not-a-row":
+            out["not-a-row"] += 1
+            ch.update(action="rejected", new_value=json.dumps(False))
+        elif kind == "unreadable":
+            out["unreadable"] += 1
+            ch.update(action="not-applied: unreadable", new_value=json.dumps(r["my_value"]))
+        elif k["field"] not in val:
+            out["other-unit"] += 1
+            f, v = next(iter(val.items()))
+            ch.update(action=f"not-applied: answer in {f}", new_value=json.dumps(v))
+        else:
+            v = val[k["field"]]
+            v = int(v) if float(v).is_integer() else v
+            if num_eq(k["value"], v, tol):
+                out["match"] += 1
+                ch.update(action="confirmed", new_value=json.dumps(v))
+            else:
+                out["differ"] += 1
+                ch.update(action="corrected", new_value=json.dumps(v))
+        changes.append(ch)
+    pairs, per = [], defaultdict(lambda: [0, 0])
+    unread = 0
+    for r in code:
+        k = key["coding"][r["line"]]
+        a = (r["my_answer"] or "").strip().lower()
+        if a not in ("yes", "no") or k["dataset"] is None:
+            unread += 1
+            continue
+        h, ai = a == "yes", bool(k["dataset"])
+        pairs.append((ai, h))
+        per[k["item"]][0] += ai == h
+        per[k["item"]][1] += 1
+    rows = []
+    n_best = len(best) - out["unreadable"]
+    rows.append(("best", "all", "agree", out["match"], n_best))
+    rows.append(("best", "all", "differ", out["differ"], n_best))
+    rows.append(("best", "all", "not-a-row", out["not-a-row"], n_best))
+    rows.append(("best", "all", "other-unit", out["other-unit"], n_best))
+    ka = sum(1 for ai, h in pairs if ai == h)
+    rows.append(("coding", "all", "agree", ka, len(pairs)))
+    rows.append(("coding", "all", "dataset-yes-human-no", sum(1 for ai, h in pairs if ai and not h), len(pairs)))
+    rows.append(("coding", "all", "dataset-no-human-yes", sum(1 for ai, h in pairs if h and not ai), len(pairs)))
+    for item in sorted(per, key=lambda x: (len(x), x)):
+        rows.append(("coding", item, "agree", per[item][0], per[item][1]))
+    kap = kappa(pairs)
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["sheet", "item", "measure", "k", "n", "pct", "lo", "hi", "kappa"])
+    for sh, it, me, k_, n_ in rows:
+        lo, hi = wilson(k_, n_) if n_ else (None, None)
+        w.writerow([sh, it, me, k_, n_, f"{100 * k_ / n_:.1f}" if n_ else "", f"{100 * lo:.1f}" if n_ else "",
+                    f"{100 * hi:.1f}" if n_ else "", f"{kap:.2f}" if (sh, it, me) == ("coding", "all", "agree") and kap is not None else ""])
+    (d / "scores.csv").write_text(buf.getvalue())
+    cb = io.StringIO()
+    cw = csv.DictWriter(cb, ["sheet_line", "row_id", "field", "ai_value", "new_value", "action", "page", "note"],
+                        lineterminator="\n")
+    cw.writeheader()
+    cw.writerows(changes)
+    (d / "changes.csv").write_text(cb.getvalue())
+    return {"best": out, "coding_pairs": len(pairs), "coding_agree": ka, "coding_unscored": unread,
+            "kappa": kap}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="paperc.humancheck")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sheets")
     s.add_argument("--base", type=Path, default=REPO)
     s.add_argument("--out", type=Path, default=None)
+    s = sub.add_parser("score")
+    s.add_argument("--base", type=Path, default=REPO)
     a = ap.parse_args(argv)
+    if a.cmd == "score":
+        print(json.dumps(score(a.base), indent=1, default=str))
+        return 0
     plan = sheets(load(a.base), a.out or a.base / "audit" / "round2")
     print(f"humancheck: {plan['best_lines']} best-value lines, {plan['coding_lines']} coding lines "
           f"({plan['sample_papers']} of {plan['population_papers']} papers) -> audit/round2/; key.json not to be opened")

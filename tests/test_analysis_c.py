@@ -487,3 +487,33 @@ def test_s17_sheets_hold_no_values(built, tmp_path):
     for r in best:
         assert not ({r[c] for c in ("question", "note")} & vals)
     assert set(best[0]) == set(H.BEST_COLS) and "value" not in H.BEST_COLS
+
+
+def test_s17_score_and_merge(tmp_path):
+    """PRD-09 S17: a differing best value is a correction, an equal one a confirmation, NOT-A-ROW a
+    rejection; the analysis merges them with audit provenance and the old value kept."""
+    from paperc import humancheck as H, analyze as A
+    assert H.parse_best("2195 GE") == ("value", {"area_ge": 2195.0})
+    assert H.parse_best("2.195 kGE") == ("value", {"area_ge": 2195.0})
+    assert H.parse_best("not-a-row")[0] == "not-a-row" and H.parse_best("big")[0] == "unreadable"
+    d = tmp_path / "audit" / "round2"
+    d.mkdir(parents=True)
+    key = {"best": {"B001": {"row_id": "r1", "field": "area_ge", "value": 1000, "cell": []},
+                    "B002": {"row_id": "r2", "field": "luts", "value": 50, "cell": []},
+                    "B003": {"row_id": "r3", "field": "area_ge", "value": 900, "cell": []}},
+           "coding": {"C001": {"paper_id": "P", "item": "5", "dataset": True},
+                      "C002": {"paper_id": "P", "item": "7", "dataset": False}}}
+    (d / "key.json").write_text(json.dumps(key))
+    write_csv(d / "best-values.csv", ["line", "page", "my_value", "note"],
+              [("B001", "4", "1200 GE", ""), ("B002", "3", "50 LUT", ""), ("B003", "", "NOT-A-ROW", "")])
+    write_csv(d / "checklist-coding.csv", ["line", "my_answer"], [("C001", "yes"), ("C002", "yes")])
+    res = H.score(tmp_path)
+    assert res["best"] == {"match": 1, "differ": 1, "other-unit": 0, "not-a-row": 1, "unreadable": 0}
+    assert (res["coding_pairs"], res["coding_agree"]) == (2, 1)
+    raw = [{"row_id": "r1", "area_ge": 1000, "flags": [], "provenance": {"area_ge": {"page": 2, "quote": "1000"}}},
+           {"row_id": "r2", "luts": 50, "flags": ["quote-fail:luts"]}, {"row_id": "r3", "area_ge": 900, "flags": []}]
+    assert A.merge_round2(raw, tmp_path) == 3
+    assert raw[0]["area_ge"] == 1200 and raw[0]["ai_value"] == {"area_ge": 1000}
+    assert raw[0]["provenance"]["area_ge"] == {"from": "audit", "sheet_line": "B001", "page": 4, "line": None}
+    assert "audit2-corrected:area_ge" in raw[0]["flags"] and "audit-checked:luts" in raw[1]["flags"]
+    assert "audit-rejected" in raw[2]["flags"]
