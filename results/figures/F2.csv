@@ -38,12 +38,8 @@ panel,row_id,architecture,datapath_bits,x,y
 "FPGA, block ciphers",c1cdfd9a7-r09,round-based,,245,781.2
 "FPGA, block ciphers",c2483bec8-r01,round-based,,5317,546.448
 "FPGA, block ciphers",c2483bec8-r02,not reported,,6382,538.43
-"FPGA, block ciphers",c3176bf91-r01,not reported,,940,646.531
-"FPGA, block ciphers",c3176bf91-r02,not reported,,940,422.4
 "FPGA, block ciphers",c3176bf91-r03,not reported,,970,644.637
 "FPGA, block ciphers",c3176bf91-r04,not reported,,970,509.471
-"FPGA, block ciphers",c3176bf91-r05,not reported,,1250,344.296
-"FPGA, block ciphers",c3176bf91-r06,not reported,,1250,224.94
 "FPGA, block ciphers",c3176bf91-r07,not reported,,1340,353.531
 "FPGA, block ciphers",c3176bf91-r08,not reported,,1340,279.403
 "FPGA, block ciphers",c32fd44b3-r01,round-based,,413,1502.31
@@ -267,6 +263,6 @@ panel,row_id,architecture,datapath_bits,x,y
 "ASIC, block ciphers",c79baea87-r30,not reported,,1.57,2
 "ASIC, block ciphers",c79baea87-r32,not reported,,1.265,0.034188
 "ASIC, block ciphers",cc1964059-r04,not reported,,1.886,2
-"ASIC, block ciphers",cf740b4ec-r01,round-based,64,1.6,2.46154
+"ASIC, block ciphers",cf740b4ec-r01,round-based,64,1.111,2.46154
 "ASIC, block ciphers",cf740b4ec-r02,round-based,64,2.0635,2.46154
 "ASIC, block ciphers",cf740b4ec-r05,not reported,,0.966,0.0512821

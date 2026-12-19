@@ -14,7 +14,7 @@ variant not stated,fpga,7-series,LUT,1,1,1,1756,1756,0,,,0,,,0,,,0,,,n<3
 Ascon-128,fpga,Artix-7,LUT,2,0,2,2045,2474,2,0.147,0.137,0,,,0,,,0,,,n<3
 Ascon-128+Ascon-128a,fpga,Artix-7,LUT,1,0,1,1756,1756,0,,,0,,,0,,,0,,,n<3
 Ascon-128+Ascon-XOF128,fpga,Artix-7,LUT,3,0,3,3490,4097,0,,,0,,,0,,,0,,,
-Ascon-128a,fpga,Artix-7,LUT,3,0,3,5104,7590,0,,,0,,,0,,,0,,,
+Ascon-128a,fpga,Artix-7,LUT,3,0,3,1442,7590,0,,,0,,,0,,,0,,,
 Ascon-AEAD128,fpga,Artix-7,LUT,5,0,5,1120,3845,0,,,0,,,0,,,0,,,
 Ascon-Hash,fpga,Artix-7,LUT,1,0,1,585,585,0,,,0,,,0,,,0,,,n<3
 Ascon-Hash256,fpga,Artix-7,LUT,3,0,3,1354,2086,0,,,0,,,0,,,0,,,

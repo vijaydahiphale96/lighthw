@@ -2,7 +2,6 @@ cipher,family,unit,protection,n,sec,n_area,area_best,area_med,n_tpa,tpa_best,tpa
 PRESENT,Artix-7,LUT,masked,3,0,3,420,598,0,,,0,,,0,,,0,,,
 SIMON,Kintex-7,LUT,threshold,20,0,20,97.0,144,20,0.156,0.0700,0,,,0,,,0,,,
 SIMON,Spartan-3,LUT,threshold,20,0,20,129,205,20,0.0442,0.0196,0,,,0,,,0,,,
-SPECK,Spartan-3,slice,threshold,1,0,1,100,100,0,,,0,,,0,,,0,,,n<3
 LED,Spartan-3E,LUT,threshold,1,0,1,2175,2175,1,0.0336,0.0336,0,,,0,,,0,,,n<3
 PRESENT,Spartan-3E,LUT,threshold,1,0,1,1707,1707,1,0.0838,0.0838,0,,,0,,,0,,,n<3
 SIMON,Spartan-3E,LUT,threshold,1,0,1,2151,2151,1,0.152,0.152,0,,,0,,,0,,,n<3
