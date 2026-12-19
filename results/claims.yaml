@@ -47,7 +47,7 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: A reproducibility audit of the 152 papers with full text finds that 38.2% name the synthesis tool and its version, 1.3% state the timing constraint, 11.2% say which test vectors they checked and 4.6% link their code; a blind human check shows these shares are lower bounds.
+  rendered: A reproducibility audit of the 152 papers with full text finds that at least 38.2% name the synthesis tool and its version, 1.3% state the timing constraint, 11.2% say which test vectors they checked and 4.6% link their code; read by hand, a random sample of 20 of them gives 45.0%, 30.0%, 15.0% and 10.0%.
   values:
     num.papers.t4:
       value: '152'
@@ -64,6 +64,21 @@
     T4.12b.papers_pct:
       value: '4.6'
       source: tables/T4.csv
+    num.audit2.coding.5.human-yes.n:
+      value: '20'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.5.human-yes.pct:
+      value: '45.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.7.human-yes.pct:
+      value: '30.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.12a.human-yes.pct:
+      value: '15.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.12b.human-yes.pct:
+      value: '10.0'
+      source: derived (paperc.macros.derived)
   holds: true
   test: null
   audit:
@@ -73,7 +88,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 2a2bdf0bf59527fc7ad8be3921fd7d9c4de326881a9c061c292337c1adc9a71c
+  spec_sha256: 41d9a7c4eaf27c871f4517899d2bca726a75f009d2cfa88a0d9e45140a9156c1
 - id: C-ABS-04
   rq: RQ4
   kind: finding
@@ -103,8 +118,11 @@
   rq: validity
   kind: finding
   headline: true
-  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample confirmed 84.1% of the extracted values; we expect 20.1% of the unchecked values used in comparisons to be wrong, and the dataset marks which values were checked.
+  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample of 20 papers agreed with the extraction on 84.1% of the lines it checked; we expect 20.1% of the unchecked values used in comparisons to be wrong, and the dataset marks which values were checked.
   values:
+    num.audit.random.papers:
+      value: '20'
+      source: derived (paperc.macros.derived)
     T6-summary.random-all.pct:
       value: '84.1'
       source: tables/T6-summary.csv
@@ -120,7 +138,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: a8b016848a5cbee7900b8907954cfba17eca2a4cae80bab9749b07e8616b26b8
+  spec_sha256: b9a45a4d1d97568b6b164baa57b2a757c38af07713cec2f5f4003c7d529be7dc
 - id: C-ABS-06
   rq: contribution
   kind: contribution
@@ -180,10 +198,10 @@
   pilot: false
   spec_sha256: d8fde0872007211dd2dc7d0e16bb617b59c915d03249d924f66614dcecea429c
 - id: C-INT-03
-  rq: contribution
+  rq: RQ3
   kind: contribution
   headline: true
-  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 152 papers with full text, 38.2% name the tool and its version and 1.3% the timing constraint.'
+  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 152 papers with full text, at least 38.2% name the tool and its version and 1.3% the timing constraint (45.0% and 30.0% in a random sample read by hand).'
   values:
     num.papers.t4:
       value: '152'
@@ -194,6 +212,12 @@
     T4.7.papers_pct:
       value: '1.3'
       source: tables/T4.csv
+    num.audit2.coding.5.human-yes.pct:
+      value: '45.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.7.human-yes.pct:
+      value: '30.0'
+      source: derived (paperc.macros.derived)
   holds: n/a
   test: null
   audit:
@@ -205,7 +229,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 1b418b3b949f06ff9330912fc58b935124c1a266904b65ced8dffadb840eb26a
+  spec_sha256: 713c8546e61a8e913eba0e4ef275c85d25d7084268ba480c7b0512ac61fa7671
 - id: C-INT-04
   rq: contribution
   kind: contribution
@@ -971,7 +995,7 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: 'The items that a reader needs to reproduce a result are rarely reported: the tool and its version in 38.2% of papers (95% CI 30.8–46.1%), the device with its speed grade or the node with its cell library in 19.1%, the timing constraint in 1.3%, the test vectors in 11.2% and a code link in 4.6%.'
+  rendered: 'The items that a reader needs to reproduce a result are often missing. The audit finds the tool and its version in 38.2% of papers (95% CI 30.8–46.1%), the device with its speed grade or the node with its cell library in 19.1%, the timing constraint in 1.3%, the test vectors in 11.2% and a code link in 4.6%. These are lower bounds: read by hand, a random sample of 20 papers gives 45.0%, 60.0%, 30.0%, 15.0% and 10.0% (Table \ref{tab:T4}, column hand).'
   values:
     T4.5.papers_pct:
       value: '38.2'
@@ -994,7 +1018,25 @@
     T4.12b.papers_pct:
       value: '4.6'
       source: tables/T4.csv
-  holds: n/a
+    num.audit2.coding.5.human-yes.n:
+      value: '20'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.5.human-yes.pct:
+      value: '45.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.4.human-yes.pct:
+      value: '60.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.7.human-yes.pct:
+      value: '30.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.12a.human-yes.pct:
+      value: '15.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.12b.human-yes.pct:
+      value: '10.0'
+      source: derived (paperc.macros.derived)
+  holds: true
   test: null
   audit:
   - table: T4
@@ -1003,7 +1045,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: fd3683dbd1c75b997b79e5126d0d10afe03ec3706ee77a4caa087e38da12fe12
+  spec_sha256: 71a0787d88c8d5ba03e7728b5e86a0ff4e3551e37aa0a577948d4aa2a9828173
 - id: C-RQ3-04
   rq: RQ3
   kind: finding
@@ -1048,7 +1090,7 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: Power is reported with its type and clock in 12.5% of papers, and side-channel protection, or its absence, is stated in 39.5%.
+  rendered: Power is reported with its type and clock in 12.5% of papers, and side-channel protection, or its absence, is stated in 39.5% (30.0% and 95.0% in the sample read by hand).
   values:
     T4.11.papers_pct:
       value: '12.5'
@@ -1056,6 +1098,12 @@
     T4.15.papers_pct:
       value: '39.5'
       source: tables/T4.csv
+    num.audit2.coding.11.human-yes.pct:
+      value: '30.0'
+      source: derived (paperc.macros.derived)
+    num.audit2.coding.15.human-yes.pct:
+      value: '95.0'
+      source: derived (paperc.macros.derived)
   holds: n/a
   test: null
   audit:
@@ -1065,7 +1113,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 79669ca1fb4e70bfc8304f832ebbde7837086ef2f3cda4aee85752cc60b63674
+  spec_sha256: ce93d239b05dedf727d50417c886db8eea3562386033f07528d3a29303710156
 - id: C-RQ4-01
   rq: RQ4
   kind: finding
@@ -1349,12 +1397,18 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: 'The variant is often not stated: on Artix-7, 12 of the rows in the largest Ascon cell give no variant.'
+  rendered: 'The variant is often not stated: 96 of the 218 Ascon rows give none, and on Artix-7 such rows form a cell of their own with 12 rows, which no named variant can be compared with.'
   values:
+    T1.Ascon:-variant-not-stated.total:
+      value: '96'
+      source: tables/T1.csv
+    T7-lwc.218.rows:
+      value: '218'
+      source: tables/T7-lwc.csv
     T7-main.variant-not-stated/fpga/Artix-7/LUT.n:
       value: '12'
       source: tables/T7-main.csv
-  holds: n/a
+  holds: true
   test: null
   audit:
   - table: T7-main
@@ -1363,7 +1417,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: fecad0bfaa8a90d2376f481ed787bd8980a74489f71ee24ea4c4e0c27d9e9b03
+  spec_sha256: 45137f136f821f559ffa40f42cf34744caba93f20c522c2a11e16dff9904655c
 - id: C-ASC-03
   rq: RQ3
   kind: finding
@@ -1438,16 +1492,31 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: 'Comparison tables in new papers mix values that the dataset shows to be incomparable: most rows lack the context that would place them in a group, and within a group the spread is large.'
-  values: {}
-  holds: n/a
+  rendered: Comparison tables in new papers mix values that the dataset shows to be incomparable. Of the 36 published comparison tables that we can rebuild from the dataset (rows on one platform, at least one of them quoted from another paper), 19 set rows from different node buckets or FPGA families side by side, and 23 do so or hold rows with no node or family; 4 of the 28 FPGA tables mix area units. Rows we did not extract are missing, so these counts are lower bounds.
+  values:
+    num.mix.tables:
+      value: '36'
+      source: derived (paperc.macros.derived)
+    num.mix.mixes:
+      value: '19'
+      source: derived (paperc.macros.derived)
+    num.mix.mixes_or_no_group:
+      value: '23'
+      source: derived (paperc.macros.derived)
+    num.mix.fpga_units:
+      value: '4'
+      source: derived (paperc.macros.derived)
+    num.mix.fpga:
+      value: '28'
+      source: derived (paperc.macros.derived)
+  holds: true
   test: null
   audit: []
   novelty_refs: []
   status: ok
   reason: null
   pilot: false
-  spec_sha256: d5286af7e78c8301306e4862ff698a5724599b2f41e26cb81bd7d50e52c1ad58
+  spec_sha256: c98ffb0874be9568db55d540cdd536a517b7d19a6a19f102e8ce287c0048a5cd
 - id: C-DIS-02
   rq: RQ3
   kind: finding
@@ -1729,3 +1798,50 @@
   reason: null
   pilot: false
   spec_sha256: 53ad9d926a2db44430aaef38b32f6371681cac0f561eaf819506b65075694249
+- id: C-MET-19
+  rq: validity
+  kind: descriptive
+  headline: false
+  rendered: A value counts as equal when a number agrees within 1% after unit conversion, or a name agrees when case, spaces and punctuation are ignored. The random part covers 20 papers; since the lines of one paper are not independent, Table \ref{tab:T6s} also gives an interval that resamples papers (80.9–89.3%).
+  values:
+    num.audit.tol_pct:
+      value: '1'
+      source: derived (paperc.macros.derived)
+    num.audit.random.papers:
+      value: '20'
+      source: derived (paperc.macros.derived)
+    num.audit.random.boot_lo:
+      value: '80.9'
+      source: derived (paperc.macros.derived)
+    num.audit.random.boot_hi:
+      value: '89.3'
+      source: derived (paperc.macros.derived)
+  holds: n/a
+  test: null
+  audit:
+  - table: T6-summary
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 710815e3208bd14e3a97b189756e3604cc9ce7ee78fd0980088f544ff3edc643
+- id: C-DIS-12
+  rq: RQ2
+  kind: finding
+  headline: false
+  rendered: 'Values copied from paper to paper are the weak link: a value repeated in a later paper''s comparison table equals the original in only 55.3% of the cases we could check, so a comparison table should give each value''s source and page, as the dataset does.'
+  values:
+    T6-summary.secondary-values.pct:
+      value: '55.3'
+      source: tables/T6-summary.csv
+  holds: true
+  test: null
+  audit:
+  - table: T6-summary
+    found: true
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: 15da5335a501ad831a4ee0e308cfa48762e6a2d9e11ce00fdbd6b8a25dc526d5
