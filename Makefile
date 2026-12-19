@@ -518,13 +518,15 @@ release-hf: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.release hf --out /work/build/release/hf
 release-hf-check: release-hf
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m paperc.release hf-check /work/build/release/hf'
-# FR-7, edit L12: a fresh clone has no paper/ repo, so make analyze reads the claims spec from
-# release/claims-spec.yaml, copied here from the paper's last commit (PRD-09 writes the spec).
+# FR-7, edit L12: a fresh clone has no paper/ repo, so make analyze reads the claims spec and the evidence
+# entries it needs (PRD-09 FR-6) from release/paper/, copied here from the paper's last commit, same layout.
 release-spec:
-	@mkdir -p release
-	@git -C $(PAPER) diff --quiet HEAD -- claims/spec.yaml || echo "release-spec: note: ../paper has uncommitted spec changes; copying its HEAD" >&2
+	@mkdir -p release/paper/claims release/paper/refs
+	@git -C $(PAPER) diff --quiet HEAD -- claims/spec.yaml refs/evidence.yaml || echo "release-spec: note: ../paper has uncommitted changes there; copying its HEAD" >&2
 	{ echo "# Copied by make release-spec from paper commit $$(git -C $(PAPER) rev-parse --short HEAD) (PRD-10 FR-7, edit L12); edit the paper's copy, never this one."; \
-	  git -C $(PAPER) show HEAD:claims/spec.yaml; } > release/claims-spec.yaml
+	  git -C $(PAPER) show HEAD:claims/spec.yaml; } > release/paper/claims/spec.yaml
+	{ echo "# Copied by make release-spec from paper commit $$(git -C $(PAPER) rev-parse --short HEAD) (PRD-10 FR-7, edit L12); edit the paper's copy, never this one."; \
+	  git -C $(PAPER) show HEAD:refs/evidence.yaml; } > release/paper/refs/evidence.yaml
 
 # FR-8d, edit L7, AC-8: the anonymized review mirror in release/anon/ (git-ignored): HEAD's tracked files,
 # rewritten by config/mirror.yaml and .identity.yaml, one commit by "Anonymous" (UTC date). Then, on the
@@ -566,3 +568,12 @@ web-test: dirs ensure-image
 .PHONY: contrib-check
 contrib-check: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.contrib check
+
+# FR-6, FR-8, AC-7: CITATION.cff and .zenodo.json from config/release.yaml; cffconvert --validate.
+.PHONY: citation cff-check
+CITE_RW = -v "$(CURDIR)/CITATION.cff":/work/CITATION.cff -v "$(CURDIR)/.zenodo.json":/work/.zenodo.json
+citation: dirs ensure-image
+	@touch CITATION.cff .zenodo.json
+	docker run --rm $(TOOL_FLAGS) $(CITE_RW) $(IMAGE) python -m paperc.release citation
+cff-check: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'cd /work && cffconvert --validate -i CITATION.cff'

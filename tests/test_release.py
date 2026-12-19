@@ -303,3 +303,41 @@ def test_mirror_refuses_a_non_empty_folder(tmp_path):
     with pytest.raises(SystemExit):
         R.mirror(repo, tmp_path / "anon", ident, repo / "config/mirror.yaml", "2026-12-19T00:00:00+0000")
     assert (tmp_path / "anon/keep.txt").read_text() == "x"
+
+
+# --- FR-6, AC-7: CITATION.cff (fictional author block; the real one comes from Vijay, edit L9) -------
+
+def _cite_base(tmp: Path, authors) -> Path:
+    import yaml
+    b = tmp / "b"
+    (b / "config").mkdir(parents=True)
+    rel = yaml.safe_load((REPO / "config/release.yaml").read_text())
+    rel.update(authors=authors, repo_url="https://github.com/example/lwc-hw-dataset")
+    rel["paper"]["eprint"] = "2027/0001"
+    (b / "config/release.yaml").write_text(yaml.safe_dump(rel))
+    shutil.copy(REPO / "config/dataset.yaml", b / "config/dataset.yaml")
+    return b
+
+
+def test_citation_cff_validates_and_prefers_the_paper(tmp_path):
+    import yaml
+    b = _cite_base(tmp_path, [{"family-names": "Testauthor", "given-names": "Jane Q.", "affiliation": "Example",
+                               "orcid": "0000-0002-1825-0097"}])
+    files = R.citation_files(b)
+    R.write_files(b, files)
+    p = subprocess.run(["cffconvert", "--validate", "-i", str(b / "CITATION.cff")], capture_output=True, text=True)
+    assert p.returncode == 0, p.stdout + p.stderr
+    cff = yaml.safe_load(files["CITATION.cff"])
+    pc = cff["preferred-citation"]
+    assert pc["type"] == "article" and pc["title"] == yaml.safe_load((REPO / "config/release.yaml").read_text())["paper"]["title"]
+    assert pc["authors"][0]["orcid"] == "https://orcid.org/0000-0002-1825-0097"
+    assert pc["url"] == "https://eprint.iacr.org/2027/0001"
+    assert b"&id" not in files["CITATION.cff"]
+    zen = json.loads(files[".zenodo.json"])
+    assert zen["creators"] == [{"name": "Testauthor, Jane Q.", "affiliation": "Example", "orcid": "0000-0002-1825-0097"}]
+    assert zen["upload_type"] == "dataset" and zen["license"] == "cc-by-4.0"
+
+
+def test_citation_without_authors_says_pending(tmp_path):
+    files = R.citation_files(_cite_base(tmp_path, []))
+    assert R.PENDING_AUTHOR.encode() in files["CITATION.cff"] and R.PENDING_AUTHOR.encode() in files[".zenodo.json"]
