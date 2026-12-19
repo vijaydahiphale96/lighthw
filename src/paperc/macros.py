@@ -159,6 +159,19 @@ def derived(data: Data, tables) -> dict[str, str]:
     d["t6.cross_dropped_rows"] = getattr(data, "meta_cross_dropped", 0)
     d["t6.unchecked"] = ee["unchecked"]
     d["t6.checked"] = ee["checked"]
+    # PRD-09 S23 (round 2, D5b): Vijay's screening of a random sample of the keyword-removed snowball records
+    kp = data.base / "audit" / "round4" / "scores.csv"
+    if kp.exists():
+        import csv as _csv  # noqa: PLC0415
+        for r_ in _csv.DictReader(kp.open(newline="")):
+            if r_["sheet"] == "keyword":
+                if r_["measure"] == "pool":
+                    d["screen.kw.pool"] = r_["k"]
+                    continue
+                d[f"screen.kw.{r_['measure']}"] = r_["k"]
+                d["screen.kw.n"] = r_["n"]
+                if r_["measure"] == "include":
+                    d["screen.kw.include_lo"], d["screen.kw.include_hi"] = r_["lo"], r_["hi"]
     # N33 (round 2, D6): published comparison tables that mix groups (lower bounds)
     mx = tables["T8-mix"].rows
     d["mix.tables"] = len(mx)

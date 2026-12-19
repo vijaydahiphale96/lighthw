@@ -1,0 +1,5 @@
+sheet,item,measure,k,n,pct,lo,hi
+keyword,all,include,0,100,0.0,0.0,3.7
+keyword,all,maybe,2,100,2.0,0.6,7.0
+keyword,all,exclude,98,100,98.0,93.0,99.4
+keyword,all,pool,12073,12073,100.0,100.0,100.0

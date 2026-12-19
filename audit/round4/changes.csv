@@ -1,0 +1,2 @@
+sheet_line,row_id,field,ai_value,new_value,action,page,note
+R4-001,c7833409f-r01,luts,328,false,rejected,17,"Table 1 (p. 17) row ""Round Function"" (24 occupied slices, 0 slice registers, 32 slice LUTs) is a purely combinational single-round module, not a full SIMON 64/128 cipher implementation; Section 4.2 (p. 18) explicitly notes ""throughput rates for the round function concern a single round not a full block encryption."" Smallest full implementation in Table 1 is Iterative*** (328 LUTs)."

@@ -80,7 +80,7 @@ PRESENT,Spartan-6,LUT,not reported,4,1,0,4,45.0,75.5,0,,,0,,,0,,,0,,,
 PRESENT,Spartan-6,LUT,round-based,1,0,0,1,221,221,1,2.44,2.44,1,0.00878,0.00878,0,,,0,,,n<3
 RECTANGLE,Spartan-6,LUT,not reported,8,0,0,8,110,237,8,2.59,1.36,0,,,8,338,2007,0,,,
 SIMON,Spartan-6,LUT,bit-serial,3,0,0,3,40.0,136,1,0.0442,0.0442,1,0.000263,0.000263,0,,,0,,,
-SIMON,Spartan-6,LUT,not reported,2,0,0,2,328,696,0,,,0,,,0,,,0,,,n<3
+SIMON,Spartan-6,LUT,not reported,1,0,0,1,1063,1063,0,,,0,,,0,,,0,,,n<3
 SIMON,Spartan-6,LUT,round-based,3,0,0,3,328,329,0,,,0,,,0,,,0,,,
 SIMON,Spartan-6,LUT,unrolled,3,0,3,3,4096,6459,0,,,0,,,0,,,0,,,
 SPECK,Spartan-6,LUT,not reported,3,0,0,3,383,608,3,1.43,1.33,3,0.00658,0.00619,0,,,0,,,

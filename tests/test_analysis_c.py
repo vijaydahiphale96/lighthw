@@ -616,3 +616,26 @@ def test_n33_mix_tables(built):
     for r in t["T8-mix"].rows:
         assert int(r["secondary"]) >= 1 and int(r["rows"]) >= 2 and r["platform"] in ("asic", "fpga")
         assert (r["mixes"] == "yes") == (int(r["groups"]) > 1)
+
+
+def test_round4_score_and_merge(tmp_path):
+    """Round 4 (PRD-09 S23): a NOT-A-ROW re-read rejects the row even after round 2 corrected the field
+    (the line carries the post-round-2 value); keyword answers become counts with Wilson intervals."""
+    from paperc import humancheck as H, analyze as A
+    d = tmp_path / "audit" / "round4"
+    d.mkdir(parents=True)
+    (d / "key.json").write_text(json.dumps({"reread": {"R4-001": {"row_id": "pX-r01", "field": "luts", "value": 32}}}))
+    (d / "plan.json").write_text(json.dumps({"keyword_pool": 500}))
+    write_csv(tmp_path / "audit" / "round2" / "changes.csv",
+              ["sheet_line", "row_id", "field", "ai_value", "new_value", "action", "page", "note"],
+              [("B1", "pX-r01", "luts", "32", "328", "corrected", "17", "")])
+    write_csv(d / "row-reread.csv", H.RANGE_COLS, [["R4-001", "pX", "T", "17", "Table 1", "SIMON", "", "row", "luts",
+                                                     "q", "NOT-A-ROW", "round function"]])
+    write_csv(d / "keyword-sheet.csv", H.KW_COLS, [[f"K{i:03d}", f"W{i}", "", "2015", "t", "a", "q", a, ""]
+                                                   for i, a in enumerate(["exclude"] * 3 + ["maybe"], 1)])
+    res = H.score_round4(tmp_path)
+    assert res["changes"] == [("pX-r01", "rejected")]
+    assert res["keyword"] == {"include": 0, "maybe": 1, "exclude": 3, "pool": 500}
+    raw = [{"row_id": "pX-r01", "luts": 32, "flags": []}]
+    assert A.merge_round2(raw, tmp_path) == 2
+    assert raw[0]["luts"] == 328 and "audit-rejected" in raw[0]["flags"] and "audit4-rejected" in raw[0]["flags"]

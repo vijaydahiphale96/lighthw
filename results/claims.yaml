@@ -4,10 +4,10 @@
   rq: contribution
   kind: contribution
   headline: true
-  rendered: We present a normalized, machine-readable benchmark dataset of 1313 published FPGA and ASIC implementation results for lightweight block ciphers and Ascon, extracted with a verbatim quote and page for every value from 289 of the 587 papers that a logged systematic search included, together with a tool that turns any slice of the dataset into a ready LaTeX comparison table with BibTeX.
+  rendered: We present a normalized, machine-readable benchmark dataset of 1312 published FPGA and ASIC implementation results for lightweight block ciphers and Ascon, extracted with a verbatim quote and page for every value from 289 of the 587 papers that a logged systematic search included, together with a tool that turns any slice of the dataset into a ready LaTeX comparison table with BibTeX.
   values:
     num.rows.used:
-      value: '1313'
+      value: '1312'
       source: derived (paperc.macros.derived)
     num.papers.with_rows:
       value: '289'
@@ -162,10 +162,10 @@
   rq: contribution
   kind: contribution
   headline: true
-  rendered: \emph{A normalized dataset.} We extract 1313 implementation results from 289 papers on lightweight block ciphers and Ascon, each value with its quote, page and result stage, and normalize them so that a reader compares only results from the same node bucket or device family.
+  rendered: \emph{A normalized dataset.} We extract 1312 implementation results from 289 papers on lightweight block ciphers and Ascon, each value with its quote, page and result stage, and normalize them so that a reader compares only results from the same node bucket or device family.
   values:
     num.rows.used:
-      value: '1313'
+      value: '1312'
       source: derived (paperc.macros.derived)
     num.papers.with_rows:
       value: '289'
@@ -500,22 +500,22 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: We leave out 64 duplicate rows, 19 rows that the human checks found are not implementations, and 4 rows extracted from a stored copy that turned out to be another document, which leaves 1313 rows; 903 of them have the platform and area that a comparison needs.
+  rendered: We leave out 64 duplicate rows, 20 rows that the human checks found are not implementations, and 4 rows extracted from a stored copy that turned out to be another document, which leaves 1312 rows; 902 of them have the platform and area that a comparison needs.
   values:
     num.rows.excluded.duplicate:
       value: '64'
       source: derived (paperc.macros.derived)
     num.rows.excluded.audit-rejected:
-      value: '19'
+      value: '20'
       source: derived (paperc.macros.derived)
     num.rows.excluded.wrong-source:
       value: '4'
       source: derived (paperc.macros.derived)
     num.rows.used:
-      value: '1313'
+      value: '1312'
       source: derived (paperc.macros.derived)
     num.rows.comparable:
-      value: '903'
+      value: '902'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -529,10 +529,10 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: Rows that state no side-channel protection (863) are pooled with the unprotected ones; the 303 masked, threshold or otherwise protected rows are always shown apart.
+  rendered: Rows that state no side-channel protection (862) are pooled with the unprotected ones; the 303 masked, threshold or otherwise protected rows are always shown apart.
   values:
     num.rows.protection_not_stated:
-      value: '863'
+      value: '862'
       source: derived (paperc.macros.derived)
     num.rows.protected:
       value: '303'
@@ -625,7 +625,7 @@
   rq: validity
   kind: descriptive
   headline: true
-  rendered: 'We checked the screening by hand: of a random sample of 269 excluded records, 0 should have been included (estimated miss rate 0.0%, 95% CI 0.0–1.4%); we also decided all 859 uncertain records and checked all 672 model includes, excluding 141 of them.'
+  rendered: 'We checked the screening by hand: of a random sample of 269 records that the model excluded at title and abstract, 0 should have been included (estimated miss rate 0.0%, 95% CI 0.0–1.4%); we also decided all 859 uncertain records and checked all 672 model includes, excluding 141 of them.'
   values:
     num.screen.excludes_sampled:
       value: '269'
@@ -660,7 +660,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 36af3e8e98064e4951819541a44525369474aafdb020241b7989bda0a3ac0edb
+  spec_sha256: 8ae430805358bdb398fc7f03faf7b6734e3d3bfa7dd82f57fc2e3e0eccefe8a4
 - id: C-MET-17
   rq: design
   kind: descriptive
@@ -710,16 +710,16 @@
   rq: RQ1
   kind: finding
   headline: false
-  rendered: 'The dataset holds 1313 usable rows: 619 ASIC results, 693 FPGA results and 1 row whose paper names no platform.'
+  rendered: 'The dataset holds 1312 usable rows: 619 ASIC results, 692 FPGA results and 1 row whose paper names no platform.'
   values:
     T1.Total.total:
-      value: '1313'
+      value: '1312'
       source: tables/T1.csv
     T1.Total.asic:
       value: '619'
       source: tables/T1.csv
     T1.Total.fpga:
-      value: '693'
+      value: '692'
       source: tables/T1.csv
     num.rows.no_platform:
       value: '1'
@@ -736,13 +736,13 @@
   rq: RQ1
   kind: finding
   headline: true
-  rendered: PRESENT has the most rows (219), followed by SIMON (195) and PRINCE (111).
+  rendered: PRESENT has the most rows (219), followed by SIMON (194) and PRINCE (111).
   values:
     T1.PRESENT.total:
       value: '219'
       source: tables/T1.csv
     T1.SIMON.total:
-      value: '195'
+      value: '194'
       source: tables/T1.csv
     T1.PRINCE.total:
       value: '111'
@@ -761,13 +761,13 @@
   rq: RQ1
   kind: finding
   headline: true
-  rendered: The architecture is not reported for 824 of the 1313 rows.
+  rendered: The architecture is not reported for 823 of the 1312 rows.
   values:
     T1.Total.all_n/r:
-      value: '824'
+      value: '823'
       source: tables/T1.csv
     T1.Total.total:
-      value: '1313'
+      value: '1312'
       source: tables/T1.csv
   holds: n/a
   test: null
@@ -828,13 +828,13 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: On FPGA, 323 of the 432 comparable block-cipher rows give a throughput per area at fmax.
+  rendered: On FPGA, 323 of the 431 comparable block-cipher rows give a throughput per area at fmax.
   values:
     num.rows.comparable.fpga.block-cipher.tpa:
       value: '323'
       source: derived (paperc.macros.derived)
     num.rows.comparable.fpga.block-cipher:
-      value: '432'
+      value: '431'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -913,13 +913,13 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: The cells pool architectures, and 545 of the 903 comparable rows do not name theirs, so a cell's median says little about any one architecture; the appendix tables of the supplement break the cells down by architecture.
+  rendered: The cells pool architectures, and 544 of the 902 comparable rows do not name theirs, so a cell's median says little about any one architecture; the appendix tables of the supplement break the cells down by architecture.
   values:
     num.rows.comparable.arch_not_reported:
-      value: '545'
+      value: '544'
       source: derived (paperc.macros.derived)
     num.rows.comparable:
-      value: '903'
+      value: '902'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -1746,10 +1746,10 @@
   rq: contribution
   kind: descriptive
   headline: false
-  rendered: We release a dataset of 1313 results from 289 papers, the \texttt{compare} tool, the re-synthesis flow and LIGHTREP, and we invite authors to add their own results to the dataset.
+  rendered: We release a dataset of 1312 results from 289 papers, the \texttt{compare} tool, the re-synthesis flow and LIGHTREP, and we invite authors to add their own results to the dataset.
   values:
     num.rows.used:
-      value: '1313'
+      value: '1312'
       source: derived (paperc.macros.derived)
     num.papers.with_rows:
       value: '289'
@@ -1845,3 +1845,35 @@
   reason: null
   pilot: false
   spec_sha256: 15da5335a501ad831a4ee0e308cfa48762e6a2d9e11ce00fdbd6b8a25dc526d5
+- id: C-MET-20
+  rq: validity
+  kind: descriptive
+  headline: false
+  rendered: 'The keyword filter on snowballed records was checked the same way: of a random 100 of the 12073 records it removed, a human screening title and abstract found 0 that should have been kept (95% CI 0.0–3.7%), and 2 that title and abstract could not settle.'
+  values:
+    num.screen.kw.n:
+      value: '100'
+      source: derived (paperc.macros.derived)
+    num.screen.kw.pool:
+      value: '12073'
+      source: derived (paperc.macros.derived)
+    num.screen.kw.include:
+      value: '0'
+      source: derived (paperc.macros.derived)
+    num.screen.kw.include_lo:
+      value: '0.0'
+      source: derived (paperc.macros.derived)
+    num.screen.kw.include_hi:
+      value: '3.7'
+      source: derived (paperc.macros.derived)
+    num.screen.kw.maybe:
+      value: '2'
+      source: derived (paperc.macros.derived)
+  holds: n/a
+  test: null
+  audit: []
+  novelty_refs: []
+  status: ok
+  reason: null
+  pilot: false
+  spec_sha256: f6fbec4c95ddd0b266b0cfa04078b105c67f061c4ea072515bdc5c2f95bdc805

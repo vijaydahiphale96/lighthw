@@ -111,7 +111,6 @@ RECTANGLE,nab/80k,not stated,Spartan-6,LUT,5,0,0,5,110,198,5,2.59,1.44,0,,,5,103
 RECTANGLE,not stated,not stated,Spartan-6,LUT,1,0,0,1,472,472,1,1.78,1.78,0,,,1,338,338,0,,,n<3
 SIMON,128b/128k,post-place-and-route,Spartan-6,LUT,1,0,0,1,40.0,40.0,0,,,0,,,0,,,0,,,n<3
 SIMON,64b/128k,not stated,Spartan-6,LUT,6,0,3,6,328,2224,0,,,0,,,0,,,0,,,
-SIMON,64b/nak,not stated,Spartan-6,LUT,1,0,0,1,328,328,0,,,0,,,0,,,0,,,n<3
 SIMON,96b/96k,not stated,Spartan-6,LUT,1,0,0,1,136,136,1,0.0442,0.0442,1,0.000263,0.000263,0,,,0,,,n<3
 SIMON,96b/96k,synthesis,Spartan-6,LUT,1,0,0,1,1063,1063,0,,,0,,,0,,,0,,,n<3
 SIMON,not stated,not stated,Spartan-6,LUT,1,0,0,1,136,136,0,,,0,,,0,,,0,,,n<3

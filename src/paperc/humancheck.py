@@ -295,7 +295,6 @@ def range_sheet(base: Path, out: Path) -> dict:
     return plan
 
 
-
 # --- round 4 (PRD-09 S23, review round 2 D3 and D5b) -------------------------------------------------
 
 REREAD_ROW = "c7833409f-r01"
@@ -347,6 +346,62 @@ def round4_sheets(base: Path, out: Path) -> dict:
                     "fills or suggests an answer and does not open key.json before both are filled."}
     (out / "plan.json").write_text(json.dumps(plan, indent=1, sort_keys=True) + "\n")
     return plan
+
+
+def score_round4(base: Path) -> dict:
+    """Score the round-4 sheets once Vijay has filled both (PRD-09 S23). row-reread.csv becomes a change
+    line in audit/round4/changes.csv, merged at load like rounds 2 and 3 (tag audit4); keyword-sheet.csv
+    becomes counts in audit/round4/scores.csv (include, maybe, exclude, with Wilson intervals)."""
+    from paperc.audit import num_eq, wilson  # noqa: PLC0415
+    d = base / "audit" / "round4"
+    key = json.loads((d / "key.json").read_text())
+    rr = list(csv.DictReader(open(d / "row-reread.csv", encoding="utf-8-sig", newline="")))
+    kw = list(csv.DictReader(open(d / "keyword-sheet.csv", encoding="utf-8-sig", newline="")))
+    blank = [r["line"] for r in rr if not (r.get("my_value") or "").strip()] + \
+            [r["line"] for r in kw if (r.get("my_answer") or "").strip().lower() not in ("include", "exclude", "maybe")]
+    if blank:
+        raise ValueError(f"round 4 not complete or unreadable: {blank[:5]}")
+    # the value the row holds when this line is merged: after round 2's correction of the same field, if any
+    r2 = {(c["row_id"], c["field"]): c for c in csv.DictReader(open(base / "audit" / "round2" / "changes.csv", newline=""))
+          if c["action"] == "corrected"}
+    changes = []
+    for r in rr:
+        k = key["reread"][r["line"]]
+        cur = k["value"]
+        c2 = r2.get((k["row_id"], k["field"]))
+        if c2:
+            cur = json.loads(c2["new_value"])
+        ans = r["my_value"].strip()
+        ch = {"sheet_line": r["line"], "row_id": k["row_id"], "field": k["field"], "ai_value": json.dumps(cur),
+              "page": r.get("page") or "", "note": r.get("note") or ""}
+        if ans.upper() == "NOT-A-ROW":
+            ch.update(action="rejected", new_value=json.dumps(False))
+        else:
+            v = float(ans.replace(",", ""))
+            v = int(v) if v.is_integer() else v
+            ch.update(action="confirmed" if num_eq(cur, v, 0.0) else "corrected", new_value=json.dumps(v))
+        changes.append(ch)
+    with (d / "changes.csv").open("w", newline="") as fh:
+        w = csv.DictWriter(fh, ["sheet_line", "row_id", "field", "ai_value", "new_value", "action", "page", "note"],
+                           lineterminator="\n")
+        w.writeheader()
+        w.writerows(changes)
+    n = len(kw)
+    rows = [("keyword", "all", a, sum(1 for r in kw if r["my_answer"].strip().lower() == a), n)
+            for a in ("include", "maybe", "exclude")]
+    plan = json.loads((d / "plan.json").read_text())
+    rows.append(("keyword", "all", "pool", plan["keyword_pool"], plan["keyword_pool"]))
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["sheet", "item", "measure", "k", "n", "pct", "lo", "hi"])
+    for sh, it, me, k_, n_ in rows:
+        lo, hi = wilson(k_, n_) if n_ else (None, None)
+        w.writerow([sh, it, me, k_, n_, f"{100 * k_ / n_:.1f}" if n_ else "", f"{100 * lo:.1f}" if n_ else "",
+                    f"{100 * hi:.1f}" if n_ else ""])
+    (d / "scores.csv").write_text(buf.getvalue())
+    return {"changes": [(c["row_id"], c["action"]) for c in changes], "keyword": {me: k_ for _, _, me, k_, _ in rows}}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="paperc.humancheck")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -355,7 +410,7 @@ def main(argv=None) -> int:
     s.add_argument("--out", type=Path, default=None)
     s = sub.add_parser("score")
     s.add_argument("--base", type=Path, default=REPO)
-    s.add_argument("--round", default="round2", choices=("round2", "round3"))
+    s.add_argument("--round", default="round2", choices=("round2", "round3", "round4"))
     s = sub.add_parser("range-sheet")
     s.add_argument("--base", type=Path, default=REPO)
     s = sub.add_parser("round4-sheets")
@@ -369,6 +424,9 @@ def main(argv=None) -> int:
     if a.cmd == "range-sheet":
         plan = range_sheet(a.base, a.base / "audit" / "round3")
         print(f"humancheck: {plan['lines']} range-check lines -> audit/round3/range-values.csv; key.json not to be opened")
+        return 0
+    if a.cmd == "score" and a.round == "round4":
+        print(json.dumps(score_round4(a.base), indent=1))
         return 0
     if a.cmd == "score":
         print(json.dumps(score(a.base, rnd=a.round), indent=1, default=str))
