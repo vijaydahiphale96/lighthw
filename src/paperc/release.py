@@ -582,6 +582,8 @@ def _cff_authors(rel: dict) -> list[dict]:
             e["affiliation"] = a["affiliation"]
         if a.get("orcid"):
             e["orcid"] = "https://orcid.org/" + a["orcid"].split("orcid.org/")[-1]
+        if a.get("email"):
+            e["email"] = a["email"]
         out.append(e)
     return out or [{"name": PENDING_AUTHOR}]
 

@@ -258,7 +258,9 @@
   ]
  },
  "paper": {
-  "authors": [],
+  "authors": [
+   "Vijay Dahiphale"
+  ],
   "eprint": null,
   "title": "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility Audit",
   "year": 2027

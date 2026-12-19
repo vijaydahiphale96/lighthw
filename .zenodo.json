@@ -4,7 +4,9 @@
   "version": "0.1.0-dev",
   "creators": [
     {
-      "name": "[author pending: Vijay gives the author block in chat (PRD-10 edit L9)]"
+      "name": "Dahiphale, Vijay",
+      "affiliation": "Binghamton University",
+      "orcid": "0000-0002-7113-3666"
     }
   ],
   "description": "One row per published FPGA or ASIC implementation of a lightweight block cipher or an Ascon variant, each value with a verbatim quote and page, normalized metrics, the re-synthesis results, the code that built it and a comparison-table tool. Companion dataset of the paper \"SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility Audit\".",

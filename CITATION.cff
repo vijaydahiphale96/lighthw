@@ -7,7 +7,11 @@ type: dataset
 title: 'LightHW: Lightweight Cryptography Hardware Dataset'
 version: 0.1.0-dev
 authors:
-- name: '[author pending: Vijay gives the author block in chat (PRD-10 edit L9)]'
+- family-names: Dahiphale
+  given-names: Vijay
+  affiliation: Binghamton University
+  orcid: https://orcid.org/0000-0002-7113-3666
+  email: vdahiphale@binghamton.edu
 license:
 - CC-BY-4.0
 - Apache-2.0
@@ -28,6 +32,10 @@ preferred-citation:
   title: 'SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility
     Audit'
   authors:
-  - name: '[author pending: Vijay gives the author block in chat (PRD-10 edit L9)]'
+  - family-names: Dahiphale
+    given-names: Vijay
+    affiliation: Binghamton University
+    orcid: https://orcid.org/0000-0002-7113-3666
+    email: vdahiphale@binghamton.edu
   year: 2027
   status: preprint

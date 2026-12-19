@@ -12,7 +12,12 @@ paper:
   bibtex_key: null     # edit L15: the paper's key in release/paper.bib (built from the ePrint record by
                        # paperc.refs, never typed); compare and the page cite it in every table footer
   year: 2027
-authors: []            # edit L9: [{family-names, given-names, affiliation, orcid}], from Vijay in chat
+authors:               # edit L9: Vijay, in chat, Dec 18
+  - family-names: Dahiphale
+    given-names: Vijay
+    affiliation: Binghamton University
+    orcid: 0000-0002-7113-3666
+    email: vdahiphale@binghamton.edu
 checklist_name: LIGHTREP   # PRD-07 edit N6 (Vijay, Dec 18)
 licences:
   code: Apache-2.0

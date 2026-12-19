@@ -39,6 +39,6 @@ New rows come as pull requests (`CONTRIBUTING.md`): one paper with its DOI, each
 
 If you use this dataset or the comparison tables it produces, please cite the paper and the source papers of the rows you use (each row's `bibtex_key` in `papers.csv`).
 
-[authors pending]. *SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility Audit*. 2027 (preprint, ePrint ID pending).
+Vijay Dahiphale. *SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility Audit*. 2027 (preprint, ePrint ID pending).
 
 Dataset: LightHW: Lightweight Cryptography Hardware Dataset, version 0.1.0-dev, DOI pending.
