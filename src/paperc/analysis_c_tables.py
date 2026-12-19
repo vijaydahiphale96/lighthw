@@ -538,6 +538,19 @@ def one_null_unchecked(data: Data) -> set[tuple[str, str]]:
 SCORE_FIELD = {"device_or_node": "device_family"}
 
 
+def TABLE_OF(r: Row) -> str:
+    """N31 (round 2, D1): which comparison table family a comparable row feeds."""
+    if r.ptype == "ascon":
+        return "T7p" if r.prot != "unprotected" else "T7"
+    base = "T2" if r.platform == "asic" else "T3"
+    return base + ("p" if r.prot != "unprotected" else "")
+
+
+TABLE_LABEL = {"T2": "ASIC block-cipher cells", "T3": "FPGA block-cipher cells",
+               "T2p": "protected ASIC block-cipher cells", "T3p": "protected FPGA block-cipher cells",
+               "T7": "Ascon cells", "T7p": "protected Ascon cells"}
+
+
 def expected_error(data: Data) -> dict:
     """Edit N13: expected wrong values among the unchecked values that T2, T3 and T7 use."""
     rand_all = score(data, "exact_match", "random", "all", "*all")
@@ -548,13 +561,16 @@ def expected_error(data: Data) -> dict:
     unchecked = checked = 0
     expect = 0.0
     per_field: dict[str, list[float]] = defaultdict(lambda: [0, 0.0])
+    per_table: dict[str, list[float]] = defaultdict(lambda: [0, 0, 0.0])   # N31: checked, unchecked, expected
     for r in data.comparable():
         flags = set(r.raw.get("flags") or [])
+        tab = TABLE_OF(r)
         for f in COMPARE_FIELDS_T6:
             if r.clean.get(f) is None:
                 continue
             if (r.verified or f"audit-checked:{f}" in flags) and (r.row_id, f) not in data.ambiguous:
                 checked += 1
+                per_table[tab][0] += 1
                 continue
             unchecked += 1
             if (r.row_id, f) in one_set:
@@ -565,8 +581,11 @@ def expected_error(data: Data) -> dict:
             expect += e
             per_field[f][0] += 1
             per_field[f][1] += e
+            per_table[tab][1] += 1
+            per_table[tab][2] += e
     return {"checked": checked, "unchecked": unchecked, "expected_wrong": expect,
             "rate": expect / unchecked if unchecked else 0.0, "per_field": dict(per_field),
+            "per_table": dict(per_table),
             "e_default": e_default, "e_one": e_one}
 
 
@@ -648,6 +667,12 @@ def t6(data: Data) -> dict[str, Table]:
     srow.append({"key": "expected-wrong", "what": "Unchecked values used in the comparison tables: expected wrong",
                  "k": num(ee["expected_wrong"]), "n": str(ee["unchecked"]), "pct": f"{100 * ee['rate']:.1f}",
                  "lo": "", "hi": "", "note": f"checked {ee['checked']}"})
+    for tab in ("T2", "T3", "T2p", "T3p", "T7", "T7p"):   # N31 (round 2, D1): the same, per table family
+        c, u, e = ee["per_table"].get(tab, (0, 0, 0.0))
+        if u:
+            srow.append({"key": f"expected-wrong-{tab}", "what": f"Of these, in the {TABLE_LABEL[tab]}",
+                         "k": num(e), "n": str(int(u)), "pct": f"{100 * e / u:.1f}", "lo": "", "hi": "",
+                         "note": f"checked {int(c)}"})
     ts = Table("T6-summary", [("key", "key", "l"), ("what", "Measure", "l"), ("k", "k", "r"), ("n", "n", "r"),
                               ("pct", r"\%", "r"), ("lo", "lo", "r"), ("hi", "hi", "r"), ("note", "note", "l")],
                srow, ["key"], "PRD-05 totals, targeted strata, model disagreements, missed implementations, "
