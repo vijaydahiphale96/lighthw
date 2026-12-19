@@ -1,0 +1,40 @@
+# PRD-10 FR-5: for results you would like added but don't want to write as a pull request.
+name: Add an implementation result
+description: Point us to a published FPGA or ASIC result for a lightweight block cipher or Ascon that the dataset lacks.
+title: "Add: <cipher> on <device or node> (<first author> <year>)"
+labels: ["new-row"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each value in the dataset carries a verbatim quote and the page it is on, so please give both.
+        A pull request with `contrib/<slug>/` (see CONTRIBUTING.md) is the fastest way in.
+  - type: input
+    id: doi
+    attributes:
+      label: DOI of the paper
+      placeholder: 10.xxxx/...
+    validations:
+      required: true
+  - type: input
+    id: copy
+    attributes:
+      label: Where the full text can be read
+      description: A free copy (open access, preprint, author page, thesis), if there is one.
+  - type: textarea
+    id: values
+    attributes:
+      label: Values, each with its quote and page
+      description: Cipher and variant, platform, device or node, area, fmax, throughput, power, and anything else reported.
+      placeholder: |
+        cipher: PRESENT-80 | "PRESENT-80 round-based core" | p. 4
+        area_ge: 1650 | "Area: 1650 GE" | p. 4
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Check
+      options:
+        - label: Each value is quoted verbatim from the paper, with its page.
+          required: true

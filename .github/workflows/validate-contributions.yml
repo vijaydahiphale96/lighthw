@@ -1,0 +1,38 @@
+# PRD-10 FR-5, edit L5: every pull request that adds rows is checked against schema/row.json and
+# PRD-04's consistency checks, with a DOI and a quote and page for each value.
+# No third-party actions: the pull request is fetched with plain git, and the checker's few
+# dependencies are installed from .github/ci-requirements.txt with their hashes.
+name: Validate contributed rows
+
+on:
+  pull_request:
+    paths:
+      - "contrib/**"
+      - "schema/row.json"
+      - "src/paperc/contrib.py"
+      - "src/paperc/checks.py"
+      - "src/paperc/metrics.py"
+      - "src/paperc/schema.py"
+      - ".github/ci-requirements.txt"
+      - ".github/workflows/validate-contributions.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the pull request
+        run: |
+          git init -q repo
+          git -C repo fetch -q --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C repo checkout -q FETCH_HEAD
+      - name: Install the checker's dependencies (hash-pinned)
+        run: |
+          python3.12 -m venv venv
+          venv/bin/pip install --quiet --require-hashes --no-deps -r repo/.github/ci-requirements.txt
+      - name: Check the contributed rows
+        working-directory: repo
+        run: PYTHONPATH=src ../venv/bin/python -m paperc.contrib check

@@ -561,3 +561,8 @@ web: dirs ensure-image
 # AC-6: docs/compare.js under Node.js against compare.py (fixture filters and the three fixed sets).
 web-test: dirs ensure-image
 	docker run --rm $(TOOL_FLAGS) $(IMAGE) bash -c 'mkdir -p $$TMPDIR && python -m pytest -q tests/test_webpage.py'
+
+# FR-5, edit L5, AC-3: the check CI runs on every pull request (contrib/<slug>/ folders).
+.PHONY: contrib-check
+contrib-check: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.contrib check
