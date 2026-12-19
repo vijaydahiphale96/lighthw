@@ -1552,7 +1552,8 @@ def citation_text(m: dict | None) -> str:
     names = ", ".join(a["family"] for a in au[:3]) + (" et al." if len(au) > 3 else "") if au else f.get("keyname", "")
     venue = f.get("journal") or f.get("booktitle") or f.get("howpublished") or f.get("institution") or ""
     ids = f.get("doi") and f"doi:{f['doi']}" or f.get("arxiv") and f"arXiv:{f['arxiv']}" or f.get("url", "")
-    return f"{names}. {f['title']}. {venue} {f.get('year') or ''}. {ids}".replace("  ", " ").strip()
+    # C4 review: the title without publisher markup (as in the .bib), and no doubled period after "et al."
+    return f"{names.rstrip('.')}. {title_text(f['title'])}. {venue} {f.get('year') or ''}. {ids}".replace("  ", " ").strip()
 
 
 def ledger_rows(repo: Repo) -> list[dict]:
