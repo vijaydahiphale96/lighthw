@@ -112,6 +112,15 @@ def derived(data: Data, tables) -> dict[str, str]:
     d["screen.maybes_exclude"] = ag["maybes_resolved_exclude"]
     d["screen.maybes"] = ag["maybes_resolved_include"] + ag["maybes_resolved_exclude"]
     d["queries"] = len(tables["T0-queries"].rows)
+    # PRD-09 S17: the second blind check's scores (audit/round2/scores.csv, `make human-score`)
+    sp = data.base / "audit" / "round2" / "scores.csv"
+    if sp.exists():
+        import csv  # noqa: PLC0415
+        for r in csv.DictReader(open(sp, newline="")):
+            k = f"audit2.{r['sheet']}.{r['item']}.{r['measure']}"
+            for col in ("k", "n", "pct", "lo", "hi", "kappa"):
+                if r.get(col):
+                    d[f"{k}.{col}"] = r[col]
     # N20 - N22 (PRD-09 S15)
     for t, m in (("T2", tables["T2-ps"].meta["mix"]), ("T3", tables["T3-ps"].meta["mix"])):
         d[f"{t}.main.cells"] = m["cells"]

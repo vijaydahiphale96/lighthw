@@ -517,3 +517,16 @@ def test_s17_score_and_merge(tmp_path):
     assert raw[0]["provenance"]["area_ge"] == {"from": "audit", "sheet_line": "B001", "page": 4, "line": None}
     assert "audit2-corrected:area_ge" in raw[0]["flags"] and "audit-checked:luts" in raw[1]["flags"]
     assert "audit-rejected" in raw[2]["flags"]
+
+
+def test_s17_scores_become_macros(built, tmp_path):
+    base, data, t = built
+    from paperc import macros as M
+    d = base / "audit" / "round2"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "scores.csv").write_text("sheet,item,measure,k,n,pct,lo,hi,kappa\ncoding,all,agree,3,4,75.0,30.1,95.4,0.50\n")
+    try:
+        m = M.derived(data, t)
+    finally:
+        (d / "scores.csv").unlink()
+    assert (m["audit2.coding.all.agree.k"], m["audit2.coding.all.agree.kappa"]) == ("3", "0.50")
