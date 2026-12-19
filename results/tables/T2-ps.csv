@@ -1,29 +1,24 @@
 cipher,params,stage,node,n,sec,n_area,area_best,area_med,n_tpa,tpa_best,tpa_med,n_bpc,bpc_best,bpc_med,n_e_total,e_total_best,e_total_med,n_e_dyn,e_dyn_best,e_dyn_med,flags
-CLEFIA,128b/128k,not stated,≥130,1,0,1,6.94,6.94,0,,,1,1.02,1.02,0,,,0,,,n<3
 CLEFIA,not stated,not stated,≥130,1,0,1,3.28,3.28,0,,,0,,,0,,,0,,,n<3
 CRAFT,nab/128k,not stated,≥130,4,0,4,0.949,1.14,0,,,0,,,0,,,0,,,
 GIFT,nab/128k,not stated,≥130,1,0,1,1.59,1.59,0,,,0,,,0,,,0,,,n<3
-KATAN/KTANTAN,32b/80k,not stated,≥130,1,0,1,0.801,0.801,0,,,1,0.157,0.157,0,,,0,,,n<3
-KATAN/KTANTAN,48b/80k,not stated,≥130,1,0,1,0.925,0.925,0,,,1,0.204,0.204,0,,,0,,,n<3
-KATAN/KTANTAN,64b/80k,not stated,≥130,1,0,1,1.05,1.05,0,,,1,0.240,0.240,0,,,0,,,n<3
 KATAN/KTANTAN,nab/80k,not stated,≥130,2,0,2,0.601,0.841,0,,,0,,,0,,,0,,,n<3
-KLEIN,64b/64k,not stated,≥130,2,0,2,1.98,2.37,0,,,1,1.93,1.93,0,,,0,,,n<3
+KLEIN,64b/64k,not stated,≥130,1,0,1,1.98,1.98,0,,,0,,,0,,,0,,,n<3
 KLEIN,64b/80k,not stated,≥130,1,0,1,2.10,2.10,0,,,0,,,0,,,0,,,n<3
 KLEIN,64b/96k,not stated,≥130,1,0,1,2.21,2.21,0,,,0,,,0,,,0,,,n<3
 LEA,128b/128k,not stated,≥130,3,0,3,3.83,4.30,0,,,0,,,0,,,0,,,
 LEA,128b/192k,not stated,≥130,3,0,3,5.06,5.35,0,,,0,,,0,,,0,,,
 LEA,128b/256k,not stated,≥130,3,0,3,5.93,6.10,0,,,0,,,0,,,0,,,
 LEA,not stated,silicon,≥130,1,0,1,21.0,21.0,0,,,0,,,0,,,0,,,n<3
-LED,64b/128k,not stated,≥130,1,0,1,3.19,3.19,0,,,1,0.417,0.417,0,,,0,,,n<3
-LED,nab/128k,not stated,≥130,2,0,2,1.66,2.54,0,,,0,,,0,,,0,,,n<3
+LED,nab/128k,not stated,≥130,1,0,1,1.66,1.66,0,,,0,,,0,,,0,,,n<3
 LiCi-2,64b/128k,not stated,≥130,1,0,1,1.05,1.05,0,,,0,,,0,,,0,,,n<3
 Midori,nab/128k,not stated,≥130,1,0,1,1.37,1.37,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/128k,not stated,≥130,2,0,2,1.78,29.3,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,≥130,2,0,2,1.49,1.84,0,,,2,1.35,1.14,0,,,0,,,n<3
-PRESENT,nab/128k,not stated,≥130,3,0,3,1.77,3.46,0,,,0,,,0,,,0,,,
-PRESENT,nab/80k,not stated,≥130,3,0,3,2.91,51.8,0,,,0,,,0,,,0,,,
-PRINCE,64b/128k,not stated,≥130,3,0,3,8.68,8.68,0,,,0,,,0,,,0,,,
-PRINCE,not stated,not stated,≥130,1,0,1,3.29,3.29,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/128k,not stated,≥130,1,0,1,1.78,1.78,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,≥130,1,0,1,1.49,1.49,0,,,1,1.35,1.35,0,,,0,,,n<3
+PRESENT,nab/128k,not stated,≥130,3,0,3,1.77,56.7,0,,,0,,,0,,,0,,,
+PRESENT,nab/80k,not stated,≥130,2,0,2,51.8,51.8,0,,,0,,,0,,,0,,,n<3
+PRINCE,64b/128k,synthesis,≥130,6,0,6,2.29,4.68,0,,,4,2.00,1.40,0,,,0,,,
+PRINCE,nab/128k,not stated,≥130,3,0,3,8.68,8.68,0,,,0,,,0,,,0,,,
 Piccolo,nab/128k,not stated,≥130,1,0,1,1.46,1.46,0,,,0,,,0,,,0,,,n<3
 RECTANGLE,64b/128k,synthesis,≥130,1,0,1,2.06,2.06,0,,,1,1.19,1.19,0,,,0,,,n<3
 RECTANGLE,64b/80k,synthesis,≥130,1,0,1,1.11,1.11,0,,,1,2.22,2.22,0,,,0,,,n<3
@@ -31,17 +26,14 @@ RECTANGLE,not stated,not stated,≥130,1,0,1,2.36,2.36,0,,,0,,,0,,,0,,,n<3
 SIMON,nab/128k,not stated,≥130,1,0,1,1.63,1.63,0,,,0,,,0,,,0,,,n<3
 SKINNY,nab/128k,not stated,≥130,1,0,1,1.74,1.74,0,,,0,,,0,,,0,,,n<3
 SKINNY,nab/192k,not stated,≥130,1,0,1,2.21,2.21,0,,,0,,,0,,,0,,,n<3
-mCrypton,64b/96k,not stated,≥130,1,0,1,3.20,3.20,0,,,1,1.54,1.54,0,,,0,,,n<3
 GIFT,not stated,synthesis,90,6,0,6,0.930,1.28,0,,,0,,,0,,,0,,,
-LED,nab/128k,not stated,90,2,0,2,3.08,50.6,0,,,0,,,0,,,0,,,n<3
+LED,nab/128k,not stated,90,1,0,1,98.1,98.1,0,,,0,,,0,,,0,,,n<3
 Midori,not stated,not stated,90,13,0,13,19.4,24.4,0,,,0,,,0,,,0,,,
 Midori,not stated,synthesis,90,1,0,1,22.0,22.0,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,90,1,0,1,49.7,49.7,0,,,0,,,0,,,0,,,n<3
-PRESENT,nab/128k,not stated,90,3,0,3,3.30,54.5,0,,,0,,,0,,,0,,,
-PRESENT,nab/80k,not stated,90,2,0,2,2.79,26.2,0,,,0,,,0,,,0,,,n<3
-PRINCE,64b/128k,not stated,90,3,0,3,8.00,8.00,0,,,0,,,0,,,0,,,
+PRESENT,nab/128k,not stated,90,2,0,2,54.5,54.6,0,,,0,,,0,,,0,,,n<3
+PRESENT,nab/80k,not stated,90,2,0,2,49.7,49.7,0,,,0,,,0,,,0,,,n<3
 PRINCE,64b/128k,synthesis,90,2,0,2,3.60,3.60,2,565,494,2,1.48,1.48,0,,,0,,,n<3
-PRINCE,nab/128k,not stated,90,1,0,1,3.78,3.78,0,,,0,,,0,,,0,,,n<3
+PRINCE,nab/128k,not stated,90,3,0,3,8.00,8.00,0,,,0,,,0,,,0,,,
 PRINCE,not stated,not stated,90,11,0,11,6.34,8.85,0,,,0,,,0,,,0,,,
 PRINCE,not stated,synthesis,90,1,0,1,16.2,16.2,0,,,0,,,0,,,0,,,n<3
 SIMON,nab/128k,not stated,90,4,0,4,0.805,0.922,0,,,0,,,0,,,0,,,
@@ -68,14 +60,15 @@ SKINNY,nab/64k,synthesis,65,1,0,1,2.03,2.03,0,,,0,,,0,,,0,,,n<3
 CRAFT,nab/128k,not stated,45/40,5,0,5,1.09,1.35,0,,,0,,,0,,,0,,,
 GIFT,nab/128k,not stated,45/40,2,0,2,2.19,2.79,0,,,0,,,0,,,0,,,n<3
 KLEIN,not stated,not stated,45/40,1,0,1,1.45,1.45,0,,,0,,,0,,,0,,,n<3
-LED,nab/128k,not stated,45/40,2,0,2,2.39,2.85,0,,,0,,,0,,,0,,,n<3
+LED,nab/128k,not stated,45/40,1,0,1,2.39,2.39,0,,,0,,,0,,,0,,,n<3
 Midori,nab/128k,not stated,45/40,1,0,1,2.91,2.91,0,,,0,,,0,,,0,,,n<3
 Midori,not stated,not stated,45/40,5,0,5,23.5,23.7,0,,,0,,,0,,,0,,,
 Midori,not stated,synthesis,45/40,2,0,2,10.7,14.1,0,,,0,,,0,,,0,,,n<3
-PRESENT,nab/128k,not stated,45/40,5,0,5,2.96,55.5,0,,,0,,,0,,,0,,,
-PRESENT,nab/80k,not stated,45/40,5,0,5,2.39,50.4,0,,,0,,,0,,,0,,,
-PRINCE,64b/128k,not stated,45/40,4,0,4,8.26,8.26,0,,,1,6.38,6.38,0,,,0,,,
-PRINCE,not stated,not stated,45/40,5,0,5,3.49,7.59,0,,,0,,,0,,,0,,,
+PRESENT,nab/128k,not stated,45/40,4,0,4,2.96,56.1,0,,,0,,,0,,,0,,,
+PRESENT,nab/80k,not stated,45/40,4,0,4,2.39,51.0,0,,,0,,,0,,,0,,,
+PRINCE,64b/128k,not stated,45/40,1,0,1,10.0,10.0,0,,,1,6.38,6.38,0,,,0,,,n<3
+PRINCE,nab/128k,not stated,45/40,3,0,3,8.26,8.26,0,,,0,,,0,,,0,,,
+PRINCE,not stated,not stated,45/40,4,0,4,7.55,7.84,0,,,0,,,0,,,0,,,
 PRINCE,not stated,synthesis,45/40,2,0,2,9.87,13.5,0,,,0,,,0,,,0,,,n<3
 Piccolo,nab/128k,not stated,45/40,1,0,1,3.89,3.89,0,,,0,,,0,,,0,,,n<3
 RECTANGLE,nab/128k,not stated,45/40,1,0,1,3.22,3.22,0,,,0,,,0,,,0,,,n<3

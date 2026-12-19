@@ -4,13 +4,13 @@
   rq: contribution
   kind: contribution
   headline: true
-  rendered: We present a normalized, machine-readable benchmark dataset of 1322 published FPGA and ASIC implementation results for lightweight block ciphers and Ascon, extracted with a verbatim quote and page for every value from 284 of the 587 papers that a logged systematic search included, together with a tool that turns any slice of the dataset into a ready LaTeX comparison table with BibTeX.
+  rendered: We present a normalized, machine-readable benchmark dataset of 1313 published FPGA and ASIC implementation results for lightweight block ciphers and Ascon, extracted with a verbatim quote and page for every value from 289 of the 587 papers that a logged systematic search included, together with a tool that turns any slice of the dataset into a ready LaTeX comparison table with BibTeX.
   values:
     num.rows.used:
-      value: '1322'
+      value: '1313'
       source: derived (paperc.macros.derived)
     num.papers.with_rows:
-      value: '284'
+      value: '289'
       source: derived (paperc.macros.derived)
     num.papers.included:
       value: '587'
@@ -47,22 +47,22 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: A reproducibility audit of the 148 papers with full text finds that 37.2% name the synthesis tool and its version, 1.4% state the timing constraint, 11.5% say which test vectors they checked and 4.7% link their code; a blind human check shows these shares are lower bounds.
+  rendered: A reproducibility audit of the 152 papers with full text finds that 38.2% name the synthesis tool and its version, 1.3% state the timing constraint, 11.2% say which test vectors they checked and 4.6% link their code; a blind human check shows these shares are lower bounds.
   values:
     num.papers.t4:
-      value: '148'
+      value: '152'
       source: derived (paperc.macros.derived)
     T4.5.papers_pct:
-      value: '37.2'
+      value: '38.2'
       source: tables/T4.csv
     T4.7.papers_pct:
-      value: '1.4'
+      value: '1.3'
       source: tables/T4.csv
     T4.12a.papers_pct:
-      value: '11.5'
+      value: '11.2'
       source: tables/T4.csv
     T4.12b.papers_pct:
-      value: '4.7'
+      value: '4.6'
       source: tables/T4.csv
   holds: true
   test: null
@@ -103,13 +103,13 @@
   rq: validity
   kind: finding
   headline: true
-  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample confirmed 84.1% of the extracted values; we expect 19.9% of the unchecked values used in comparisons to be wrong, and the dataset marks which values were checked.
+  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample confirmed 84.1% of the extracted values; we expect 20.1% of the unchecked values used in comparisons to be wrong, and the dataset marks which values were checked.
   values:
     T6-summary.random-all.pct:
       value: '84.1'
       source: tables/T6-summary.csv
     num.t6.expected_wrong_pct:
-      value: '19.9'
+      value: '20.1'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -144,13 +144,13 @@
   rq: contribution
   kind: contribution
   headline: true
-  rendered: \emph{A normalized dataset.} We extract 1322 implementation results from 284 papers on lightweight block ciphers and Ascon, each value with its quote, page and result stage, and normalize them so that a reader compares only results from the same node bucket or device family.
+  rendered: \emph{A normalized dataset.} We extract 1313 implementation results from 289 papers on lightweight block ciphers and Ascon, each value with its quote, page and result stage, and normalize them so that a reader compares only results from the same node bucket or device family.
   values:
     num.rows.used:
-      value: '1322'
+      value: '1313'
       source: derived (paperc.macros.derived)
     num.papers.with_rows:
-      value: '284'
+      value: '289'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -183,16 +183,16 @@
   rq: contribution
   kind: contribution
   headline: true
-  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 148 papers with full text, 37.2% name the tool and its version and 1.4% the timing constraint.'
+  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 152 papers with full text, 38.2% name the tool and its version and 1.3% the timing constraint.'
   values:
     num.papers.t4:
-      value: '148'
+      value: '152'
       source: derived (paperc.macros.derived)
     T4.5.papers_pct:
-      value: '37.2'
+      value: '38.2'
       source: tables/T4.csv
     T4.7.papers_pct:
-      value: '1.4'
+      value: '1.3'
       source: tables/T4.csv
   holds: n/a
   test: null
@@ -391,19 +391,19 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: Of the included papers, 160 have a free full text, 45 are known only through other papers' comparison tables, 334 only through their abstract, and 48 through neither.
+  rendered: Of the included papers, 161 have a free full text, 48 are known only through other papers' comparison tables, 332 only through their abstract, and 46 through neither.
   values:
     num.papers.access.open:
-      value: '160'
+      value: '161'
       source: derived (paperc.macros.derived)
     num.papers.access.secondary-only:
-      value: '45'
+      value: '48'
       source: derived (paperc.macros.derived)
     num.papers.access.abstract-only:
-      value: '334'
+      value: '332'
       source: derived (paperc.macros.derived)
     num.papers.access.none:
-      value: '48'
+      value: '46'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -445,10 +445,10 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: For papers without a free copy we take the values that later papers repeat in their comparison tables, marked as secondary; 113 rows are secondary.
+  rendered: For papers without a free copy we take the values that later papers repeat in their comparison tables, marked as secondary; 117 rows are secondary.
   values:
     num.rows.secondary:
-      value: '113'
+      value: '117'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -476,22 +476,22 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: We leave out 64 duplicate rows, 25 rows that the human checks found are not implementations, and 9 rows extracted from a stored copy that turned out to be another document, which leaves 1322 rows; 901 of them have the platform and area that a comparison needs.
+  rendered: We leave out 64 duplicate rows, 19 rows that the human checks found are not implementations, and 4 rows extracted from a stored copy that turned out to be another document, which leaves 1313 rows; 891 of them have the platform and area that a comparison needs.
   values:
     num.rows.excluded.duplicate:
       value: '64'
       source: derived (paperc.macros.derived)
     num.rows.excluded.audit-rejected:
-      value: '25'
+      value: '19'
       source: derived (paperc.macros.derived)
     num.rows.excluded.wrong-source:
-      value: '9'
+      value: '4'
       source: derived (paperc.macros.derived)
     num.rows.used:
-      value: '1322'
+      value: '1313'
       source: derived (paperc.macros.derived)
     num.rows.comparable:
-      value: '901'
+      value: '891'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -505,13 +505,13 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: Rows that state no side-channel protection (890) are pooled with the unprotected ones; the 292 masked, threshold or otherwise protected rows are always shown apart.
+  rendered: Rows that state no side-channel protection (863) are pooled with the unprotected ones; the 303 masked, threshold or otherwise protected rows are always shown apart.
   values:
     num.rows.protection_not_stated:
-      value: '890'
+      value: '863'
       source: derived (paperc.macros.derived)
     num.rows.protected:
-      value: '292'
+      value: '303'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -525,10 +525,10 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: A value whose quote check failed, or that is out of range, is used in a comparison only if the human check confirmed it; on these rules we leave out 26 values with a failed quote check and 44 out-of-range values.
+  rendered: A value whose quote check failed, or that is out of range, is used in a comparison only if the human check confirmed it; on these rules we leave out 34 values with a failed quote check and 44 out-of-range values.
   values:
     num.values.unusable.quote-fail:
-      value: '26'
+      value: '34'
       source: derived (paperc.macros.derived)
     num.values.unusable.out-of-range:
       value: '44'
@@ -686,16 +686,16 @@
   rq: RQ1
   kind: finding
   headline: false
-  rendered: 'The dataset holds 1322 usable rows: 622 ASIC results, 699 FPGA results and 1 row whose paper names no platform.'
+  rendered: 'The dataset holds 1313 usable rows: 619 ASIC results, 693 FPGA results and 1 row whose paper names no platform.'
   values:
     T1.Total.total:
-      value: '1322'
+      value: '1313'
       source: tables/T1.csv
     T1.Total.asic:
-      value: '622'
+      value: '619'
       source: tables/T1.csv
     T1.Total.fpga:
-      value: '699'
+      value: '693'
       source: tables/T1.csv
     num.rows.no_platform:
       value: '1'
@@ -712,16 +712,16 @@
   rq: RQ1
   kind: finding
   headline: true
-  rendered: PRESENT has the most rows (240), followed by SIMON (186) and PRINCE (104).
+  rendered: PRESENT has the most rows (219), followed by SIMON (195) and PRINCE (111).
   values:
     T1.PRESENT.total:
-      value: '240'
+      value: '219'
       source: tables/T1.csv
     T1.SIMON.total:
-      value: '186'
+      value: '195'
       source: tables/T1.csv
     T1.PRINCE.total:
-      value: '104'
+      value: '111'
       source: tables/T1.csv
   holds: true
   test: null
@@ -732,18 +732,18 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 01fc965ed2c449ff415b820645fe32746d1ad94278d4021f9aa8dd8712226dff
+  spec_sha256: 59fa00b6124931a605896367bc26938937b8cd1229f589cea9bf9207f1226143
 - id: C-RQ1-03
   rq: RQ1
   kind: finding
   headline: true
-  rendered: The architecture is not reported for 830 of the 1322 rows.
+  rendered: The architecture is not reported for 824 of the 1313 rows.
   values:
     T1.Total.all_n/r:
-      value: '830'
+      value: '824'
       source: tables/T1.csv
     T1.Total.total:
-      value: '1322'
+      value: '1313'
       source: tables/T1.csv
   holds: n/a
   test: null
@@ -779,10 +779,10 @@
   rq: RQ2
   kind: finding
   headline: true
-  rendered: Of the 362 comparable block-cipher ASIC rows, only 26 give a throughput per area at fmax and 21 an energy per bit, so the ASIC comparison leads with area.
+  rendered: Of the 359 comparable block-cipher ASIC rows, only 26 give a throughput per area at fmax and 21 an energy per bit, so the ASIC comparison leads with area.
   values:
     num.rows.comparable.asic.block-cipher:
-      value: '362'
+      value: '359'
       source: derived (paperc.macros.derived)
     num.rows.comparable.asic.block-cipher.tpa:
       value: '26'
@@ -804,13 +804,13 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: On FPGA, 317 of the 439 comparable block-cipher rows give a throughput per area at fmax.
+  rendered: On FPGA, 323 of the 432 comparable block-cipher rows give a throughput per area at fmax.
   values:
     num.rows.comparable.fpga.block-cipher.tpa:
-      value: '317'
+      value: '323'
       source: derived (paperc.macros.derived)
     num.rows.comparable.fpga.block-cipher:
-      value: '439'
+      value: '432'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -824,7 +824,7 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: 'Most cells are small: 29 of the 50 ASIC cells and 70 of the 107 FPGA cells hold fewer than three rows, so Tables \ref{tab:T2} and \ref{tab:T3} show only the larger cells, and the full tables are in the supplement.'
+  rendered: 'Most cells are small: 29 of the 50 ASIC cells and 68 of the 105 FPGA cells hold fewer than three rows, so Tables \ref{tab:T2} and \ref{tab:T3} show only the larger cells, and the full tables are in the supplement.'
   values:
     num.T2.cells.small:
       value: '29'
@@ -833,10 +833,10 @@
       value: '50'
       source: derived (paperc.macros.derived)
     num.T3.cells.small:
-      value: '70'
+      value: '68'
       source: derived (paperc.macros.derived)
     num.T3.cells:
-      value: '107'
+      value: '105'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -850,13 +850,13 @@
   rq: RQ2
   kind: finding
   headline: true
-  rendered: 'Within one cell, the best and the median area can lie far apart: for PRESENT at 45/40 nm the smallest area is 2.39 kGE and the median 51.0 kGE, and on Artix-7 the smallest PRESENT core takes 94.0 LUTs against a median of 487.'
+  rendered: 'Within one cell, the best and the median area can lie far apart: for PRESENT at 45/40 nm the smallest area is 2.39 kGE and the median 53.5 kGE, and on Artix-7 the smallest PRESENT core takes 94.0 LUTs against a median of 487.'
   values:
     T2-main.PRESENT/45-40.area_best:
       value: '2.39'
       source: tables/T2-main.csv
     T2-main.PRESENT/45-40.area_med:
-      value: '51.0'
+      value: '53.5'
       source: tables/T2-main.csv
     T3-main.PRESENT/Artix-7/LUT.area_best:
       value: '94.0'
@@ -880,13 +880,13 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: The cells pool architectures, and 551 of the 901 comparable rows do not name theirs, so a cell's median says little about any one architecture; the appendix tables of the supplement break the cells down by architecture.
+  rendered: The cells pool architectures, and 545 of the 891 comparable rows do not name theirs, so a cell's median says little about any one architecture; the appendix tables of the supplement break the cells down by architecture.
   values:
     num.rows.comparable.arch_not_reported:
-      value: '551'
+      value: '545'
       source: derived (paperc.macros.derived)
     num.rows.comparable:
-      value: '901'
+      value: '891'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -920,13 +920,13 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: Table \ref{tab:T4} counts the 148 papers whose full text we read and that have rows; the 136 papers known only through an abstract or another paper cannot be assessed.
+  rendered: Table \ref{tab:T4} counts the 152 papers whose full text we read and that have rows; the 137 papers known only through an abstract or another paper cannot be assessed.
   values:
     num.papers.t4:
-      value: '148'
+      value: '152'
       source: derived (paperc.macros.derived)
     num.papers.t4.not_assessable:
-      value: '136'
+      value: '137'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -940,13 +940,13 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: Area is almost always given in native units (86.5% of papers), and 51.4% say whether a number is post-synthesis, post-place-and-route or measured.
+  rendered: Area is almost always given in native units (86.8% of papers), and 51.3% say whether a number is post-synthesis, post-place-and-route or measured.
   values:
     T4.8.papers_pct:
-      value: '86.5'
+      value: '86.8'
       source: tables/T4.csv
     T4.6.papers_pct:
-      value: '51.4'
+      value: '51.3'
       source: tables/T4.csv
   holds: n/a
   test: null
@@ -962,28 +962,28 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: 'The items that a reader needs to reproduce a result are rarely reported: the tool and its version in 37.2% of papers (95% CI 29.8–45.2%), the device with its speed grade or the node with its cell library in 17.6%, the timing constraint in 1.4%, the test vectors in 11.5% and a code link in 4.7%.'
+  rendered: 'The items that a reader needs to reproduce a result are rarely reported: the tool and its version in 38.2% of papers (95% CI 30.8–46.1%), the device with its speed grade or the node with its cell library in 19.1%, the timing constraint in 1.3%, the test vectors in 11.2% and a code link in 4.6%.'
   values:
     T4.5.papers_pct:
-      value: '37.2'
+      value: '38.2'
       source: tables/T4.csv
     T4.5.lo:
-      value: '29.8'
+      value: '30.8'
       source: tables/T4.csv
     T4.5.hi:
-      value: '45.2'
+      value: '46.1'
       source: tables/T4.csv
     T4.4.papers_pct:
-      value: '17.6'
+      value: '19.1'
       source: tables/T4.csv
     T4.7.papers_pct:
-      value: '1.4'
+      value: '1.3'
       source: tables/T4.csv
     T4.12a.papers_pct:
-      value: '11.5'
+      value: '11.2'
       source: tables/T4.csv
     T4.12b.papers_pct:
-      value: '4.7'
+      value: '4.6'
       source: tables/T4.csv
   holds: n/a
   test: null
@@ -999,13 +999,13 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: 'The periods hold few papers, so the trend is uncertain: the tool and its version are named by 6 of 21 papers from 2012–2016 and 29 of 74 from 2022–2026, and test vectors by 1 of 21 and 12 of 74; Figure \ref{fig:F3} shows every item over time.'
+  rendered: 'The periods hold few papers, so the trend is uncertain: the tool and its version are named by 9 of 24 papers from 2012–2016 and 29 of 74 from 2022–2026, and test vectors by 1 of 24 and 12 of 74; Figure \ref{fig:F3} shows every item over time.'
   values:
     T4.5.p1_k:
-      value: '6'
+      value: '9'
       source: tables/T4.csv
     T4.5.p1_n:
-      value: '21'
+      value: '24'
       source: tables/T4.csv
     T4.5.p3_k:
       value: '29'
@@ -1017,7 +1017,7 @@
       value: '1'
       source: tables/T4.csv
     T4.12a.p1_n:
-      value: '21'
+      value: '24'
       source: tables/T4.csv
     T4.12a.p3_k:
       value: '12'
@@ -1039,13 +1039,13 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: Power is reported with its type and clock in 12.2% of papers, and side-channel protection, or its absence, is stated in 39.2%.
+  rendered: Power is reported with its type and clock in 12.5% of papers, and side-channel protection, or its absence, is stated in 39.5%.
   values:
     T4.11.papers_pct:
-      value: '12.2'
+      value: '12.5'
       source: tables/T4.csv
     T4.15.papers_pct:
-      value: '39.2'
+      value: '39.5'
       source: tables/T4.csv
   holds: n/a
   test: null
@@ -1175,22 +1175,22 @@
   rq: RQ2
   kind: finding
   headline: true
-  rendered: 'Comparison tables in later papers often repeat a result inexactly: where we read both the original and a later paper''s copy of the same value, the two are equal in 79 of 137 cases (57.7%, 95% CI 49.3–65.6%).'
+  rendered: 'Comparison tables in later papers often repeat a result inexactly: where we read both the original and a later paper''s copy of the same value, the two are equal in 83 of 150 cases (55.3%, 95% CI 47.3–63.1%).'
   values:
     T6-summary.secondary-values.k:
-      value: '79'
+      value: '83'
       source: tables/T6-summary.csv
     T6-summary.secondary-values.n:
-      value: '137'
+      value: '150'
       source: tables/T6-summary.csv
     T6-summary.secondary-values.pct:
-      value: '57.7'
+      value: '55.3'
       source: tables/T6-summary.csv
     T6-summary.secondary-values.lo:
-      value: '49.3'
+      value: '47.3'
       source: tables/T6-summary.csv
     T6-summary.secondary-values.hi:
-      value: '65.6'
+      value: '63.1'
       source: tables/T6-summary.csv
   holds: n/a
   test: null
@@ -1206,25 +1206,25 @@
   rq: RQ2
   kind: finding
   headline: true
-  rendered: 'Most cells pool implementations that differ in more than the design: of the 21 ASIC cells in Table \ref{tab:T2}, 15 hold more than one block and key size and 8 more than one result stage; of the 25 FPGA cells in Table \ref{tab:T3}, 23 and 12.'
+  rendered: 'Most cells pool implementations that differ in more than the design: of the 19 ASIC cells in Table \ref{tab:T2}, 13 hold more than one block and key size and 9 more than one result stage; of the 26 FPGA cells in Table \ref{tab:T3}, 24 and 13.'
   values:
     num.T2.main.cells:
-      value: '21'
+      value: '19'
       source: derived (paperc.macros.derived)
     num.T2.main.mix_params:
-      value: '15'
+      value: '13'
       source: derived (paperc.macros.derived)
     num.T2.main.mix_stage:
-      value: '8'
+      value: '9'
       source: derived (paperc.macros.derived)
     num.T3.main.cells:
-      value: '25'
+      value: '26'
       source: derived (paperc.macros.derived)
     num.T3.main.mix_params:
-      value: '23'
+      value: '24'
       source: derived (paperc.macros.derived)
     num.T3.main.mix_stage:
-      value: '12'
+      value: '13'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -1242,10 +1242,10 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: Only 59 of the ASIC rows behind Table \ref{tab:T2} name their cell library, so the GE comparisons cannot be split by library; the supplement gives those rows by library.
+  rendered: Only 89 of the ASIC rows behind Table \ref{tab:T2} name their cell library, so the GE comparisons cannot be split by library; the supplement gives those rows by library.
   values:
     num.rows.asic.with_library:
-      value: '59'
+      value: '89'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -1261,31 +1261,31 @@
   rq: RQ2
   kind: finding
   headline: false
-  rendered: Some results appear in more than one paper with the same values (10 ASIC and 8 FPGA value sets, adding 10 and 10 repeated rows); keeping each once leaves 21 of the 21 ASIC and 25 of the 25 FPGA cells with at least three rows.
+  rendered: Some results appear in more than one paper with the same values (10 ASIC and 9 FPGA value sets, adding 10 and 11 repeated rows); keeping each once leaves 19 of the 19 ASIC and 26 of the 26 FPGA cells with at least three rows.
   values:
     num.T2.same_result.groups:
       value: '10'
       source: derived (paperc.macros.derived)
     num.T3.same_result.groups:
-      value: '8'
+      value: '9'
       source: derived (paperc.macros.derived)
     num.T2.same_result.extra_rows:
       value: '10'
       source: derived (paperc.macros.derived)
     num.T3.same_result.extra_rows:
-      value: '10'
+      value: '11'
       source: derived (paperc.macros.derived)
     num.T2.main_dedup.cells:
-      value: '21'
+      value: '19'
       source: derived (paperc.macros.derived)
     num.T2.main.cells_n:
-      value: '21'
+      value: '19'
       source: derived (paperc.macros.derived)
     num.T3.main_dedup.cells:
-      value: '25'
+      value: '26'
       source: derived (paperc.macros.derived)
     num.T3.main.cells_n:
-      value: '25'
+      value: '26'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -1303,10 +1303,10 @@
   rq: RQ2
   kind: descriptive
   headline: false
-  rendered: The dataset holds 292 masked, threshold or otherwise protected rows; Tables \ref{tab:T2p} and \ref{tab:T3p} give the block-cipher ones by protection class, never beside the unprotected cells, and most of their cells hold one or two rows.
+  rendered: The dataset holds 303 masked, threshold or otherwise protected rows; Tables \ref{tab:T2p} and \ref{tab:T3p} give the block-cipher ones by protection class, never beside the unprotected cells, and most of their cells hold one or two rows.
   values:
     num.rows.protected:
-      value: '292'
+      value: '303'
       source: derived (paperc.macros.derived)
   holds: true
   test: null
@@ -1459,10 +1459,10 @@
   rq: validity
   kind: limitation
   headline: false
-  rendered: 'Coverage: 160 of the 587 papers had a free full text; the others enter through abstracts or secondary values, which carry less context, and we bought no access.'
+  rendered: 'Coverage: 161 of the 587 papers had a free full text; the others enter through abstracts or secondary values, which carry less context, and we bought no access.'
   values:
     num.papers.access.open:
-      value: '160'
+      value: '161'
       source: derived (paperc.macros.derived)
     num.prisma.included_final:
       value: '587'
@@ -1479,7 +1479,7 @@
   rq: validity
   kind: limitation
   headline: true
-  rendered: 'Accuracy: the human check confirmed 472 of 561 lines of the random sample (84.1%, 95% CI 80.9–86.9%); from the per-field rates we expect 19.9% of the unchecked values used in the comparisons to be wrong.'
+  rendered: 'Accuracy: the human check confirmed 472 of 561 lines of the random sample (84.1%, 95% CI 80.9–86.9%); from the per-field rates we expect 20.1% of the unchecked values used in the comparisons to be wrong.'
   values:
     T6-summary.random-all.k:
       value: '472'
@@ -1497,7 +1497,7 @@
       value: '86.9'
       source: tables/T6-summary.csv
     num.t6.expected_wrong_pct:
-      value: '19.9'
+      value: '20.1'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -1634,13 +1634,13 @@
   rq: validity
   kind: limitation
   headline: false
-  rendered: Papers known only through an abstract or another paper's table (334 and 45) were included on their title and abstract and never screened at full text, and free full texts may favour open-access venues.
+  rendered: Papers known only through an abstract or another paper's table (332 and 48) were included on their title and abstract and never screened at full text, and free full texts may favour open-access venues.
   values:
     num.papers.access.abstract-only:
-      value: '334'
+      value: '332'
       source: derived (paperc.macros.derived)
     num.papers.access.secondary-only:
-      value: '45'
+      value: '48'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -1668,13 +1668,13 @@
   rq: contribution
   kind: descriptive
   headline: false
-  rendered: We release a dataset of 1322 results from 284 papers, the \texttt{compare} tool, the re-synthesis flow and LIGHTREP, and we invite authors to add their own results to the dataset.
+  rendered: We release a dataset of 1313 results from 289 papers, the \texttt{compare} tool, the re-synthesis flow and LIGHTREP, and we invite authors to add their own results to the dataset.
   values:
     num.rows.used:
-      value: '1322'
+      value: '1313'
       source: derived (paperc.macros.derived)
     num.papers.with_rows:
-      value: '284'
+      value: '289'
       source: derived (paperc.macros.derived)
     num.checklist.name:
       value: LIGHTREP
