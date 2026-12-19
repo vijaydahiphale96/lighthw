@@ -1,6 +1,6 @@
 # LightHW: lightweight block-cipher and Ascon hardware results
 
-Version 0.1.0-dev · DOI pending · data CC BY 4.0 · code Apache-2.0 · repository [repository URL pending]
+Version 0.1.0-dev · DOI pending · data CC BY 4.0 · code Apache-2.0 · repository https://github.com/vijaydahiphale96/lighthw
 
 One row per hardware implementation (ASIC or FPGA) of a lightweight block cipher or an Ascon variant, as reported in the published literature, with each value tied to a verbatim quote and the page it came from, and normalized metrics for comparisons within a node bucket or FPGA family. It comes with the paper below, a comparison-table tool (`python -m paperc.compare`) and a web page that writes a ready LaTeX comparison table with BibTeX.
 

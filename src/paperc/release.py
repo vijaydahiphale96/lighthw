@@ -553,6 +553,11 @@ def mirror(repo: Path, out: Path, identity: Path, rules_path: Path, day: str) ->
             n["files"] += 1
     if (out / "data").is_dir():
         write_files(out / "data", export_dataset(out))
+    if (out / "docs/spec.json").exists():
+        # The page spec carries the repo URL and authors from config/release.yaml (blanked above), so the
+        # mirror rebuilds docs/ and checklist/ from its own files, as it does data/.
+        from paperc import webpage  # noqa: PLC0415
+        write_files(out, webpage.build(out))
     env = {**os.environ, **MIRROR_ENV, "GIT_AUTHOR_DATE": day, "GIT_COMMITTER_DATE": day}
     git = ["git", "-C", str(out), "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
     subprocess.run(git + ["init", "-q", "--template=", "-b", "main"], check=True, env=env)

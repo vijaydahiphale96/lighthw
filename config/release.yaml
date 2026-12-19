@@ -3,7 +3,7 @@
 # (config/dataset.yaml). While a field is null the files that use it print a placeholder and the
 # checks that need it are pending.
 repo_name: lighthw   # FR-1, edit L15: Vijay, in chat, Dec 18 (was lwc-hw-dataset); release/repo-names.md
-repo_url: null         # https://github.com/<owner>/lighthw, once Vijay names the GitHub owner
+repo_url: https://github.com/vijaydahiphale96/lighthw   # Vijay, in chat, Dec 18 (personal account)
 pages_url: null        # GitHub Pages URL of docs/, once Vijay turns Pages on
 paper:
   title: "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit, and Reporting Checklist"   # PRD-09 FR-1b, option 1 (Vijay, Dec 18)
