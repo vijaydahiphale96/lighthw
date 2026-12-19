@@ -92,7 +92,10 @@ def exported(tmp_path_factory):
     base = make_base(tmp)
     (base / "schema").mkdir()
     shutil.copy(REPO / "schema/row.json", base / "schema/row.json")
-    shutil.copy(REPO / "config/release.yaml", base / "config/release.yaml")
+    import yaml
+    rel = yaml.safe_load((REPO / "config/release.yaml").read_text())
+    rel["authors"] = []                       # the pending-author text is checked below
+    (base / "config/release.yaml").write_text(yaml.safe_dump(rel))
     files = R.export_dataset(base)
     R.write_files(base / "data", files)
     return base, files
