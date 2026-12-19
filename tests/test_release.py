@@ -238,7 +238,7 @@ def _mirror_repo(tmp: Path) -> Path:
         "src/paperc/x.py": 'BY = "testauthor"\nKEY = "excludes_testauthor_would_include"\n',
         "designs/own-p3-w8/design.yaml": "id: own-p3-w8\nown: true\npaper: P3\n"
                                          "licence: own work of the paper's authors (release decided in PRD-10)\n",
-        "src/paperc/analyze.py": 'def f(d):\n    return d.get("own")  # the authors\' own designs\n',
+        "src/paperc/analyze.py": 'def f(d):\n    return d.get("own")  # neutral labels\n',
         "refs/included.bib": "@article{t2019, author = {Testauthor, Jane Q.}, title = {T}}\n",
         "CITATION.cff": "authors:\n  - family-names: Testauthor\n",
         "config/release.yaml": yaml.safe_dump({"repo_name": "x", "repo_url": "https://github.com/jtestauthor42/x",

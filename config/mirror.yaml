@@ -35,6 +35,10 @@ rewrites:
   - {find: "an own design's paper", repl: "a relabelled design's paper"}
   - {find: "the author's own design, copied byte for byte from his files\\.", repl: "a design from the included paper named below (paper_id, doi), copied byte for byte from its source files."}
   - {find: "Own designs have no", repl: "Designs kept in this repository have no"}
+  - {find: "never their `own-\\.\\.\\.` id, so an anonymous\\n    submission cites them in the third person like any other design", repl: "never their design id, like any other design"}
+  - {find: "Not the BibTeX key: the\\n    authors' keys carry their surname, and table cells become macro text\\.", repl: "Not the BibTeX key:\n    table cells become macro text."}
+  - {find: "never appear by their own-\\.\\.\\. id", repl: "never appear by their design id"}
+  - {find: '        if d\.get\("relabel"\):\n            continue\n        up = d\.get\("repo"\) or \{\}', repl: '        up = d.get("repo") or {}'}
   - {find: "\\*\\*the author's own designs\\.\\*\\* P3 \\(RECTANGLE datapaths\\), P5 \\(ANU datapaths\\) and P6 \\(PRIDE and PRESENT\\)\\n   are in, from `designs/des-p3/src/`, `des-p5/src/` and `des-p6/src/`\\. the author copies them in\\n   before PRD-06; as of Dec 13 they are not on the laptop\\.",
      repl: "**Further designs.** Designs from three included papers (RECTANGLE datapaths, ANU datapaths,\n   PRIDE and PRESENT) are in, from `designs/des-p3*/`, `des-p5*/` and `des-p6*/`."}
 
@@ -44,6 +48,9 @@ forbidden:
   - "(?i)author'?s'? own design"
   - "(?i)\\bhis (files|design|own)\\b"
   - "Own designs"
+  - 'own-\.\.\.'
+  - "authors' keys carry"
+  - "cites them in the third person"
   - '(?m)^own:'
   - "authors' own designs"
   - "author's own designs"
