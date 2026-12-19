@@ -1,6 +1,6 @@
 {
   "upload_type": "dataset",
-  "title": "Lightweight cryptography hardware dataset (Paper C)",
+  "title": "LightHW: Lightweight Cryptography Hardware Dataset",
   "version": "0.1.0-dev",
   "creators": [
     {

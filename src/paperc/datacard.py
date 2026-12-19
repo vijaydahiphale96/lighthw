@@ -60,7 +60,7 @@ def card(base: Path, data, flat: list[dict], hf: bool = False) -> str:
     schema = json.loads((base / "schema/row.json").read_text())
     no_prov = missing_provenance([r.raw for r in data.rows], schema)
     repo = rel.get("repo_url") or "[repository URL pending]"
-    name = rel.get("repo_name") or ds["name"]
+    name = ds.get("short_name") or ds["name"]          # edit L15: LightHW
 
     def t6line(key: str) -> str:
         r = t6.get(key)
@@ -71,7 +71,7 @@ def card(base: Path, data, flat: list[dict], hf: bool = False) -> str:
 
     lines = []
     if hf:
-        lines += ["---", "license: cc-by-4.0", "language: [en]", f"pretty_name: {json.dumps(name)}",
+        lines += ["---", "license: cc-by-4.0", "language: [en]", f"pretty_name: {json.dumps(ds['name'])}",
                   "tags: [cryptography, lightweight-cryptography, ascon, hardware, fpga, asic, benchmark, "
                   "systematic-review, reproducibility]",
                   f"size_categories: [{'1K<n<10K' if len(flat) >= 1000 else 'n<1K'}]", "configs:"]

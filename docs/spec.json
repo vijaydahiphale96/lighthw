@@ -104,7 +104,8 @@
  ],
  "dataset": {
   "doi": null,
-  "name": "Lightweight cryptography hardware dataset (Paper C)",
+  "name": "LightHW: Lightweight Cryptography Hardware Dataset",
+  "short_name": "LightHW",
   "version": "0.1.0-dev"
  },
  "filters": [
@@ -118,7 +119,9 @@
   "year_from",
   "year_to"
  ],
- "footer": "Data: Lightweight cryptography hardware dataset (Paper C), version 0.1.0-dev, DOI: pending. Please cite the paper and the source papers. T/A = Mbps per area unit (kGE or the FPGA unit) at fmax. Values not checked by a human may be wrong (see the paper's extraction-accuracy table); the verified column marks the checked rows.",
+ "footer": "Data: LightHW, version 0.1.0-dev, DOI: pending. Please cite the LightHW paper and the source papers. T/A = Mbps per area unit (kGE or the FPGA unit) at fmax. Values not checked by a human may be wrong (see the paper's extraction-accuracy table); the verified column marks the checked rows.",
+ "footer_post": " and the source papers. T/A = Mbps per area unit (kGE or the FPGA unit) at fmax. Values not checked by a human may be wrong (see the paper's extraction-accuracy table); the verified column marks the checked rows.",
+ "footer_pre": "Data: LightHW, version 0.1.0-dev, DOI: pending. Please cite the LightHW paper",
  "fpga_where": {
   "7-series": "7-series",
   "Artix-7": "Artix-7",
@@ -260,6 +263,7 @@
   "title": "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit, and Reporting Checklist",
   "year": 2027
  },
+ "paper_cite": null,
  "repo_url": null,
  "tex_escape": {
   "#": "\\#",

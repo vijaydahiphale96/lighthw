@@ -4,7 +4,7 @@ cff-version: 1.2.0
 message: If you use this dataset, its comparison tables or the comparison page, please cite the paper below (preferred
   citation) and the source papers of the rows you use.
 type: dataset
-title: Lightweight cryptography hardware dataset (Paper C)
+title: 'LightHW: Lightweight Cryptography Hardware Dataset'
 version: 0.1.0-dev
 authors:
 - name: '[author pending: Vijay gives the author block in chat (PRD-10 edit L9)]'

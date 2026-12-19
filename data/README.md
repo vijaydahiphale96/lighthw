@@ -1,4 +1,4 @@
-# lwc-hw-dataset: lightweight block-cipher and Ascon hardware results
+# LightHW: lightweight block-cipher and Ascon hardware results
 
 Version 0.1.0-dev · DOI pending · data CC BY 4.0 · code Apache-2.0 · repository [repository URL pending]
 
@@ -41,4 +41,4 @@ If you use this dataset or the comparison tables it produces, please cite the pa
 
 [authors pending]. *SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit, and Reporting Checklist*. 2027 (preprint, ePrint ID pending).
 
-Dataset: Lightweight cryptography hardware dataset (Paper C), version 0.1.0-dev, DOI pending.
+Dataset: LightHW: Lightweight Cryptography Hardware Dataset, version 0.1.0-dev, DOI pending.

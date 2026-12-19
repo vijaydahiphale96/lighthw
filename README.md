@@ -1,6 +1,6 @@
-# Lightweight cryptography hardware dataset: PRESENT to Ascon
+# LightHW: lightweight cryptography hardware dataset, PRESENT to Ascon
 
-A normalized, machine-readable dataset of published FPGA and ASIC implementation results for
+LightHW is a normalized, machine-readable dataset of published FPGA and ASIC implementation results for
 lightweight block ciphers and Ascon, built by a logged systematic review. Every value carries a verbatim
 quote and the page it came from. With it come a re-synthesis of open designs in one open
 flow, a reproducibility audit, the LIGHTREP reporting checklist, and a tool that turns any slice of
@@ -17,9 +17,10 @@ the data into a ready LaTeX comparison table with BibTeX.
 
 ## How to cite
 
-If you use the dataset, its comparison tables or the page, please cite the paper (GitHub's "Cite this
-repository" button gives it, from `CITATION.cff`) and the source papers of the rows you use (each row's
-BibTeX key is in `data/papers.csv`; `compare` writes the BibTeX for you).
+If you use LightHW, its comparison tables or the page, please cite the LightHW paper (GitHub's "Cite this
+repository" button gives it, from `CITATION.cff`) and the source papers of the rows you use. `compare`
+and the page write all of it for you: the table footer cites the paper, and `compare.bib` holds its entry
+and every source paper's (each row's BibTeX key is also in `data/papers.csv`).
 
 ## Comparison tables from the command line
 

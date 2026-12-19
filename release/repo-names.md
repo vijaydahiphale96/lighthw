@@ -1,6 +1,6 @@
 # Repository name (PRD-10 FR-1, edit L8)
 
-**Chosen: `lwc-hw-dataset` (Vijay, in chat, Dec 18).**
+**Chosen: LightHW, repository and Hugging Face ID `lighthw` (Vijay, in chat, Dec 18, edit L15; it first chose `lwc-hw-dataset`). The search words go in the repository description and topics.**
 
 Proposals for the public repository and the Hugging Face dataset. Vijay picks one; it then goes into
 `config/release.yaml` (`repo_name`, `repo_url`) and from there into `CITATION.cff`, the data card, the
@@ -10,8 +10,8 @@ sits behind a bot check, which is never bypassed, so Vijay checks Scholar himsel
 
 | Name | What it says | Web search | GitHub repos named so | HF datasets | Scholar |
 |---|---|---|---|---|---|
-| `lwc-hw-dataset` (recommended) | lightweight cryptography + hardware + dataset, the search words; the archive uses it as placeholder | no match | 0 | 0 | Vijay |
-| `lighthw` | short, pairs with the LIGHTREP checklist | no match | 0 | 0 | Vijay |
+| `lwc-hw-dataset` | lightweight cryptography + hardware + dataset, the search words; the archive uses it as placeholder | no match | 0 | 0 | Vijay |
+| `lighthw` (chosen) | short, pairs with the LIGHTREP checklist | no match | 0 | 0 | Vijay |
 | `lwc-hardware-db` | spelled out | no match | 0 | 0 | Vijay |
 
 Closest existing names seen in the results: GMU's LWC hardware API development package (`GMUCERG/LWC`)

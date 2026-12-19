@@ -1,6 +1,7 @@
 # PRD-07 FR-7 (edit N7): the dataset version and DOI that `compare` prints in its footer.
 # The DOI is minted by Vijay at release (PRD-10, after C5); until then it is null and the footer
 # says "DOI: pending". Never fill it by hand with a guess.
-name: "Lightweight cryptography hardware dataset (Paper C)"
+name: "LightHW: Lightweight Cryptography Hardware Dataset"   # PRD-10 edit L15 (Vijay, Dec 18)
+short_name: LightHW
 version: "0.1.0-dev"
 doi: null

@@ -2,13 +2,15 @@
 # the author block comes from Vijay in chat (edit L9), and the DOI is minted by Vijay at release
 # (config/dataset.yaml). While a field is null the files that use it print a placeholder and the
 # checks that need it are pending.
-repo_name: lwc-hw-dataset   # FR-1: Vijay, in chat, Dec 18 (release/repo-names.md)
-repo_url: null         # https://github.com/<owner>/lwc-hw-dataset, once Vijay names the GitHub owner
+repo_name: lighthw   # FR-1, edit L15: Vijay, in chat, Dec 18 (was lwc-hw-dataset); release/repo-names.md
+repo_url: null         # https://github.com/<owner>/lighthw, once Vijay names the GitHub owner
 pages_url: null        # GitHub Pages URL of docs/, once Vijay turns Pages on
 paper:
   title: "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit, and Reporting Checklist"   # PRD-09 FR-1b, option 1 (Vijay, Dec 18)
   status: "preprint"   # preprint until accepted; then the published reference (FR-6)
   eprint: null         # IACR ePrint ID, once Vijay posts it (FR-8)
+  bibtex_key: null     # edit L15: the paper's key in release/paper.bib (built from the ePrint record by
+                       # paperc.refs, never typed); compare and the page cite it in every table footer
   year: 2027
 authors: []            # edit L9: [{family-names, given-names, affiliation, orcid}], from Vijay in chat
 checklist_name: LIGHTREP   # PRD-07 edit N6 (Vijay, Dec 18)
