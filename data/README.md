@@ -1,4 +1,4 @@
-# Lightweight cryptography hardware dataset (Paper C): lightweight block-cipher and Ascon hardware results
+# lwc-hw-dataset: lightweight block-cipher and Ascon hardware results
 
 Version 0.1.0-dev · DOI pending · data CC BY 4.0 · code Apache-2.0 · repository [repository URL pending]
 

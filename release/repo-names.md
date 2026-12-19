@@ -1,5 +1,7 @@
 # Repository name (PRD-10 FR-1, edit L8)
 
+**Chosen: `lwc-hw-dataset` (Vijay, in chat, Dec 18).**
+
 Proposals for the public repository and the Hugging Face dataset. Vijay picks one; it then goes into
 `config/release.yaml` (`repo_name`, `repo_url`) and from there into `CITATION.cff`, the data card, the
 page and the archive name. Checked Dec 18, 2026 (session log): an ordinary web search for the name,

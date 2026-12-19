@@ -2,8 +2,8 @@
 # the author block comes from Vijay in chat (edit L9), and the DOI is minted by Vijay at release
 # (config/dataset.yaml). While a field is null the files that use it print a placeholder and the
 # checks that need it are pending.
-repo_name: null        # FR-1: Vijay picks from the proposals in release/repo-names.md
-repo_url: null         # https://github.com/<owner>/<repo_name>, set with repo_name
+repo_name: lwc-hw-dataset   # FR-1: Vijay, in chat, Dec 18 (release/repo-names.md)
+repo_url: null         # https://github.com/<owner>/lwc-hw-dataset, once Vijay names the GitHub owner
 pages_url: null        # GitHub Pages URL of docs/, once Vijay turns Pages on
 paper:
   title: "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon: A Normalized Dataset, Reproducibility Audit, and Reporting Checklist"   # PRD-09 FR-1b, option 1 (Vijay, Dec 18)
