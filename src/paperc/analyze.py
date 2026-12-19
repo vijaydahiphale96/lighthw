@@ -371,13 +371,48 @@ def merge_wrong_source(raw: list[dict], base: Path) -> int:
     return n
 
 
-def load(base: Path = REPO) -> Data:
+def merge_prov(raw: list[dict], base: Path) -> int:
+    """PRD-04 amendment A9: quotes for values the extraction gave without one (extract/prov-ask.jsonl,
+    written by `paperc.provask rows`). `ok`: the quote-checked quote becomes the value's provenance (flag
+    `a9-prov:<field>`); any other status: the value is set to null and the old one kept in `ai_value`
+    (flag `a9-not-stated:<field>`). A line applies only while the row still holds the value that was
+    asked about (as A7's rule). Without the file nothing changes."""
+    p = base / "extract/prov-ask.jsonl"
+    if not p.exists():
+        return 0
+    by = {r["row_id"]: r for r in raw}
+    n = 0
+    for v in read_jsonl(p):
+        r = by.get(v["row_id"])
+        f = v["field"]
+        if r is None or r.get(f) != v["value"]:
+            continue
+        flags = list(r.get("flags") or [])
+        if v["status"] == "ok":
+            prov = ({"quote": v["quote"], "page": None, "from": "abstract"} if v.get("from") == "abstract"
+                    else {"quote": v["quote"], "page": int(v["page"])})
+            r["provenance"] = {**(r.get("provenance") or {}), f: prov}
+            flags.append(f"a9-prov:{f}")
+        else:
+            ai = dict(r.get("ai_value") or {})
+            ai.setdefault(f, r.get(f))
+            r["ai_value"] = ai
+            r[f] = None
+            flags.append(f"a9-not-stated:{f}")
+        r["flags"] = flags
+        n += 1
+    return n
+
+
+def load(base: Path = REPO, a9: bool = True) -> Data:
     papers = {p["cand_id"]: p for p in read_csv(base / "screen/included-final.csv")}
     names = CipherNames(read_yaml(base / "protocol/ciphers.yaml"))
     raw = read_jsonl(base / "extract/rows-verified.jsonl")
     merge_lwc_api(raw, base)
     merge_round2(raw, base)
     merge_wrong_source(raw, base)
+    if a9:
+        merge_prov(raw, base)
     amb = ambiguous_values(read_csv(base / "audit/changes.csv"))
     rows = [make_row(r, papers, names, amb) for r in raw]
     missing = sorted({r.paper_id for r in rows} - set(papers))

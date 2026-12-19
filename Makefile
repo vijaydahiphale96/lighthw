@@ -583,3 +583,14 @@ cff-check: dirs ensure-image
 outreach: dirs ensure-image
 	@mkdir -p release && touch release/outreach.md
 	docker run --rm $(TOOL_FLAGS) $(PAPER_RO) -v "$(CURDIR)/release/outreach.md":/work/release/outreach.md $(IMAGE) python -m paperc.release outreach
+
+# PRD-04 amendment A9 (Dec 18; Vijay's OK in chat, up to $2.58): quotes for values extracted without one.
+.PHONY: prov-estimate prov-run prov-rows
+prov-estimate: dirs ensure-image
+	@docker run --rm $(TOOL_FLAGS) $(IMAGE) python -m paperc.provask estimate
+# PAID (Vijay's own Anthropic key, both budgets checked per batch). Never run without Vijay's OK in chat.
+prov-run: dirs ensure-image
+	@test -n "$(LABEL)" || { echo "usage: make prov-run LABEL=full"; exit 2; }
+	docker run --rm $(MODEL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.provask run --label $(LABEL)
+prov-rows: dirs ensure-image
+	docker run --rm $(TOOL_FLAGS) $(EXTRACT_RW) $(IMAGE) python -m paperc.provask rows

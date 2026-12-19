@@ -161,3 +161,21 @@ Approved by Vijay in chat (Dec 18: "Yes, do the bundle", decision D10 in `paper/
 - **Effect.** The 21 Stratix II rows form a `KATAN/KTANTAN, Stratix II, ALUT` cell instead of `LUT`; they
   were already a cell of their own, so no comparison changes, and F2 (LUT rows only) no longer plots them.
 
+
+## A9 (Dec 18, 2026): a verbatim quote for values extracted without one (PRD-10 AC-1)
+
+Approved by Vijay in chat (Dec 18: "Yes, approve A9"; spend up to $2.58 list price).
+
+- **Why.** PRD-10's purity check found 114 values on 110 rows (all flagged `schema-invalid` by PRD-04)
+  that `schema/row.json` says need provenance and that the extraction gave without a quote:
+  `latency_basis` 78, `architecture` 17, `function` 13, `power_type` 4, `protection` 1, `result_stage` 1.
+- **Method.** One call per source paper (22; for a secondary row, the paper it was quoted in), with
+  `prompts/prov-ask.md`, the extraction model and the same guards and logging as A5
+  (`make prov-run`). For each listed row and field the model gives the shortest verbatim quote and its
+  page, or says the text doesn't state the value; it may not infer. Each quote is checked mechanically on
+  its page (or in the abstract). No cross-check: the values are categories, not numbers.
+- **Data.** `extract/prov-ask.jsonl` (rebuilt from `extract/prov-ask-calls.jsonl` by `make prov-rows`).
+  `rows.jsonl` and `rows-verified.jsonl` don't change. At load (`paperc.analyze`), a value with a checked
+  quote gets it as provenance (flag `a9-prov:<field>`); a value the paper doesn't state, or whose quote
+  fails the check, is set to null, with the old value kept in `ai_value` (flag `a9-not-stated:<field>`).
+  No value is typed by hand.
