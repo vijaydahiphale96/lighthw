@@ -133,6 +133,7 @@ def make_base(tmp: Path) -> Path:
     (b / "protocol").mkdir()
     shutil.copy(REPO / "protocol/ciphers.yaml", b / "protocol/ciphers.yaml")
     shutil.copy(REPO / "protocol/queries.yaml", b / "protocol/queries.yaml")   # N24
+    shutil.copy(REPO / "protocol/amendments.md", b / "protocol/amendments.md")   # N29
     (b / "screen/agreement.json").write_text(json.dumps(                      # N24, made up for the fixture
         {"excludes_sampled": 20, "excludes_vijay_would_include": 1, "miss_estimate": 0.05,
          "miss_estimate_95ci_wilson": [0.0089, 0.2361], "ai_includes": 10, "ai_includes_vijay_excluded": 2,
@@ -595,3 +596,13 @@ def test_a7_remap_lines(tmp_path):
     raw = [{"row_id": "pX-r01", "slices": 36, "flags": []}, {"row_id": "pX-r02", "slices": 14, "flags": []}]
     assert A.merge_round2(raw, tmp_path) == 2
     assert "audit2-checked:slices" in raw[0]["flags"] and raw[1]["slices"] == 13
+
+
+def test_n29_amendments_table(built):
+    """N29 (round 2, D12): every `## A<n> (<date>): ...` heading becomes a row, without PRD references."""
+    _, _, t = built
+    a = t["amendments"]
+    heads = [l for l in (REPO / "protocol/amendments.md").read_text().splitlines() if l.startswith("## A")]
+    assert [r["id"] for r in a.rows] == [h.split()[1] for h in heads]
+    assert all("PRD" not in r["what"] and "`" not in r["what"] and r["date"] for r in a.rows)
+
