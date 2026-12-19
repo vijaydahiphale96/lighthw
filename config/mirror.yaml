@@ -33,12 +33,17 @@ rewrites:
   - {find: "The authors' own designs", repl: 'Relabelled designs'}
   - {find: "the authors' own designs", repl: 'the relabelled designs'}
   - {find: "an own design's paper", repl: "a relabelled design's paper"}
+  - {find: "the author's own design, copied byte for byte from his files\\.", repl: "a design from the included paper named below (paper_id, doi), copied byte for byte from its source files."}
+  - {find: "Own designs have no", repl: "Designs kept in this repository have no"}
   - {find: "\\*\\*the author's own designs\\.\\*\\* P3 \\(RECTANGLE datapaths\\), P5 \\(ANU datapaths\\) and P6 \\(PRIDE and PRESENT\\)\\n   are in, from `designs/des-p3/src/`, `des-p5/src/` and `des-p6/src/`\\. the author copies them in\\n   before PRD-06; as of Dec 13 they are not on the laptop\\.",
      repl: "**Further designs.** Designs from three included papers (RECTANGLE datapaths, ANU datapaths,\n   PRIDE and PRESENT) are in, from `designs/des-p3*/`, `des-p5*/` and `des-p6*/`."}
 
 # After the rewrites none of these may match outside names_allowed (the mirror check fails if one does).
 forbidden:
   - 'own-p\d'
+  - "(?i)author'?s'? own design"
+  - "(?i)\\bhis (files|design|own)\\b"
+  - "Own designs"
   - '(?m)^own:'
   - "authors' own designs"
   - "author's own designs"
