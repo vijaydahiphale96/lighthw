@@ -74,7 +74,7 @@ class Table:
 # --- cell statistics (T2, T3, T7) -------------------------------------------------------------
 
 def stats(rows: list[Row]) -> dict[str, str]:
-    """n, sec, then area (lead, edit N2), throughput per area at fmax, bits per cycle per area,
+    """n, sec, unrolled rows, then area (lead, edit N2), throughput per area at fmax, bits per cycle per area,
     energy per bit (total and dynamic power separately, PRD-02 FR-10)."""
     def col(vals, best):
         vals = [v for v in vals if v is not None]
@@ -85,6 +85,7 @@ def stats(rows: list[Row]) -> dict[str, str]:
     et = col([r.energy for r in rows if r.power_type == "total"], min)
     ed = col([r.energy for r in rows if r.power_type == "dynamic"], min)
     return {"n": str(len(rows)), "sec": str(sum(r.secondary for r in rows)),
+            "unr": str(sum(r.arch == "unrolled" for r in rows)),  # N25 (round 2, D2)
             "n_area": a[0], "area_best": a[1], "area_med": a[2],
             "n_tpa": t[0], "tpa_best": t[1], "tpa_med": t[2],
             "n_bpc": b[0], "bpc_best": b[1], "bpc_med": b[2],
@@ -93,19 +94,19 @@ def stats(rows: list[Row]) -> dict[str, str]:
             "flags": "n<3" if len(rows) < 3 else ""}
 
 
-STAT_COLS = [("n", "$n$", "r"), ("sec", "sec", "r"),
+STAT_COLS = [("n", "$n$", "r"), ("sec", "sec", "r"), ("unr", "unr", "r"),
              ("n_area", r"$n_A$", "r"), ("area_best", "A best", "r"), ("area_med", "A med", "r"),
              ("n_tpa", r"$n_T$", "r"), ("tpa_best", "T/A best", "r"), ("tpa_med", "T/A", "r"),
              ("n_bpc", r"$n_B$", "r"), ("bpc_best", "B/A best", "r"), ("bpc_med", "B/A", "r"),
              ("n_e_total", r"$n_E$", "r"), ("e_total_best", "E best", "r"), ("e_total_med", "E", "r"),
              ("n_e_dyn", r"$n_{Ed}$", "r"), ("e_dyn_best", "Ed best", "r"), ("e_dyn_med", "Ed med", "r"),
              ("flags", "", "l")]
-STAT_TEX = ["n", "sec", "area_best", "area_med", "n_tpa", "tpa_med", "n_bpc", "bpc_med",
+STAT_TEX = ["n", "sec", "unr", "area_best", "area_med", "n_tpa", "tpa_med", "n_bpc", "bpc_med",
             "n_e_total", "e_total_med", "flags"]
 ARCH_STAT_TEX = ["n", "sec", "area_med", "n_tpa", "tpa_med", "flags"]
-PROT_STAT_TEX = ["n", "sec", "area_best", "area_med", "n_tpa", "tpa_med", "n_e_total", "e_total_med", "flags"]
+PROT_STAT_TEX = ["n", "sec", "unr", "area_best", "area_med", "n_tpa", "tpa_med", "n_e_total", "e_total_med", "flags"]
 
-KEY_WIDTHS = {"cipher": "1.75cm", "variant": "1.9cm", "family": "1.75cm", "where": "1.7cm", "library": "3.2cm",
+KEY_WIDTHS = {"cipher": "1.75cm", "variant": "1.9cm", "family": "1.45cm", "where": "1.7cm", "library": "3.2cm",
               "stage": "2.2cm"}  # library, stage: N20, N21
 
 BUCKET_ORDER = {b: i for i, (b, _) in enumerate(metrics.NODE_BUCKETS)}
@@ -189,7 +190,8 @@ def t7_family(data: Data) -> dict[str, Table]:
         "T7-nosec": comparison("T7-nosec", _sel(data, None, "ascon", False, secondary=False), kf, kc, s,
                                PROT_STAT_TEX, note + " Without secondary rows."),
         "T7-protected": comparison("T7-protected", _sel(data, None, "ascon", True), lambda r: kf(r) + (r.prot,),
-                                   kcp, s, PROT_STAT_TEX, "Ascon, masked, threshold or other protection."),
+                                   kcp, s, [c for c in PROT_STAT_TEX if c != "unr"],  # N25: width (unr in CSV)
+                                   "Ascon, masked, threshold or other protection."),
         "T7a": comparison("T7a", _sel(data, None, "ascon", False), lambda r: kf(r) + (r.arch,), kca, s,
                           ARCH_STAT_TEX, note + " By architecture (edit N3)."),
     }
@@ -800,5 +802,8 @@ def build_all(data: Data) -> dict[str, Table]:
     # N19 (PRD-09 S15): the main-text cuts lead with the tables without secondary rows.
     for n in ("T2", "T3", "T7"):
         t[f"{n}-main"] = main_cut(t[f"{n}-nosec"], f"{n}-main")
+        # N25: a -nosec table has no secondary rows, so its TeX drops the always-zero sec column too
+        ns = t[f"{n}-nosec"]
+        t[f"{n}-nosec"] = replace(ns, tex_cols=[c[0] for c in ns.shown() if c[0] != "sec"])
     t.update(breakdowns(data, t))
     return dict(sorted(t.items()))

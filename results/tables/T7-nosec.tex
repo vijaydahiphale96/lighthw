@@ -2,14 +2,14 @@
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{1.9cm}l>{\raggedright\arraybackslash}p{1.7cm}lrrrrrrrrl}
 \toprule
-Variant & Plat. & Node/family & Unit & $n$ & sec & A best & A med & $n_T$ & T/A & $n_E$ & E &  \\
+Variant & Plat. & Node/family & Unit & $n$ & unr & A best & A med & $n_T$ & T/A & $n_E$ & E &  \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
 Ascon-Hash & asic & $\geq$130 & kGE & 2 & 0 & 3.70 & 17.4 & 0 &  & 0 &  & n$<$3 \\
 variant not stated & asic & $\geq$130 & kGE & 1 & 0 & 17.4 & 17.4 & 0 &  & 0 &  & n$<$3 \\
-Ascon-128 & asic & 90 & kGE & 1 & 0 & 8.35 & 8.35 & 0 &  & 0 &  & n$<$3 \\
+Ascon-128 & asic & 90 & kGE & 1 & 1 & 8.35 & 8.35 & 0 &  & 0 &  & n$<$3 \\
 Ascon-128 & asic & 65 & kGE & 1 & 0 & 7.57 & 7.57 & 0 &  & 0 &  & n$<$3 \\
 Ascon-128a & asic & 65 & kGE & 1 & 0 & 7.61 & 7.61 & 0 &  & 0 &  & n$<$3 \\
 Ascon-AEAD128+\allowbreak{}Ascon-Hash256 & asic & 65 & kGE & 1 & 0 & 3.10 & 3.10 & 1 & 164 & 0 &  & n$<$3 \\
@@ -25,7 +25,7 @@ Ascon-AEAD128 & fpga & Artix-7 & LUT & 5 & 0 & 1120 & 3845 & 0 &  & 0 &  &  \\
 Ascon-Hash & fpga & Artix-7 & LUT & 1 & 0 & 585 & 585 & 0 &  & 0 &  & n$<$3 \\
 Ascon-Hash256 & fpga & Artix-7 & LUT & 3 & 0 & 1354 & 2086 & 0 &  & 0 &  &  \\
 Ascon-Hash256+\allowbreak{}Ascon-XOF128 & fpga & Artix-7 & LUT & 1 & 0 & 2133 & 2133 & 0 &  & 0 &  & n$<$3 \\
-permutation & fpga & Artix-7 & LUT & 2 & 0 & 459 & 560 & 0 &  & 0 &  & n$<$3 \\
+permutation & fpga & Artix-7 & LUT & 2 & 1 & 459 & 560 & 0 &  & 0 &  & n$<$3 \\
 variant not stated & fpga & Artix-7 & LUT & 12 & 0 & 740 & 2036 & 4 & 0.100 & 3 & 1554 &  \\
 variant not stated & fpga & Cyclone V & ALM & 1 & 0 & 165 & 165 & 0 &  & 0 &  & n$<$3 \\
 Ascon-128 & fpga & Kintex-7 & LUT & 7 & 0 & 1055 & 5539 & 0 &  & 0 &  &  \\

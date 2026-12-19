@@ -1,182 +1,182 @@
-cipher,params,stage,family,unit,n,sec,n_area,area_best,area_med,n_tpa,tpa_best,tpa_med,n_bpc,bpc_best,bpc_med,n_e_total,e_total_best,e_total_med,n_e_dyn,e_dyn_best,e_dyn_med,flags
-CLEFIA,128b/128k,not stated,Artix-7,LUT,1,0,1,606,606,0,,,0,,,0,,,0,,,n<3
-GIFT,64b/128k,synthesis,Artix-7,LUT,1,0,1,245,245,1,3.19,3.19,1,0.00933,0.00933,0,,,0,,,n<3
-LBlock,64b/80k,synthesis,Artix-7,LUT,1,0,1,187,187,1,3.44,3.44,1,0.0101,0.0101,0,,,1,18.7,18.7,n<3
-LBlock,nab/80k,synthesis,Artix-7,LUT,1,0,1,187,187,1,3.24,3.24,0,,,0,,,0,,,n<3
-LBlock,not stated,not stated,Artix-7,LUT,3,0,3,190,558,0,,,0,,,0,,,0,,,
-Midori,128b/128k,not stated,Artix-7,LUT,1,0,1,574,574,1,1.08,1.08,1,0.00286,0.00286,0,,,0,,,n<3
-PRESENT,64b/128k,not stated,Artix-7,LUT,4,0,4,487,489,4,3.38,1.68,0,,,0,,,0,,,
-PRESENT,64b/256k,not stated,Artix-7,LUT,4,0,4,615,617,4,2.67,1.33,0,,,0,,,0,,,
-PRESENT,64b/80k,not stated,Artix-7,LUT,5,0,5,266,437,5,3.78,1.88,1,0.00752,0.00752,0,,,0,,,
-PRESENT,64b/80k,synthesis,Artix-7,LUT,1,0,1,489,489,0,,,1,0.00135,0.00135,0,,,0,,,n<3
-PRESENT,nab/128k,post-place-and-route,Artix-7,LUT,1,0,1,1276,1276,0,,,0,,,0,,,0,,,n<3
-PRESENT,nab/256k,post-place-and-route,Artix-7,LUT,1,0,1,1783,1783,0,,,0,,,0,,,0,,,n<3
-PRESENT,nab/80k,not stated,Artix-7,LUT,3,0,3,94.0,133,0,,,0,,,0,,,0,,,
-PRESENT,nab/80k,post-place-and-route,Artix-7,LUT,1,0,1,1086,1086,0,,,0,,,0,,,0,,,n<3
-PRESENT,nab/80k,synthesis,Artix-7,LUT,1,0,1,249,249,1,2.76,2.76,0,,,0,,,0,,,n<3
-PRESENT,not stated,synthesis,Artix-7,LUT,2,0,2,150,188,0,,,0,,,0,,,0,,,n<3
-PRINCE,64b/128k,synthesis,Artix-7,LUT,1,0,1,1561,1561,0,,,1,0.00128,0.00128,0,,,0,,,n<3
-RECTANGLE,not stated,not stated,Artix-7,LUT,1,0,1,168,168,0,,,0,,,0,,,0,,,n<3
-SIMON,128b/nak,not stated,Artix-7,LUT,1,0,1,45.0,45.0,0,,,0,,,0,,,0,,,n<3
-SIMON,64b/128k,not stated,Artix-7,LUT,3,0,3,217,2075,3,1.19,0.231,3,0.00641,0.000371,0,,,0,,,
-SIMON,64b/128k,post-place-and-route,Artix-7,LUT,10,0,10,1614,2204,10,5.55,0.272,7,0.00725,0.00281,0,,,0,,,
-SPECK,128b/128k,synthesis,Artix-7,LUT,1,0,1,660,660,1,1.71,1.71,1,0.00606,0.00606,0,,,0,,,n<3
-SPECK,128b/256k,synthesis,Artix-7,LUT,1,0,1,792,792,1,1.34,1.34,1,0.00475,0.00475,0,,,0,,,n<3
-SPECK,32b/64k,synthesis,Artix-7,LUT,1,0,1,241,241,1,2.44,2.44,1,0.00604,0.00604,0,,,0,,,n<3
-SPECK,64b/128k,synthesis,Artix-7,LUT,1,0,1,383,383,1,1.52,1.52,1,0.00619,0.00619,0,,,0,,,n<3
-LED,64b/128k,not stated,Artix-7,slice,1,0,1,404,404,1,1.18,1.18,1,0.00330,0.00330,0,,,0,,,n<3
-Midori,128b/nak,not stated,Artix-7,slice,1,0,1,182,182,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/128k,not stated,Artix-7,slice,1,0,1,231,231,1,3.56,3.56,1,0.00866,0.00866,0,,,0,,,n<3
-SIMON,128b/nak,post-place-and-route,Artix-7,slice,3,0,3,84.0,1133,0,,,0,,,0,,,0,,,
-SIMON,not stated,not stated,Artix-7,slice,1,0,1,331,331,0,,,0,,,0,,,0,,,n<3
-SPECK,64b/128k,not stated,Artix-7,slice,1,0,1,276,276,0,,,0,,,0,,,0,,,n<3
-LBlock,64b/nak,not stated,Cyclone II,LE,1,0,1,326,326,1,0.957,0.957,1,0.00613,0.00613,0,,,0,,,n<3
-LED,64b/64k,not stated,Cyclone II,LE,1,0,1,365,365,1,1.14,1.14,1,0.00548,0.00548,0,,,0,,,n<3
-LEA,128b/128k,not stated,Cyclone III,LE,3,0,3,680,721,3,0.800,0.207,0,,,0,,,0,,,
-LEA,128b/192k,not stated,Cyclone III,LE,3,0,3,828,881,3,0.836,0.309,0,,,0,,,0,,,
-LEA,128b/256k,not stated,Cyclone III,LE,3,0,3,1003,1044,3,0.888,0.225,0,,,0,,,0,,,
-LED,64b/64k,not stated,Cyclone III,LE,2,0,2,357,357,2,1.52,1.41,2,0.00560,0.00560,0,,,0,,,n<3
-LED,64b/64k,not stated,Cyclone IV,LE,2,0,2,357,357,2,1.49,1.46,2,0.00560,0.00560,0,,,0,,,n<3
-RECTANGLE,64b/80k,not stated,Cyclone IV,LE,1,0,1,259,259,0,,,0,,,0,,,0,,,n<3
-LED,64b/nak,synthesis,Cyclone IV,LUT,1,0,1,2296,2296,1,0.122,0.122,1,0.000581,0.000581,0,,,0,,,n<3
-LED,not stated,synthesis,Cyclone IV,LUT,1,0,1,1026,1026,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/nak,synthesis,Cyclone IV,LUT,1,0,1,2296,2296,1,0.182,0.182,1,0.000871,0.000871,0,,,0,,,n<3
-PRESENT,not stated,synthesis,Cyclone IV,LUT,1,0,1,613,613,0,,,0,,,0,,,0,,,n<3
-Piccolo,64b/nak,synthesis,Cyclone IV,LUT,1,0,1,2296,2296,1,0.233,0.233,1,0.00111,0.00111,0,,,0,,,n<3
-Piccolo,not stated,synthesis,Cyclone IV,LUT,1,0,1,809,809,0,,,0,,,0,,,0,,,n<3
-SIMON,128b/nak,post-place-and-route,Cyclone IV,LUT,1,0,1,24219,24219,0,,,0,,,0,,,0,,,n<3
-CRAFT,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,836,836,1,0.355,0.355,0,,,0,,,0,,,n<3
-GIFT,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,266,266,1,1.75,1.75,0,,,0,,,0,,,n<3
-LED,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,749,749,1,0.227,0.227,0,,,0,,,0,,,n<3
-Midori,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,570,570,1,1.08,1.08,0,,,0,,,0,,,n<3
-PRESENT,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,447,447,1,0.770,0.770,0,,,0,,,0,,,n<3
-Piccolo,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,485,485,1,0.461,0.461,0,,,0,,,0,,,n<3
-RECTANGLE,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,727,727,1,0.704,0.704,0,,,0,,,0,,,n<3
-SIMON,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,291,291,1,0.845,0.845,0,,,0,,,0,,,n<3
-SKINNY,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,493,493,1,0.629,0.629,0,,,0,,,0,,,n<3
-SPECK,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,327,327,1,1.23,1.23,0,,,0,,,0,,,n<3
-TWINE,nab/128k,post-place-and-route,ECP5,LUT,1,0,1,417,417,1,0.742,0.742,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,Kintex-7,LUT,1,0,1,185,185,1,3.75,3.75,1,0.00532,0.00532,0,,,0,,,n<3
-PRESENT,not stated,not stated,Kintex-7,LUT,1,0,1,58.0,58.0,0,,,0,,,0,,,0,,,n<3
-PRINCE,64b/128k,synthesis,Kintex-7,slice,1,0,1,539,539,1,7.29,7.29,1,0.119,0.119,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,MAX 10,LE,2,0,2,292,347,0,,,2,0.00685,0.00461,0,,,0,,,n<3
-Midori,128b/128k,not stated,PGL100H,LUT,1,0,1,1141,1141,1,0.252,0.252,1,0.00144,0.00144,0,,,0,,,n<3
-ANU,nab/128k,not stated,Spartan-3,LUT,2,0,2,1340,1340,2,0.264,0.236,0,,,0,,,0,,,n<3
-ANU-II,64b/128k,not stated,Spartan-3,LUT,1,0,1,413,413,1,3.64,3.64,1,0.0119,0.0119,0,,,0,,,n<3
-LED,nab/128k,not stated,Spartan-3,LUT,2,0,2,385,398,2,0.0235,0.0189,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,Spartan-3,LUT,1,0,1,201,201,0,,,0,,,0,,,0,,,n<3
-PRESENT,not stated,not stated,Spartan-3,LUT,1,0,1,58.0,58.0,0,,,0,,,0,,,0,,,n<3
-Piccolo,nab/128k,not stated,Spartan-3,LUT,6,0,6,439,528,6,0.132,0.0473,0,,,0,,,0,,,
-RECTANGLE,nab/128k,not stated,Spartan-3,LUT,2,0,2,365,371,2,0.384,0.266,0,,,2,15155,24955,0,,,n<3
-RECTANGLE,nab/80k,not stated,Spartan-3,LUT,5,0,5,218,300,5,1.47,0.691,0,,,5,9811,16351,0,,,
-RECTANGLE,not stated,not stated,Spartan-3,LUT,1,0,1,624,624,1,0.760,0.760,0,,,1,1892,1892,0,,,n<3
-SIMON,128b/128k,post-place-and-route,Spartan-3,LUT,1,0,1,72.0,72.0,1,0.0500,0.0500,0,,,0,,,0,,,n<3
-SIMON,96b/96k,post-place-and-route,Spartan-3,LUT,1,0,1,187,187,1,0.0214,0.0214,1,0.000191,0.000191,1,3021,3021,0,,,n<3
-SIMON,nab/128k,not stated,Spartan-3,LUT,2,0,2,64.0,71.0,2,0.0656,0.0482,0,,,0,,,0,,,n<3
-SIMON,nab/144k,not stated,Spartan-3,LUT,1,0,1,77.0,77.0,1,0.0429,0.0429,0,,,0,,,0,,,n<3
-SIMON,nab/192k,not stated,Spartan-3,LUT,1,0,1,87.0,87.0,1,0.0264,0.0264,0,,,0,,,0,,,n<3
-SIMON,nab/256k,not stated,Spartan-3,LUT,1,0,1,91.0,91.0,1,0.0242,0.0242,0,,,0,,,0,,,n<3
-SIMON,nab/64k,not stated,Spartan-3,LUT,1,0,1,53.0,53.0,1,0.118,0.118,0,,,0,,,0,,,n<3
-SIMON,nab/72k,not stated,Spartan-3,LUT,1,0,1,58.0,58.0,1,0.0862,0.0862,0,,,0,,,0,,,n<3
-SIMON,nab/96k,not stated,Spartan-3,LUT,3,0,3,60.0,67.0,3,0.0750,0.0672,0,,,0,,,0,,,
-SIMON,not stated,post-place-and-route,Spartan-3,LUT,1,0,1,187,187,0,,,0,,,0,,,0,,,n<3
-SPECK,128b/128k,not stated,Spartan-3,LUT,1,0,1,76.0,76.0,1,0.132,0.132,1,0.000822,0.000822,0,,,0,,,n<3
-SPECK,32b/64k,not stated,Spartan-3,LUT,2,0,2,58.0,252,1,0.467,0.467,1,0.00327,0.00327,0,,,0,,,n<3
-SPECK,not stated,not stated,Spartan-3,LUT,1,0,1,68.0,68.0,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/128k,not stated,Spartan-3,slice,1,0,1,231,231,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/256k,not stated,Spartan-3,slice,2,0,2,284,284,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,Spartan-3,slice,1,0,1,181,181,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,synthesis,Spartan-3,slice,1,0,1,393,393,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/nak,not stated,Spartan-3,slice,2,0,2,181,206,0,,,0,,,0,,,0,,,n<3
-SIMON,128b/128k,post-place-and-route,Spartan-3,slice,2,0,2,399,582,2,0.543,0.528,0,,,0,,,0,,,n<3
-SIMON,96b/96k,not stated,Spartan-3,slice,1,0,1,500,500,1,0.380,0.380,1,0.00356,0.00356,0,,,0,,,n<3
-SIMON,not stated,post-place-and-route,Spartan-3,slice,1,0,1,90.0,90.0,0,,,0,,,0,,,0,,,n<3
-mCrypton,64b/64k,post-place-and-route,Spartan-3,slice,1,0,1,375,375,1,1.72,1.72,1,0.00569,0.00569,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,Spartan-3A,slice,1,0,1,193,193,1,1.51,1.51,1,0.0104,0.0104,0,,,0,,,n<3
-LED,64b/80k,post-place-and-route,Spartan-3E,LUT,1,0,1,727,727,1,0.184,0.184,0,,,0,,,0,,,n<3
-LED,not stated,synthesis,Spartan-3E,LUT,1,0,1,955,955,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,post-place-and-route,Spartan-3E,LUT,1,0,1,595,595,1,0.615,0.615,0,,,0,,,0,,,n<3
-SIMON,96b/96k,post-place-and-route,Spartan-3E,LUT,1,0,1,565,565,1,0.582,0.582,0,,,0,,,0,,,n<3
-SPECK,96b/96k,post-place-and-route,Spartan-3E,LUT,2,0,2,634,828,2,0.599,0.324,0,,,0,,,0,,,n<3
-TWINE,64b/80k,post-place-and-route,Spartan-3E,LUT,1,0,1,296,296,1,1.20,1.20,0,,,0,,,0,,,n<3
-ANU-II,64b/128k,not stated,Spartan-6,LUT,1,0,1,230,230,1,8.49,8.49,1,0.0214,0.0214,0,,,0,,,n<3
-HIGHT,64b/128k,not stated,Spartan-6,LUT,1,0,1,2689,2689,0,,,0,,,0,,,0,,,n<3
-Midori,128b/128k,not stated,Spartan-6,LUT,1,0,1,795,795,1,0.551,0.551,1,0.00206,0.00206,0,,,0,,,n<3
-PRESENT,16b/nak,not stated,Spartan-6,LUT,1,0,1,62.0,62.0,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,Spartan-6,LUT,1,0,1,45.0,45.0,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,synthesis,Spartan-6,LUT,1,0,1,221,221,1,2.44,2.44,1,0.00878,0.00878,0,,,0,,,n<3
-PRESENT,not stated,not stated,Spartan-6,LUT,1,0,1,89.0,89.0,0,,,0,,,0,,,0,,,n<3
-RECTANGLE,nab/128k,not stated,Spartan-6,LUT,2,0,2,275,288,2,0.766,0.554,0,,,2,1201,2073,0,,,n<3
-RECTANGLE,nab/80k,not stated,Spartan-6,LUT,5,0,5,110,198,5,2.59,1.44,0,,,5,1034,2235,0,,,
-RECTANGLE,not stated,not stated,Spartan-6,LUT,1,0,1,472,472,1,1.78,1.78,0,,,1,338,338,0,,,n<3
-SIMON,128b/128k,post-place-and-route,Spartan-6,LUT,1,0,1,40.0,40.0,0,,,0,,,0,,,0,,,n<3
-SIMON,64b/128k,not stated,Spartan-6,LUT,6,0,6,328,2224,0,,,0,,,0,,,0,,,
-SIMON,64b/nak,not stated,Spartan-6,LUT,1,0,1,328,328,0,,,0,,,0,,,0,,,n<3
-SIMON,96b/96k,not stated,Spartan-6,LUT,1,0,1,136,136,1,0.0442,0.0442,1,0.000263,0.000263,0,,,0,,,n<3
-SIMON,96b/96k,synthesis,Spartan-6,LUT,1,0,1,1063,1063,0,,,0,,,0,,,0,,,n<3
-SIMON,not stated,not stated,Spartan-6,LUT,1,0,1,136,136,0,,,0,,,0,,,0,,,n<3
-SPECK,128b/128k,not stated,Spartan-6,LUT,1,0,1,608,608,1,1.33,1.33,1,0.00658,0.00658,0,,,0,,,n<3
-SPECK,128b/256k,not stated,Spartan-6,LUT,1,0,1,740,740,1,1.03,1.03,1,0.00509,0.00509,0,,,0,,,n<3
-SPECK,64b/128k,not stated,Spartan-6,LUT,1,0,1,383,383,1,1.43,1.43,1,0.00619,0.00619,0,,,0,,,n<3
-Midori,128b/nak,not stated,Spartan-6,slice,1,0,1,380,380,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/80k,synthesis,Spartan-6,slice,1,0,1,149,149,0,,,0,,,0,,,0,,,n<3
-PRINCE,not stated,not stated,Spartan-6,slice,1,0,1,46.0,46.0,0,,,0,,,0,,,0,,,n<3
-SIMON,not stated,post-place-and-route,Spartan-6,slice,1,0,1,32.0,32.0,0,,,0,,,0,,,0,,,n<3
-LBlock,64b/80k,synthesis,Spartan-7,LUT,1,0,1,187,187,1,2.79,2.79,0,,,0,,,0,,,n<3
-SIMON,not stated,not stated,Spartan-7,LUT,1,0,1,1026,1026,0,,,0,,,0,,,0,,,n<3
-KATAN/KTANTAN,32b/80k,not stated,Stratix II,ALUT,7,0,7,1875,2145,7,0.191,0.00111,2,0.00822,0.00432,0,,,0,,,
-KATAN/KTANTAN,48b/80k,not stated,Stratix II,ALUT,7,0,7,1932,3662,7,0.131,0.000260,1,0.000344,0.000344,0,,,0,,,
-KATAN/KTANTAN,64b/80k,not stated,Stratix II,ALUT,7,0,7,1104,3859,7,0.111,0.00120,1,0.000424,0.000424,0,,,0,,,
-PRESENT,not stated,not stated,Virtex,slice,1,0,1,51.0,51.0,0,,,0,,,0,,,0,,,n<3
-ANU-II,64b/128k,not stated,Virtex-4,LUT,1,0,1,493,493,1,5.47,5.47,1,0.00999,0.00999,0,,,0,,,n<3
-PRESENT,64b/128k,not stated,Virtex-4,LUT,1,0,1,344,344,1,2.27,2.27,1,0.00581,0.00581,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,Virtex-4,LUT,2,0,2,194,243,1,2.67,2.67,1,0.00685,0.00685,0,,,0,,,n<3
-RECTANGLE,nab/128k,not stated,Virtex-4,LUT,2,0,2,365,371,2,0.926,0.637,0,,,2,13862,22884,0,,,n<3
-RECTANGLE,nab/80k,not stated,Virtex-4,LUT,5,0,5,217,300,5,4.05,1.21,0,,,4,12070,16225,0,,,
-RECTANGLE,not stated,not stated,Virtex-4,LUT,1,0,1,624,624,1,2.05,2.05,0,,,1,1671,1671,0,,,n<3
-PRESENT,not stated,synthesis,Virtex-4,slice,1,0,1,8644,8644,1,0.0392,0.0392,0,,,0,,,0,,,n<3
-PRINCE,64b/128k,synthesis,Virtex-4,slice,1,0,1,1026,1026,1,1.98,1.98,1,0.0624,0.0624,0,,,0,,,n<3
-ANU,64b/128k,not stated,Virtex-5,LUT,1,0,1,970,970,1,0.525,0.525,0,,,0,,,0,,,n<3
-ANU,nab/128k,not stated,Virtex-5,LUT,1,0,1,970,970,1,0.665,0.665,0,,,0,,,0,,,n<3
-CLEFIA,not stated,post-place-and-route,Virtex-5,LUT,6,0,6,537,842,6,2.16,0.823,0,,,0,,,0,,,
-LEA,128b/128k,not stated,Virtex-5,LUT,3,0,3,249,306,3,1.63,0.825,0,,,0,,,0,,,
-LEA,128b/128k,synthesis,Virtex-5,LUT,2,0,2,501,826,1,0.111,0.111,1,0.000582,0.000582,0,,,0,,,n<3
-LEA,128b/192k,not stated,Virtex-5,LUT,3,0,3,403,408,3,1.64,1.13,0,,,0,,,0,,,
-LEA,128b/256k,not stated,Virtex-5,LUT,3,0,3,713,987,3,0.893,0.321,0,,,0,,,0,,,
-Midori,128b/128k,not stated,Virtex-5,LUT,1,0,1,751,751,1,0.627,0.627,1,0.00219,0.00219,0,,,0,,,n<3
-PRESENT,64b/128k,not stated,Virtex-5,LUT,3,0,3,324,324,3,2.81,2.81,3,0.00617,0.00617,0,,,0,,,
-PRESENT,64b/128k,synthesis,Virtex-5,LUT,2,0,2,266,268,2,2.24,2.18,2,0.00729,0.00712,0,,,0,,,n<3
-PRESENT,64b/80k,not stated,Virtex-5,LUT,5,0,5,102,272,3,3.35,3.35,3,0.00735,0.00735,0,,,0,,,
-PRESENT,64b/80k,post-place-and-route,Virtex-5,LUT,7,0,7,213,215,7,5.69,5.69,7,0.00939,0.00930,0,,,0,,,
-PRESENT,64b/80k,synthesis,Virtex-5,LUT,1,0,1,218,218,1,2.73,2.73,1,0.00890,0.00890,0,,,0,,,n<3
-PRESENT,nab/80k,post-place-and-route,Virtex-5,LUT,1,0,1,5016,5016,0,,,0,,,0,,,0,,,n<3
-PRESENT,not stated,not stated,Virtex-5,LUT,2,0,2,65.0,67.0,0,,,0,,,0,,,0,,,n<3
-PRESENT,not stated,synthesis,Virtex-5,LUT,1,0,1,345,345,1,2.63,2.63,0,,,0,,,0,,,n<3
-PRINCE,64b/128k,not stated,Virtex-5,LUT,2,0,2,5317,5850,2,0.103,0.0936,2,0.00100,0.000919,0,,,0,,,n<3
-RECTANGLE,nab/128k,not stated,Virtex-5,LUT,2,0,2,301,307,2,1.65,1.15,0,,,2,31312,52288,0,,,n<3
-RECTANGLE,nab/80k,not stated,Virtex-5,LUT,5,0,5,212,226,5,4.44,1.64,0,,,5,17894,33394,0,,,
-RECTANGLE,not stated,not stated,Virtex-5,LUT,1,0,1,573,573,1,3.28,3.28,0,,,1,3478,3478,0,,,n<3
-TWINE,64b/80k,not stated,Virtex-5,LUT,1,0,1,419,419,0,,,0,,,0,,,0,,,n<3
-KLEIN,not stated,not stated,Virtex-5,slice,1,0,1,108,108,0,,,0,,,0,,,0,,,n<3
-LBlock,not stated,not stated,Virtex-5,slice,2,0,2,56.0,60.0,0,,,0,,,0,,,0,,,n<3
-PRESENT,64b/128k,not stated,Virtex-5,slice,1,0,1,84.0,84.0,1,6.03,6.03,1,0.0159,0.0159,0,,,0,,,n<3
-PRESENT,not stated,not stated,Virtex-5,slice,1,0,1,62.0,62.0,1,0.828,0.828,0,,,0,,,0,,,n<3
-ANU-II,64b/126k,not stated,Virtex-6,LUT,1,0,1,229,229,1,16.7,16.7,1,0.0215,0.0215,0,,,0,,,n<3
-PRESENT,16b/16k,synthesis,Virtex-6,LUT,1,0,1,130,130,1,2.78,2.78,1,0.0308,0.0308,0,,,0,,,n<3
-PRESENT,64b/80k,post-place-and-route,Virtex-6,LUT,1,0,1,196,196,1,3.54,3.54,1,0.0102,0.0102,0,,,0,,,n<3
-PRESENT,nab/80k,post-place-and-route,Virtex-6,LUT,1,0,1,4194,4194,0,,,0,,,0,,,0,,,n<3
-PRESENT,not stated,not stated,Virtex-6,LUT,3,0,3,52.0,56.0,0,,,0,,,0,,,0,,,
-PRINCE,not stated,not stated,Virtex-6,slice,2,0,2,137,273,0,,,0,,,0,,,0,,,n<3
-SPECK,64b/128k,not stated,Virtex-6,slice,1,0,1,535,535,1,1.22,1.22,1,0.00443,0.00443,0,,,0,,,n<3
-LBlock,64b/80k,synthesis,Virtex-7,LUT,1,0,1,187,187,1,5.05,5.05,0,,,0,,,0,,,n<3
-LED,64b/80k,post-place-and-route,Virtex-7,LUT,1,0,1,602,602,1,0.683,0.683,0,,,0,,,0,,,n<3
-Midori,128b/128k,not stated,Virtex-7,LUT,1,0,1,575,575,1,1.43,1.43,1,0.00285,0.00285,0,,,0,,,n<3
-PRESENT,64b/80k,post-place-and-route,Virtex-7,LUT,2,0,2,183,282,2,4.45,3.68,1,0.0109,0.0109,0,,,0,,,n<3
-PRESENT,nab/80k,post-place-and-route,Virtex-7,LUT,1,0,1,3481,3481,0,,,0,,,0,,,0,,,n<3
-PRESENT,not stated,not stated,Virtex-7,LUT,1,0,1,56.0,56.0,0,,,0,,,0,,,0,,,n<3
-SIMON,96b/96k,post-place-and-route,Virtex-7,LUT,1,0,1,435,435,1,2.65,2.65,0,,,0,,,0,,,n<3
-SKINNY,nab/128k,synthesis,Virtex-7,LUT,1,0,1,339,339,0,,,0,,,0,,,0,,,n<3
-SKINNY,nab/192k,synthesis,Virtex-7,LUT,1,0,1,411,411,0,,,0,,,0,,,0,,,n<3
-SKINNY,nab/64k,synthesis,Virtex-7,LUT,1,0,1,263,263,0,,,0,,,0,,,0,,,n<3
-SPECK,96b/96k,post-place-and-route,Virtex-7,LUT,2,0,2,385,517,2,3.23,1.74,0,,,0,,,0,,,n<3
-TWINE,64b/80k,post-place-and-route,Virtex-7,LUT,1,0,1,302,302,1,3.25,3.25,0,,,0,,,0,,,n<3
+cipher,params,stage,family,unit,n,sec,unr,n_area,area_best,area_med,n_tpa,tpa_best,tpa_med,n_bpc,bpc_best,bpc_med,n_e_total,e_total_best,e_total_med,n_e_dyn,e_dyn_best,e_dyn_med,flags
+CLEFIA,128b/128k,not stated,Artix-7,LUT,1,0,0,1,606,606,0,,,0,,,0,,,0,,,n<3
+GIFT,64b/128k,synthesis,Artix-7,LUT,1,0,0,1,245,245,1,3.19,3.19,1,0.00933,0.00933,0,,,0,,,n<3
+LBlock,64b/80k,synthesis,Artix-7,LUT,1,0,0,1,187,187,1,3.44,3.44,1,0.0101,0.0101,0,,,1,18.7,18.7,n<3
+LBlock,nab/80k,synthesis,Artix-7,LUT,1,0,0,1,187,187,1,3.24,3.24,0,,,0,,,0,,,n<3
+LBlock,not stated,not stated,Artix-7,LUT,3,0,0,3,190,558,0,,,0,,,0,,,0,,,
+Midori,128b/128k,not stated,Artix-7,LUT,1,0,0,1,574,574,1,1.08,1.08,1,0.00286,0.00286,0,,,0,,,n<3
+PRESENT,64b/128k,not stated,Artix-7,LUT,4,0,0,4,487,489,4,3.38,1.68,0,,,0,,,0,,,
+PRESENT,64b/256k,not stated,Artix-7,LUT,4,0,0,4,615,617,4,2.67,1.33,0,,,0,,,0,,,
+PRESENT,64b/80k,not stated,Artix-7,LUT,5,0,0,5,266,437,5,3.78,1.88,1,0.00752,0.00752,0,,,0,,,
+PRESENT,64b/80k,synthesis,Artix-7,LUT,1,0,0,1,489,489,0,,,1,0.00135,0.00135,0,,,0,,,n<3
+PRESENT,nab/128k,post-place-and-route,Artix-7,LUT,1,0,0,1,1276,1276,0,,,0,,,0,,,0,,,n<3
+PRESENT,nab/256k,post-place-and-route,Artix-7,LUT,1,0,0,1,1783,1783,0,,,0,,,0,,,0,,,n<3
+PRESENT,nab/80k,not stated,Artix-7,LUT,3,0,0,3,94.0,133,0,,,0,,,0,,,0,,,
+PRESENT,nab/80k,post-place-and-route,Artix-7,LUT,1,0,0,1,1086,1086,0,,,0,,,0,,,0,,,n<3
+PRESENT,nab/80k,synthesis,Artix-7,LUT,1,0,0,1,249,249,1,2.76,2.76,0,,,0,,,0,,,n<3
+PRESENT,not stated,synthesis,Artix-7,LUT,2,0,0,2,150,188,0,,,0,,,0,,,0,,,n<3
+PRINCE,64b/128k,synthesis,Artix-7,LUT,1,0,0,1,1561,1561,0,,,1,0.00128,0.00128,0,,,0,,,n<3
+RECTANGLE,not stated,not stated,Artix-7,LUT,1,0,0,1,168,168,0,,,0,,,0,,,0,,,n<3
+SIMON,128b/nak,not stated,Artix-7,LUT,1,0,0,1,45.0,45.0,0,,,0,,,0,,,0,,,n<3
+SIMON,64b/128k,not stated,Artix-7,LUT,3,0,1,3,217,2075,3,1.19,0.231,3,0.00641,0.000371,0,,,0,,,
+SIMON,64b/128k,post-place-and-route,Artix-7,LUT,10,0,6,10,1614,2204,10,5.55,0.272,7,0.00725,0.00281,0,,,0,,,
+SPECK,128b/128k,synthesis,Artix-7,LUT,1,0,0,1,660,660,1,1.71,1.71,1,0.00606,0.00606,0,,,0,,,n<3
+SPECK,128b/256k,synthesis,Artix-7,LUT,1,0,0,1,792,792,1,1.34,1.34,1,0.00475,0.00475,0,,,0,,,n<3
+SPECK,32b/64k,synthesis,Artix-7,LUT,1,0,0,1,241,241,1,2.44,2.44,1,0.00604,0.00604,0,,,0,,,n<3
+SPECK,64b/128k,synthesis,Artix-7,LUT,1,0,0,1,383,383,1,1.52,1.52,1,0.00619,0.00619,0,,,0,,,n<3
+LED,64b/128k,not stated,Artix-7,slice,1,0,0,1,404,404,1,1.18,1.18,1,0.00330,0.00330,0,,,0,,,n<3
+Midori,128b/nak,not stated,Artix-7,slice,1,0,0,1,182,182,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/128k,not stated,Artix-7,slice,1,0,0,1,231,231,1,3.56,3.56,1,0.00866,0.00866,0,,,0,,,n<3
+SIMON,128b/nak,post-place-and-route,Artix-7,slice,3,0,2,3,84.0,1133,0,,,0,,,0,,,0,,,
+SIMON,not stated,not stated,Artix-7,slice,1,0,0,1,331,331,0,,,0,,,0,,,0,,,n<3
+SPECK,64b/128k,not stated,Artix-7,slice,1,0,0,1,276,276,0,,,0,,,0,,,0,,,n<3
+LBlock,64b/nak,not stated,Cyclone II,LE,1,0,0,1,326,326,1,0.957,0.957,1,0.00613,0.00613,0,,,0,,,n<3
+LED,64b/64k,not stated,Cyclone II,LE,1,0,0,1,365,365,1,1.14,1.14,1,0.00548,0.00548,0,,,0,,,n<3
+LEA,128b/128k,not stated,Cyclone III,LE,3,0,0,3,680,721,3,0.800,0.207,0,,,0,,,0,,,
+LEA,128b/192k,not stated,Cyclone III,LE,3,0,0,3,828,881,3,0.836,0.309,0,,,0,,,0,,,
+LEA,128b/256k,not stated,Cyclone III,LE,3,0,0,3,1003,1044,3,0.888,0.225,0,,,0,,,0,,,
+LED,64b/64k,not stated,Cyclone III,LE,2,0,0,2,357,357,2,1.52,1.41,2,0.00560,0.00560,0,,,0,,,n<3
+LED,64b/64k,not stated,Cyclone IV,LE,2,0,0,2,357,357,2,1.49,1.46,2,0.00560,0.00560,0,,,0,,,n<3
+RECTANGLE,64b/80k,not stated,Cyclone IV,LE,1,0,0,1,259,259,0,,,0,,,0,,,0,,,n<3
+LED,64b/nak,synthesis,Cyclone IV,LUT,1,0,0,1,2296,2296,1,0.122,0.122,1,0.000581,0.000581,0,,,0,,,n<3
+LED,not stated,synthesis,Cyclone IV,LUT,1,0,0,1,1026,1026,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/nak,synthesis,Cyclone IV,LUT,1,0,0,1,2296,2296,1,0.182,0.182,1,0.000871,0.000871,0,,,0,,,n<3
+PRESENT,not stated,synthesis,Cyclone IV,LUT,1,0,0,1,613,613,0,,,0,,,0,,,0,,,n<3
+Piccolo,64b/nak,synthesis,Cyclone IV,LUT,1,0,0,1,2296,2296,1,0.233,0.233,1,0.00111,0.00111,0,,,0,,,n<3
+Piccolo,not stated,synthesis,Cyclone IV,LUT,1,0,0,1,809,809,0,,,0,,,0,,,0,,,n<3
+SIMON,128b/nak,post-place-and-route,Cyclone IV,LUT,1,0,1,1,24219,24219,0,,,0,,,0,,,0,,,n<3
+CRAFT,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,836,836,1,0.355,0.355,0,,,0,,,0,,,n<3
+GIFT,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,266,266,1,1.75,1.75,0,,,0,,,0,,,n<3
+LED,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,749,749,1,0.227,0.227,0,,,0,,,0,,,n<3
+Midori,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,570,570,1,1.08,1.08,0,,,0,,,0,,,n<3
+PRESENT,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,447,447,1,0.770,0.770,0,,,0,,,0,,,n<3
+Piccolo,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,485,485,1,0.461,0.461,0,,,0,,,0,,,n<3
+RECTANGLE,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,727,727,1,0.704,0.704,0,,,0,,,0,,,n<3
+SIMON,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,291,291,1,0.845,0.845,0,,,0,,,0,,,n<3
+SKINNY,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,493,493,1,0.629,0.629,0,,,0,,,0,,,n<3
+SPECK,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,327,327,1,1.23,1.23,0,,,0,,,0,,,n<3
+TWINE,nab/128k,post-place-and-route,ECP5,LUT,1,0,0,1,417,417,1,0.742,0.742,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,Kintex-7,LUT,1,0,0,1,185,185,1,3.75,3.75,1,0.00532,0.00532,0,,,0,,,n<3
+PRESENT,not stated,not stated,Kintex-7,LUT,1,0,0,1,58.0,58.0,0,,,0,,,0,,,0,,,n<3
+PRINCE,64b/128k,synthesis,Kintex-7,slice,1,0,0,1,539,539,1,7.29,7.29,1,0.119,0.119,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,MAX 10,LE,2,0,0,2,292,347,0,,,2,0.00685,0.00461,0,,,0,,,n<3
+Midori,128b/128k,not stated,PGL100H,LUT,1,0,0,1,1141,1141,1,0.252,0.252,1,0.00144,0.00144,0,,,0,,,n<3
+ANU,nab/128k,not stated,Spartan-3,LUT,2,0,0,2,1340,1340,2,0.264,0.236,0,,,0,,,0,,,n<3
+ANU-II,64b/128k,not stated,Spartan-3,LUT,1,0,0,1,413,413,1,3.64,3.64,1,0.0119,0.0119,0,,,0,,,n<3
+LED,nab/128k,not stated,Spartan-3,LUT,2,0,0,2,385,398,2,0.0235,0.0189,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,Spartan-3,LUT,1,0,0,1,201,201,0,,,0,,,0,,,0,,,n<3
+PRESENT,not stated,not stated,Spartan-3,LUT,1,0,0,1,58.0,58.0,0,,,0,,,0,,,0,,,n<3
+Piccolo,nab/128k,not stated,Spartan-3,LUT,6,0,0,6,439,528,6,0.132,0.0473,0,,,0,,,0,,,
+RECTANGLE,nab/128k,not stated,Spartan-3,LUT,2,0,0,2,365,371,2,0.384,0.266,0,,,2,15155,24955,0,,,n<3
+RECTANGLE,nab/80k,not stated,Spartan-3,LUT,5,0,0,5,218,300,5,1.47,0.691,0,,,5,9811,16351,0,,,
+RECTANGLE,not stated,not stated,Spartan-3,LUT,1,0,0,1,624,624,1,0.760,0.760,0,,,1,1892,1892,0,,,n<3
+SIMON,128b/128k,post-place-and-route,Spartan-3,LUT,1,0,0,1,72.0,72.0,1,0.0500,0.0500,0,,,0,,,0,,,n<3
+SIMON,96b/96k,post-place-and-route,Spartan-3,LUT,1,0,0,1,187,187,1,0.0214,0.0214,1,0.000191,0.000191,1,3021,3021,0,,,n<3
+SIMON,nab/128k,not stated,Spartan-3,LUT,2,0,0,2,64.0,71.0,2,0.0656,0.0482,0,,,0,,,0,,,n<3
+SIMON,nab/144k,not stated,Spartan-3,LUT,1,0,0,1,77.0,77.0,1,0.0429,0.0429,0,,,0,,,0,,,n<3
+SIMON,nab/192k,not stated,Spartan-3,LUT,1,0,0,1,87.0,87.0,1,0.0264,0.0264,0,,,0,,,0,,,n<3
+SIMON,nab/256k,not stated,Spartan-3,LUT,1,0,0,1,91.0,91.0,1,0.0242,0.0242,0,,,0,,,0,,,n<3
+SIMON,nab/64k,not stated,Spartan-3,LUT,1,0,0,1,53.0,53.0,1,0.118,0.118,0,,,0,,,0,,,n<3
+SIMON,nab/72k,not stated,Spartan-3,LUT,1,0,0,1,58.0,58.0,1,0.0862,0.0862,0,,,0,,,0,,,n<3
+SIMON,nab/96k,not stated,Spartan-3,LUT,3,0,0,3,60.0,67.0,3,0.0750,0.0672,0,,,0,,,0,,,
+SIMON,not stated,post-place-and-route,Spartan-3,LUT,1,0,0,1,187,187,0,,,0,,,0,,,0,,,n<3
+SPECK,128b/128k,not stated,Spartan-3,LUT,1,0,0,1,76.0,76.0,1,0.132,0.132,1,0.000822,0.000822,0,,,0,,,n<3
+SPECK,32b/64k,not stated,Spartan-3,LUT,2,0,0,2,58.0,252,1,0.467,0.467,1,0.00327,0.00327,0,,,0,,,n<3
+SPECK,not stated,not stated,Spartan-3,LUT,1,0,0,1,68.0,68.0,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/128k,not stated,Spartan-3,slice,1,0,0,1,231,231,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/256k,not stated,Spartan-3,slice,2,0,0,2,284,284,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,Spartan-3,slice,1,0,0,1,181,181,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,synthesis,Spartan-3,slice,1,0,0,1,393,393,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/nak,not stated,Spartan-3,slice,2,0,0,2,181,206,0,,,0,,,0,,,0,,,n<3
+SIMON,128b/128k,post-place-and-route,Spartan-3,slice,2,0,0,2,399,582,2,0.543,0.528,0,,,0,,,0,,,n<3
+SIMON,96b/96k,not stated,Spartan-3,slice,1,0,0,1,500,500,1,0.380,0.380,1,0.00356,0.00356,0,,,0,,,n<3
+SIMON,not stated,post-place-and-route,Spartan-3,slice,1,0,0,1,90.0,90.0,0,,,0,,,0,,,0,,,n<3
+mCrypton,64b/64k,post-place-and-route,Spartan-3,slice,1,0,0,1,375,375,1,1.72,1.72,1,0.00569,0.00569,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,Spartan-3A,slice,1,0,0,1,193,193,1,1.51,1.51,1,0.0104,0.0104,0,,,0,,,n<3
+LED,64b/80k,post-place-and-route,Spartan-3E,LUT,1,0,0,1,727,727,1,0.184,0.184,0,,,0,,,0,,,n<3
+LED,not stated,synthesis,Spartan-3E,LUT,1,0,0,1,955,955,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,post-place-and-route,Spartan-3E,LUT,1,0,0,1,595,595,1,0.615,0.615,0,,,0,,,0,,,n<3
+SIMON,96b/96k,post-place-and-route,Spartan-3E,LUT,1,0,0,1,565,565,1,0.582,0.582,0,,,0,,,0,,,n<3
+SPECK,96b/96k,post-place-and-route,Spartan-3E,LUT,2,0,0,2,634,828,2,0.599,0.324,0,,,0,,,0,,,n<3
+TWINE,64b/80k,post-place-and-route,Spartan-3E,LUT,1,0,0,1,296,296,1,1.20,1.20,0,,,0,,,0,,,n<3
+ANU-II,64b/128k,not stated,Spartan-6,LUT,1,0,0,1,230,230,1,8.49,8.49,1,0.0214,0.0214,0,,,0,,,n<3
+HIGHT,64b/128k,not stated,Spartan-6,LUT,1,0,0,1,2689,2689,0,,,0,,,0,,,0,,,n<3
+Midori,128b/128k,not stated,Spartan-6,LUT,1,0,0,1,795,795,1,0.551,0.551,1,0.00206,0.00206,0,,,0,,,n<3
+PRESENT,16b/nak,not stated,Spartan-6,LUT,1,0,0,1,62.0,62.0,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,Spartan-6,LUT,1,0,0,1,45.0,45.0,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,synthesis,Spartan-6,LUT,1,0,0,1,221,221,1,2.44,2.44,1,0.00878,0.00878,0,,,0,,,n<3
+PRESENT,not stated,not stated,Spartan-6,LUT,1,0,0,1,89.0,89.0,0,,,0,,,0,,,0,,,n<3
+RECTANGLE,nab/128k,not stated,Spartan-6,LUT,2,0,0,2,275,288,2,0.766,0.554,0,,,2,1201,2073,0,,,n<3
+RECTANGLE,nab/80k,not stated,Spartan-6,LUT,5,0,0,5,110,198,5,2.59,1.44,0,,,5,1034,2235,0,,,
+RECTANGLE,not stated,not stated,Spartan-6,LUT,1,0,0,1,472,472,1,1.78,1.78,0,,,1,338,338,0,,,n<3
+SIMON,128b/128k,post-place-and-route,Spartan-6,LUT,1,0,0,1,40.0,40.0,0,,,0,,,0,,,0,,,n<3
+SIMON,64b/128k,not stated,Spartan-6,LUT,6,0,3,6,328,2224,0,,,0,,,0,,,0,,,
+SIMON,64b/nak,not stated,Spartan-6,LUT,1,0,0,1,328,328,0,,,0,,,0,,,0,,,n<3
+SIMON,96b/96k,not stated,Spartan-6,LUT,1,0,0,1,136,136,1,0.0442,0.0442,1,0.000263,0.000263,0,,,0,,,n<3
+SIMON,96b/96k,synthesis,Spartan-6,LUT,1,0,0,1,1063,1063,0,,,0,,,0,,,0,,,n<3
+SIMON,not stated,not stated,Spartan-6,LUT,1,0,0,1,136,136,0,,,0,,,0,,,0,,,n<3
+SPECK,128b/128k,not stated,Spartan-6,LUT,1,0,0,1,608,608,1,1.33,1.33,1,0.00658,0.00658,0,,,0,,,n<3
+SPECK,128b/256k,not stated,Spartan-6,LUT,1,0,0,1,740,740,1,1.03,1.03,1,0.00509,0.00509,0,,,0,,,n<3
+SPECK,64b/128k,not stated,Spartan-6,LUT,1,0,0,1,383,383,1,1.43,1.43,1,0.00619,0.00619,0,,,0,,,n<3
+Midori,128b/nak,not stated,Spartan-6,slice,1,0,0,1,380,380,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/80k,synthesis,Spartan-6,slice,1,0,0,1,149,149,0,,,0,,,0,,,0,,,n<3
+PRINCE,not stated,not stated,Spartan-6,slice,1,0,0,1,46.0,46.0,0,,,0,,,0,,,0,,,n<3
+SIMON,not stated,post-place-and-route,Spartan-6,slice,1,0,0,1,32.0,32.0,0,,,0,,,0,,,0,,,n<3
+LBlock,64b/80k,synthesis,Spartan-7,LUT,1,0,0,1,187,187,1,2.79,2.79,0,,,0,,,0,,,n<3
+SIMON,not stated,not stated,Spartan-7,LUT,1,0,0,1,1026,1026,0,,,0,,,0,,,0,,,n<3
+KATAN/KTANTAN,32b/80k,not stated,Stratix II,ALUT,7,0,0,7,1875,2145,7,0.191,0.00111,2,0.00822,0.00432,0,,,0,,,
+KATAN/KTANTAN,48b/80k,not stated,Stratix II,ALUT,7,0,0,7,1932,3662,7,0.131,0.000260,1,0.000344,0.000344,0,,,0,,,
+KATAN/KTANTAN,64b/80k,not stated,Stratix II,ALUT,7,0,0,7,1104,3859,7,0.111,0.00120,1,0.000424,0.000424,0,,,0,,,
+PRESENT,not stated,not stated,Virtex,slice,1,0,0,1,51.0,51.0,0,,,0,,,0,,,0,,,n<3
+ANU-II,64b/128k,not stated,Virtex-4,LUT,1,0,0,1,493,493,1,5.47,5.47,1,0.00999,0.00999,0,,,0,,,n<3
+PRESENT,64b/128k,not stated,Virtex-4,LUT,1,0,0,1,344,344,1,2.27,2.27,1,0.00581,0.00581,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,Virtex-4,LUT,2,0,0,2,194,243,1,2.67,2.67,1,0.00685,0.00685,0,,,0,,,n<3
+RECTANGLE,nab/128k,not stated,Virtex-4,LUT,2,0,0,2,365,371,2,0.926,0.637,0,,,2,13862,22884,0,,,n<3
+RECTANGLE,nab/80k,not stated,Virtex-4,LUT,5,0,0,5,217,300,5,4.05,1.21,0,,,4,12070,16225,0,,,
+RECTANGLE,not stated,not stated,Virtex-4,LUT,1,0,0,1,624,624,1,2.05,2.05,0,,,1,1671,1671,0,,,n<3
+PRESENT,not stated,synthesis,Virtex-4,slice,1,0,0,1,8644,8644,1,0.0392,0.0392,0,,,0,,,0,,,n<3
+PRINCE,64b/128k,synthesis,Virtex-4,slice,1,0,0,1,1026,1026,1,1.98,1.98,1,0.0624,0.0624,0,,,0,,,n<3
+ANU,64b/128k,not stated,Virtex-5,LUT,1,0,0,1,970,970,1,0.525,0.525,0,,,0,,,0,,,n<3
+ANU,nab/128k,not stated,Virtex-5,LUT,1,0,0,1,970,970,1,0.665,0.665,0,,,0,,,0,,,n<3
+CLEFIA,not stated,post-place-and-route,Virtex-5,LUT,6,0,0,6,537,842,6,2.16,0.823,0,,,0,,,0,,,
+LEA,128b/128k,not stated,Virtex-5,LUT,3,0,0,3,249,306,3,1.63,0.825,0,,,0,,,0,,,
+LEA,128b/128k,synthesis,Virtex-5,LUT,2,0,0,2,501,826,1,0.111,0.111,1,0.000582,0.000582,0,,,0,,,n<3
+LEA,128b/192k,not stated,Virtex-5,LUT,3,0,0,3,403,408,3,1.64,1.13,0,,,0,,,0,,,
+LEA,128b/256k,not stated,Virtex-5,LUT,3,0,0,3,713,987,3,0.893,0.321,0,,,0,,,0,,,
+Midori,128b/128k,not stated,Virtex-5,LUT,1,0,0,1,751,751,1,0.627,0.627,1,0.00219,0.00219,0,,,0,,,n<3
+PRESENT,64b/128k,not stated,Virtex-5,LUT,3,0,0,3,324,324,3,2.81,2.81,3,0.00617,0.00617,0,,,0,,,
+PRESENT,64b/128k,synthesis,Virtex-5,LUT,2,0,0,2,266,268,2,2.24,2.18,2,0.00729,0.00712,0,,,0,,,n<3
+PRESENT,64b/80k,not stated,Virtex-5,LUT,5,0,0,5,102,272,3,3.35,3.35,3,0.00735,0.00735,0,,,0,,,
+PRESENT,64b/80k,post-place-and-route,Virtex-5,LUT,7,0,0,7,213,215,7,5.69,5.69,7,0.00939,0.00930,0,,,0,,,
+PRESENT,64b/80k,synthesis,Virtex-5,LUT,1,0,0,1,218,218,1,2.73,2.73,1,0.00890,0.00890,0,,,0,,,n<3
+PRESENT,nab/80k,post-place-and-route,Virtex-5,LUT,1,0,0,1,5016,5016,0,,,0,,,0,,,0,,,n<3
+PRESENT,not stated,not stated,Virtex-5,LUT,2,0,0,2,65.0,67.0,0,,,0,,,0,,,0,,,n<3
+PRESENT,not stated,synthesis,Virtex-5,LUT,1,0,0,1,345,345,1,2.63,2.63,0,,,0,,,0,,,n<3
+PRINCE,64b/128k,not stated,Virtex-5,LUT,2,0,0,2,5317,5850,2,0.103,0.0936,2,0.00100,0.000919,0,,,0,,,n<3
+RECTANGLE,nab/128k,not stated,Virtex-5,LUT,2,0,0,2,301,307,2,1.65,1.15,0,,,2,31312,52288,0,,,n<3
+RECTANGLE,nab/80k,not stated,Virtex-5,LUT,5,0,0,5,212,226,5,4.44,1.64,0,,,5,17894,33394,0,,,
+RECTANGLE,not stated,not stated,Virtex-5,LUT,1,0,0,1,573,573,1,3.28,3.28,0,,,1,3478,3478,0,,,n<3
+TWINE,64b/80k,not stated,Virtex-5,LUT,1,0,0,1,419,419,0,,,0,,,0,,,0,,,n<3
+KLEIN,not stated,not stated,Virtex-5,slice,1,0,0,1,108,108,0,,,0,,,0,,,0,,,n<3
+LBlock,not stated,not stated,Virtex-5,slice,2,0,0,2,56.0,60.0,0,,,0,,,0,,,0,,,n<3
+PRESENT,64b/128k,not stated,Virtex-5,slice,1,0,0,1,84.0,84.0,1,6.03,6.03,1,0.0159,0.0159,0,,,0,,,n<3
+PRESENT,not stated,not stated,Virtex-5,slice,1,0,0,1,62.0,62.0,1,0.828,0.828,0,,,0,,,0,,,n<3
+ANU-II,64b/126k,not stated,Virtex-6,LUT,1,0,0,1,229,229,1,16.7,16.7,1,0.0215,0.0215,0,,,0,,,n<3
+PRESENT,16b/16k,synthesis,Virtex-6,LUT,1,0,0,1,130,130,1,2.78,2.78,1,0.0308,0.0308,0,,,0,,,n<3
+PRESENT,64b/80k,post-place-and-route,Virtex-6,LUT,1,0,0,1,196,196,1,3.54,3.54,1,0.0102,0.0102,0,,,0,,,n<3
+PRESENT,nab/80k,post-place-and-route,Virtex-6,LUT,1,0,0,1,4194,4194,0,,,0,,,0,,,0,,,n<3
+PRESENT,not stated,not stated,Virtex-6,LUT,3,0,0,3,52.0,56.0,0,,,0,,,0,,,0,,,
+PRINCE,not stated,not stated,Virtex-6,slice,2,0,1,2,137,273,0,,,0,,,0,,,0,,,n<3
+SPECK,64b/128k,not stated,Virtex-6,slice,1,0,0,1,535,535,1,1.22,1.22,1,0.00443,0.00443,0,,,0,,,n<3
+LBlock,64b/80k,synthesis,Virtex-7,LUT,1,0,0,1,187,187,1,5.05,5.05,0,,,0,,,0,,,n<3
+LED,64b/80k,post-place-and-route,Virtex-7,LUT,1,0,0,1,602,602,1,0.683,0.683,0,,,0,,,0,,,n<3
+Midori,128b/128k,not stated,Virtex-7,LUT,1,0,0,1,575,575,1,1.43,1.43,1,0.00285,0.00285,0,,,0,,,n<3
+PRESENT,64b/80k,post-place-and-route,Virtex-7,LUT,2,0,0,2,183,282,2,4.45,3.68,1,0.0109,0.0109,0,,,0,,,n<3
+PRESENT,nab/80k,post-place-and-route,Virtex-7,LUT,1,0,0,1,3481,3481,0,,,0,,,0,,,0,,,n<3
+PRESENT,not stated,not stated,Virtex-7,LUT,1,0,0,1,56.0,56.0,0,,,0,,,0,,,0,,,n<3
+SIMON,96b/96k,post-place-and-route,Virtex-7,LUT,1,0,0,1,435,435,1,2.65,2.65,0,,,0,,,0,,,n<3
+SKINNY,nab/128k,synthesis,Virtex-7,LUT,1,0,0,1,339,339,0,,,0,,,0,,,0,,,n<3
+SKINNY,nab/192k,synthesis,Virtex-7,LUT,1,0,0,1,411,411,0,,,0,,,0,,,0,,,n<3
+SKINNY,nab/64k,synthesis,Virtex-7,LUT,1,0,0,1,263,263,0,,,0,,,0,,,0,,,n<3
+SPECK,96b/96k,post-place-and-route,Virtex-7,LUT,2,0,0,2,385,517,2,3.23,1.74,0,,,0,,,0,,,n<3
+TWINE,64b/80k,post-place-and-route,Virtex-7,LUT,1,0,0,1,302,302,1,3.25,3.25,0,,,0,,,0,,,n<3
