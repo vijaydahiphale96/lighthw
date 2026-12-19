@@ -302,11 +302,24 @@ def merge_lwc_api(raw: list[dict], base: Path) -> int:
     return n
 
 
+STALE_ROUND2: list[str] = []
+
+
+def same_value(a, b) -> bool:
+    if a is None or b is None:
+        return a is None and b is None
+    try:
+        return abs(float(a) - float(b)) <= 1e-9 * max(abs(float(a)), abs(float(b)), 1.0)
+    except (TypeError, ValueError):
+        return str(a) == str(b)
+
+
 def merge_round2(raw: list[dict], base: Path) -> int:
     """PRD-09 edit S17: Vijay's second blind check (audit/round2/changes.csv, written by
     `paperc.humancheck score`). `corrected` sets his value, with audit provenance and the old value kept
     in ai_value (as PRD-05's audit-apply does); `confirmed` marks the value checked; `rejected` marks the
     row audit-rejected. Flags audit2-* record the origin. Without the file nothing changes."""
+    STALE_ROUND2.clear()
     p = base / "audit/round2/changes.csv"
     if not p.exists():
         return 0
@@ -314,9 +327,12 @@ def merge_round2(raw: list[dict], base: Path) -> int:
     n = 0
     for c in read_csv(p):
         r = by.get(c["row_id"])
-        if r is None:
-            raise AnalyzeError(f"audit/round2/changes.csv: row {c['row_id']} not in rows-verified.jsonl")
         f, act = c["field"], c["action"]
+        # PRD-04 A7: a line applies only while the row still holds the value Vijay checked; a row
+        # re-extracted since (new row, or the same ID for another implementation) is left alone.
+        if r is None or not same_value(r.get(f), json.loads(c["ai_value"] or "null")):
+            STALE_ROUND2.append(c["sheet_line"])
+            continue
         flags = list(r.get("flags") or [])
         if act == "rejected":
             flags += ["audit-rejected", "audit2-rejected"]

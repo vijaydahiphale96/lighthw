@@ -517,6 +517,11 @@ def test_s17_score_and_merge(tmp_path):
     assert raw[0]["provenance"]["area_ge"] == {"from": "audit", "sheet_line": "B001", "page": 4, "line": None}
     assert "audit2-corrected:area_ge" in raw[0]["flags"] and "audit-checked:luts" in raw[1]["flags"]
     assert "audit-rejected" in raw[2]["flags"]
+    # PRD-04 A7: once a row holds another value (re-extracted), its line is stale and not applied
+    raw2 = [{"row_id": "r1", "area_ge": 777, "flags": []}, {"row_id": "r2", "luts": 50, "flags": []}]
+    A.STALE_ROUND2.clear()
+    assert A.merge_round2(raw2, tmp_path) == 1
+    assert raw2[0]["area_ge"] == 777 and raw2[0]["flags"] == [] and A.STALE_ROUND2 == ["B001", "B003"]
 
 
 def test_s17_scores_become_macros(built, tmp_path):
