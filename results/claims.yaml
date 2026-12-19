@@ -4,7 +4,7 @@
   rq: contribution
   kind: contribution
   headline: true
-  rendered: We present a normalized, machine-readable benchmark dataset of 1312 published FPGA and ASIC implementation results for lightweight block ciphers and Ascon, extracted with a verbatim quote and page for every value from 289 of the 587 papers that a logged systematic search included, together with a tool that turns any slice of the dataset into a ready LaTeX comparison table with BibTeX.
+  rendered: We present LightHW, a normalized, machine-readable benchmark dataset of 1312 published FPGA and ASIC implementation results for lightweight block ciphers and Ascon, extracted with a verbatim quote and page for every value from 289 of the 587 papers that a logged systematic search included, together with a tool that turns any slice of the dataset into a ready LaTeX comparison table with BibTeX.
   values:
     num.rows.used:
       value: '1312'
@@ -28,7 +28,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 24081b14e0ee6f0cbd64a69ab4d92cd116fd25f363a08c5adfba8b1265e0e485
+  spec_sha256: b7bbf7b98f954d982b14993dde5226cfc3e24c550af05c514502e47e7605bd3d
 - id: C-ABS-02
   rq: design
   kind: descriptive
@@ -162,7 +162,7 @@
   rq: contribution
   kind: contribution
   headline: true
-  rendered: \emph{A normalized dataset.} We extract 1312 implementation results from 289 papers on lightweight block ciphers and Ascon, each value with its quote, page and result stage, and normalize them so that a reader compares only results from the same node bucket or device family.
+  rendered: \emph{A normalized dataset, LightHW.} We extract 1312 implementation results from 289 papers on lightweight block ciphers and Ascon, each value with its quote, page and result stage, and normalize them so that a reader compares only results from the same node bucket or device family.
   values:
     num.rows.used:
       value: '1312'
@@ -181,7 +181,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 11f43c8ee8a1c59ef4b9b1e5a2810a30f135bc172a6fd7e2d82cd2ddf660fb14
+  spec_sha256: b05930e596ce375ff171c71b8cdbcb748dea41cf6a2b05c27b769fb776d68ad5
 - id: C-INT-02
   rq: contribution
   kind: contribution
@@ -1796,7 +1796,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: The dataset, code, flow, comparison web page and checklist are available at \anonmirror{} for review; the command below writes the comparison table that follows it, with a BibTeX file for the cited papers.
+  rendered: The LightHW dataset, code, flow, comparison web page and checklist are available at \anonmirror{} for review; the command below writes the comparison table that follows it, with a BibTeX file for the cited papers.
   values: {}
   holds: n/a
   test: null
@@ -1805,7 +1805,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 252aa2cacc0b68c780d16b56bd51cb317d5f457e7bd3406a9cd5393c7e4e1c82
+  spec_sha256: 20733ec4938bc9e1be88ec3f3ebc28ae8acdc4be85878a884844aa99dd6aee64
 - id: C-AI-01
   rq: validity
   kind: descriptive

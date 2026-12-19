@@ -1,4 +1,4 @@
-# Copied by make release-spec from paper commit addd1f7 (PRD-10 FR-7, edit L12); edit the paper's copy, never this one.
+# Copied by make release-spec from paper commit 6f10170 (PRD-10 FR-7, edit L12); edit the paper's copy, never this one.
 # PRD-08 FR-7: evidence entries (Paper A PRD-13 FR-7). Written before their sentences exist, so each has a
 # note_id (refs/related-work-notes.md) and sentence_id: null; PRD-09 sets sentence_id when it writes the sentence.
 - key: thakor2021lightweight
