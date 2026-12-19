@@ -1,0 +1,17 @@
+{
+ "label": "a7",
+ "kind": "extract",
+ "calls_planned": 5,
+ "batches": [
+  {
+   "batch": 1,
+   "n": 5,
+   "worst_anthropic": 3.5792,
+   "worst_openrouter": 2.3832,
+   "anthropic_remaining": 28.85608,
+   "openrouter_remaining": 25.578201
+  }
+ ],
+ "stopped": null,
+ "skipped": {}
+}
