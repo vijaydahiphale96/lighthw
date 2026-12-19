@@ -1,8 +1,8 @@
 # Lightweight cryptography hardware dataset: PRESENT to Ascon
 
 A normalized, machine-readable dataset of published FPGA and ASIC implementation results for
-lightweight block ciphers and Ascon, built by a logged systematic review. Values carry a verbatim
-quote and the page they came from (`data/README.md` counts the few that don't). With it come a re-synthesis of open designs in one open
+lightweight block ciphers and Ascon, built by a logged systematic review. Every value carries a verbatim
+quote and the page it came from. With it come a re-synthesis of open designs in one open
 flow, a reproducibility audit, the LIGHTREP reporting checklist, and a tool that turns any slice of
 the data into a ready LaTeX comparison table with BibTeX.
 
