@@ -4,10 +4,10 @@ random-no-row-line,"Random part, without the is-a-row line",437,521,83.9,80.5,86
 random-ascon,"Random part, ascon",187,223,83.9,78.5,88.1,
 random-block-cipher,"Random part, block-cipher",285,338,84.3,80.1,87.8,
 is-a-row,Random part: rows that are real implementations,35,40,87.5,73.9,94.5,
-targeted-quote-fail,Targeted: failed quote check,135,141,95.7,91.0,98.0,population 174
-targeted-out-of-range,Targeted: out-of-range value,1,1,100.0,20.7,100.0,population 45
-targeted-both-differ,Targeted: the two models give different values,35,41,85.4,71.6,93.1,population 122
-targeted-one-null,Targeted: one model gives no value,34,56,60.7,47.6,72.4,population 2604
+targeted-quote-fail,Targeted: failed quote check,135,141,95.7,91.0,98.0,population 174; drawn 167; scored 137; ambiguous 28; row rejected 2
+targeted-out-of-range,Targeted: out-of-range value,1,1,100.0,20.7,100.0,population 45; drawn 45; scored 1; ambiguous 43; row rejected 1
+targeted-both-differ,Targeted: the two models give different values,35,41,85.4,71.6,93.1,population 122; drawn 117; scored 41; ambiguous 75; row rejected 1
+targeted-one-null,Targeted: one model gives no value,34,56,60.7,47.6,72.4,population 2604; drawn 60; scored 56; ambiguous 4; row rejected 0
 sided-first,Model disagreements: the human checker sided with the first model,99,138,71.7,63.7,78.6,
 sided-second,Model disagreements: the human checker sided with the second model,36,138,26.1,19.5,34.0,
 sided-neither,Model disagreements: the human checker sided with neither model,3,138,2.2,0.7,6.2,

@@ -840,6 +840,21 @@ def score(sheet: list[dict], key: dict, plan: dict, tol: float) -> list[dict]:
                     kp = kappa([(label(u["ai"]), label(u["human"])) for u in fu])
                     add("kappa", part, subset, f, len(fu), None, kp, note="" if kp is not None else "undefined")
 
+    # PRD-07 N26 (review round 2, D4): per targeted stratum, the sheet lines drawn and what became of
+    # them: scored, answered `ambiguous`, or on a row Vijay rejected (NOT-A-ROW).
+    unit_lines = {u["line"] for u in units}
+    amb = set(ev["ambiguous"])
+    for s in STRATA:
+        ls = [l["line"] for l in sheet if key[l["line"]].get("part") == "targeted" and key[l["line"]].get("stratum") == s]
+        if not ls:
+            continue
+        sc = sum(1 for x in ls if x in unit_lines)
+        am = sum(1 for x in ls if x not in unit_lines and x in amb)
+        add("sheet_lines", f"targeted:{s}", "all", "drawn", len(ls))
+        add("sheet_lines", f"targeted:{s}", "all", "scored", sc)
+        add("sheet_lines", f"targeted:{s}", "all", "ambiguous", am)
+        add("sheet_lines", f"targeted:{s}", "all", "row-rejected", len(ls) - sc - am)
+
     # Which model Vijay sided with, on values where the models disagreed (FR-5).
     dis = [u for u in units if "second" in u]
     for f in sorted({u["field"] for u in dis}) + ["*all"]:

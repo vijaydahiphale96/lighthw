@@ -618,9 +618,13 @@ def t6(data: Data) -> dict[str, Table]:
     for st in ("quote-fail", "out-of-range", "both-differ", "one-null"):
         s = score(data, "exact_match", f"targeted:{st}", "all", "*all")
         pop = score(data, "population", f"targeted:{st}", "all", "*values")
+        # N26 (review round 2, D4): drawn sheet lines and what became of them
+        ln = {w: score(data, "sheet_lines", f"targeted:{st}", "all", w)
+              for w in ("drawn", "scored", "ambiguous", "row-rejected")}
+        why = "; ".join(f"{w.replace('-', ' ')} {ln[w]['n']}" for w in ln if ln[w]) if all(ln.values()) else ""
         if s:
             add(f"targeted-{st}", f"Targeted: {TARGET_LABEL[st]}", int(s["k"]), int(s["n"]),
-                f"population {pop['n']}" if pop else "")
+                "; ".join(x for x in (f"population {pop['n']}" if pop else "", why) if x))
     for who in ("first", "second", "neither"):
         s = score(data, "sided_with", "disagreement", "all", "*all", note=who)
         add(f"sided-{who}", f"Model disagreements: the human checker sided with the {who} model" if who != "neither" else "Model disagreements: the human checker sided with neither model", int(s["k"]), int(s["n"]))
@@ -642,9 +646,12 @@ def t6(data: Data) -> dict[str, Table]:
     ts = Table("T6-summary", [("key", "key", "l"), ("what", "Measure", "l"), ("k", "k", "r"), ("n", "n", "r"),
                               ("pct", r"\%", "r"), ("lo", "lo", "r"), ("hi", "hi", "r"), ("note", "note", "l")],
                srow, ["key"], "PRD-05 totals, targeted strata, model disagreements, missed implementations, "
-                              "secondary-versus-primary agreement and the expected error of unchecked values.",
+                              "secondary-versus-primary agreement and the expected error of unchecked values. "
+                              "Targeted notes: values in the stratum (population), sheet lines drawn, and how many "
+                              "were scored, answered ambiguous (a failed-quote or out-of-range value answered so stays out of the comparisons) or fell on a rejected row; "
+                              "a scored line can hold more than one value.",
                ["what", "k", "n", "pct", "lo", "hi", "note"], meta={"expected": ee},
-               widths={"what": "7cm", "note": "2.4cm"})
+               widths={"what": "5.6cm", "note": "3.8cm"})
     return {"T6": t, "T6-summary": ts}
 
 
