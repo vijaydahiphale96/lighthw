@@ -4,7 +4,7 @@
 # checks that need it are pending.
 repo_name: lighthw   # FR-1, edit L15: Vijay, in chat, Dec 18 (was lwc-hw-dataset); release/repo-names.md
 repo_url: https://github.com/vijaydahiphale96/lighthw   # Vijay, in chat, Dec 18 (personal account)
-pages_url: null        # GitHub Pages URL of docs/, once Vijay turns Pages on
+pages_url: https://vijaydahiphale96.github.io/lighthw/   # GitHub Pages of docs/ (main branch, /docs); Vijay turns Pages on right after the push (L17)
 paper:
   title: "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility Audit"   # PRD-09 FR-1b (Vijay, Dec 18: option 1, then shortened)
   status: "preprint"   # preprint until accepted; then the published reference (FR-6)

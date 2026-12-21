@@ -5,7 +5,7 @@ message: If you use this dataset, its comparison tables or the comparison page, 
   citation) and the source papers of the rows you use.
 type: dataset
 title: 'LightHW: Lightweight Cryptography Hardware Dataset'
-version: 0.1.0-dev
+version: 1.0.0
 authors:
 - family-names: Dahiphale
   given-names: Vijay
@@ -27,6 +27,7 @@ keywords:
 - reproducibility
 - systematic review
 repository-code: https://github.com/vijaydahiphale96/lighthw
+url: https://vijaydahiphale96.github.io/lighthw/
 preferred-citation:
   type: article
   title: 'SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility
