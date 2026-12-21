@@ -72,8 +72,8 @@ def card(base: Path, data, flat: list[dict], hf: bool = False) -> str:
     lines = []
     if hf:
         lines += ["---", "license: cc-by-4.0", "language: [en]", f"pretty_name: {json.dumps(ds['name'])}",
-                  "tags: [cryptography, lightweight-cryptography, ascon, hardware, fpga, asic, benchmark, "
-                  "systematic-review, reproducibility]",
+                  "tags: [cryptography, lightweight-cryptography, ascon, block-ciphers, hardware, fpga, asic, "
+                  "benchmark, hardware-benchmarking, reproducibility, systematic-review, sok, lighthw, lightrep]",
                   f"size_categories: [{'1K<n<10K' if len(flat) >= 1000 else 'n<1K'}]", "configs:"]
         for t in ("implementations", "papers", "resynth"):
             lines += [f"  - config_name: {t}", f"    data_files: data/{t}.parquet"]

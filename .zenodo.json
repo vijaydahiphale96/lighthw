@@ -13,15 +13,20 @@
   "license": "cc-by-4.0",
   "keywords": [
     "lightweight cryptography",
-    "hardware",
+    "lightweight block ciphers",
+    "Ascon",
+    "NIST SP 800-232",
+    "PRESENT",
+    "hardware implementation",
     "FPGA",
     "ASIC",
-    "Ascon",
-    "lightweight block cipher",
-    "benchmark",
-    "dataset",
+    "benchmark dataset",
+    "hardware benchmarking",
     "reproducibility",
-    "systematic review"
+    "systematic review",
+    "SoK",
+    "LightHW",
+    "LIGHTREP"
   ],
   "access_right": "open"
 }

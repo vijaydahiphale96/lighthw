@@ -17,15 +17,20 @@ license:
 - Apache-2.0
 keywords:
 - lightweight cryptography
-- hardware
+- lightweight block ciphers
+- Ascon
+- NIST SP 800-232
+- PRESENT
+- hardware implementation
 - FPGA
 - ASIC
-- Ascon
-- lightweight block cipher
-- benchmark
-- dataset
+- benchmark dataset
+- hardware benchmarking
 - reproducibility
 - systematic review
+- SoK
+- LightHW
+- LIGHTREP
 doi: 10.5281/zenodo.25482113
 identifiers:
 - type: doi

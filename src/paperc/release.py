@@ -569,8 +569,10 @@ def mirror(repo: Path, out: Path, identity: Path, rules_path: Path, day: str) ->
 
 # ----------------------------------------------------------------------------- FR-6, FR-8 citation files
 
-KEYWORDS = ["lightweight cryptography", "hardware", "FPGA", "ASIC", "Ascon", "lightweight block cipher",
-            "benchmark", "dataset", "reproducibility", "systematic review"]
+# Vijay, in chat, Dec 21 ("systematic review" kept from the first list). The paper has its own list.
+KEYWORDS = ["lightweight cryptography", "lightweight block ciphers", "Ascon", "NIST SP 800-232", "PRESENT",
+            "hardware implementation", "FPGA", "ASIC", "benchmark dataset", "hardware benchmarking",
+            "reproducibility", "systematic review", "SoK", "LightHW", "LIGHTREP"]
 PENDING_AUTHOR = "[author pending: Vijay gives the author block in chat (PRD-10 edit L9)]"
 
 
