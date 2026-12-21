@@ -1810,7 +1810,7 @@
   rq: validity
   kind: descriptive
   headline: false
-  rendered: A large language model screened titles and abstracts and extracted the data under a frozen, logged protocol, with a measured agreement rate (84.1% exact match with a blind human check of a random sample, Table \ref{tab:T6s}).
+  rendered: Large language models assisted with initial title-and-abstract screening and data extraction, achieving an 84.1% exact-match rate against a blind human audit of a random sample (Table \ref{tab:T6s}).
   values:
     T6-summary.random-all.pct:
       value: '84.1'
@@ -1824,7 +1824,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 53ad9d926a2db44430aaef38b32f6371681cac0f561eaf819506b65075694249
+  spec_sha256: 07f8cb92f1205d6b4cc0c402903feaa4bb3a2247cab271499faa870b04117c88
 - id: C-MET-19
   rq: validity
   kind: descriptive
