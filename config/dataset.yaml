@@ -4,4 +4,4 @@
 name: "LightHW: Lightweight Cryptography Hardware Dataset"   # PRD-10 edit L15 (Vijay, Dec 18)
 short_name: LightHW
 version: "1.0.0"         # FR-8c, L16, L17: v1.0 for the public release (Dec 21); the review mirror keeps 0.1.0-dev
-doi: null
+doi: "10.5281/zenodo.25482113"   # v1.0 version DOI, minted by Zenodo from the GitHub release (Dec 21; read from the Zenodo record API, not typed from memory); concept DOI for all versions 10.5281/zenodo.25482112

@@ -26,6 +26,11 @@ keywords:
 - dataset
 - reproducibility
 - systematic review
+doi: 10.5281/zenodo.25482113
+identifiers:
+- type: doi
+  value: 10.5281/zenodo.25482113
+  description: The dataset (this version)
 repository-code: https://github.com/vijaydahiphale96/lighthw
 url: https://vijaydahiphale96.github.io/lighthw/
 preferred-citation:
