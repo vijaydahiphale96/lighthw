@@ -15,6 +15,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 from paperc import analyze as A
 from paperc import analysis_c_tables as T
@@ -140,7 +141,9 @@ def make_base(tmp: Path) -> Path:
          "maybes_resolved_include": 3, "maybes_resolved_exclude": 4, "included": 11}))
     (b / "config").mkdir()
     shutil.copy(REPO / "config/checklist.yaml", b / "config/checklist.yaml")
-    shutil.copy(REPO / "config/dataset.yaml", b / "config/dataset.yaml")
+    ds = yaml.safe_load((REPO / "config/dataset.yaml").read_text())
+    ds["doi"] = None                          # the "DOI: pending" footer is checked; a set DOI too (AC-5)
+    (b / "config/dataset.yaml").write_text(yaml.safe_dump(ds))
     shutil.copy(REPO / "config/audit.yaml", b / "config/audit.yaml")   # N30: scoring tolerance
     own = {"own-x-a": {}, "own-x-b": {}, "own-x-orig": {}, "own-x-fixed": {"derived_from": {"design": "own-x-orig"}}}
     for did, extra in own.items():
@@ -292,6 +295,14 @@ def test_ac5_compare_rows_formats_and_bib(built, tmp_path):
     bibkeys = set(re.findall(r"@\w+\{([^,]+),", files["compare.bib"].decode()))
     assert keys and keys <= bibkeys
     assert "DOI: pending" in tex
+    data.dataset["doi"] = "10.5281/zenodo.0000001"   # a minted DOI replaces "pending" in every format
+    try:
+        with_doi = C.render(data, rs)
+        for f, want in (("compare.tex", esc("DOI: 10.5281/zenodo.0000001")),
+                        ("compare.md", "DOI: 10.5281/zenodo.0000001")):
+            assert want in with_doi[f].decode() and "DOI: pending" not in with_doi[f].decode()
+    finally:
+        data.dataset["doi"] = None
     if not shutil.which("latexmk"):
         pytest.skip("latexmk only in the image (make test)")
     for name, b in files.items():
