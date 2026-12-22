@@ -6,7 +6,7 @@ quote and the page it came from. With it come a re-synthesis of open designs in 
 flow, a reproducibility audit, the LIGHTREP reporting checklist, and a tool that turns any slice of
 the data into a ready LaTeX comparison table with BibTeX.
 
-- **Comparison page:** `docs/` (GitHub Pages, linked from the repository's About box). Pick a cipher, platform and node or FPGA family, then
+- **Comparison page:** `docs/`<!-- paper-id -->, live at <https://vijaydahiphale96.github.io/lighthw/><!-- /paper-id -->. Pick a cipher, platform and node or FPGA family, then
   copy the LaTeX or Markdown table and download the BibTeX.
 - **Dataset:** `data/` (CSV, Parquet, JSON Lines). Read `data/README.md` first: it says what the
   columns mean, what is covered, how accurate the extraction is, and which rows and values the paper's
