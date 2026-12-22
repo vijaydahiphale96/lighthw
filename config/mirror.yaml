@@ -23,6 +23,7 @@ names_allowed:
 
 # Rewrites applied after the identity terms, in this order, to every text file (paths too for `path: true`).
 rewrites:
+  - {find: '(?s)<!-- paper-id -->.*?<!-- /paper-id -->', repl: ''}   # the README's ePrint link and BibTeX entry (Dec 22)
   - {find: 'own-p(\d)', repl: 'des-p\1', path: true}
   - {find: '(?m)^own: (true|false)', repl: 'relabel: \1'}
   - {find: 'd\.get\("own"\)', repl: 'd.get("relabel")'}
@@ -44,6 +45,8 @@ rewrites:
 
 # After the rewrites none of these may match outside names_allowed (the mirror check fails if one does).
 forbidden:
+  - '2026/3519'                 # the paper's own ePrint ID and key (Dec 22)
+  - 'dahiphale2026sok'
   - 'own-p\d'
   - "(?i)author'?s'? own design"
   - "(?i)\\bhis (files|design|own)\\b"

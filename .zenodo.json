@@ -28,5 +28,12 @@
     "LightHW",
     "LIGHTREP"
   ],
-  "access_right": "open"
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "identifier": "https://eprint.iacr.org/2026/3519"
+    }
+  ]
 }

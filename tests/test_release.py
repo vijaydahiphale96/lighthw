@@ -352,3 +352,16 @@ def test_citation_cff_validates_and_prefers_the_paper(tmp_path):
 def test_citation_without_authors_says_pending(tmp_path):
     files = R.citation_files(_cite_base(tmp_path, []))
     assert R.PENDING_AUTHOR.encode() in files["CITATION.cff"] and R.PENDING_AUTHOR.encode() in files[".zenodo.json"]
+
+
+@pytest.mark.skipif(not (REPO / "release/paper.bib").exists(), reason="the review mirror has no paper.bib")
+def test_paper_entry_is_the_same_everywhere():
+    """Edit L15: README, page and config use the fetched entry of release/paper.bib, key and ePrint ID included."""
+    import yaml
+    bib = (REPO / "release/paper.bib").read_text()
+    entry = bib[bib.index("@"):].strip()
+    rel = yaml.safe_load((REPO / "config/release.yaml").read_text())["paper"]
+    assert entry.startswith("@misc{%s," % rel["bibtex_key"]) and f"Paper {rel['eprint']}" in entry
+    assert f"year = {{{rel['year']}}}" in entry
+    assert entry in (REPO / "README.md").read_text()
+    assert json.loads((REPO / "docs/spec.json").read_text())["paper_cite"]["entry"].strip() == entry

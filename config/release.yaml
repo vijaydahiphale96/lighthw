@@ -8,10 +8,10 @@ pages_url: https://vijaydahiphale96.github.io/lighthw/   # GitHub Pages of docs/
 paper:
   title: "SoK: Lightweight Cryptography Hardware from PRESENT to Ascon — A Normalized Dataset and Reproducibility Audit"   # PRD-09 FR-1b (Vijay, Dec 18: option 1, then shortened)
   status: "preprint"   # preprint until accepted; then the published reference (FR-6)
-  eprint: null         # IACR ePrint ID, once Vijay posts it (FR-8)
-  bibtex_key: null     # edit L15: the paper's key in release/paper.bib (built from the ePrint record by
+  eprint: 2026/3519    # IACR ePrint ID, posted by Vijay, approved Dec 22, 2026 (FR-8)
+  bibtex_key: dahiphale2026sok   # edit L15: the paper's key in release/paper.bib (built from the ePrint record by
                        # paperc.refs, never typed); compare and the page cite it in every table footer
-  year: 2027
+  year: 2026           # the ePrint record's year
 authors:               # edit L9: Vijay, in chat, Dec 18
   - family-names: Dahiphale
     given-names: Vijay
