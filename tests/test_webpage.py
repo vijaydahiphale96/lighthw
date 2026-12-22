@@ -57,7 +57,10 @@ def fixture_site(tmp_path_factory):
     base = make_base(tmp)
     (base / "schema").mkdir()
     shutil.copy(REPO / "schema/row.json", base / "schema/row.json")
-    shutil.copy(REPO / "config/release.yaml", base / "config/release.yaml")
+    import yaml
+    rel = yaml.safe_load((REPO / "config/release.yaml").read_text())
+    rel["paper"]["bibtex_key"] = None         # nothing cited here; cited_site below tests the citation (L15)
+    (base / "config/release.yaml").write_text(yaml.safe_dump(rel))
     R.write_files(base / "data", R.export_dataset(base))
     (base / "results").mkdir()
     (base / "results/checklist-onepage.pdf").write_bytes(b"%PDF-fixture")
