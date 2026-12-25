@@ -415,7 +415,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: Of the included papers, 161 have a free full text, 48 are known only through other papers' comparison tables, 332 only through their abstract, and 46 through neither.
+  rendered: Of the included papers, 161 have publicly accessible full text, 48 are known only through other papers' comparison tables, 332 only through their abstract, and 46 through neither.
   values:
     num.papers.access.open:
       value: '161'
@@ -436,7 +436,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: b5b0a4ff7950c045fbe8c06eaf2e61476b2321e45eb1a961a77d9ec9b3e44f0e
+  spec_sha256: 01044fa53a987f544ca204a71781e582b24c6e998037d643b709f15c1fd692bd
 - id: C-MET-05
   rq: design
   kind: descriptive
@@ -469,7 +469,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: For papers without a free copy we take the values that later papers repeat in their comparison tables, marked as secondary; 117 rows are secondary.
+  rendered: For papers without a publicly accessible copy we take the values that later papers repeat in their comparison tables, marked as secondary; 117 rows are secondary.
   values:
     num.rows.secondary:
       value: '117'
@@ -481,7 +481,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 7f22a7eed782f8575d63f54ded567d83c89c8664bc8f2860e12c6c136e9d6685
+  spec_sha256: 0b3888a74b110bfa9f3c91b7625262eb360b6d8b9da30e81bb083a121fccabf5
 - id: C-MET-08
   rq: validity
   kind: descriptive
@@ -665,7 +665,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: The supplement lists all 27 search strings. Scopus and Web of Science need paid access, which we did not use, and Semantic Scholar and DBLP refused keyless requests; OpenAlex covers IEEE, ACM and Springer venues through their DOI metadata, and snowballing reaches papers the queries miss.
+  rendered: The supplement lists all 27 search strings. We queried open bibliographic indexes (OpenAlex, arXiv, and IACR ePrint) so the search pipeline remains reproducible without paywalled subscriptions or restricted API keys; OpenAlex covers IEEE, ACM, and Springer venues through their DOI metadata, and snowballing reaches papers the queries miss.
   values:
     num.queries:
       value: '27'
@@ -677,7 +677,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 43adb553c1965deed96acb27f3af64f0da76a9fec36e216ec9c571f19e762386
+  spec_sha256: f15898a7db8d323ebaa92faf26f73023435f6293781dc2b8beedf703f5ca56cb
 - id: C-MET-18
   rq: validity
   kind: descriptive

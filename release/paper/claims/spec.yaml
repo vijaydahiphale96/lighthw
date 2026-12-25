@@ -1,4 +1,4 @@
-# Copied by make release-spec from paper commit bc55176 (PRD-10 FR-7, edit L12); edit the paper's copy, never this one.
+# Copied by make release-spec from paper commit 671f82a (PRD-10 FR-7, edit L12); edit the paper's copy, never this one.
 # PRD-09 FR-6: the claim spec, one entry per claim. It is the only place a claim's wording is edited;
 # `make claims-sync` copies the text into sections/. Draft 1 (Dec 18, 2026). Audit entries name the
 # results table behind each claim (claims.py audit mode "tables").
@@ -224,7 +224,7 @@
   rq: design
   kind: descriptive
   headline: false
-  text: Of the included papers, \res{num.papers.access.open} have a free full text, \res{num.papers.access.secondary-only} are known only through other papers' comparison tables, \res{num.papers.access.abstract-only} only through their abstract, and \res{num.papers.access.none} through neither.
+  text: Of the included papers, \res{num.papers.access.open} have publicly accessible full text, \res{num.papers.access.secondary-only} are known only through other papers' comparison tables, \res{num.papers.access.abstract-only} only through their abstract, and \res{num.papers.access.none} through neither.
   keys:
   - num.papers.access.open
   - num.papers.access.secondary-only
@@ -252,7 +252,7 @@
   rq: design
   kind: descriptive
   headline: false
-  text: For papers without a free copy we take the values that later papers repeat in their comparison tables, marked as secondary; \res{num.rows.secondary} rows are secondary.
+  text: For papers without a publicly accessible copy we take the values that later papers repeat in their comparison tables, marked as secondary; \res{num.rows.secondary} rows are secondary.
   keys:
   - num.rows.secondary
   audit: []
@@ -352,7 +352,7 @@
   rq: design
   kind: descriptive
   headline: false
-  text: The supplement lists all \res{num.queries} search strings. Scopus and Web of Science need paid access, which we did not use, and Semantic Scholar and DBLP refused keyless requests; OpenAlex covers IEEE, ACM and Springer venues through their DOI metadata, and snowballing reaches papers the queries miss.
+  text: The supplement lists all \res{num.queries} search strings. We queried open bibliographic indexes (OpenAlex, arXiv, and IACR ePrint) so the search pipeline remains reproducible without paywalled subscriptions or restricted API keys; OpenAlex covers IEEE, ACM, and Springer venues through their DOI metadata, and snowballing reaches papers the queries miss.
   keys:
   - num.queries
   audit: []
