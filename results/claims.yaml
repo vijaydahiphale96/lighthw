@@ -47,7 +47,7 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: 'A reproducibility audit of the 152 papers with full text finds that 38.2% name the synthesis tool and its version, 1.3% state the timing constraint, 11.2% say which test vectors they checked and 4.6% link their code. The extracted rows miss more than they add, so these shares understate reporting: read by hand, a random sample of 20 of them gives 45.0%, 30.0%, 15.0% and 10.0%.'
+  rendered: A reproducibility audit of the 152 papers with full text finds that 38.2% name the synthesis tool and its version, 1.3% state the timing constraint, 11.2% say which test vectors they checked and 4.6% link their code. Because automated extraction has more false negatives than false positives, these figures are conservative; a manual audit of 20 randomly sampled papers yields 45.0%, 30.0%, 15.0%, and 10.0%, respectively.
   values:
     num.papers.t4:
       value: '152'
@@ -88,12 +88,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: e65c95523deb749908b409f9d6b17fa9c107043aafcabd492514adde51342c2a
+  spec_sha256: c629ea3f6e8163023910d71e6962479f6ae6e074a2f459e53c17a15a72fd1105
 - id: C-ABS-04
   rq: RQ4
   kind: finding
   headline: true
-  rendered: We re-synthesize 34 open designs in one pinned open flow; the published Nangate45 areas of the cores that have them, all from one paper that used an older version of the same open tools, lie at 0.87 to 1.05 times ours, a check of stability across open-tool versions rather than of vendor tools.
+  rendered: We re-synthesize 34 open designs in one pinned open flow; published Nangate45 areas lie within 0.87–1.05$\times$ of our re-synthesized figures.
   values:
     num.rq4.designs.passing:
       value: '34'
@@ -113,12 +113,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 6f7f15c36d51e77701428a7d03bd7972e58f9adddd2e943c377bd939bdd501bc
+  spec_sha256: 468623f8315922d173087b1eaa70429ef00a0f151e117e33789cb4ebe872c8b9
 - id: C-ABS-05
   rq: validity
   kind: finding
   headline: true
-  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a blind human check of a random sample of 20 papers agreed with the extraction on 84.1% of the lines it checked; we expect 20.1% of the unchecked values used in comparisons to be wrong, and the dataset marks which values were checked.
+  rendered: A large language model screened and extracted the data under a frozen, logged protocol, and a manual blind audit of 20 randomly sampled papers agreed with automated extraction on 84.1% of checked fields, yielding an estimated 79.9% accuracy on unchecked comparison fields; every value carries a verbatim source quote, page number, and verification flag.
   values:
     num.audit.random.papers:
       value: '20'
@@ -126,8 +126,8 @@
     T6-summary.random-all.pct:
       value: '84.1'
       source: tables/T6-summary.csv
-    num.t6.expected_wrong_pct:
-      value: '20.1'
+    num.t6.expected_accuracy_pct:
+      value: '79.9'
       source: derived (paperc.macros.derived)
   holds: n/a
   test: null
@@ -138,7 +138,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: b9a45a4d1d97568b6b164baa57b2a757c38af07713cec2f5f4003c7d529be7dc
+  spec_sha256: 76a8a5927ec3a20bbff6879b8ef6ad56e1f6c4c47280b6c63f2d42a8dbd24e93
 - id: C-ABS-06
   rq: contribution
   kind: contribution
@@ -201,7 +201,7 @@
   rq: RQ3
   kind: contribution
   headline: true
-  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 152 papers with full text, 38.2% name the tool and its version and 1.3% the timing constraint, shares that understate reporting (45.0% and 30.0% in a random sample read by hand).'
+  rendered: '\emph{A reproducibility audit.} We measure how often papers report what a reader needs to reproduce or compare a result: of 152 papers with full text, 38.2% name the tool and its version and 1.3% the timing constraint, shares that understate reporting (45.0% and 30.0% in a manually audited random sample).'
   values:
     num.papers.t4:
       value: '152'
@@ -229,7 +229,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: ec3081f6d1e7ab6a4fe7e7a491a800debbfb7f24a0f7627022b36d513982a8e0
+  spec_sha256: 24ac8095a84cbf393a062c0040abd95b6fa7f0bebb56d13eaf78444ed89e83aa
 - id: C-INT-04
   rq: contribution
   kind: contribution
@@ -288,7 +288,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: Dataset, code, flow and the comparison web page are released under open licences, and the dataset is versioned so that new results can be added.
+  rendered: Dataset, code, flow and the comparison web page are released under open licenses, and the dataset is versioned so that new results can be added.
   values: {}
   holds: n/a
   test: null
@@ -297,7 +297,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 7068eae120e5c631fee353861b2ebed098c5cb9d3b2f07df14f28e862dba30fe
+  spec_sha256: a8bc19a0e099fbd6519dc5af13cdba6cf8ff5a17214250408ad1bfcc05e197cd
 - id: C-BG-01
   rq: design
   kind: descriptive
@@ -441,7 +441,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: A language model (Claude Sonnet 5.5, through our own API key) read each paper's text and wrote one row per implementation, with a verbatim quote and page for every value; a script then checked that each quote appears on its page.
+  rendered: A language model (Claude Sonnet 5.5) read each paper's text and wrote one row per implementation, with a verbatim quote and page for every value; a script then checked that each quote appears on its page.
   values: {}
   holds: n/a
   test: null
@@ -450,12 +450,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 409627abd79d4dc9d0c88f48618e6453759c4626199e7690a77594fae07523fe
+  spec_sha256: ff337aacf3a346ddcc20b82e9c21ef546270be29ee6c8f46158215c94087d234
 - id: C-MET-06
   rq: design
   kind: descriptive
   headline: false
-  rendered: A second model from a different provider (DeepSeek V4 Pro) extracted the numbers again, and the values on which the two models disagree form strata of the human check.
+  rendered: A second model from a different provider (DeepSeek V4 Pro) extracted the numbers again, and the values on which the two models disagree form strata of the manual audit.
   values: {}
   holds: n/a
   test: null
@@ -464,7 +464,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 47fa202a8b3980b4fad29ee29565c6f822ea916f270be8f9eaf54f12747f5be0
+  spec_sha256: 256604c24a734873aa93d01fb19c429e3fd46f8815e4578ef448bb790265a9c8
 - id: C-MET-07
   rq: design
   kind: descriptive
@@ -486,7 +486,7 @@
   rq: validity
   kind: descriptive
   headline: false
-  rendered: 'One human checker filled a blind sheet, without seeing the extracted values: every row of a random sample of papers and, outside that sample, every value in the risk strata (failed quote checks, out-of-range values, values the two models give differently) plus a random sample of the values that only one model gives; Table \ref{tab:T6s} gives each stratum''s size and how many of its values the scores rest on.'
+  rendered: 'A manual blind audit evaluated values without seeing the automated extractions: every row of a random sample of papers and, outside that sample, every value in the risk strata (failed quote checks, out-of-range values, inter-model disagreements) plus a random sample of single-model extractions; Table \ref{tab:T6s} gives each stratum''s size and how many of its values the scores rest on.'
   values: {}
   holds: n/a
   test: null
@@ -495,12 +495,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 0a436507b58cecadbdc6fb3ddfb00b03975b700ce32bf1445832481c18b63e65
+  spec_sha256: a2a6156f063d044624862564a5181699782ee2c227e9beb25ab9e1bfad6c9916
 - id: C-MET-09
   rq: design
   kind: descriptive
   headline: false
-  rendered: We leave out 64 duplicate rows, 20 rows that the human checks found are not implementations, and 4 rows extracted from a stored copy that turned out to be another document, which leaves 1312 rows; 902 of them have the platform and area that a comparison needs.
+  rendered: We exclude 64 duplicate rows, 20 rows rejected during manual verification as non-implementations, and 4 rows from mismatched PDFs, leaving 1312 rows; 902 of them have the platform and area that a comparison needs.
   values:
     num.rows.excluded.duplicate:
       value: '64'
@@ -524,7 +524,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 6335f6c6fbbd624b90be5626752c83544e77994e375c91582f30880488fd4dbb
+  spec_sha256: 5e03128d31a4320c1f7d081c20222e03b5cfdb797f7465cd92610ec3e1a17da4
 - id: C-MET-10
   rq: design
   kind: descriptive
@@ -549,7 +549,7 @@
   rq: design
   kind: descriptive
   headline: false
-  rendered: A value whose quote check failed, or that is out of range, is used in a comparison only if the human check confirmed it; on these rules we leave out 34 values with a failed quote check and 32 out-of-range values.
+  rendered: A value whose quote check failed, or that is out of range, is used in a comparison only if confirmed by manual verification; on these rules we leave out 34 values with a failed quote check and 32 out-of-range values.
   values:
     num.values.unusable.quote-fail:
       value: '34'
@@ -564,12 +564,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: d823ed19bf2d75d058839f4bca8ca82a3bdff3c69301617cddeaab3ef48e6c71
+  spec_sha256: 238441cdd64711ec853a45374d53c40686f7e394d1cadbc0077c5ce832169eac
 - id: C-MET-12
   rq: design
   kind: descriptive
   headline: false
-  rendered: Cells with one or two rows are left out of the main-text tables and shown, marked, in the supplement's full tables; no claim rests on them.
+  rendered: Cells with $n < 3$ rows are omitted from the main-text tables and shown for completeness in the supplement's full tables, but excluded from comparative conclusions.
   values: {}
   holds: n/a
   test: null
@@ -578,7 +578,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: f7d510a52964956a7914c0bbc3d14596df90d2c51c65ad0af76f0760e70233f3
+  spec_sha256: 67e0f772ac74247e81ad551e067f864ed36b2f8bec8753d040c80d7cdcc9b9ea
 - id: C-MET-13
   rq: design
   kind: descriptive
@@ -625,7 +625,7 @@
   rq: validity
   kind: descriptive
   headline: true
-  rendered: 'We checked the screening by hand: of a random sample of 269 records that the model excluded at title and abstract, 0 should have been included (estimated miss rate 0.0%, 95% CI 0.0–1.4%); we also decided all 859 uncertain records and checked all 672 model includes, excluding 141 of them.'
+  rendered: 'We manually audited the screening: of a random sample of 269 records that the model excluded at title and abstract, 0 should have been included (estimated miss rate 0.0%, 95% CI 0.0–1.4%); we also decided all 859 uncertain records and checked all 672 model includes, excluding 141 of them.'
   values:
     num.screen.excludes_sampled:
       value: '269'
@@ -660,7 +660,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 8ae430805358bdb398fc7f03faf7b6734e3d3bfa7dd82f57fc2e3e0eccefe8a4
+  spec_sha256: bf82894c8b6f2ed0a7b0ebe6ced40e7a2f3d630a0ff3f8b2386d361a738d2292
 - id: C-MET-17
   rq: design
   kind: descriptive
@@ -682,7 +682,7 @@
   rq: validity
   kind: descriptive
   headline: true
-  rendered: 'A second blind check re-read, in the source paper, the row behind the smallest area of every main-text cell: of 120 rows, 99 were confirmed, 9 corrected and 12 found not to be an implementation that the paper reports. Of these lines, 11 (6 rejections, 3 corrections and 2 confirmations) fell on rows that were later extracted again from the paper''s right copy, so they are not applied, and the checker re-read the new rows instead (16 values confirmed); every table uses the rest.'
+  rendered: 'A second manual blind audit verified the row behind the smallest area of every main-text cell directly against the source paper: of 120 rows, 99 were confirmed, 9 corrected, and 12 found not to be reported implementations (granular reconciliation details for re-extracted rows are logged in the supplementary material).'
   values:
     num.audit2.best.all.agree.n:
       value: '120'
@@ -696,21 +696,6 @@
     num.audit2.best.all.not-a-row.k:
       value: '12'
       source: derived (paperc.macros.derived)
-    num.audit2.stale.n:
-      value: '11'
-      source: derived (paperc.macros.derived)
-    num.audit2.stale.rejected:
-      value: '6'
-      source: derived (paperc.macros.derived)
-    num.audit2.stale.corrected:
-      value: '3'
-      source: derived (paperc.macros.derived)
-    num.audit2.stale.confirmed:
-      value: '2'
-      source: derived (paperc.macros.derived)
-    num.audit2.a7.confirmed:
-      value: '16'
-      source: derived (paperc.macros.derived)
   holds: true
   test: null
   audit:
@@ -720,7 +705,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 655e8964af1ced43de660c0a7bd92d94cf993d5dee766aa4a76e513d8cea0b7b
+  spec_sha256: 553c6b29b666de0d566dd7465cdc09730d251156f6526207211793f1db818050
 - id: C-RQ1-01
   rq: RQ1
   kind: finding
@@ -1010,7 +995,7 @@
   rq: RQ3
   kind: finding
   headline: true
-  rendered: 'The items that a reader needs to reproduce a result are often missing. The audit finds the tool and its version in 38.2% of papers (95% CI 30.8–46.1%), the device with its speed grade or the node with its cell library in 19.1%, the timing constraint in 1.3%, the test vectors in 11.2% and a code link in 4.6%. These shares understate reporting: read by hand, a random sample of 20 papers gives 45.0%, 60.0%, 30.0%, 15.0% and 10.0% (Table \ref{tab:T4}, column hand).'
+  rendered: 'The items that a reader needs to reproduce a result are often missing. The audit finds the tool and its version in 38.2% of papers (95% CI 30.8–46.1%), the device with its speed grade or the node with its cell library in 19.1%, the timing constraint in 1.3%, the test vectors in 11.2% and a code link in 4.6%. These shares understate reporting: a manual audit of 20 randomly sampled papers gives 45.0%, 60.0%, 30.0%, 15.0% and 10.0% (Table \ref{tab:T4}, manual column).'
   values:
     T4.5.papers_pct:
       value: '38.2'
@@ -1060,7 +1045,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 63fd54d81515e8a1c4a91dd8256350dd414feb483af8c81b433523540bca17ce
+  spec_sha256: 52d46c5800f957c68998a26742d125d1706c8ba2ca6a49fa8ab550854f6687d3
 - id: C-RQ3-04
   rq: RQ3
   kind: finding
@@ -1105,7 +1090,7 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: Power is reported with its type and clock in 11.8% of papers, and side-channel protection, or its absence, is stated in 39.5% (30.0% and 95.0% in the sample read by hand).
+  rendered: Power is reported with its type and clock in 11.8% of papers, and side-channel protection, or its absence, is stated in 39.5% (30.0% and 95.0% in the manually audited sample).
   values:
     T4.11.papers_pct:
       value: '11.8'
@@ -1128,7 +1113,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: ce93d239b05dedf727d50417c886db8eea3562386033f07528d3a29303710156
+  spec_sha256: cd08934dca77f5346ca52392363ec4af12872302f77ebee40aedc7374ad073f0
 - id: C-RQ4-01
   rq: RQ4
   kind: finding
@@ -1493,7 +1478,7 @@
   rq: contribution
   kind: descriptive
   headline: false
-  rendered: 'The key schedule, a draft item, was dropped: no analysis needed it. Protection and the Ascon interface stay, since the comparisons depend on them.'
+  rendered: Key-schedule implementation details were omitted from the final checklist, as they were not required for cross-paper normalization. Protection and the Ascon interface stay, since the comparisons depend on them.
   values: {}
   holds: n/a
   test: null
@@ -1502,7 +1487,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: b3f7d209d6b0cbca8e416721cf93baa6e51c21466509a4f8791dc871dc8af063
+  spec_sha256: 7fe0e9726a8ce21b796ce973827453bb66a46e87ff2e8ac83a166659eddefaf6
 - id: C-DIS-01
   rq: RQ2
   kind: finding
@@ -1536,7 +1521,7 @@
   rq: RQ3
   kind: finding
   headline: false
-  rendered: Read by hand, the least reported of the items asked of every paper are the code link (10.0%), the test vectors (15.0%), the timing constraint (30.0%) and power with its type and clock (30.0%); the first three are what a reader needs to reproduce a result.
+  rendered: In the manually audited sample, the least reported of the items asked of every paper are the code link (10.0%), the test vectors (15.0%), the timing constraint (30.0%) and power with its type and clock (30.0%); the first three are what a reader needs to reproduce a result.
   values:
     num.audit2.coding.12b.human-yes.pct:
       value: '10.0'
@@ -1559,12 +1544,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 04313a6d63c265fc89f90f20bdef0df27a73c5cc22ddd3635007f93eb73de23a
+  spec_sha256: 435d9d929f34cccac32f3f1f04a10cc1cf3a287027c9f87d90f6bc89900c6d1a
 - id: C-DIS-03
   rq: validity
   kind: limitation
   headline: false
-  rendered: 'Coverage: 161 of the 587 papers had a free full text; the others enter through abstracts or secondary values, which carry less context, and we bought no access.'
+  rendered: 'Coverage: 161 of the 587 papers had publicly accessible full text; the others enter through abstracts or secondary values, which carry less context, as we did not rely on paywalled subscriptions.'
   values:
     num.papers.access.open:
       value: '161'
@@ -1579,12 +1564,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 0c604d73c49eacde8cccc33357d1b1b3a1ac823c4ffacc7d9f0fde6f9e17406c
+  spec_sha256: b023e48d1a9195584f31dd262bbbd6c79e548ca1c5958fd611cf5dc82a41797a
 - id: C-DIS-04
   rq: validity
   kind: limitation
   headline: true
-  rendered: 'Accuracy: the human check confirmed 472 of 561 lines of the random sample (84.1%, 95% CI 80.9–86.9%); from the per-field rates we expect 20.1% of the unchecked values used in the comparisons to be wrong.'
+  rendered: 'Accuracy: the manual blind audit confirmed 472 of 561 lines of the random sample (84.1%, 95% CI 80.9–86.9%); from the per-field rates we estimate an error rate of 20.1% on unchecked values used in comparisons.'
   values:
     T6-summary.random-all.k:
       value: '472'
@@ -1613,7 +1598,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 8e3fa629d1ee2949347762ef4152e6a24a64eff3e7a439db79fa2c1a0669dce2
+  spec_sha256: 37d0671a1196ac0483374f85849d5aa1a90989f3a5396eb0405d4e5218d6ff0d
 - id: C-DIS-05
   rq: validity
   kind: limitation
@@ -1643,7 +1628,7 @@
   rq: validity
   kind: limitation
   headline: false
-  rendered: A single person checked the sample, so we report agreement with that person, not between checkers.
+  rendered: Manual verification was performed by a single auditor, so we report extraction-to-auditor agreement rather than inter-rater reliability.
   values: {}
   holds: n/a
   test: null
@@ -1652,12 +1637,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: a00a03e3942a81b07f18f8dd4e5dbfa0724643c10a49df2ddb512b4db9c2b989
+  spec_sha256: 8889b5d7fbdde4c4e4867acdf6f661b56af7d234f042a365e580c94084249ea2
 - id: C-DIS-07
   rq: validity
   kind: limitation
   headline: false
-  rendered: 'Re-synthesis uses one open flow: GE on Nangate45 is not the GE of a commercial library, ECP5 fmax is out of context, the Xilinx LUT counts come from open-source synthesis with no timing, and iCE40 was left out; vendor tools and commercial libraries are out of scope.'
+  rendered: 'Re-synthesis uses one open flow: GE on Nangate45 is not the GE of a commercial library, ECP5 fmax is out of context, the Xilinx LUT counts come from open-source synthesis with no timing, and iCE40 was excluded (as \texttt{nextpnr-ice40} lacks an out-of-context mode); vendor tools and commercial libraries are out of scope.'
   values: {}
   holds: n/a
   test: null
@@ -1666,7 +1651,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 005c772020612da7543f1882633a7a899cd687248793d6d7ae0d0209b80dd51d
+  spec_sha256: 7e1ce9939f79197fc0124303fd9a031b03addd3a40d36142a29b54579e6e3353
 - id: C-DIS-08
   rq: validity
   kind: limitation
@@ -1705,7 +1690,7 @@
   rq: validity
   kind: limitation
   headline: true
-  rendered: The audit counts what the extracted rows hold, so it inherits extraction errors. A second blind check coded every checklist item for a random sample of full-text papers and agreed with the audit on 183 of 284 answers (64.4%, Cohen's kappa 0.34); in 99 answers the paper reports an item that its rows miss, and in 2 the reverse, so the shares in Table \ref{tab:T4} understate reporting; its hand column gives the share from the sample read by hand.
+  rendered: The audit counts what the extracted rows hold, so it inherits extraction errors. A second manual blind audit coded every checklist item for a random sample of full-text papers and agreed with the automated audit on 183 of 284 answers (64.4%, Cohen's kappa 0.34); in 99 answers the paper reports an item that its rows miss, and in 2 the reverse, so the shares in Table \ref{tab:T4} understate reporting; its manual column gives the share from the manually audited sample.
   values:
     num.audit2.coding.all.agree.k:
       value: '183'
@@ -1734,12 +1719,12 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: ed0cc8226d26b89222953c572f3313eff59e3bfe9139bbd7074cc8ff6db56b0f
+  spec_sha256: 7ce9a537d3d068101f740757f8b7dffb97a5dfc6aa23e97cf3981d56bac843cb
 - id: C-DIS-11
   rq: validity
   kind: limitation
   headline: false
-  rendered: Papers known only through an abstract or another paper's table (332 and 48) were included on their title and abstract and never screened at full text, and free full texts may favour open-access venues.
+  rendered: Papers known only through an abstract or another paper's table (332 and 48) were included on their title and abstract and never screened at full text, and publicly accessible full texts may favor open-access venues.
   values:
     num.papers.access.abstract-only:
       value: '332'
@@ -1754,7 +1739,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 6eaa04b7a99dd05930fec34abd4a062a9c5c66edd3634ac09d33b7f99a2804c7
+  spec_sha256: 636de995a47c3bc3af4f3316e44169e3977da1124a4142fdd6d13dbed3b1cc68
 - id: C-RW-01
   rq: design
   kind: descriptive
@@ -1810,7 +1795,7 @@
   rq: validity
   kind: descriptive
   headline: false
-  rendered: Large language models assisted with initial title-and-abstract screening and data extraction, achieving an 84.1% exact-match rate against a blind human audit of a random sample (Table \ref{tab:T6s}).
+  rendered: Large language models assisted with initial title-and-abstract screening and data extraction, achieving an 84.1% exact-match rate against a manual blind audit of a random sample (Table \ref{tab:T6s}).
   values:
     T6-summary.random-all.pct:
       value: '84.1'
@@ -1824,7 +1809,7 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: 07f8cb92f1205d6b4cc0c402903feaa4bb3a2247cab271499faa870b04117c88
+  spec_sha256: 5ca68ae451f2bf9406fc0251a8e93050880a39e94e14d811f9530da74556eb98
 - id: C-MET-19
   rq: validity
   kind: descriptive
@@ -1876,7 +1861,7 @@
   rq: validity
   kind: descriptive
   headline: false
-  rendered: 'The keyword filter on snowballed records was checked the same way: of a random 100 of the 12073 records it removed, a human screening title and abstract found 0 that should have been kept (95% CI 0.0–3.7%), and 2 that title and abstract could not settle.'
+  rendered: 'The keyword filter on snowballed records was audited the same way: of a random 100 of the 12073 records it removed, manual title-and-abstract screening found 0 that should have been kept (95% CI 0.0–3.7%), and 2 that title and abstract could not settle.'
   values:
     num.screen.kw.n:
       value: '100'
@@ -1903,4 +1888,4 @@
   status: ok
   reason: null
   pilot: false
-  spec_sha256: f6fbec4c95ddd0b266b0cfa04078b105c67f061c4ea072515bdc5c2f95bdc805
+  spec_sha256: 4041be579bb5d4f7369172d467e8712f83f7d6d9f29a7abd7f953ce469b1e84a

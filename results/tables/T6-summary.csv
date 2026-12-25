@@ -1,22 +1,22 @@
 key,what,k,n,pct,lo,hi,note
-random-all,"Random part, all lines",472,561,84.1,80.9,86.9,20 papers; by-paper 80.9--89.3
-random-no-row-line,"Random part, without the is-a-row line",437,521,83.9,80.5,86.8,
-random-ascon,"Random part, ascon",187,223,83.9,78.5,88.1,8 papers; by-paper 80.2--93.8
-random-block-cipher,"Random part, block-cipher",285,338,84.3,80.1,87.8,12 papers; by-paper 79.6--91.1
-is-a-row,Random part: rows that are real implementations,35,40,87.5,73.9,94.5,
+random-all,Random sample (all lines),472,561,84.1,80.9,86.9,20 papers; by-paper 80.9--89.3
+random-no-row-line,Random sample (excluding implementation-existence flag),437,521,83.9,80.5,86.8,
+random-ascon,Random sample (Ascon),187,223,83.9,78.5,88.1,8 papers; by-paper 80.2--93.8
+random-block-cipher,Random sample (block ciphers),285,338,84.3,80.1,87.8,12 papers; by-paper 79.6--91.1
+is-a-row,Random sample: valid implementation rows,35,40,87.5,73.9,94.5,
 targeted-quote-fail,Targeted: failed quote check,135,141,95.7,91.0,98.0,population 174; drawn 167; scored 137; ambiguous 28; row rejected 2
 targeted-out-of-range,Targeted: out-of-range value,1,1,100.0,20.7,100.0,population 45; drawn 45; scored 1; ambiguous 43; row rejected 1
-targeted-both-differ,Targeted: the two models give different values,35,41,85.4,71.6,93.1,population 122; drawn 117; scored 41; ambiguous 75; row rejected 1
-targeted-one-null,Targeted: one model gives no value,34,56,60.7,47.6,72.4,population 2604; drawn 60; scored 56; ambiguous 4; row rejected 0
-sided-first,Model disagreements: the human checker sided with the first model,99,138,71.7,63.7,78.6,
-sided-second,Model disagreements: the human checker sided with the second model,36,138,26.1,19.5,34.0,
-sided-neither,Model disagreements: the human checker sided with neither model,3,138,2.2,0.7,6.2,
-missed,Implementations missed (random part),3,33,9.1,3.1,23.6,
+targeted-both-differ,Targeted: inter-model disagreements,35,41,85.4,71.6,93.1,population 122; drawn 117; scored 41; ambiguous 75; row rejected 1
+targeted-one-null,Targeted: single-model extractions,34,56,60.7,47.6,72.4,population 2604; drawn 60; scored 56; ambiguous 4; row rejected 0
+sided-first,Disagreement resolution: matched primary model,99,138,71.7,63.7,78.6,
+sided-second,Disagreement resolution: matched secondary model,36,138,26.1,19.5,34.0,
+sided-neither,Disagreement resolution: matched neither model,3,138,2.2,0.7,6.2,
+missed,Implementations missed (random sample),3,33,9.1,3.1,23.6,
 no-rows-open,Papers with no rows that report implementations (open),0,4,0.0,0.0,49.0,
 no-rows-abstract-only,Papers with no rows that report implementations (abstract-only),0,4,0.0,0.0,49.0,
 secondary-values,Secondary values equal to the primary value,83,150,55.3,47.3,63.1,
 secondary-pairs,Secondary rows that repeat the primary row exactly,24,58,41.4,29.6,54.2,
-expected-wrong,Unchecked values used in the comparison tables: expected wrong,961,4774,20.1,,,checked 294
+expected-wrong,Estimated error rate in unchecked comparison values,961,4774,20.1,,,checked 294
 expected-wrong-T2,"Of these, in the ASIC block-cipher cells",132,846,15.6,,,checked 63
 expected-wrong-T3,"Of these, in the FPGA block-cipher cells",514,2531,20.3,,,checked 68
 expected-wrong-T2p,"Of these, in the protected ASIC block-cipher cells",142,642,22.1,,,checked 86

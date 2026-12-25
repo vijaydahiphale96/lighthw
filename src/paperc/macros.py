@@ -205,6 +205,7 @@ def derived(data: Data, tables) -> dict[str, str]:
             d["audit.random.boot_hi"] = f"{100 * float(s_['ci_hi']):.1f}"
     d["t6.expected_wrong"] = num(ee["expected_wrong"])
     d["t6.expected_wrong_pct"] = f"{100 * ee['rate']:.1f}"
+    d["t6.expected_accuracy_pct"] = f"{100 * (1 - ee['rate']):.1f}"
     p = data.prisma
     d["prisma.identified.databases"] = p["databases"]["identified_total"]
     d["prisma.identified.other"] = p["other_methods"]["identified_total"]

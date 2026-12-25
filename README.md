@@ -66,14 +66,14 @@ their pinned commits and takes hours.
 | `search/`, `screen/` | The logged searches, the screening decisions with reasons, and the PRISMA counts |
 | `sources/` | Where each paper's free copy came from, and the coverage report |
 | `extract/` | The extracted rows (`rows-verified.jsonl`), the second-model cross-check and the call logs |
-| `audit/` | The blind human check: sampling plans, sheets, scores and applied corrections |
+| `audit/` | The manual blind audit: sampling plans, sheets, scores and applied corrections |
 | `designs/`, `flow/`, `resynth/` | The open designs, the open synthesis flow (Icarus, Yosys, ABC, nextpnr) and its results |
 | `results/` | Every table, figure and number in the paper (`make analyze`) |
 | `data/`, `docs/`, `checklist/` | The released dataset, the comparison page and the checklist |
 | `contrib/` | Rows contributed after the review (see `CONTRIBUTING.md`) |
 
 Not included: PDFs and page texts of the papers, the model request bodies (they hold page text), the
-search's raw responses and abstracts, and third-party designs whose licence forbids redistribution or
+search's raw responses and abstracts, and third-party designs whose license forbids redistribution or
 that have none (linked by URL and commit in their `FETCHED.json`).
 
 ## Adding results

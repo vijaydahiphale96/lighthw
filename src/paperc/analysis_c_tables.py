@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import io
 import math
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field, replace
 
@@ -394,8 +395,8 @@ def t4(data: Data) -> tuple[Table, Table]:
     for i, (label, _, _) in enumerate(PERIODS):
         cols += [(f"p{i}_k", f"k {label}", "r"), (f"p{i}_n", f"n {label}", "r"),
                  (f"p{i}_pct", PERIOD_SHORT[label], "r")]
-    cols += [("hand_k", "hand k", "r"), ("hand_n", "hand n", "r"), ("hand_pct", r"hand \%", "r"),
-             ("hand_lo", "hand lo", "r"), ("hand_hi", "hand hi", "r")]
+    cols += [("hand_k", "manual k", "r"), ("hand_n", "manual n", "r"), ("hand_pct", r"manual \%", "r"),
+             ("hand_lo", "manual lo", "r"), ("hand_hi", "manual hi", "r")]
     cols.append(("note", "note", "l"))
     # N32 (round 2, D5): the second blind check coded each item by hand for a random sample of papers
     hand = {}
@@ -419,8 +420,8 @@ def t4(data: Data) -> tuple[Table, Table]:
     na = sorted({r.paper_id for r in data.used()} - set(by))
     note = (f"Share of full-text papers (and of their primary rows) that report each draft checklist item "
             f"(edit N5), with 95% Wilson intervals; columns by period of publication; {TREND_PERIODS[0]} to "
-            f"{TREND_PERIODS[-1]} make the trend, before 2012 is apart. hand: the share a human found by reading a "
-            f"random sample of the papers (second blind check), with its sample size; the audit's share tends to understate reporting.")
+            f"{TREND_PERIODS[-1]} make the trend, before 2012 is apart. manual: the share found by a manual blind "
+            f"audit of a random sample of papers, with sample size; the automated audit tends to understate reporting.")
     t = Table("T4", cols, out, ["item"], note, shown,
               meta={"papers": len(by), "rows": len(rows), "not_assessable": len(na)},
               widths={"short": "3.4cm", "note": "2.0cm"}, size="scriptsize")
@@ -445,6 +446,33 @@ def t4(data: Data) -> tuple[Table, Table]:
 
 # --- T5 (RQ4, edit N1) -------------------------------------------------------------------------------
 
+def pub_row_label(data: Data, row_id: str) -> str:
+    """Human-readable source label for a published row_id (<paper_id>-r<nn>), keeping row_id as the CSV key."""
+    m = re.match(r"^([^-]+)-(r\d+)$", row_id)
+    if not m:
+        return row_id
+    pid, rnum = m.group(1), m.group(2)
+    key = data.keys.get(pid)
+    if not key:
+        return row_id
+    em = re.search(rf"@\w+\{{\s*{re.escape(key)}\s*,(.*?)(?=^@|\Z)", data.bib, re.S | re.M)
+    if em:
+        body = em.group(1)
+        am = re.search(r"^\s*author\s*=\s*\{([^}]+)\}", body, re.M)
+        ym = re.search(r"^\s*year\s*=\s*\{?(\d{4})\}?", body, re.M)
+        if am and ym:
+            authors = [a.strip() for a in am.group(1).split(" and ") if a.strip()]
+            surnames = [a.split(",")[0].strip() if "," in a else a.split()[-1] for a in authors]
+            if len(surnames) == 1:
+                who = surnames[0]
+            elif len(surnames) == 2:
+                who = f"{surnames[0]} & {surnames[1]}"
+            else:
+                who = f"{surnames[0]} et al."
+            return f"{who} '{ym.group(1)[2:]}, {rnum}"
+    return f"{key}, {rnum}"
+
+
 def t5(data: Data) -> dict[str, Table]:
     rk = data.rank
     lab = design_labels(data)
@@ -455,15 +483,17 @@ def t5(data: Data) -> dict[str, Table]:
         d = res.get(a["design_id"], {})
         ratios.append({"design": L(a["design_id"]), "source": design_source(data, a["design_id"]),
                        "cipher": d.get("cipher", ""), "row_id": a["row_id"],
+                       "pub_row": pub_row_label(data, a["row_id"]),
                        "target": a["target"], "match": a["match"], "published": num(float(a["published"])),
                        "resynth": num(float(a["resynth"])), "ratio": f"{a['ratio']:.2f}"})
     t_ratio = Table("T5", [("design", "Design", "l"), ("source", "Design paper (dataset id)", "l"), ("cipher", "Cipher", "l"),
-                           ("row_id", "Published row", "l"),
+                           ("row_id", "Published row ID", "l"), ("pub_row", "Published row", "l"),
                            ("target", "Target", "l"), ("match", "Match", "l"), ("published", "Published", "r"),
                            ("resynth", "Re-synth.", "r"), ("ratio", "Ratio", "r")], ratios, ["design", "target", "row_id"],
                     "Published versus re-synthesized area, same unit only (PRD-06 FR-9, R19); ratio = published / "
                     "re-synthesized; nearest = a 6-input-LUT Xilinx family compared with xc7-synth.",
-                    ["design", "row_id", "target", "match", "published", "resynth", "ratio"])
+                    ["design", "pub_row", "target", "match", "published", "resynth", "ratio"],
+                    widths={"pub_row": "2.9cm"})
     grows, gmeta = [], []
     for gi, g in enumerate(rk.get("groups", [])):
         tau = kendall_tau_b({k: -v for k, v in g["published_tput_per_area"].items()},
@@ -645,13 +675,13 @@ def t6(data: Data) -> dict[str, Table]:
     def boot(sub):  # N30 (round 2, D4b): papers in the sample and the by-paper bootstrap interval
         b = score(data, "exact_match_paper_bootstrap", "random", sub, "*all")
         return f"{b['n']} papers; by-paper {100 * float(b['ci_lo']):.1f}--{100 * float(b['ci_hi']):.1f}" if b else ""
-    add("random-all", "Random part, all lines", int(ra["k"]), int(ra["n"]), boot("all"))
-    add("random-no-row-line", "Random part, without the is-a-row line",
+    add("random-all", "Random sample (all lines)", int(ra["k"]), int(ra["n"]), boot("all"))
+    add("random-no-row-line", "Random sample (excluding implementation-existence flag)",
         int(ra["k"]) - int(rr["k"]), int(ra["n"]) - int(rr["n"]))
-    for sub in ("ascon", "block-cipher"):
+    for sub, sub_label in (("ascon", "Ascon"), ("block-cipher", "block ciphers")):
         s = score(data, "exact_match", "random", sub, "*all")
-        add(f"random-{sub}", f"Random part, {sub}", int(s["k"]), int(s["n"]), boot(sub))
-    add("is-a-row", "Random part: rows that are real implementations", int(rr["k"]), int(rr["n"]))
+        add(f"random-{sub}", f"Random sample ({sub_label})", int(s["k"]), int(s["n"]), boot(sub))
+    add("is-a-row", "Random sample: valid implementation rows", int(rr["k"]), int(rr["n"]))
     for st in ("quote-fail", "out-of-range", "both-differ", "one-null"):
         s = score(data, "exact_match", f"targeted:{st}", "all", "*all")
         pop = score(data, "population", f"targeted:{st}", "all", "*values")
@@ -662,11 +692,11 @@ def t6(data: Data) -> dict[str, Table]:
         if s:
             add(f"targeted-{st}", f"Targeted: {TARGET_LABEL[st]}", int(s["k"]), int(s["n"]),
                 "; ".join(x for x in (f"population {pop['n']}" if pop else "", why) if x))
-    for who in ("first", "second", "neither"):
+    for who, who_label in (("first", "primary model"), ("second", "secondary model"), ("neither", "neither model")):
         s = score(data, "sided_with", "disagreement", "all", "*all", note=who)
-        add(f"sided-{who}", f"Model disagreements: the human checker sided with the {who} model" if who != "neither" else "Model disagreements: the human checker sided with neither model", int(s["k"]), int(s["n"]))
+        add(f"sided-{who}", f"Disagreement resolution: matched {who_label}", int(s["k"]), int(s["n"]))
     m = score(data, "missed_implementation_rate", "random", "all", "implementations")
-    add("missed", "Implementations missed (random part)", int(m["k"]), int(m["n"]))
+    add("missed", "Implementations missed (random sample)", int(m["k"]), int(m["n"]))
     for part in ("no-rows:open", "no-rows:abstract-only"):
         s = score(data, "no_rows_papers_with_implementations", part, "all", "implementations")
         if s:
@@ -677,7 +707,7 @@ def t6(data: Data) -> dict[str, Table]:
     add("secondary-values", "Secondary values equal to the primary value", pk, pn)
     full = sum(1 for p in data.pairs if p["agree"] == p["fields"])
     add("secondary-pairs", "Secondary rows that repeat the primary row exactly", full, len(data.pairs))
-    srow.append({"key": "expected-wrong", "what": "Unchecked values used in the comparison tables: expected wrong",
+    srow.append({"key": "expected-wrong", "what": "Estimated error rate in unchecked comparison values",
                  "k": num(ee["expected_wrong"]), "n": str(ee["unchecked"]), "pct": f"{100 * ee['rate']:.1f}",
                  "lo": "", "hi": "", "note": f"checked {ee['checked']}"})
     for tab in ("T2", "T3", "T2p", "T3p", "T7", "T7p"):   # N31 (round 2, D1): the same, per table family
@@ -701,7 +731,7 @@ def t6(data: Data) -> dict[str, Table]:
 # --- all tables -------------------------------------------------------------------------------------
 
 TARGET_LABEL = {"quote-fail": "failed quote check", "out-of-range": "out-of-range value",
-                "both-differ": "the two models give different values", "one-null": "one model gives no value"}
+                "both-differ": "inter-model disagreements", "one-null": "single-model extractions"}
 METRIC_N = {"n_area": ("area_best", "area_med"), "n_tpa": ("tpa_best", "tpa_med"), "n_bpc": ("bpc_best", "bpc_med"),
             "n_e_total": ("e_total_best", "e_total_med"), "n_e_dyn": ("e_dyn_best", "e_dyn_med")}
 
